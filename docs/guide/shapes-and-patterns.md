@@ -1,6 +1,6 @@
 ---
 title: Shapes and patterns
-sidebar_position: 16
+sidebar_position: 18
 description: The Shape node and its shapes, outlines, rounding and stretch; Checkerboard and Grid.
 ---
 

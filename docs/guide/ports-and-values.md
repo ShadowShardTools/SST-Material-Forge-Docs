@@ -1,6 +1,6 @@
 ---
 title: Ports and values
-sidebar_position: 4
+sidebar_position: 5
 description: What port and wire colors mean, and the range of values a node carries.
 ---
 

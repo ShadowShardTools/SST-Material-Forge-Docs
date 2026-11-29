@@ -1,6 +1,6 @@
 ---
 title: 2D Splines
-sidebar_position: 14
+sidebar_position: 16
 description: Drawing curves, carrying them between nodes, and drawing, filling, mapping and scattering along them.
 ---
 
@@ -13,6 +13,8 @@ The **2D Splines** nodes work with curves. A curve is drawn once — in **2D Spl
 - **Alt-click a point** to take it away. Two points is the fewest a curve can have, so the last removal is refused,
 - **drag a point near another** and it lands exactly on it; hold <kbd>Shift</kbd> to put it on a grid of sixteenths instead,
 - **drop an end on the other end** to close the curve — and on 2D Spline Paths, **drop an end on another path's end** to join the two into one path. Either is one step of undo.
+
+The keyboard does the same. Click in the 2D View or press <kbd>Tab</kbd> until a point has focus — it is picked, as a press picks it — and the arrow keys move it a hundredth of the image a press, a tenth with <kbd>Shift</kbd>, a thousandth with <kbd>Ctrl</kbd> or <kbd>Alt</kbd>. <kbd>Delete</kbd> or <kbd>Backspace</kbd> takes it away (never below two). A Bézier point's two handles come just before it in the <kbd>Tab</kbd> order and move the same way, the other handle turning with the one moved. <kbd>Enter</kbd> on the curve's line — it is in the <kbd>Tab</kbd> order before the points — adds a point after the picked one, halfway along to the next, and moves to it; on a faint path of 2D Spline Paths, <kbd>Enter</kbd> works on that path instead. Nudges of one point are one step of undo however slowly they are pressed; <kbd>Escape</kbd> puts the point back where they began, <kbd>Enter</kbd> finishes, and after <kbd>Ctrl</kbd>+<kbd>Z</kbd> the next nudge begins a step of its own. A screen reader is told where each nudge leaves the point.
 
 You need not go looking for the 2D Spline Path: select the node it feeds — 2D Spline Render, a Ribbon, a Scatter, through any reroutes — and the 2D View shows that node's result with the curve drawing it laid over it, to edit right there. With **Tile 3×3** on, the curve is edited in the middle tile and its copies show faintly in the eight around it, so a curve meant to repeat is shaped where it meets itself.
 
@@ -53,4 +55,4 @@ The nodes that draw with curves also have one of their own, used while nothing i
 
 A curve that runs off one edge comes back in at the other wherever **Tile** is on, so a spline tiles like everything else here. Curves are drawn at the resolution the pass renders at, so they are as crisp at 4096 as they look at 256, and each pixel looks only at the curves near it, so a dense field of them costs little more than a few. A smooth curve is followed to within a quarter of a pixel at 4096, so no bend shows facets in a normal map. A spline wire carries up to 1024 curves, each up to 1022 vertices once walked.
 
-**Spline inputs.** A material can offer a curve as one of its settings: choose **Spline** in the Inputs panel, and the curve is drawn in a small square of its own — in Properties for its default, and in the Viewer for its setting — so a path can be reshaped without opening the graph. A subgraph's spline input and output are ports, so a subgraph can take a curve and give one back; while nothing is wired in, the input's own curve is used.
+**Spline inputs.** A material can offer a curve as one of its settings: choose **Spline** in the Inputs panel, and the curve is drawn in a small square of its own — in Properties: on the input for its default, and under the material's Settings for its setting — so a path can be reshaped without opening the graph. Its points take the keyboard as the 2D View's do: <kbd>Tab</kbd> to one, the arrows move it, <kbd>Delete</kbd> takes it away, and <kbd>Enter</kbd> on the line adds a point after the one last focused. A subgraph's spline input and output are ports, so a subgraph can take a curve and give one back; while nothing is wired in, the input's own curve is used.

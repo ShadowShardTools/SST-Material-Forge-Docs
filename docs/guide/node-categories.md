@@ -1,0 +1,29 @@
+---
+title: Node categories
+sidebar_position: 4
+description: The categories of the node menu, in the order a graph is built, and the nodes each one holds.
+---
+
+The menu lists them in the order a graph is built: make something, change it, read a surface out of it, then the plumbing that carries values about.
+
+| Category | What it holds |
+| --- | --- |
+| 2D Noise | 2D Fractal Noise, 2D Worley Noise, 2D White Noise, 2D Blue Noise, 2D Anisotropic Noise, 2D Gabor Noise, 2D Wave Noise, 2D Flake Noise, 2D Curl Noise — every one tiles, with Scale, Seed and the Shape settings (Warp, Warp Scale, Warp Detail, Stretch) in the same places; see [2D Noise](./noise.md). |
+| Patterns | Bricks, Shape, Checkerboard, Grid, Scatter, Scatter Atlas, Create Atlas |
+| 2D Splines | 2D Spline Path, 2D Spline Paths, 2D Spline Circle, 2D Spline Shape, 2D Spline Growth, 2D Spline Flow Lines, 2D Spline Trace, 2D Spline Text Outline; 2D Spline Render, 2D Spline Fill, 2D Spline Text, 2D Spline Ribbon, 2D Spline Direction Field, 2D Spline Scatter, 2D Spline Scatter Atlas; 2D Spline Transform, 2D Spline Reverse, 2D Spline Smooth, 2D Spline Randomize, 2D Spline Warp, 2D Spline Sample, 2D Spline Profile, 2D Spline Trim, 2D Spline Dash, 2D Spline Offset, 2D Spline Wiggle, 2D Spline Resample, 2D Spline Simplify, 2D Spline Hang, 2D Spline Append, 2D Spline Join, 2D Spline Pick, 2D Spline Loft, 2D Spline Loft Ribbon, 2D Spline Instancer, 2D Spline Array |
+| Gradients | Gradient, the ramps and the splits |
+| Inputs | Texture, Text, SVG, UV, Constant (any value type, from a boolean to a color, a matrix, a named choice or a gradient), Random Float, Random Color, and the Input node that reads one of the graph's own inputs |
+| Adjustments | Levels, Curves, HSL, Vibrance, Shadows/Highlights, Contrast, Color Correct, Gradient Map, Color Bands, Dither, Colorspace Conversion, Replace Color, Color Key, Luminance, Temperature, White Balance, Soft Threshold, Value Squeeze, Value Band, Value Cycle, Auto Range, Equalize |
+| Effects | Blur, Sharpen, High Pass, Morphology, Glow & Shadow, Denoise, FXAA, Edge Detect, Emboss, Bevel, Kuwahara |
+| Transform | UV Transform, Perspective Pin, Crop, Auto Crop, Mirror, Skew, Swirl, Tile It, Anti-Tile, Make Seamless, Polar Transform, Warp |
+| Composite | Blend, Height Mix |
+| Masks | Find Islands (+ Island Random Value, Island Random Color, Island Random Pick, Island Order, Island UV, Island Size, Island Ramp, Island Stamp, Island Sample Color), Distance, Facing Mask |
+| 2D SDF | 2D SDF Shape, 2D SDF Combine, 2D SDF Blend, 2D SDF Modify, 2D SDF Transform, 2D SDF Scatter, 2D SDF to Mask, Mask to 2D SDF, Spline to 2D SDF |
+| Surface | Height to Normal, Height to Curvature, Height to AO, Height to Shadow, Height to Bent Normal, Normal to Height, Normal to Curvature, Normal to AO, Normal to Bent Normal, Normal Blend, Normal Normalize, Normal Rotate, Normal UV Transform, Fresnel, IOR |
+| Channels | Extract, Convert, Combine 2–4, Separate 2–4 |
+| Math | Opens into sub-headings. **Arithmetic**: Add, Subtract, Multiply, Divide, Multiply Add, Difference, Negate, Reciprocal, Absolute Value, One Minus, Modulo. **Exponents**: Power, Safe Power, Square Root, Reciprocal Square Root, Exponential, Log. **Range**: Clamp, Saturate, Minimum, Maximum, Smooth Minimum, Smooth Maximum, Remap, Fractional Part, Wrap, Ping-Pong. **Rounding**: Floor, Ceiling, Round, Truncate, Sign, Step, Snap, Posterize. **Trigonometry**: the sines, cosines and tangents, their inverses and hyperbolic forms, and degrees to radians and back. **Waves**: Sine, Triangle, Square and Sawtooth waves of period 1. **Interpolation**: Lerp, Slerp, Inverse Lerp, Smoothstep, Smootherstep, Bias, Gain, Ease. **Vector**: Vector Distance, Dot Product, Cross Product, Reflect, Refract, Projection, Rejection, Normalize, Length, Rotate Vector, Reduce Components, Matrix Transform — which read a color as a direction rather than as three numbers. **Matrix**: Matrix Compose, Construction, Determinant, Inverse, Multiply, Split and Transpose — one 2 × 2, 3 × 3 or 4 × 4 matrix for the whole image |
+| Conditional | If, If Greater, If Greater or Equal, If Equal, Switch |
+| Subgraphs | Your subgraphs; the Output node is part of the graph rather than something to add |
+| Material | The Output node, one per material, PBR Range Check, and the package's materials used as nodes |
+
+Hover a node in the menu for a description of what it does. Select it and the **Documentation** link at the top of Properties opens its page in the online node reference.

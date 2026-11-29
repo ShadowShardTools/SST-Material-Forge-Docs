@@ -1,10 +1,10 @@
 ---
 title: Placing things by hand
-sidebar_position: 13
+sidebar_position: 15
 description: The 2D View frame for UV Transform, Normal UV Transform, Text, SVG and Crop.
 ---
 
-Select a **Perspective Pin** and the 2D View shows its four corners: drag one to pin it, drag inside to move the whole quad, double-click to put it back over the whole image, and hold Shift to snap.
+Select a **Perspective Pin** and the 2D View shows its four corners: drag one to pin it, drag inside to move the whole quad, double-click to put it back over the whole image, and hold Shift to snap. The corners and the quad take the keyboard too, as a frame's handles do (below).
 
 Select a **UV Transform**, a **Normal UV Transform**, a **Text** node, an **SVG** node or a **Crop** and the 2D View puts a frame around it, the way a free transform works in an image editor. The frame is where the thing actually is, so what you see is what the node is doing (a Text or SVG node whose size, offset or rotation a material's input sets has none, since the input decides where it is):
 
@@ -18,5 +18,7 @@ Select a **UV Transform**, a **Normal UV Transform**, a **Text** node, an **SVG*
 A **Crop** has the same handles and differs in what they mean. Its corners and edges move the side they are on and pin the one opposite, rather than resizing about the centre, because a crop is four edges rather than a size. Its knob turns the rectangle about its own centre, so a crop can follow something that is not square to the image; Left, Right, Top and Bottom describe the rectangle *before* it is turned, which is why widening a turned crop moves Top and Bottom as well. And while its frame is up the 2D View shows the node's **input** rather than its output — the footer says so — because a crop's output cannot show where its edges are: it *is* where its edges are, and a stretched one fills the frame however they are set. Drawn over what it is cropping from, the rectangle sits on the content it selects, the way a crop tool works anywhere else.
 
 Hold <kbd>Shift</kbd> while dragging to snap: eighths for the position, 15° for the angle, quarters for the scale. <kbd>Escape</kbd> during a drag abandons it and puts back what you started from, and each drag is a single step of undo however many settings it moved. A double-click inside the frame clears the transform altogether.
+
+Every handle works from the keyboard as well. Press <kbd>Tab</kbd> in the 2D View to go through them — inside the frame (move), the side handles, the corners, the knob — and the arrow keys do what dragging that handle does: inside moves it, a corner or a side moves as if dragged that way, a hundredth of the image a press, and the knob turns it 1° (right or up clockwise, left or down back). With <kbd>Shift</kbd> a press goes a tenth of the image or 15°, with <kbd>Ctrl</kbd> or <kbd>Alt</kbd> a thousandth or a tenth of a degree. Nudges of one handle are one step of undo however slowly they are pressed — <kbd>Ctrl</kbd>+<kbd>Z</kbd> in the middle ends the step, and the next nudge begins one of its own — <kbd>Escape</kbd> puts it back where the nudges began, and <kbd>Enter</kbd> finishes. A screen reader is told where each nudge leaves it.
 
 The settings in Properties are the same values and stay in step, so use whichever suits — the frame to find a placement, the numbers to say it exactly. With **Tile 3×3** on, the frame — and a curve's points — sit on the middle tile, with the repeats around it, so something meant to tile is placed where it meets its own copies. Enlarge the image far enough and its corners leave the view along with it; zoom the 2D View out with the wheel and they come back.

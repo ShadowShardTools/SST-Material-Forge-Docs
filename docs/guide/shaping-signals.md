@@ -1,6 +1,6 @@
 ---
 title: Shaping signals and edges
-sidebar_position: 19
+sidebar_position: 22
 description: Easing curves, bevels, sharpening, embossing, edge detection, swirl, posterization and color replacement.
 ---
 

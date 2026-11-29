@@ -1,0 +1,11 @@
+---
+title: Height, normals and light
+sidebar_position: 23
+description: Turning a height into normals, occlusion and shadows that agree on depth, and the nodes that work from a normal map.
+---
+
+The **Surface** nodes turn a height into what a material needs from it. One setting runs through them: **Depth**, how tall a height of 1 stands, as a share of the texture's width. Height to Normal, Height to AO, Height to Shadow and Height to Bent Normal all take it, with the same default, so a normal map and the occlusion and shadows made from the same height agree on how deep the relief is — set them alike and the cavities are as deep in the AO as they look in the lighting. Normal to Height takes it too: set it to the Depth a normal map was made at and the height comes back as it was. The nodes that start from a normal map — Normal to AO and Normal to Bent Normal — have no Depth, since a normal map already says how steep its relief is.
+
+**Height to Normal** takes the slope from the texels either side, or with **Sobel** from the rows around them too, which is smoother on a sharp or noisy height. **Height to AO** and **Height to Bent Normal** look in many directions from every point, sixteen sets of them blended, so the result is smooth and the same at any resolution — a preview shows what the bake will. They, Height to Shadow and Height to Bent Normal take **Sampling**: Repeat for a tiling texture, a border for a decal or a trim with nothing around it. **Normal to Height** never cuts a tall relief off at 0 or 1, and **Fit to Range** stretches it to fill 0 to 1 for a normal map whose depth no one knows. **Normal Rotate** turns a normal map's vectors without moving its pixels — wire a flow or angle map into **Angle** to lay a brushed or grained relief along a curve.
+
+**High Pass**, under Effects, keeps what an image has finer than **Radius**: the first step from a photograph to a material, where the light it was taken in must go before its texture can become height or detail. **PBR Range Check**, under Material, shows where a base color and metallic map leave the ranges physically based shading is calibrated for — a non-metal too dark (blue) or too bright (red), a metal too dark (orange), a metallic value neither 0 nor 1 (magenta) — with a mask of every failure.

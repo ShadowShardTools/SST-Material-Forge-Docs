@@ -56,6 +56,13 @@
           "label": "Repeat",
           "type": "int",
           "drives": "repeat"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -115,7 +122,36 @@
         "grid",
         "uv test"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:color1",
+          "label": "Color 1",
+          "type": "rgb",
+          "drives": "color1",
+          "fromInput": true
+        },
+        {
+          "id": "param:color2",
+          "label": "Color 2",
+          "type": "rgb",
+          "drives": "color2",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "Columns",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Rows",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "out",
@@ -191,6 +227,20 @@
           "label": "Y Offset",
           "type": "grayscale",
           "drives": "offsetY"
+        },
+        {
+          "id": "param:columns",
+          "label": "Columns",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Rows",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -578,6 +628,20 @@
           "label": "Centre Y",
           "type": "grayscale",
           "drives": "centreY"
+        },
+        {
+          "id": "param:shape",
+          "label": "Shape",
+          "type": "int",
+          "drives": "shape",
+          "fromInput": true
+        },
+        {
+          "id": "param:outline",
+          "label": "Outline",
+          "type": "boolean",
+          "drives": "outline",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -1151,6 +1215,27 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:basis",
+          "label": "Basis",
+          "type": "int",
+          "drives": "basis",
+          "fromInput": true
+        },
+        {
+          "id": "param:style",
+          "label": "Octaves Style",
+          "type": "int",
+          "drives": "style",
+          "fromInput": true
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -1403,6 +1488,27 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:style",
+          "label": "Style",
+          "type": "int",
+          "drives": "style",
+          "fromInput": true
+        },
+        {
+          "id": "param:metric",
+          "label": "Metric",
+          "type": "int",
+          "drives": "metric",
+          "fromInput": true
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -1649,6 +1755,20 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:distribution",
+          "label": "Distribution",
+          "type": "int",
+          "drives": "distribution",
+          "fromInput": true
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -1958,6 +2078,27 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:direction",
+          "label": "Direction",
+          "type": "int",
+          "drives": "direction",
+          "fromInput": true
+        },
+        {
+          "id": "param:basis",
+          "label": "Basis",
+          "type": "int",
+          "drives": "basis",
+          "fromInput": true
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -2218,6 +2359,13 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -2438,6 +2586,13 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -2622,6 +2777,20 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:variationSeed",
+          "label": "Variation Seed",
+          "type": "int",
+          "drives": "variationSeed",
+          "fromInput": true
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -2788,6 +2957,13 @@
           "label": "Seed",
           "type": "int",
           "drives": "seed"
+        },
+        {
+          "id": "param:warpDetail",
+          "label": "Warp Detail",
+          "type": "int",
+          "drives": "warpDetail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3161,6 +3337,20 @@
           "id": "valueRight",
           "label": "Right",
           "type": "rgba"
+        },
+        {
+          "id": "param:valueLeft",
+          "label": "Left",
+          "type": "rgb",
+          "drives": "valueLeft",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRight",
+          "label": "Right",
+          "type": "rgb",
+          "drives": "valueRight",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3213,6 +3403,20 @@
           "id": "valueBottom",
           "label": "Bottom",
           "type": "rgba"
+        },
+        {
+          "id": "param:valueTop",
+          "label": "Top",
+          "type": "rgb",
+          "drives": "valueTop",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueBottom",
+          "label": "Bottom",
+          "type": "rgb",
+          "drives": "valueBottom",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3276,6 +3480,34 @@
           "id": "valueBottomRight",
           "label": "Bottom Right",
           "type": "rgba"
+        },
+        {
+          "id": "param:valueTopLeft",
+          "label": "Top Left",
+          "type": "rgb",
+          "drives": "valueTopLeft",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueTopRight",
+          "label": "Top Right",
+          "type": "rgb",
+          "drives": "valueTopRight",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueBottomLeft",
+          "label": "Bottom Left",
+          "type": "rgb",
+          "drives": "valueBottomLeft",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueBottomRight",
+          "label": "Bottom Right",
+          "type": "rgb",
+          "drives": "valueBottomRight",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3355,6 +3587,20 @@
           "label": "Center",
           "type": "grayscale",
           "drives": "center"
+        },
+        {
+          "id": "param:valueLeft",
+          "label": "Left",
+          "type": "rgb",
+          "drives": "valueLeft",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRight",
+          "label": "Right",
+          "type": "rgb",
+          "drives": "valueRight",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3422,6 +3668,20 @@
           "label": "Center",
           "type": "grayscale",
           "drives": "center"
+        },
+        {
+          "id": "param:valueTop",
+          "label": "Top",
+          "type": "rgb",
+          "drives": "valueTop",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueBottom",
+          "label": "Bottom",
+          "type": "rgb",
+          "drives": "valueBottom",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3693,6 +3953,20 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale"
+        },
+        {
+          "id": "param:mode",
+          "label": "Blending Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:opacity",
+          "label": "Opacity",
+          "type": "grayscale",
+          "drives": "opacity",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -3856,6 +4130,97 @@
           "id": "amount",
           "label": "Amount",
           "type": "grayscale"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:edgeThreshold",
+          "label": "Edge Threshold",
+          "type": "grayscale",
+          "drives": "edgeThreshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:anisotropy",
+          "label": "Anisotropy",
+          "type": "grayscale",
+          "drives": "anisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:slopeMode",
+          "label": "Slope Mode",
+          "type": "int",
+          "drives": "slopeMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:flowInput",
+          "label": "Flow Input",
+          "type": "int",
+          "drives": "flowInput",
+          "fromInput": true
+        },
+        {
+          "id": "param:samples",
+          "label": "Samples",
+          "type": "int",
+          "drives": "samples",
+          "fromInput": true
+        },
+        {
+          "id": "param:radialMode",
+          "label": "Radial Mode",
+          "type": "int",
+          "drives": "radialMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:strength",
+          "label": "Amount",
+          "type": "grayscale",
+          "drives": "strength",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4188,6 +4553,76 @@
           "label": "Intensity",
           "type": "grayscale",
           "drives": "intensity"
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:directions",
+          "label": "Directions",
+          "type": "int",
+          "drives": "directions",
+          "fromInput": true
+        },
+        {
+          "id": "param:combine",
+          "label": "Combine",
+          "type": "int",
+          "drives": "combine",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:steps",
+          "label": "Steps",
+          "type": "int",
+          "drives": "steps",
+          "fromInput": true
+        },
+        {
+          "id": "param:path",
+          "label": "Path",
+          "type": "int",
+          "drives": "path",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4474,6 +4909,34 @@
           "label": "Offset Y",
           "type": "grayscale",
           "drives": "offsetY"
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:pixelExact",
+          "label": "Pixel Exact",
+          "type": "boolean",
+          "drives": "pixelExact",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4598,6 +5061,27 @@
           "label": "Depth",
           "type": "grayscale",
           "drives": "depth"
+        },
+        {
+          "id": "param:filter",
+          "label": "Filter",
+          "type": "int",
+          "drives": "filter",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4708,6 +5192,27 @@
           "label": "Intensity",
           "type": "grayscale",
           "drives": "intensity"
+        },
+        {
+          "id": "param:mode",
+          "label": "Output",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4827,6 +5332,13 @@
           "label": "Power",
           "type": "grayscale",
           "drives": "power"
+        },
+        {
+          "id": "param:ior",
+          "label": "IOR",
+          "type": "grayscale",
+          "drives": "ior",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4892,6 +5404,20 @@
           "label": "Intensity",
           "type": "grayscale",
           "drives": "intensity"
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4996,6 +5522,13 @@
           "label": "Depth",
           "type": "grayscale",
           "drives": "depth"
+        },
+        {
+          "id": "param:fit",
+          "label": "Fit to Range",
+          "type": "boolean",
+          "drives": "fit",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5054,6 +5587,27 @@
           "label": "Intensity",
           "type": "grayscale",
           "drives": "intensity"
+        },
+        {
+          "id": "param:mode",
+          "label": "Output",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5175,6 +5729,20 @@
           "label": "Intensity",
           "type": "grayscale",
           "drives": "intensity"
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5275,6 +5843,34 @@
           "label": "Width",
           "type": "grayscale",
           "drives": "width"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5400,6 +5996,34 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:shape",
+          "label": "Shape",
+          "type": "int",
+          "drives": "shape",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5515,6 +6139,55 @@
           "label": "Opacity",
           "type": "grayscale",
           "drives": "opacity"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:color",
+          "label": "Color",
+          "type": "rgb",
+          "drives": "color",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:spread",
+          "label": "Spread",
+          "type": "grayscale",
+          "drives": "spread",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:distance",
+          "label": "Distance",
+          "type": "grayscale",
+          "drives": "distance",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5676,6 +6349,20 @@
           "label": "Threshold",
           "type": "grayscale",
           "drives": "threshold"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5763,6 +6450,20 @@
           "label": "Strength",
           "type": "grayscale",
           "drives": "strength"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5847,6 +6548,27 @@
           "label": "Depth",
           "type": "grayscale",
           "drives": "depth"
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -5961,6 +6683,34 @@
           "label": "Threshold",
           "type": "grayscale",
           "drives": "threshold"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:invert",
+          "label": "Invert",
+          "type": "boolean",
+          "drives": "invert",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -6094,6 +6844,41 @@
           "label": "Radius",
           "type": "grayscale",
           "drives": "radius"
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "grayscale",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -6212,6 +6997,90 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:x",
+          "label": "X Amount",
+          "type": "int",
+          "drives": "x",
+          "fromInput": true
+        },
+        {
+          "id": "param:y",
+          "label": "Y Amount",
+          "type": "int",
+          "drives": "y",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetX",
+          "label": "X Offset",
+          "type": "grayscale",
+          "drives": "offsetX",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetY",
+          "label": "Y Offset",
+          "type": "grayscale",
+          "drives": "offsetY",
+          "fromInput": true
+        },
+        {
+          "id": "param:mirror",
+          "label": "Mirror",
+          "type": "boolean",
+          "drives": "mirror",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomFlip",
+          "label": "Random Flip",
+          "type": "grayscale",
+          "drives": "randomFlip",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomRotation",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "randomRotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomScale",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "randomScale",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomOffset",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "randomOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -6377,6 +7246,34 @@
           "label": "Blend Width",
           "type": "grayscale",
           "drives": "width"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:seamNoise",
+          "label": "Seam Noise",
+          "type": "grayscale",
+          "drives": "seamNoise",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -6781,6 +7678,13 @@
           "label": "Amount",
           "type": "grayscale",
           "drives": "amount"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -6865,6 +7769,118 @@
           "label": "Density",
           "type": "grayscale",
           "drives": "density"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "X Amount",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Y Amount",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        },
+        {
+          "id": "param:stagger",
+          "label": "Stagger",
+          "type": "grayscale",
+          "drives": "stagger",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:faceOutward",
+          "label": "Face Outward",
+          "type": "boolean",
+          "drives": "faceOutward",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRandom",
+          "label": "Random Value",
+          "type": "grayscale",
+          "drives": "valueRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:blend",
+          "label": "Blend",
+          "type": "int",
+          "drives": "blend",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -7184,6 +8200,139 @@
           "label": "Density",
           "type": "grayscale",
           "drives": "density"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "X Amount",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Y Amount",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        },
+        {
+          "id": "param:stagger",
+          "label": "Stagger",
+          "type": "grayscale",
+          "drives": "stagger",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:faceOutward",
+          "label": "Face Outward",
+          "type": "boolean",
+          "drives": "faceOutward",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRandom",
+          "label": "Random Value",
+          "type": "grayscale",
+          "drives": "valueRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:blend",
+          "label": "Blend",
+          "type": "int",
+          "drives": "blend",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasColumns",
+          "label": "Atlas Columns",
+          "type": "int",
+          "drives": "atlasColumns",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasRows",
+          "label": "Atlas Rows",
+          "type": "int",
+          "drives": "atlasRows",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasCount",
+          "label": "Atlas Count",
+          "type": "int",
+          "drives": "atlasCount",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -7539,6 +8688,41 @@
           "id": "slot8",
           "label": "8",
           "type": "rgba"
+        },
+        {
+          "id": "param:columns",
+          "label": "Columns",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Rows",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -7656,6 +8840,34 @@
           "label": "Distance",
           "type": "grayscale",
           "drives": "distance"
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -7828,6 +9040,125 @@
           "label": "Centre Y",
           "type": "grayscale",
           "drives": "centreY"
+        },
+        {
+          "id": "param:shape",
+          "label": "Shape",
+          "type": "int",
+          "drives": "shape",
+          "fromInput": true
+        },
+        {
+          "id": "param:sides",
+          "label": "Sides",
+          "type": "int",
+          "drives": "sides",
+          "fromInput": true
+        },
+        {
+          "id": "param:points",
+          "label": "Points",
+          "type": "int",
+          "drives": "points",
+          "fromInput": true
+        },
+        {
+          "id": "param:teeth",
+          "label": "Teeth",
+          "type": "int",
+          "drives": "teeth",
+          "fromInput": true
+        },
+        {
+          "id": "param:steps",
+          "label": "Steps",
+          "type": "int",
+          "drives": "steps",
+          "fromInput": true
+        },
+        {
+          "id": "param:innerRadius",
+          "label": "Inner Radius",
+          "type": "grayscale",
+          "drives": "innerRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sweep",
+          "label": "Sweep",
+          "type": "grayscale",
+          "drives": "sweep",
+          "fromInput": true
+        },
+        {
+          "id": "param:depth",
+          "label": "Tooth Depth",
+          "type": "grayscale",
+          "drives": "depth",
+          "fromInput": true
+        },
+        {
+          "id": "param:bite",
+          "label": "Bite",
+          "type": "grayscale",
+          "drives": "bite",
+          "fromInput": true
+        },
+        {
+          "id": "param:turns",
+          "label": "Turns",
+          "type": "grayscale",
+          "drives": "turns",
+          "fromInput": true
+        },
+        {
+          "id": "param:skew",
+          "label": "Skew",
+          "type": "grayscale",
+          "drives": "skew",
+          "fromInput": true
+        },
+        {
+          "id": "param:taper",
+          "label": "Top Width",
+          "type": "grayscale",
+          "drives": "taper",
+          "fromInput": true
+        },
+        {
+          "id": "param:narrow",
+          "label": "Narrowness",
+          "type": "grayscale",
+          "drives": "narrow",
+          "fromInput": true
+        },
+        {
+          "id": "param:point",
+          "label": "Point",
+          "type": "grayscale",
+          "drives": "point",
+          "fromInput": true
+        },
+        {
+          "id": "param:cut",
+          "label": "Kept",
+          "type": "grayscale",
+          "drives": "cut",
+          "fromInput": true
+        },
+        {
+          "id": "param:top",
+          "label": "Top Size",
+          "type": "grayscale",
+          "drives": "top",
+          "fromInput": true
+        },
+        {
+          "id": "param:aspect",
+          "label": "Aspect",
+          "type": "grayscale",
+          "drives": "aspect",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -8306,6 +9637,20 @@
           "label": "Amount",
           "type": "grayscale",
           "drives": "amount"
+        },
+        {
+          "id": "param:operation",
+          "label": "Operation",
+          "type": "int",
+          "drives": "operation",
+          "fromInput": true
+        },
+        {
+          "id": "param:join",
+          "label": "Join",
+          "type": "int",
+          "drives": "join",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -8441,6 +9786,27 @@
           "id": "colorB",
           "label": "Color B",
           "type": "rgba"
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "int",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:smoothness",
+          "label": "Smoothness",
+          "type": "grayscale",
+          "drives": "smoothness",
+          "fromInput": true
+        },
+        {
+          "id": "param:colorBlend",
+          "label": "Color Blend",
+          "type": "grayscale",
+          "drives": "colorBlend",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -8544,6 +9910,20 @@
           "label": "Thickness",
           "type": "grayscale",
           "drives": "thickness"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:rings",
+          "label": "Rings",
+          "type": "int",
+          "drives": "rings",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -8668,6 +10048,48 @@
           "label": "Bend",
           "type": "grayscale",
           "drives": "bend"
+        },
+        {
+          "id": "param:scaleX",
+          "label": "Scale X",
+          "type": "grayscale",
+          "drives": "scaleX",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleY",
+          "label": "Scale Y",
+          "type": "grayscale",
+          "drives": "scaleY",
+          "fromInput": true
+        },
+        {
+          "id": "param:mirrorX",
+          "label": "Mirror X",
+          "type": "boolean",
+          "drives": "mirrorX",
+          "fromInput": true
+        },
+        {
+          "id": "param:mirrorY",
+          "label": "Mirror Y",
+          "type": "boolean",
+          "drives": "mirrorY",
+          "fromInput": true
+        },
+        {
+          "id": "param:elongateX",
+          "label": "Elongate X",
+          "type": "grayscale",
+          "drives": "elongateX",
+          "fromInput": true
+        },
+        {
+          "id": "param:elongateY",
+          "label": "Elongate Y",
+          "type": "grayscale",
+          "drives": "elongateY",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -8804,6 +10226,167 @@
           "id": "color",
           "label": "Color",
           "type": "rgba"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "X Amount",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Y Amount",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        },
+        {
+          "id": "param:stagger",
+          "label": "Stagger",
+          "type": "grayscale",
+          "drives": "stagger",
+          "fromInput": true
+        },
+        {
+          "id": "param:scale",
+          "label": "Scale",
+          "type": "grayscale",
+          "drives": "scale",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "grayscale",
+          "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:faceOutward",
+          "label": "Face Outward",
+          "type": "boolean",
+          "drives": "faceOutward",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:density",
+          "label": "Density",
+          "type": "grayscale",
+          "drives": "density",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:join",
+          "label": "Join",
+          "type": "int",
+          "drives": "join",
+          "fromInput": true
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "int",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:smoothness",
+          "label": "Smoothness",
+          "type": "grayscale",
+          "drives": "smoothness",
+          "fromInput": true
+        },
+        {
+          "id": "param:colorBlend",
+          "label": "Color Blend",
+          "type": "grayscale",
+          "drives": "colorBlend",
+          "fromInput": true
+        },
+        {
+          "id": "param:colorFrom",
+          "label": "Color From",
+          "type": "int",
+          "drives": "colorFrom",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasColumns",
+          "label": "Atlas Columns",
+          "type": "int",
+          "drives": "atlasColumns",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasRows",
+          "label": "Atlas Rows",
+          "type": "int",
+          "drives": "atlasRows",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasCount",
+          "label": "Atlas Count",
+          "type": "int",
+          "drives": "atlasCount",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9190,6 +10773,41 @@
           "label": "Softness",
           "type": "grayscale",
           "drives": "softness"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:spacing",
+          "label": "Spacing",
+          "type": "grayscale",
+          "drives": "spacing",
+          "fromInput": true
+        },
+        {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:invert",
+          "label": "Invert",
+          "type": "boolean",
+          "drives": "invert",
+          "fromInput": true
+        },
+        {
+          "id": "param:normalDepth",
+          "label": "Normal Depth",
+          "type": "grayscale",
+          "drives": "normalDepth",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9353,6 +10971,20 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale"
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9418,6 +11050,62 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:width",
+          "label": "Width",
+          "type": "grayscale",
+          "drives": "width",
+          "fromInput": true
+        },
+        {
+          "id": "param:rule",
+          "label": "Rule",
+          "type": "int",
+          "drives": "rule",
+          "fromInput": true
+        },
+        {
+          "id": "param:range",
+          "label": "Range",
+          "type": "grayscale",
+          "drives": "range",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9561,6 +11249,48 @@
           "label": "Rotation",
           "type": "grayscale",
           "drives": "rotation"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:repeat",
+          "label": "Repeat",
+          "type": "int",
+          "drives": "repeat",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9716,6 +11446,27 @@
           "label": "Transition",
           "type": "grayscale",
           "drives": "transition"
+        },
+        {
+          "id": "param:opacity",
+          "label": "Opacity",
+          "type": "grayscale",
+          "drives": "opacity",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -9798,7 +11549,29 @@
       "category": "2D Splines",
       "description": "A curve you draw, as a spline for other nodes to use. Select it to edit the curve in the 2D View: drag a point to move it, click the curve to add one, and alt-click one to take it away. Interpolation decides how the curve passes its points: Smooth runs through every one; Bézier does too, steered by two handles on each point that the 2D View shows — dragging one turns the other with it, and holding Alt breaks the pair for a corner; Quadratic is pulled towards each point without passing through it; Linear joins them with straight lines. Closed joins the last point back to the first. Wire the Spline output into 2D Spline Render to draw it, or into any other spline node.",
       "tags": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "spline",
@@ -9850,7 +11623,15 @@
       "category": "2D Splines",
       "description": "Several curves drawn in one node, as a spline with a curve for each path — for cracks, veins or stalks drawn many at a time. Select it to edit the paths in the 2D View: click a path to work on it, then drag, add and remove its points as on 2D Spline Path. New Path in Properties starts another, Delete Path removes the one being worked on, and Closed joins its ends. Interpolation applies to every path.",
       "tags": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "spline",
@@ -9896,7 +11677,57 @@
       "category": "2D Splines",
       "description": "A circle as a spline, as round as the largest bake can show. Polygon turns it into a regular polygon of Sides sides — three is a triangle, six a hexagon — and Arc takes less than the full turn, which leaves an open curve rather than a loop. Start Angle turns the shape; Centre and Radius place and size it, as fractions of the image.",
       "tags": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:polygon",
+          "label": "Polygon",
+          "type": "boolean",
+          "drives": "polygon",
+          "fromInput": true
+        },
+        {
+          "id": "param:sides",
+          "label": "Sides",
+          "type": "int",
+          "drives": "sides",
+          "fromInput": true
+        },
+        {
+          "id": "param:start",
+          "label": "Start Angle",
+          "type": "grayscale",
+          "drives": "start",
+          "fromInput": true
+        },
+        {
+          "id": "param:arc",
+          "label": "Arc",
+          "type": "grayscale",
+          "drives": "arc",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "spline",
@@ -9983,7 +11814,85 @@
         "primitive",
         "panel"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:shape",
+          "label": "Shape",
+          "type": "int",
+          "drives": "shape",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:sizeX",
+          "label": "Size X",
+          "type": "grayscale",
+          "drives": "sizeX",
+          "fromInput": true
+        },
+        {
+          "id": "param:sizeY",
+          "label": "Size Y",
+          "type": "grayscale",
+          "drives": "sizeY",
+          "fromInput": true
+        },
+        {
+          "id": "param:cornerRadius",
+          "label": "Corner Radius",
+          "type": "grayscale",
+          "drives": "cornerRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:points",
+          "label": "Points",
+          "type": "int",
+          "drives": "points",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:innerRadius",
+          "label": "Inner Radius",
+          "type": "grayscale",
+          "drives": "innerRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:turns",
+          "label": "Turns",
+          "type": "grayscale",
+          "drives": "turns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "spline",
@@ -10171,6 +12080,104 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:width",
+          "label": "Width",
+          "type": "grayscale",
+          "drives": "width",
+          "fromInput": true
+        },
+        {
+          "id": "param:cap",
+          "label": "Cap",
+          "type": "int",
+          "drives": "cap",
+          "fromInput": true
+        },
+        {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:weave",
+          "label": "Weave",
+          "type": "boolean",
+          "drives": "weave",
+          "fromInput": true
+        },
+        {
+          "id": "param:weaveDepth",
+          "label": "Weave Depth",
+          "type": "grayscale",
+          "drives": "weaveDepth",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:range",
+          "label": "Distance Range",
+          "type": "grayscale",
+          "drives": "range",
+          "fromInput": true
+        },
+        {
+          "id": "param:antialias",
+          "label": "Antialias",
+          "type": "boolean",
+          "drives": "antialias",
+          "fromInput": true
+        },
+        {
+          "id": "param:color",
+          "label": "Color",
+          "type": "rgb",
+          "drives": "color",
+          "fromInput": true
+        },
+        {
+          "id": "param:background",
+          "label": "Background",
+          "type": "rgb",
+          "drives": "background",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10355,6 +12362,62 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:rule",
+          "label": "Rule",
+          "type": "int",
+          "drives": "rule",
+          "fromInput": true
+        },
+        {
+          "id": "param:antialias",
+          "label": "Antialias",
+          "type": "boolean",
+          "drives": "antialias",
+          "fromInput": true
+        },
+        {
+          "id": "param:bevelWidth",
+          "label": "Bevel Width",
+          "type": "grayscale",
+          "drives": "bevelWidth",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10482,6 +12545,97 @@
           "id": "end",
           "label": "End",
           "type": "rgba"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:width",
+          "label": "Width",
+          "type": "grayscale",
+          "drives": "width",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:tileLength",
+          "label": "Tile Length",
+          "type": "grayscale",
+          "drives": "tileLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:slide",
+          "label": "Slide",
+          "type": "grayscale",
+          "drives": "slide",
+          "fromInput": true
+        },
+        {
+          "id": "param:flip",
+          "label": "Flip",
+          "type": "boolean",
+          "drives": "flip",
+          "fromInput": true
+        },
+        {
+          "id": "param:corners",
+          "label": "Corners",
+          "type": "int",
+          "drives": "corners",
+          "fromInput": true
+        },
+        {
+          "id": "param:pieceLength",
+          "label": "Piece Length",
+          "type": "grayscale",
+          "drives": "pieceLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10675,6 +12829,69 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:width",
+          "label": "Width",
+          "type": "grayscale",
+          "drives": "width",
+          "fromInput": true
+        },
+        {
+          "id": "param:intensity",
+          "label": "Intensity",
+          "type": "grayscale",
+          "drives": "intensity",
+          "fromInput": true
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "grayscale",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:reverse",
+          "label": "Reverse",
+          "type": "boolean",
+          "drives": "reverse",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10785,6 +13002,62 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:offsetX",
+          "label": "Offset X",
+          "type": "grayscale",
+          "drives": "offsetX",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetY",
+          "label": "Offset Y",
+          "type": "grayscale",
+          "drives": "offsetY",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleX",
+          "label": "Scale X",
+          "type": "grayscale",
+          "drives": "scaleX",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleY",
+          "label": "Scale Y",
+          "type": "grayscale",
+          "drives": "scaleY",
+          "fromInput": true
+        },
+        {
+          "id": "param:pivotX",
+          "label": "Pivot X",
+          "type": "grayscale",
+          "drives": "pivotX",
+          "fromInput": true
+        },
+        {
+          "id": "param:pivotY",
+          "label": "Pivot Y",
+          "type": "grayscale",
+          "drives": "pivotY",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleThickness",
+          "label": "Scale Thickness",
+          "type": "boolean",
+          "drives": "scaleThickness",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10910,6 +13183,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:strength",
+          "label": "Strength",
+          "type": "grayscale",
+          "drives": "strength",
+          "fromInput": true
+        },
+        {
+          "id": "param:cornerAngle",
+          "label": "Corner Angle",
+          "type": "grayscale",
+          "drives": "cornerAngle",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -10963,6 +13257,48 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:thicknessRandom",
+          "label": "Random Thickness",
+          "type": "grayscale",
+          "drives": "thicknessRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightRandom",
+          "label": "Random Height",
+          "type": "grayscale",
+          "drives": "heightRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11039,6 +13375,41 @@
           "id": "map",
           "label": "Map",
           "type": "rgb"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:amount",
+          "label": "Amount",
+          "type": "grayscale",
+          "drives": "amount",
+          "fromInput": true
+        },
+        {
+          "id": "param:twoSided",
+          "label": "Two Sided",
+          "type": "boolean",
+          "drives": "twoSided",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11145,6 +13516,41 @@
           "id": "map",
           "label": "Map",
           "type": "grayscale"
+        },
+        {
+          "id": "param:attribute",
+          "label": "Attribute",
+          "type": "int",
+          "drives": "attribute",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:amount",
+          "label": "Amount",
+          "type": "grayscale",
+          "drives": "amount",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11258,6 +13664,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:thickness",
+          "label": "Thickness",
+          "type": "gradient",
+          "drives": "thickness",
+          "fromInput": true
+        },
+        {
+          "id": "param:height",
+          "label": "Height",
+          "type": "gradient",
+          "drives": "height",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11307,6 +13734,34 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale"
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:detail",
+          "label": "Detail",
+          "type": "int",
+          "drives": "detail",
+          "fromInput": true
+        },
+        {
+          "id": "param:smallest",
+          "label": "Smallest",
+          "type": "int",
+          "drives": "smallest",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11448,6 +13903,13 @@
           "type": "grayscale",
           "drives": "rotation",
           "fromInput": true
+        },
+        {
+          "id": "param:detail",
+          "label": "Detail",
+          "type": "int",
+          "drives": "detail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11586,6 +14048,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:start",
+          "label": "Start",
+          "type": "grayscale",
+          "drives": "start",
+          "fromInput": true
+        },
+        {
+          "id": "param:end",
+          "label": "End",
+          "type": "grayscale",
+          "drives": "end",
+          "fromInput": true
+        },
+        {
+          "id": "param:offset",
+          "label": "Offset",
+          "type": "grayscale",
+          "drives": "offset",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11641,6 +14124,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:dash",
+          "label": "Dash",
+          "type": "grayscale",
+          "drives": "dash",
+          "fromInput": true
+        },
+        {
+          "id": "param:gap",
+          "label": "Gap",
+          "type": "grayscale",
+          "drives": "gap",
+          "fromInput": true
+        },
+        {
+          "id": "param:offset",
+          "label": "Offset",
+          "type": "grayscale",
+          "drives": "offset",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11688,6 +14192,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:spacing",
+          "label": "Spacing",
+          "type": "grayscale",
+          "drives": "spacing",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11755,6 +14280,34 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:amount",
+          "label": "Amount",
+          "type": "grayscale",
+          "drives": "amount",
+          "fromInput": true
+        },
+        {
+          "id": "param:wavelength",
+          "label": "Wavelength",
+          "type": "grayscale",
+          "drives": "wavelength",
+          "fromInput": true
+        },
+        {
+          "id": "param:octaves",
+          "label": "Octaves",
+          "type": "int",
+          "drives": "octaves",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11810,6 +14363,27 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:offset",
+          "label": "Offset",
+          "type": "grayscale",
+          "drives": "offset",
+          "fromInput": true
+        },
+        {
+          "id": "param:copies",
+          "label": "Copies",
+          "type": "int",
+          "drives": "copies",
+          "fromInput": true
+        },
+        {
+          "id": "param:spacing",
+          "label": "Spacing",
+          "type": "grayscale",
+          "drives": "spacing",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11857,6 +14431,13 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:tolerance",
+          "label": "Tolerance",
+          "type": "grayscale",
+          "drives": "tolerance",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11888,6 +14469,41 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:slack",
+          "label": "Slack",
+          "type": "grayscale",
+          "drives": "slack",
+          "fromInput": true
+        },
+        {
+          "id": "param:segments",
+          "label": "Segments",
+          "type": "int",
+          "drives": "segments",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -11941,7 +14557,113 @@
       "category": "2D Splines",
       "description": "Grows branching curves from seeds, for cracks, roots, veins, coral and lightning. Trunks start from places scattered over the image, or all from one Point, heading Direction (clockwise from pointing right) give or take Spread. Each walks Segments steps along its Length, turning by up to Jitter at every step. Every curve sprouts Branches children, down to Depth generations; a child leaves from along its parent’s middle at Branch Angle, alternating sides, and is Branch Length times as long. Taper thins each curve towards its tip, and a child starts as thick as its parent was there, so the tree thins towards its ends — the thickness also becomes each point’s height, so a crack is deepest at its trunk. At most 1024 curves.",
       "tags": [],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:trunks",
+          "label": "Trunks",
+          "type": "int",
+          "drives": "trunks",
+          "fromInput": true
+        },
+        {
+          "id": "param:origin",
+          "label": "Origin",
+          "type": "int",
+          "drives": "origin",
+          "fromInput": true
+        },
+        {
+          "id": "param:x",
+          "label": "X",
+          "type": "grayscale",
+          "drives": "x",
+          "fromInput": true
+        },
+        {
+          "id": "param:y",
+          "label": "Y",
+          "type": "grayscale",
+          "drives": "y",
+          "fromInput": true
+        },
+        {
+          "id": "param:direction",
+          "label": "Direction",
+          "type": "grayscale",
+          "drives": "direction",
+          "fromInput": true
+        },
+        {
+          "id": "param:spread",
+          "label": "Spread",
+          "type": "grayscale",
+          "drives": "spread",
+          "fromInput": true
+        },
+        {
+          "id": "param:length",
+          "label": "Length",
+          "type": "grayscale",
+          "drives": "length",
+          "fromInput": true
+        },
+        {
+          "id": "param:segments",
+          "label": "Segments",
+          "type": "int",
+          "drives": "segments",
+          "fromInput": true
+        },
+        {
+          "id": "param:jitter",
+          "label": "Jitter",
+          "type": "grayscale",
+          "drives": "jitter",
+          "fromInput": true
+        },
+        {
+          "id": "param:branches",
+          "label": "Branches",
+          "type": "int",
+          "drives": "branches",
+          "fromInput": true
+        },
+        {
+          "id": "param:depth",
+          "label": "Depth",
+          "type": "int",
+          "drives": "depth",
+          "fromInput": true
+        },
+        {
+          "id": "param:branchAngle",
+          "label": "Branch Angle",
+          "type": "grayscale",
+          "drives": "branchAngle",
+          "fromInput": true
+        },
+        {
+          "id": "param:branchLength",
+          "label": "Branch Length",
+          "type": "grayscale",
+          "drives": "branchLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:taper",
+          "label": "Taper",
+          "type": "grayscale",
+          "drives": "taper",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "spline",
@@ -12105,6 +14827,69 @@
           "id": "map",
           "label": "Map",
           "type": "rgb"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:steps",
+          "label": "Steps",
+          "type": "int",
+          "drives": "steps",
+          "fromInput": true
+        },
+        {
+          "id": "param:stepLength",
+          "label": "Step Length",
+          "type": "grayscale",
+          "drives": "stepLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:jitter",
+          "label": "Jitter",
+          "type": "grayscale",
+          "drives": "jitter",
+          "fromInput": true
+        },
+        {
+          "id": "param:taper",
+          "label": "Taper",
+          "type": "grayscale",
+          "drives": "taper",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12271,6 +15056,13 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12300,6 +15092,55 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:start",
+          "label": "Start",
+          "type": "int",
+          "drives": "start",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:step",
+          "label": "Step",
+          "type": "int",
+          "drives": "step",
+          "fromInput": true
+        },
+        {
+          "id": "param:probability",
+          "label": "Probability",
+          "type": "grayscale",
+          "drives": "probability",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:invert",
+          "label": "Invert",
+          "type": "boolean",
+          "drives": "invert",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12425,6 +15266,34 @@
           "id": "b",
           "label": "B",
           "type": "spline"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:smooth",
+          "label": "Smooth",
+          "type": "boolean",
+          "drives": "smooth",
+          "fromInput": true
+        },
+        {
+          "id": "param:detail",
+          "label": "Detail",
+          "type": "int",
+          "drives": "detail",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12491,6 +15360,34 @@
           "id": "input",
           "label": "Image",
           "type": "rgba"
+        },
+        {
+          "id": "param:flip",
+          "label": "Flip",
+          "type": "boolean",
+          "drives": "flip",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12597,6 +15494,90 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "grayscale",
+          "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:offset",
+          "label": "Offset",
+          "type": "grayscale",
+          "drives": "offset",
+          "fromInput": true
+        },
+        {
+          "id": "param:follow",
+          "label": "Follow Curve",
+          "type": "boolean",
+          "drives": "follow",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:density",
+          "label": "Density",
+          "type": "grayscale",
+          "drives": "density",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleThickness",
+          "label": "Scale Thickness",
+          "type": "boolean",
+          "drives": "scaleThickness",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12740,6 +15721,69 @@
           "id": "spline",
           "label": "Spline",
           "type": "spline"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "Columns",
+          "type": "int",
+          "drives": "columns",
+          "fromInput": true
+        },
+        {
+          "id": "param:rows",
+          "label": "Rows",
+          "type": "int",
+          "drives": "rows",
+          "fromInput": true
+        },
+        {
+          "id": "param:stepX",
+          "label": "Step X",
+          "type": "grayscale",
+          "drives": "stepX",
+          "fromInput": true
+        },
+        {
+          "id": "param:stepY",
+          "label": "Step Y",
+          "type": "grayscale",
+          "drives": "stepY",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -12922,6 +15966,104 @@
           "label": "Font",
           "type": "font",
           "drives": "font",
+          "fromInput": true
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:bold",
+          "label": "Bold",
+          "type": "boolean",
+          "drives": "bold",
+          "fromInput": true
+        },
+        {
+          "id": "param:italic",
+          "label": "Italic",
+          "type": "boolean",
+          "drives": "italic",
+          "fromInput": true
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "grayscale",
+          "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:tracking",
+          "label": "Tracking",
+          "type": "grayscale",
+          "drives": "tracking",
+          "fromInput": true
+        },
+        {
+          "id": "param:along",
+          "label": "Along",
+          "type": "grayscale",
+          "drives": "along",
+          "fromInput": true
+        },
+        {
+          "id": "param:across",
+          "label": "Across",
+          "type": "grayscale",
+          "drives": "across",
+          "fromInput": true
+        },
+        {
+          "id": "param:flip",
+          "label": "Flip",
+          "type": "boolean",
+          "drives": "flip",
+          "fromInput": true
+        },
+        {
+          "id": "param:antialias",
+          "label": "Antialias",
+          "type": "boolean",
+          "drives": "antialias",
+          "fromInput": true
+        },
+        {
+          "id": "param:color",
+          "label": "Color",
+          "type": "rgb",
+          "drives": "color",
+          "fromInput": true
+        },
+        {
+          "id": "param:background",
+          "label": "Background",
+          "type": "rgb",
+          "drives": "background",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "boolean",
+          "drives": "tile",
           "fromInput": true
         }
       ],
@@ -13110,6 +16252,111 @@
           "label": "Density",
           "type": "grayscale",
           "drives": "density"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:follow",
+          "label": "Follow Curve",
+          "type": "boolean",
+          "drives": "follow",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRandom",
+          "label": "Random Value",
+          "type": "grayscale",
+          "drives": "valueRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:blend",
+          "label": "Blend",
+          "type": "int",
+          "drives": "blend",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -13381,6 +16628,132 @@
           "label": "Density",
           "type": "grayscale",
           "drives": "density"
+        },
+        {
+          "id": "param:curve",
+          "label": "Curve",
+          "type": "spline",
+          "drives": "curve",
+          "fromInput": true
+        },
+        {
+          "id": "param:closed",
+          "label": "Closed",
+          "type": "boolean",
+          "drives": "closed",
+          "fromInput": true
+        },
+        {
+          "id": "param:interpolation",
+          "label": "Interpolation",
+          "type": "int",
+          "drives": "interpolation",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:follow",
+          "label": "Follow Curve",
+          "type": "boolean",
+          "drives": "follow",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleRandom",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "scaleRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotationRandom",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "rotationRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:offsetRandom",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "offsetRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:valueRandom",
+          "label": "Random Value",
+          "type": "grayscale",
+          "drives": "valueRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:blend",
+          "label": "Blend",
+          "type": "int",
+          "drives": "blend",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasColumns",
+          "label": "Atlas Columns",
+          "type": "int",
+          "drives": "atlasColumns",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasRows",
+          "label": "Atlas Rows",
+          "type": "int",
+          "drives": "atlasRows",
+          "fromInput": true
+        },
+        {
+          "id": "param:atlasCount",
+          "label": "Atlas Count",
+          "type": "int",
+          "drives": "atlasCount",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -13667,6 +17040,41 @@
           "label": "Anisotropy",
           "type": "grayscale",
           "drives": "anisotropy"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sectors",
+          "label": "Sectors",
+          "type": "int",
+          "drives": "sectors",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -13835,6 +17243,34 @@
           "label": "Bottom",
           "type": "grayscale",
           "drives": "bottom"
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:fit",
+          "label": "Fit",
+          "type": "int",
+          "drives": "fit",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -13970,6 +17406,41 @@
           "label": "Padding",
           "type": "grayscale",
           "drives": "padding"
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:measure",
+          "label": "Measure",
+          "type": "int",
+          "drives": "measure",
+          "fromInput": true
+        },
+        {
+          "id": "param:fit",
+          "label": "Fit",
+          "type": "int",
+          "drives": "fit",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14109,6 +17580,34 @@
           "label": "Softness",
           "type": "grayscale",
           "drives": "softness"
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:elevation",
+          "label": "Elevation",
+          "type": "grayscale",
+          "drives": "elevation",
+          "fromInput": true
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14235,6 +17734,20 @@
           "label": "Depth",
           "type": "grayscale",
           "drives": "depth"
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14353,6 +17866,34 @@
           "label": "Offset Y",
           "type": "grayscale",
           "drives": "offsetY"
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:pixelExact",
+          "label": "Pixel Exact",
+          "type": "boolean",
+          "drives": "pixelExact",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14481,6 +18022,27 @@
           "label": "Strength",
           "type": "grayscale",
           "drives": "strength"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14590,6 +18152,27 @@
           "label": "Strength",
           "type": "grayscale",
           "drives": "strength"
+        },
+        {
+          "id": "param:rebuildZ",
+          "label": "Rebuild Z",
+          "type": "boolean",
+          "drives": "rebuildZ",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14683,6 +18266,20 @@
           "label": "Angle",
           "type": "grayscale",
           "drives": "angle"
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14767,6 +18364,34 @@
           "label": "Amount",
           "type": "grayscale",
           "drives": "amount"
+        },
+        {
+          "id": "param:axis",
+          "label": "Axis",
+          "type": "int",
+          "drives": "axis",
+          "fromInput": true
+        },
+        {
+          "id": "param:centre",
+          "label": "Centre",
+          "type": "grayscale",
+          "drives": "centre",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -14880,6 +18505,69 @@
           "label": "Position",
           "type": "grayscale",
           "drives": "position"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:axis",
+          "label": "Axis",
+          "type": "int",
+          "drives": "axis",
+          "fromInput": true
+        },
+        {
+          "id": "param:flip",
+          "label": "Flip",
+          "type": "boolean",
+          "drives": "flip",
+          "fromInput": true
+        },
+        {
+          "id": "param:segments",
+          "label": "Segments",
+          "type": "int",
+          "drives": "segments",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "drives": "centreX",
+          "fromInput": true
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "drives": "centreY",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15082,6 +18770,20 @@
           "label": "Radius",
           "type": "grayscale",
           "drives": "radius"
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15167,6 +18869,41 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale"
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:diagonals",
+          "label": "Diagonals",
+          "type": "boolean",
+          "drives": "diagonals",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:quality",
+          "label": "Quality",
+          "type": "int",
+          "drives": "quality",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15250,6 +18987,20 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15311,6 +19062,27 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:saturation",
+          "label": "Saturation",
+          "type": "grayscale",
+          "drives": "saturation",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15381,6 +19153,13 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15434,6 +19213,13 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15488,6 +19274,13 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15541,6 +19334,34 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomAngle",
+          "label": "Random Angle",
+          "type": "grayscale",
+          "drives": "randomAngle",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15622,6 +19443,27 @@
           "id": "shape",
           "label": "Shape",
           "type": "rgba"
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:probability",
+          "label": "Probability",
+          "type": "grayscale",
+          "drives": "probability",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15703,6 +19545,69 @@
           "label": "Scale",
           "type": "grayscale",
           "drives": "scale"
+        },
+        {
+          "id": "param:fit",
+          "label": "Fit",
+          "type": "int",
+          "drives": "fit",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomRotation",
+          "label": "Random Rotation",
+          "type": "grayscale",
+          "drives": "randomRotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:quarterTurns",
+          "label": "Quarter Turns",
+          "type": "boolean",
+          "drives": "quarterTurns",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomScale",
+          "label": "Random Scale",
+          "type": "grayscale",
+          "drives": "randomScale",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomOffset",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "drives": "randomOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15855,6 +19760,20 @@
           "id": "image",
           "label": "Image",
           "type": "rgba"
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -15944,6 +19863,34 @@
           "label": "Softness",
           "type": "grayscale",
           "drives": "softness"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "drives": "angle",
+          "fromInput": true
+        },
+        {
+          "id": "param:elevation",
+          "label": "Elevation",
+          "type": "grayscale",
+          "drives": "elevation",
+          "fromInput": true
+        },
+        {
+          "id": "param:invert",
+          "label": "Invert",
+          "type": "boolean",
+          "drives": "invert",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16042,6 +19989,83 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:topLeftX",
+          "label": "Top Left X",
+          "type": "grayscale",
+          "drives": "topLeftX",
+          "fromInput": true
+        },
+        {
+          "id": "param:topLeftY",
+          "label": "Top Left Y",
+          "type": "grayscale",
+          "drives": "topLeftY",
+          "fromInput": true
+        },
+        {
+          "id": "param:topRightX",
+          "label": "Top Right X",
+          "type": "grayscale",
+          "drives": "topRightX",
+          "fromInput": true
+        },
+        {
+          "id": "param:topRightY",
+          "label": "Top Right Y",
+          "type": "grayscale",
+          "drives": "topRightY",
+          "fromInput": true
+        },
+        {
+          "id": "param:bottomRightX",
+          "label": "Bottom Right X",
+          "type": "grayscale",
+          "drives": "bottomRightX",
+          "fromInput": true
+        },
+        {
+          "id": "param:bottomRightY",
+          "label": "Bottom Right Y",
+          "type": "grayscale",
+          "drives": "bottomRightY",
+          "fromInput": true
+        },
+        {
+          "id": "param:bottomLeftX",
+          "label": "Bottom Left X",
+          "type": "grayscale",
+          "drives": "bottomLeftX",
+          "fromInput": true
+        },
+        {
+          "id": "param:bottomLeftY",
+          "label": "Bottom Left Y",
+          "type": "grayscale",
+          "drives": "bottomLeftY",
+          "fromInput": true
+        },
+        {
+          "id": "param:outside",
+          "label": "Outside",
+          "type": "int",
+          "drives": "outside",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16202,6 +20226,34 @@
           "label": "Blend Sharpness",
           "type": "grayscale",
           "drives": "sharpness"
+        },
+        {
+          "id": "param:repeat",
+          "label": "Repeat",
+          "type": "int",
+          "drives": "repeat",
+          "fromInput": true
+        },
+        {
+          "id": "param:keepContrast",
+          "label": "Keep Contrast",
+          "type": "boolean",
+          "drives": "keepContrast",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16300,6 +20352,27 @@
           "label": "Threshold",
           "type": "grayscale",
           "drives": "threshold"
+        },
+        {
+          "id": "param:span",
+          "label": "Span",
+          "type": "grayscale",
+          "drives": "span",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16409,6 +20482,20 @@
           "label": "Amount",
           "type": "grayscale",
           "drives": "amount"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "int",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16653,6 +20740,34 @@
           "label": "Softness",
           "type": "grayscale",
           "drives": "softness"
+        },
+        {
+          "id": "param:from",
+          "label": "From",
+          "type": "rgb",
+          "drives": "from",
+          "fromInput": true
+        },
+        {
+          "id": "param:to",
+          "label": "To",
+          "type": "rgb",
+          "drives": "to",
+          "fromInput": true
+        },
+        {
+          "id": "param:match",
+          "label": "Match",
+          "type": "int",
+          "drives": "match",
+          "fromInput": true
+        },
+        {
+          "id": "param:keepShading",
+          "label": "Keep Shading",
+          "type": "boolean",
+          "drives": "keepShading",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16754,6 +20869,27 @@
           "label": "Softness",
           "type": "grayscale",
           "drives": "softness"
+        },
+        {
+          "id": "param:color",
+          "label": "Color",
+          "type": "rgb",
+          "drives": "color",
+          "fromInput": true
+        },
+        {
+          "id": "param:match",
+          "label": "Match",
+          "type": "int",
+          "drives": "match",
+          "fromInput": true
+        },
+        {
+          "id": "param:invert",
+          "label": "Invert",
+          "type": "boolean",
+          "drives": "invert",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -16818,7 +20954,7 @@
       "type": "gradient-map",
       "label": "Gradient Map",
       "category": "Adjustments",
-      "description": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right. Add as many stops as you need, each with its own opacity, blended linearly, smoothly, as constant bands or along a spline. Expose the gradient to wire a material’s Gradient input to it, and the material can be recolored in the Viewer.",
+      "description": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right. Add as many stops as you need, each with its own opacity, blended linearly, smoothly, as constant bands or along a spline. Expose the gradient to wire a material’s Gradient input to it, and the material can be recolored from its Settings, without opening the graph.",
       "tags": [
         "colorize",
         "colourise",
@@ -16900,6 +21036,13 @@
           "label": "Value",
           "type": "grayscale",
           "drives": "value"
+        },
+        {
+          "id": "param:model",
+          "label": "Model",
+          "type": "int",
+          "drives": "model",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -17001,6 +21144,27 @@
           "label": "Levels",
           "type": "int",
           "drives": "levels"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:pattern",
+          "label": "Pattern",
+          "type": "int",
+          "drives": "pattern",
+          "fromInput": true
+        },
+        {
+          "id": "param:cell",
+          "label": "Cell Size",
+          "type": "int",
+          "drives": "cell",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -17342,6 +21506,20 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:from",
+          "label": "From",
+          "type": "int",
+          "drives": "from",
+          "fromInput": true
+        },
+        {
+          "id": "param:to",
+          "label": "To",
+          "type": "int",
+          "drives": "to",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -17718,6 +21896,13 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:index",
+          "label": "Index",
+          "type": "int",
+          "drives": "index",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18084,6 +22269,13 @@
           "id": "in2",
           "label": "In 2",
           "type": "rgba"
+        },
+        {
+          "id": "param:condition",
+          "label": "Condition",
+          "type": "boolean",
+          "drives": "condition",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18134,6 +22326,20 @@
           "id": "in2",
           "label": "In 2",
           "type": "rgba"
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "drives": "value2",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18194,6 +22400,20 @@
           "id": "in2",
           "label": "In 2",
           "type": "rgba"
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "drives": "value2",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18254,6 +22474,20 @@
           "id": "in2",
           "label": "In 2",
           "type": "rgba"
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "drives": "value2",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18349,6 +22583,20 @@
           "id": "in10",
           "label": "In 10",
           "type": "rgba"
+        },
+        {
+          "id": "param:inputs",
+          "label": "Inputs",
+          "type": "int",
+          "drives": "inputs",
+          "fromInput": true
+        },
+        {
+          "id": "param:which",
+          "label": "Which",
+          "type": "int",
+          "drives": "which",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18390,7 +22638,36 @@
         "file",
         "import"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:resource",
+          "label": "Resource",
+          "type": "rgba",
+          "drives": "resource",
+          "fromInput": true
+        },
+        {
+          "id": "param:colorSpace",
+          "label": "Color Space",
+          "type": "int",
+          "drives": "colorSpace",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "out",
@@ -18468,7 +22745,7 @@
       "type": "text",
       "label": "Text",
       "category": "Inputs",
-      "description": "Sets a string into the texture, in an imported font or a generic one. Select it to place the text by hand in the 2D View. Expose any of its settings to wire a material’s input to it — a Text, a Font, a Float for the size, a Color — so whoever uses the material sets it in the Viewer.",
+      "description": "Sets a string into the texture, in an imported font or a generic one. Select it to place the text by hand in the 2D View. Expose any of its settings to wire a material’s input to it — a Text, a Font, a Float for the size, a Color — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "type",
         "font",
@@ -18575,6 +22852,20 @@
           "label": "Background",
           "type": "rgb",
           "drives": "background",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
           "fromInput": true
         }
       ],
@@ -18751,7 +23042,7 @@
       "type": "svg",
       "label": "SVG",
       "category": "Inputs",
-      "description": "Draws an imported SVG, rasterised at the resolution being rendered so it stays sharp at any size. Select it to place the drawing by hand in the 2D View. The Spline output is the drawing as curves — every path, rectangle, circle and line, its curves kept exactly — lying where the image draws it, ready to stroke with 2D Spline Render, fill with 2D Spline Fill, or bend, trim and scatter along like any curve. A path longer than a curve holds comes through as several, and at most 256 curves in all. Expose any of its settings to wire a material’s input to it — an SVG for the drawing, a Float for the scale, a Color for the tint — so whoever uses the material sets it in the Viewer.",
+      "description": "Draws an imported SVG, rasterised at the resolution being rendered so it stays sharp at any size. Select it to place the drawing by hand in the 2D View. The Spline output is the drawing as curves — every path, rectangle, circle and line, its curves kept exactly — lying where the image draws it, ready to stroke with 2D Spline Render, fill with 2D Spline Fill, or bend, trim and scatter along like any curve. A path longer than a curve holds comes through as several, and at most 256 curves in all. Expose any of its settings to wire a material’s input to it — an SVG for the drawing, a Float for the scale, a Color for the tint — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "vector",
         "drawing",
@@ -18824,6 +23115,20 @@
           "label": "Background",
           "type": "rgb",
           "drives": "background",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
           "fromInput": true
         }
       ],
@@ -18982,7 +23287,15 @@
         "diamond",
         "f0"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:material",
+          "label": "Material",
+          "type": "int",
+          "drives": "material",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "out",
@@ -19714,6 +24027,13 @@
           "id": "a",
           "label": "A",
           "type": "rgba"
+        },
+        {
+          "id": "param:base",
+          "label": "Base",
+          "type": "int",
+          "drives": "base",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -19767,6 +24087,13 @@
           "id": "a",
           "label": "A",
           "type": "rgba"
+        },
+        {
+          "id": "param:base",
+          "label": "Base",
+          "type": "int",
+          "drives": "base",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -20296,6 +24623,13 @@
           "id": "t",
           "label": "T",
           "type": "grayscale"
+        },
+        {
+          "id": "param:clamp",
+          "label": "Clamp T",
+          "type": "boolean",
+          "drives": "clamp",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -20558,6 +24892,13 @@
           "id": "t",
           "label": "T",
           "type": "grayscale"
+        },
+        {
+          "id": "param:clamp",
+          "label": "Clamp",
+          "type": "boolean",
+          "drives": "clamp",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -20908,6 +25249,13 @@
           "label": "Out Max",
           "type": "grayscale",
           "drives": "outMax"
+        },
+        {
+          "id": "param:clamp",
+          "label": "Clamp",
+          "type": "boolean",
+          "drives": "clamp",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -21570,6 +25918,13 @@
           "id": "a",
           "label": "A",
           "type": "rgba"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -21679,7 +26034,85 @@
         "3x3",
         "4x4"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:translateX",
+          "label": "Move X",
+          "type": "grayscale",
+          "drives": "translateX",
+          "fromInput": true
+        },
+        {
+          "id": "param:translateY",
+          "label": "Move Y",
+          "type": "grayscale",
+          "drives": "translateY",
+          "fromInput": true
+        },
+        {
+          "id": "param:translateZ",
+          "label": "Move Z",
+          "type": "grayscale",
+          "drives": "translateZ",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotateX",
+          "label": "Turn X",
+          "type": "grayscale",
+          "drives": "rotateX",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotateY",
+          "label": "Turn Y",
+          "type": "grayscale",
+          "drives": "rotateY",
+          "fromInput": true
+        },
+        {
+          "id": "param:rotateZ",
+          "label": "Turn Z",
+          "type": "grayscale",
+          "drives": "rotateZ",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleX",
+          "label": "Scale X",
+          "type": "grayscale",
+          "drives": "scaleX",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleY",
+          "label": "Scale Y",
+          "type": "grayscale",
+          "drives": "scaleY",
+          "fromInput": true
+        },
+        {
+          "id": "param:scaleZ",
+          "label": "Scale Z",
+          "type": "grayscale",
+          "drives": "scaleZ",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "out",
@@ -21877,6 +26310,13 @@
           "id": "vector4",
           "label": "Vector 4",
           "type": "rgba"
+        },
+        {
+          "id": "param:layout",
+          "label": "Vectors Are",
+          "type": "int",
+          "drives": "layout",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -21947,6 +26387,13 @@
           "id": "matrix",
           "label": "Matrix",
           "type": "matrix"
+        },
+        {
+          "id": "param:layout",
+          "label": "Vectors Are",
+          "type": "int",
+          "drives": "layout",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -22165,6 +26612,13 @@
           "id": "matrix",
           "label": "Matrix",
           "type": "matrix"
+        },
+        {
+          "id": "param:kind",
+          "label": "Treat As",
+          "type": "int",
+          "drives": "kind",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -22219,6 +26673,20 @@
           "id": "in",
           "label": "In",
           "type": "rgba"
+        },
+        {
+          "id": "param:function",
+          "label": "Function",
+          "type": "int",
+          "drives": "function",
+          "fromInput": true
+        },
+        {
+          "id": "param:clamp",
+          "label": "Clamp",
+          "type": "boolean",
+          "drives": "clamp",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -22391,6 +26859,34 @@
           "id": "metallic",
           "label": "Metallic",
           "type": "grayscale"
+        },
+        {
+          "id": "param:albedoMin",
+          "label": "Albedo Min",
+          "type": "int",
+          "drives": "albedoMin",
+          "fromInput": true
+        },
+        {
+          "id": "param:albedoMax",
+          "label": "Albedo Max",
+          "type": "int",
+          "drives": "albedoMax",
+          "fromInput": true
+        },
+        {
+          "id": "param:metalMin",
+          "label": "Metal Min",
+          "type": "int",
+          "drives": "metalMin",
+          "fromInput": true
+        },
+        {
+          "id": "param:metallicTolerance",
+          "label": "Metallic Tolerance",
+          "type": "grayscale",
+          "drives": "metallicTolerance",
+          "fromInput": true
         }
       ],
       "outputs": [
