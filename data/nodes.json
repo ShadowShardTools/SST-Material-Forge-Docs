@@ -5817,6 +5817,107 @@
       ]
     },
     {
+      "type": "normal-to-roughness",
+      "label": "Normal to Roughness",
+      "category": "Surface",
+      "description": "The roughness a tangent-space normal map adds where its relief is too fine to see. The normals within Radius are averaged: where they agree the surface is as smooth as Roughness says, and where they spread apart it gets as much rougher as that spread would scatter light. Set Radius to the detail that will be lost at the distance the material is seen from, and wire the material's own roughness map into Roughness so the result can replace it. Strength scales what the relief adds. Radius is in image widths, so the result is the same at any resolution. Sampling: Repeat for a tiling map; Transparent for a decal or trim, where only the map's own pixels count.",
+      "tags": [
+        "roughness",
+        "gloss",
+        "specular",
+        "shine",
+        "variance",
+        "distance",
+        "sparkle",
+        "aliasing",
+        "scratches",
+        "grain"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Normal",
+          "type": "rgb"
+        },
+        {
+          "id": "param:roughness",
+          "label": "Roughness",
+          "type": "grayscale",
+          "drives": "roughness"
+        },
+        {
+          "id": "param:strength",
+          "label": "Strength",
+          "type": "grayscale",
+          "drives": "strength"
+        },
+        {
+          "id": "param:radius",
+          "label": "Radius",
+          "type": "grayscale",
+          "drives": "radius",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "grayscale"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "roughness",
+          "label": "Roughness",
+          "kind": "float",
+          "default": 0.3,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "radius",
+          "label": "Radius",
+          "kind": "float",
+          "default": 0.01,
+          "min": 0.001,
+          "max": 0.25
+        },
+        {
+          "id": "strength",
+          "label": "Strength",
+          "kind": "float",
+          "default": 1,
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat"
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "bevel",
       "label": "Bevel",
       "category": "Effects",
