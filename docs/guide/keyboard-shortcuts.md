@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-sidebar_position: 28
+sidebar_position: 29
 description: The default keyboard and mouse bindings.
 ---
 
@@ -43,7 +43,7 @@ In the 3D View, while it is the panel you are working in:
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the wireframe |
 | Right-drag, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>Q</kbd> <kbd>E</kbd> | Look about and fly (while the right button is held) |
 
-On a handle of the 2D View or a curve point (in the 2D View or Properties) that has focus:
+On a handle of the Node View or a curve point (in the Node View or Properties) that has focus:
 
 | Keys | Action |
 | --- | --- |
@@ -52,3 +52,15 @@ On a handle of the 2D View or a curve point (in the 2D View or Properties) that 
 | <kbd>Escape</kbd> | Put it back where the nudges began |
 | <kbd>Enter</kbd> | Finish nudging; on a curve's line, add a point after the picked one |
 | <kbd>Delete</kbd> / <kbd>Backspace</kbd> | Take the curve point away |
+
+With the Cage Brush on in the Node View, while it has focus:
+
+| Keys | Action |
+| --- | --- |
+| Drag | Paint a stroke; with <kbd>Alt</kbd> held, the other way |
+| `[` / `]` | Make the brush smaller or larger; <kbd>Ctrl</kbd> or <kbd>Alt</kbd> a texel at a time (in 3D, a pixel) |
+| <kbd>Shift</kbd> with `[` / `]` | Make it weaker or stronger; with <kbd>Ctrl</kbd> or <kbd>Alt</kbd> too, a hundredth at a time |
+| <kbd>Escape</kbd> | Abandon the stroke being painted |
+| Middle-drag / wheel | Pan / zoom the view |
+| Right-drag | In 3D, turn the view about the model |
+| <kbd>F</kbd> | In 3D, frame the model |

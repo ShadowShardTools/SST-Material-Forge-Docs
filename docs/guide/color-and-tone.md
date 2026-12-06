@@ -1,6 +1,6 @@
 ---
 title: Color and tone
-sidebar_position: 24
+sidebar_position: 25
 description: Levels, Curves, HSL, Color Correct, Dither, Color Bands, Replace Color and the other adjustments.
 ---
 

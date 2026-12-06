@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-sidebar_position: 27
+sidebar_position: 28
 description: What to do when something goes wrong, finding your version, and what is recorded.
 ---
 

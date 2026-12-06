@@ -3068,7 +3068,7 @@
       "type": "constant",
       "label": "Constant",
       "category": "Inputs",
-      "description": "A constant value: a color from the picker, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, or a gradient, which sets the exposed Gradient of every Gradient Map wired to it. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
+      "description": "A constant value: a color from the picker, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, or a model of the project, which sets every Model setting wired to it — a Mesh Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
       "tags": [
         "value",
         "color",
@@ -3137,6 +3137,10 @@
             {
               "value": "gradient",
               "label": "Gradient"
+            },
+            {
+              "value": "model",
+              "label": "Model"
             }
           ]
         },
@@ -3285,6 +3289,18 @@
             "parameter": "type",
             "values": [
               "gradient"
+            ]
+          }
+        },
+        {
+          "id": "model",
+          "label": "Value",
+          "kind": "model",
+          "group": "Value",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "model"
             ]
           }
         },
@@ -11648,7 +11664,7 @@
       "type": "spline2d-path",
       "label": "2D Spline Path",
       "category": "2D Splines",
-      "description": "A curve you draw, as a spline for other nodes to use. Select it to edit the curve in the 2D View: drag a point to move it, click the curve to add one, and alt-click one to take it away. Interpolation decides how the curve passes its points: Smooth runs through every one; Bézier does too, steered by two handles on each point that the 2D View shows — dragging one turns the other with it, and holding Alt breaks the pair for a corner; Quadratic is pulled towards each point without passing through it; Linear joins them with straight lines. Closed joins the last point back to the first. Wire the Spline output into 2D Spline Render to draw it, or into any other spline node.",
+      "description": "A curve you draw, as a spline for other nodes to use. Select it to edit the curve in the Node View: drag a point to move it, click the curve to add one, and alt-click one to take it away. Interpolation decides how the curve passes its points: Smooth runs through every one; Bézier does too, steered by two handles on each point that the Node View shows — dragging one turns the other with it, and holding Alt breaks the pair for a corner; Quadratic is pulled towards each point without passing through it; Linear joins them with straight lines. Closed joins the last point back to the first. Wire the Spline output into 2D Spline Render to draw it, or into any other spline node.",
       "tags": [],
       "inputs": [
         {
@@ -11722,7 +11738,7 @@
       "type": "spline2d-paths",
       "label": "2D Spline Paths",
       "category": "2D Splines",
-      "description": "Several curves drawn in one node, as a spline with a curve for each path — for cracks, veins or stalks drawn many at a time. Select it to edit the paths in the 2D View: click a path to work on it, then drag, add and remove its points as on 2D Spline Path. New Path in Properties starts another, Delete Path removes the one being worked on, and Closed joins its ends. Interpolation applies to every path.",
+      "description": "Several curves drawn in one node, as a spline with a curve for each path — for cracks, veins or stalks drawn many at a time. Select it to edit the paths in the Node View: click a path to work on it, then drag, add and remove its points as on 2D Spline Path. New Path in Properties starts another, Delete Path removes the one being worked on, and Closed joins its ends. Interpolation applies to every path.",
       "tags": [],
       "inputs": [
         {
@@ -12167,7 +12183,7 @@
       "type": "spline2d-render",
       "label": "2D Spline Render",
       "category": "2D Splines",
-      "description": "Draws curves as strokes: its own curve, or every curve on its Spline input when one is wired. Select it to edit its own curve in the 2D View. Width sets the stroke, scaled at each point by that point’s own thickness, so a line can taper; Cap rounds or squares off the ends. The Height output gives the stroke a profile — Round like a cable, Linear like a ridge, Flat like a plateau — times each point’s height, ready for Height to Normal. Weave makes strands alternate over and under wherever they cross, as in a basket or a fabric, and Weave Depth is how far a strand dips to pass under. ID gives every curve a value of its own (per Seed), Along runs from 0 to 1 along each curve, and Distance is a field 0.5 on the stroke’s edge, reaching 1 and 0 at Distance Range inside and out. Tile brings a curve that runs off one edge back in at the other.",
+      "description": "Draws curves as strokes: its own curve, or every curve on its Spline input when one is wired. Select it to edit its own curve in the Node View. Width sets the stroke, scaled at each point by that point’s own thickness, so a line can taper; Cap rounds or squares off the ends. The Height output gives the stroke a profile — Round like a cable, Linear like a ridge, Flat like a plateau — times each point’s height, ready for Height to Normal. Weave makes strands alternate over and under wherever they cross, as in a basket or a fabric, and Weave Depth is how far a strand dips to pass under. ID gives every curve a value of its own (per Seed), Along runs from 0 to 1 along each curve, and Distance is a field 0.5 on the stroke’s edge, reaching 1 and 0 at Distance Range inside and out. Tile brings a curve that runs off one edge back in at the other.",
       "tags": [
         "curve",
         "path",
@@ -16040,7 +16056,7 @@
       "type": "spline2d-text",
       "label": "2D Spline Text",
       "category": "2D Splines",
-      "description": "Sets a string along a curve — its own, or every curve on its Spline input — each character turned to the curve where it sits. Select it to drag its own curve in the 2D View. Along slides the string from one end to the other, Across lifts it off the curve so it can sit above or below the line, and Flip reads the curve backwards for text that would otherwise be upside down. The glyphs are drawn at the resolution the pass renders at, so they stay crisp at any size.",
+      "description": "Sets a string along a curve — its own, or every curve on its Spline input — each character turned to the curve where it sits. Select it to drag its own curve in the Node View. Along slides the string from one end to the other, Across lifts it off the curve so it can sit above or below the line, and Flip reads the curve backwards for text that would otherwise be upside down. The glyphs are drawn at the resolution the pass renders at, so they stay crisp at any size.",
       "tags": [
         "curve",
         "path",
@@ -16310,7 +16326,7 @@
       "type": "spline2d-scatter",
       "label": "2D Spline Scatter",
       "category": "2D Splines",
-      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the 2D View. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and Closed spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it. Up to 16384 over every curve together. Size is a copy’s width in image widths. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it up to that share of the way to its neighbour along the curve, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
+      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the Node View. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and Closed spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it. Up to 16384 over every curve together. Size is a copy’s width in image widths. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it up to that share of the way to its neighbour along the curve, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
       "tags": [
         "curve",
         "path",
@@ -18444,6 +18460,2047 @@
       ]
     },
     {
+      "type": "mesh-bake",
+      "label": "Mesh Bake",
+      "category": "Surface",
+      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission, Opacity and a Material Channel of your choosing are carried over from the materials given to the slots of the high poly in Properties — or the channel from an image laid on its UVs — and Material Normal Detail turns the normals of the high poly by the normal maps of those materials. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it, or, with UV Tiles set to UDIM, each tile is baked as an image of its own — or those of Tiles to Bake alone — and the outputs show the one chosen; Texture Sets can bake each of the low poly’s material slots as maps of their own the same way, each set an output. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; baked in texture sets, each set is a structure of its own, named as the set. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
+      "tags": [
+        "bake",
+        "baker",
+        "high poly",
+        "low poly",
+        "cage",
+        "model",
+        "mesh",
+        "normal map",
+        "object normal",
+        "world normal",
+        "position",
+        "height",
+        "id map",
+        "material id",
+        "coverage",
+        "transfer",
+        "ao",
+        "ambient occlusion",
+        "occlusion",
+        "bent normal",
+        "thickness",
+        "translucency"
+      ],
+      "inputs": [
+        {
+          "id": "param:lowPoly",
+          "label": "Low Poly",
+          "type": "model",
+          "drives": "lowPoly",
+          "fromInput": true
+        },
+        {
+          "id": "param:highPoly",
+          "label": "High Poly",
+          "type": "model",
+          "drives": "highPoly",
+          "fromInput": true
+        },
+        {
+          "id": "param:cage",
+          "label": "Cage",
+          "type": "model",
+          "drives": "cage",
+          "fromInput": true
+        },
+        {
+          "id": "param:bake",
+          "label": "Bake",
+          "type": "button",
+          "drives": "bake",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeFrom",
+          "label": "Bake From",
+          "type": "int",
+          "drives": "bakeFrom",
+          "fromInput": true
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "int",
+          "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:samples",
+          "label": "Antialiasing",
+          "type": "int",
+          "drives": "samples",
+          "fromInput": true
+        },
+        {
+          "id": "param:adaptiveSampling",
+          "label": "Adaptive Sampling",
+          "type": "boolean",
+          "drives": "adaptiveSampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:noiseThreshold",
+          "label": "Noise Threshold",
+          "type": "grayscale",
+          "drives": "noiseThreshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:denoise",
+          "label": "Denoise",
+          "type": "boolean",
+          "drives": "denoise",
+          "fromInput": true
+        },
+        {
+          "id": "param:frontDistance",
+          "label": "Front Distance",
+          "type": "grayscale",
+          "drives": "frontDistance",
+          "fromInput": true
+        },
+        {
+          "id": "param:backDistance",
+          "label": "Back Distance",
+          "type": "grayscale",
+          "drives": "backDistance",
+          "fromInput": true
+        },
+        {
+          "id": "param:rayDirection",
+          "label": "Ray Direction",
+          "type": "int",
+          "drives": "rayDirection",
+          "fromInput": true
+        },
+        {
+          "id": "param:padding",
+          "label": "Padding",
+          "type": "int",
+          "drives": "padding",
+          "fromInput": true
+        },
+        {
+          "id": "param:paddingMode",
+          "label": "Padding Mode",
+          "type": "int",
+          "drives": "paddingMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:paddingFill",
+          "label": "Fill Whole Image",
+          "type": "boolean",
+          "drives": "paddingFill",
+          "fromInput": true
+        },
+        {
+          "id": "param:paddingBackground",
+          "label": "Background Color",
+          "type": "rgb",
+          "drives": "paddingBackground",
+          "fromInput": true
+        },
+        {
+          "id": "param:uvSet",
+          "label": "UV Set",
+          "type": "int",
+          "drives": "uvSet",
+          "fromInput": true
+        },
+        {
+          "id": "param:uvTiles",
+          "label": "UV Tiles",
+          "type": "int",
+          "drives": "uvTiles",
+          "fromInput": true
+        },
+        {
+          "id": "param:tile",
+          "label": "Tile",
+          "type": "int",
+          "drives": "tile",
+          "fromInput": true
+        },
+        {
+          "id": "param:tilesToBake",
+          "label": "Tiles to Bake",
+          "type": "text",
+          "drives": "tilesToBake",
+          "fromInput": true
+        },
+        {
+          "id": "param:textureSets",
+          "label": "Texture Sets",
+          "type": "int",
+          "drives": "textureSets",
+          "fromInput": true
+        },
+        {
+          "id": "param:fileName",
+          "label": "File Names",
+          "type": "text",
+          "drives": "fileName",
+          "fromInput": true
+        },
+        {
+          "id": "param:normalY",
+          "label": "Normal Y",
+          "type": "int",
+          "drives": "normalY",
+          "fromInput": true
+        },
+        {
+          "id": "param:normalX",
+          "label": "Normal X",
+          "type": "int",
+          "drives": "normalX",
+          "fromInput": true
+        },
+        {
+          "id": "param:objectNormalUp",
+          "label": "Object Normal Up",
+          "type": "int",
+          "drives": "objectNormalUp",
+          "fromInput": true
+        },
+        {
+          "id": "param:storedDepth",
+          "label": "Bit Depth",
+          "type": "int",
+          "drives": "storedDepth",
+          "fromInput": true
+        },
+        {
+          "id": "param:neutralSnap",
+          "label": "Snap Flat Normals",
+          "type": "boolean",
+          "drives": "neutralSnap",
+          "fromInput": true
+        },
+        {
+          "id": "param:dither",
+          "label": "Dither",
+          "type": "boolean",
+          "drives": "dither",
+          "fromInput": true
+        },
+        {
+          "id": "param:ignoreBackFaces",
+          "label": "Ignore Back Faces",
+          "type": "boolean",
+          "drives": "ignoreBackFaces",
+          "fromInput": true
+        },
+        {
+          "id": "param:idSource",
+          "label": "ID Source",
+          "type": "int",
+          "drives": "idSource",
+          "fromInput": true
+        },
+        {
+          "id": "param:idColors",
+          "label": "ID Colors",
+          "type": "int",
+          "drives": "idColors",
+          "fromInput": true
+        },
+        {
+          "id": "param:idStable",
+          "label": "Colors by Name",
+          "type": "boolean",
+          "drives": "idStable",
+          "fromInput": true
+        },
+        {
+          "id": "param:pairByName",
+          "label": "Pairing",
+          "type": "int",
+          "drives": "pairByName",
+          "fromInput": true
+        },
+        {
+          "id": "param:pairRays",
+          "label": "Pair All Rays",
+          "type": "boolean",
+          "drives": "pairRays",
+          "fromInput": true
+        },
+        {
+          "id": "param:pairSuffixes",
+          "label": "Part Name Words",
+          "type": "text",
+          "drives": "pairSuffixes",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeNormal",
+          "label": "Normal",
+          "type": "boolean",
+          "drives": "bakeNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeObjectNormal",
+          "label": "Object Normal",
+          "type": "boolean",
+          "drives": "bakeObjectNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakePosition",
+          "label": "Position",
+          "type": "boolean",
+          "drives": "bakePosition",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeHeight",
+          "label": "Height",
+          "type": "boolean",
+          "drives": "bakeHeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeId",
+          "label": "ID",
+          "type": "boolean",
+          "drives": "bakeId",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeCoverage",
+          "label": "Coverage",
+          "type": "boolean",
+          "drives": "bakeCoverage",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeAmbientOcclusion",
+          "label": "Ambient Occlusion",
+          "type": "boolean",
+          "drives": "bakeAmbientOcclusion",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeBentNormal",
+          "label": "Bent Normal",
+          "type": "boolean",
+          "drives": "bakeBentNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeThickness",
+          "label": "Thickness",
+          "type": "boolean",
+          "drives": "bakeThickness",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeCurvature",
+          "label": "Curvature",
+          "type": "boolean",
+          "drives": "bakeCurvature",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeVertexColor",
+          "label": "Vertex Color",
+          "type": "boolean",
+          "drives": "bakeVertexColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferBaseColor",
+          "label": "Base Color",
+          "type": "boolean",
+          "drives": "bakeTransferBaseColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferRoughness",
+          "label": "Roughness",
+          "type": "boolean",
+          "drives": "bakeTransferRoughness",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferMetallic",
+          "label": "Metallic",
+          "type": "boolean",
+          "drives": "bakeTransferMetallic",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferEmission",
+          "label": "Emission",
+          "type": "boolean",
+          "drives": "bakeTransferEmission",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferOpacity",
+          "label": "Opacity",
+          "type": "boolean",
+          "drives": "bakeTransferOpacity",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeTransferExtra",
+          "label": "Material Channel",
+          "type": "boolean",
+          "drives": "bakeTransferExtra",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeCheckMap",
+          "label": "Bake Check",
+          "type": "boolean",
+          "drives": "bakeCheckMap",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeWireframe",
+          "label": "Wireframe",
+          "type": "boolean",
+          "drives": "bakeWireframe",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeHardEdges",
+          "label": "Hard Edges",
+          "type": "boolean",
+          "drives": "bakeHardEdges",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeUvMap",
+          "label": "UV Map",
+          "type": "boolean",
+          "drives": "bakeUvMap",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeVectorDisplacement",
+          "label": "Vector Displacement",
+          "type": "boolean",
+          "drives": "bakeVectorDisplacement",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeBevelNormal",
+          "label": "Bevel Normal",
+          "type": "boolean",
+          "drives": "bakeBevelNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeEdgeMask",
+          "label": "Edge Mask",
+          "type": "boolean",
+          "drives": "bakeEdgeMask",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferSize",
+          "label": "Material Resolution",
+          "type": "int",
+          "drives": "transferSize",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferChannel",
+          "label": "Channel",
+          "type": "int",
+          "drives": "transferChannel",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferSource",
+          "label": "Channel Source",
+          "type": "int",
+          "drives": "transferSource",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferTexture",
+          "label": "Channel Texture",
+          "type": "rgba",
+          "drives": "transferTexture",
+          "fromInput": true
+        },
+        {
+          "id": "param:displacementSpace",
+          "label": "Displacement Space",
+          "type": "int",
+          "drives": "displacementSpace",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferNormalDetail",
+          "label": "Material Normal Detail",
+          "type": "boolean",
+          "drives": "transferNormalDetail",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightRange",
+          "label": "Height Range",
+          "type": "int",
+          "drives": "heightRange",
+          "fromInput": true
+        },
+        {
+          "id": "param:positionRange",
+          "label": "Position Range",
+          "type": "int",
+          "drives": "positionRange",
+          "fromInput": true
+        },
+        {
+          "id": "param:rangeAcross",
+          "label": "Automatic Range",
+          "type": "int",
+          "drives": "rangeAcross",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionSamples",
+          "label": "Occlusion Samples",
+          "type": "int",
+          "drives": "occlusionSamples",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionDistance",
+          "label": "Occlusion Distance",
+          "type": "grayscale",
+          "drives": "occlusionDistance",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionFalloff",
+          "label": "Occlusion Falloff",
+          "type": "int",
+          "drives": "occlusionFalloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionSpread",
+          "label": "Occlusion Spread",
+          "type": "grayscale",
+          "drives": "occlusionSpread",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionWeighting",
+          "label": "Occlusion Weighting",
+          "type": "int",
+          "drives": "occlusionWeighting",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionFloor",
+          "label": "Occlusion Floor",
+          "type": "boolean",
+          "drives": "occlusionFloor",
+          "fromInput": true
+        },
+        {
+          "id": "param:floorOffset",
+          "label": "Floor Offset",
+          "type": "grayscale",
+          "drives": "floorOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionTwoSided",
+          "label": "Two-Sided Occlusion",
+          "type": "boolean",
+          "drives": "occlusionTwoSided",
+          "fromInput": true
+        },
+        {
+          "id": "param:occlusionSelf",
+          "label": "Own Part Only",
+          "type": "boolean",
+          "drives": "occlusionSelf",
+          "fromInput": true
+        },
+        {
+          "id": "param:thicknessSamples",
+          "label": "Thickness Samples",
+          "type": "int",
+          "drives": "thicknessSamples",
+          "fromInput": true
+        },
+        {
+          "id": "param:thicknessDistance",
+          "label": "Thickness Distance",
+          "type": "grayscale",
+          "drives": "thicknessDistance",
+          "fromInput": true
+        },
+        {
+          "id": "param:thicknessRange",
+          "label": "Thickness Range",
+          "type": "int",
+          "drives": "thicknessRange",
+          "fromInput": true
+        },
+        {
+          "id": "param:curvatureSamples",
+          "label": "Curvature Samples",
+          "type": "int",
+          "drives": "curvatureSamples",
+          "fromInput": true
+        },
+        {
+          "id": "param:curvatureRadius",
+          "label": "Curvature Radius",
+          "type": "grayscale",
+          "drives": "curvatureRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:curvatureContrast",
+          "label": "Curvature Contrast",
+          "type": "grayscale",
+          "drives": "curvatureContrast",
+          "fromInput": true
+        },
+        {
+          "id": "param:bevelRadius",
+          "label": "Bevel Radius",
+          "type": "grayscale",
+          "drives": "bevelRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:bevelSamples",
+          "label": "Bevel Samples",
+          "type": "int",
+          "drives": "bevelSamples",
+          "fromInput": true
+        },
+        {
+          "id": "param:cageMargin",
+          "label": "Cage Margin",
+          "type": "grayscale",
+          "drives": "cageMargin",
+          "fromInput": true
+        },
+        {
+          "id": "param:cageSearch",
+          "label": "Cage Search Distance",
+          "type": "grayscale",
+          "drives": "cageSearch",
+          "fromInput": true
+        },
+        {
+          "id": "param:liveRebake",
+          "label": "Rebake While Painting",
+          "type": "boolean",
+          "drives": "liveRebake",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "drives": "filtering",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "set1",
+          "label": "Maps",
+          "type": "structure",
+          "repeats": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "lowPoly",
+          "label": "Low Poly",
+          "kind": "model"
+        },
+        {
+          "id": "highPoly",
+          "label": "High Poly",
+          "kind": "model",
+          "visibleWhen": {
+            "parameter": "bakeFrom",
+            "values": [
+              "high"
+            ]
+          }
+        },
+        {
+          "id": "cage",
+          "label": "Cage",
+          "kind": "model"
+        },
+        {
+          "id": "bake",
+          "label": "Bake",
+          "kind": "button"
+        },
+        {
+          "id": "bakeFrom",
+          "label": "Bake From",
+          "kind": "enum",
+          "default": "high",
+          "options": [
+            {
+              "value": "high",
+              "label": "High poly"
+            },
+            {
+              "value": "self",
+              "label": "Low poly itself"
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "kind": "enum",
+          "default": "2048",
+          "options": [
+            {
+              "value": "256",
+              "label": "256 × 256"
+            },
+            {
+              "value": "512",
+              "label": "512 × 512"
+            },
+            {
+              "value": "1024",
+              "label": "1024 × 1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048 × 2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096 × 4096"
+            },
+            {
+              "value": "8192",
+              "label": "8192 × 8192"
+            }
+          ]
+        },
+        {
+          "id": "samples",
+          "label": "Antialiasing",
+          "kind": "enum",
+          "default": "4",
+          "options": [
+            {
+              "value": "1",
+              "label": "None"
+            },
+            {
+              "value": "4",
+              "label": "Subsampling 2x2"
+            },
+            {
+              "value": "16",
+              "label": "Subsampling 4x4"
+            },
+            {
+              "value": "64",
+              "label": "Subsampling 8x8"
+            }
+          ]
+        },
+        {
+          "id": "adaptiveSampling",
+          "label": "Adaptive Sampling",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "noiseThreshold",
+          "label": "Noise Threshold",
+          "kind": "float",
+          "visibleWhen": {
+            "parameter": "adaptiveSampling",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 0.02,
+          "min": 0.001,
+          "max": 0.2
+        },
+        {
+          "id": "denoise",
+          "label": "Denoise",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "frontDistance",
+          "label": "Front Distance",
+          "kind": "float",
+          "default": 0.05
+        },
+        {
+          "id": "backDistance",
+          "label": "Back Distance",
+          "kind": "float",
+          "default": 0.05
+        },
+        {
+          "id": "rayDirection",
+          "label": "Ray Direction",
+          "kind": "enum",
+          "default": "averaged",
+          "options": [
+            {
+              "value": "averaged",
+              "label": "Averaged normals"
+            },
+            {
+              "value": "surface",
+              "label": "Surface normals"
+            }
+          ]
+        },
+        {
+          "id": "padding",
+          "label": "Padding",
+          "kind": "int",
+          "default": 16,
+          "min": 0,
+          "max": 256
+        },
+        {
+          "id": "paddingMode",
+          "label": "Padding Mode",
+          "kind": "enum",
+          "default": "nearest",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest"
+            },
+            {
+              "value": "seam",
+              "label": "Across seams"
+            },
+            {
+              "value": "diffuse",
+              "label": "Diffuse"
+            }
+          ]
+        },
+        {
+          "id": "paddingFill",
+          "label": "Fill Whole Image",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "paddingPast",
+          "label": "Past the Padding",
+          "kind": "enum",
+          "visibleWhen": {
+            "parameter": "paddingFill",
+            "values": [
+              "false"
+            ]
+          },
+          "default": "flat",
+          "options": [
+            {
+              "value": "flat",
+              "label": "Flat value"
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent"
+            },
+            {
+              "value": "background",
+              "label": "Background color"
+            }
+          ]
+        },
+        {
+          "id": "paddingBackground",
+          "label": "Background Color",
+          "kind": "color",
+          "visibleWhen": {
+            "parameter": "paddingPast",
+            "values": [
+              "background"
+            ]
+          },
+          "default": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          }
+        },
+        {
+          "id": "uvSet",
+          "label": "UV Set",
+          "kind": "enum",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "UV 1"
+            },
+            {
+              "value": "2",
+              "label": "UV 2"
+            },
+            {
+              "value": "3",
+              "label": "UV 3"
+            },
+            {
+              "value": "4",
+              "label": "UV 4"
+            },
+            {
+              "value": "5",
+              "label": "UV 5"
+            },
+            {
+              "value": "6",
+              "label": "UV 6"
+            },
+            {
+              "value": "7",
+              "label": "UV 7"
+            },
+            {
+              "value": "8",
+              "label": "UV 8"
+            }
+          ]
+        },
+        {
+          "id": "uvTiles",
+          "label": "UV Tiles",
+          "kind": "enum",
+          "default": "wrap",
+          "options": [
+            {
+              "value": "wrap",
+              "label": "0–1"
+            },
+            {
+              "value": "udim",
+              "label": "UDIM"
+            }
+          ]
+        },
+        {
+          "id": "tile",
+          "label": "Tile",
+          "kind": "int",
+          "visibleWhen": {
+            "parameter": "uvTiles",
+            "values": [
+              "udim"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 99
+        },
+        {
+          "id": "tilesToBake",
+          "label": "Tiles to Bake",
+          "kind": "text",
+          "visibleWhen": {
+            "parameter": "uvTiles",
+            "values": [
+              "udim"
+            ]
+          },
+          "default": ""
+        },
+        {
+          "id": "textureSets",
+          "label": "Texture Sets",
+          "kind": "enum",
+          "default": "one",
+          "options": [
+            {
+              "value": "one",
+              "label": "One for the model"
+            },
+            {
+              "value": "perSlot",
+              "label": "One per material slot"
+            }
+          ]
+        },
+        {
+          "id": "fileName",
+          "label": "File Names",
+          "kind": "text",
+          "default": "{model} {set} {map}.{tile}"
+        },
+        {
+          "id": "normalY",
+          "label": "Normal Y",
+          "kind": "enum",
+          "default": "up",
+          "options": [
+            {
+              "value": "up",
+              "label": "Up"
+            },
+            {
+              "value": "down",
+              "label": "Down"
+            }
+          ]
+        },
+        {
+          "id": "normalX",
+          "label": "Normal X",
+          "kind": "enum",
+          "default": "right",
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            }
+          ]
+        },
+        {
+          "id": "objectNormalUp",
+          "label": "Object Normal Up",
+          "kind": "enum",
+          "default": "y",
+          "options": [
+            {
+              "value": "y",
+              "label": "Y"
+            },
+            {
+              "value": "z",
+              "label": "Z"
+            }
+          ]
+        },
+        {
+          "id": "storedDepth",
+          "label": "Bit Depth",
+          "kind": "enum",
+          "default": "16",
+          "options": [
+            {
+              "value": "8",
+              "label": "8-bit"
+            },
+            {
+              "value": "16",
+              "label": "16-bit"
+            },
+            {
+              "value": "32",
+              "label": "32-bit float"
+            }
+          ]
+        },
+        {
+          "id": "neutralSnap",
+          "label": "Snap Flat Normals",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "storedDepth",
+            "values": [
+              "8"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "dither",
+          "label": "Dither",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "storedDepth",
+            "values": [
+              "8"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "ignoreBackFaces",
+          "label": "Ignore Back Faces",
+          "kind": "bool",
+          "default": true
+        },
+        {
+          "id": "idSource",
+          "label": "ID Source",
+          "kind": "enum",
+          "default": "parts",
+          "options": [
+            {
+              "value": "parts",
+              "label": "Material slots"
+            },
+            {
+              "value": "colors",
+              "label": "Vertex colors"
+            },
+            {
+              "value": "mesh",
+              "label": "Meshes"
+            },
+            {
+              "value": "element",
+              "label": "Elements"
+            },
+            {
+              "value": "uvIsland",
+              "label": "UV islands"
+            },
+            {
+              "value": "group",
+              "label": "Part names"
+            },
+            {
+              "value": "direction",
+              "label": "Face directions"
+            }
+          ]
+        },
+        {
+          "id": "idColors",
+          "label": "ID Colors",
+          "kind": "enum",
+          "visibleWhen": {
+            "parameter": "idSource",
+            "values": [
+              "parts",
+              "mesh",
+              "element",
+              "uvIsland",
+              "group",
+              "direction"
+            ]
+          },
+          "default": "hue",
+          "options": [
+            {
+              "value": "hue",
+              "label": "Hues"
+            },
+            {
+              "value": "random",
+              "label": "Random"
+            },
+            {
+              "value": "gray",
+              "label": "Grays"
+            }
+          ]
+        },
+        {
+          "id": "idStable",
+          "label": "Colors by Name",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "idSource",
+            "values": [
+              "parts",
+              "mesh",
+              "element",
+              "uvIsland",
+              "group",
+              "direction"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "pairByName",
+          "label": "Pairing",
+          "kind": "enum",
+          "default": "off",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "name",
+              "label": "By name"
+            },
+            {
+              "value": "overlap",
+              "label": "By name, then overlap"
+            }
+          ]
+        },
+        {
+          "id": "pairRays",
+          "label": "Pair All Rays",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "pairByName",
+            "values": [
+              "name",
+              "overlap"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "pairSuffixes",
+          "label": "Part Name Words",
+          "kind": "text",
+          "visibleWhen": {
+            "parameter": "pairByName",
+            "values": [
+              "name",
+              "overlap"
+            ]
+          },
+          "default": "low,high,cage,float,ignorebf"
+        },
+        {
+          "id": "bakeNormal",
+          "label": "Normal",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeObjectNormal",
+          "label": "Object Normal",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakePosition",
+          "label": "Position",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeHeight",
+          "label": "Height",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeId",
+          "label": "ID",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeCoverage",
+          "label": "Coverage",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeAmbientOcclusion",
+          "label": "Ambient Occlusion",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeBentNormal",
+          "label": "Bent Normal",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeThickness",
+          "label": "Thickness",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeCurvature",
+          "label": "Curvature",
+          "kind": "bool",
+          "group": "Maps",
+          "default": true
+        },
+        {
+          "id": "bakeVertexColor",
+          "label": "Vertex Color",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeTransferBaseColor",
+          "label": "Base Color",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeTransferRoughness",
+          "label": "Roughness",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeTransferMetallic",
+          "label": "Metallic",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeTransferEmission",
+          "label": "Emission",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeTransferOpacity",
+          "label": "Opacity",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeTransferExtra",
+          "label": "Material Channel",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "bakeCheckMap",
+          "label": "Bake Check",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeWireframe",
+          "label": "Wireframe",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeHardEdges",
+          "label": "Hard Edges",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeUvMap",
+          "label": "UV Map",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeVectorDisplacement",
+          "label": "Vector Displacement",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeBevelNormal",
+          "label": "Bevel Normal",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeEdgeMask",
+          "label": "Edge Mask",
+          "kind": "bool",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "transferSize",
+          "label": "Material Resolution",
+          "kind": "enum",
+          "group": "Material Transfer",
+          "default": "2048",
+          "options": [
+            {
+              "value": "256",
+              "label": "256 × 256"
+            },
+            {
+              "value": "512",
+              "label": "512 × 512"
+            },
+            {
+              "value": "1024",
+              "label": "1024 × 1024"
+            },
+            {
+              "value": "2048",
+              "label": "2048 × 2048"
+            },
+            {
+              "value": "4096",
+              "label": "4096 × 4096"
+            }
+          ]
+        },
+        {
+          "id": "transferChannel",
+          "label": "Channel",
+          "kind": "enum",
+          "group": "Material Transfer",
+          "visibleWhen": {
+            "parameter": "bakeTransferExtra",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "height",
+          "options": [
+            {
+              "value": "baseWeight",
+              "label": "Base Weight"
+            },
+            {
+              "value": "baseColor",
+              "label": "Base Color"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "metallic",
+              "label": "Metallic"
+            },
+            {
+              "value": "diffuseRoughness",
+              "label": "Diffuse Roughness"
+            },
+            {
+              "value": "specularWeight",
+              "label": "Specular Weight"
+            },
+            {
+              "value": "specularColor",
+              "label": "Specular Color"
+            },
+            {
+              "value": "roughness",
+              "label": "Roughness"
+            },
+            {
+              "value": "specularAnisotropy",
+              "label": "Anisotropy"
+            },
+            {
+              "value": "specularRotation",
+              "label": "Anisotropy Rotation"
+            },
+            {
+              "value": "tangent",
+              "label": "Tangent"
+            },
+            {
+              "value": "specularIor",
+              "label": "Specular IOR"
+            },
+            {
+              "value": "height",
+              "label": "Height"
+            },
+            {
+              "value": "ambientOcclusion",
+              "label": "Ambient Occlusion"
+            },
+            {
+              "value": "coatWeight",
+              "label": "Coat Weight"
+            },
+            {
+              "value": "coatColor",
+              "label": "Coat Color"
+            },
+            {
+              "value": "coatRoughness",
+              "label": "Coat Roughness"
+            },
+            {
+              "value": "coatAnisotropy",
+              "label": "Coat Anisotropy"
+            },
+            {
+              "value": "coatRotation",
+              "label": "Coat Anisotropy Rotation"
+            },
+            {
+              "value": "coatIor",
+              "label": "Coat IOR"
+            },
+            {
+              "value": "coatDarkening",
+              "label": "Coat Darkening"
+            },
+            {
+              "value": "coatNormal",
+              "label": "Coat Normal"
+            },
+            {
+              "value": "coatTangent",
+              "label": "Coat Tangent"
+            },
+            {
+              "value": "fuzzWeight",
+              "label": "Fuzz Weight"
+            },
+            {
+              "value": "fuzzColor",
+              "label": "Fuzz Color"
+            },
+            {
+              "value": "fuzzRoughness",
+              "label": "Fuzz Roughness"
+            },
+            {
+              "value": "thinFilmWeight",
+              "label": "Thin Film Weight"
+            },
+            {
+              "value": "thinFilmThickness",
+              "label": "Thin Film Thickness"
+            },
+            {
+              "value": "thinFilmIor",
+              "label": "Thin Film IOR"
+            },
+            {
+              "value": "transmissionWeight",
+              "label": "Transmission Weight"
+            },
+            {
+              "value": "transmissionColor",
+              "label": "Transmission Color"
+            },
+            {
+              "value": "transmissionDepth",
+              "label": "Transmission Depth"
+            },
+            {
+              "value": "transmissionScatter",
+              "label": "Transmission Scatter"
+            },
+            {
+              "value": "transmissionAnisotropy",
+              "label": "Transmission Scatter Anisotropy"
+            },
+            {
+              "value": "dispersionScale",
+              "label": "Dispersion"
+            },
+            {
+              "value": "dispersionAbbe",
+              "label": "Abbe Number"
+            },
+            {
+              "value": "subsurfaceWeight",
+              "label": "Subsurface Weight"
+            },
+            {
+              "value": "subsurfaceColor",
+              "label": "Subsurface Color"
+            },
+            {
+              "value": "subsurfaceRadius",
+              "label": "Subsurface Radius"
+            },
+            {
+              "value": "subsurfaceRadiusScale",
+              "label": "Subsurface Radius Scale"
+            },
+            {
+              "value": "subsurfaceAnisotropy",
+              "label": "Subsurface Anisotropy"
+            },
+            {
+              "value": "emission",
+              "label": "Emission"
+            },
+            {
+              "value": "emissionLuminance",
+              "label": "Emission Luminance"
+            },
+            {
+              "value": "opacity",
+              "label": "Opacity"
+            }
+          ]
+        },
+        {
+          "id": "transferSource",
+          "label": "Channel Source",
+          "kind": "enum",
+          "group": "Material Transfer",
+          "visibleWhen": {
+            "parameter": "bakeTransferExtra",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "materials",
+          "options": [
+            {
+              "value": "materials",
+              "label": "Materials"
+            },
+            {
+              "value": "texture",
+              "label": "Texture"
+            }
+          ]
+        },
+        {
+          "id": "transferTexture",
+          "label": "Channel Texture",
+          "kind": "texture",
+          "group": "Material Transfer",
+          "visibleWhen": {
+            "parameter": "transferSource",
+            "values": [
+              "texture"
+            ]
+          }
+        },
+        {
+          "id": "displacementSpace",
+          "label": "Displacement Space",
+          "kind": "enum",
+          "group": "Maps",
+          "visibleWhen": {
+            "parameter": "bakeVectorDisplacement",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "tangent",
+          "options": [
+            {
+              "value": "tangent",
+              "label": "Tangent"
+            },
+            {
+              "value": "object",
+              "label": "Object"
+            }
+          ]
+        },
+        {
+          "id": "transferNormalDetail",
+          "label": "Material Normal Detail",
+          "kind": "bool",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
+          "id": "heightRange",
+          "label": "Height Range",
+          "kind": "enum",
+          "group": "Ranges",
+          "default": "metres",
+          "options": [
+            {
+              "value": "metres",
+              "label": "Metres"
+            },
+            {
+              "value": "distances",
+              "label": "Back to front distance"
+            },
+            {
+              "value": "auto",
+              "label": "Automatic"
+            }
+          ]
+        },
+        {
+          "id": "positionRange",
+          "label": "Position Range",
+          "kind": "enum",
+          "group": "Ranges",
+          "default": "metres",
+          "options": [
+            {
+              "value": "metres",
+              "label": "Metres"
+            },
+            {
+              "value": "box",
+              "label": "Bounding box"
+            },
+            {
+              "value": "sphere",
+              "label": "Bounding sphere"
+            }
+          ]
+        },
+        {
+          "id": "rangeAcross",
+          "label": "Automatic Range",
+          "kind": "enum",
+          "group": "Ranges",
+          "visibleWhen": {
+            "parameter": "uvTiles",
+            "values": [
+              "udim"
+            ]
+          },
+          "default": "tile",
+          "options": [
+            {
+              "value": "tile",
+              "label": "Each tile"
+            },
+            {
+              "value": "all",
+              "label": "All tiles"
+            }
+          ]
+        },
+        {
+          "id": "occlusionSamples",
+          "label": "Occlusion Samples",
+          "kind": "enum",
+          "group": "Occlusion",
+          "default": "64",
+          "options": [
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "64",
+              "label": "64"
+            },
+            {
+              "value": "256",
+              "label": "256"
+            }
+          ]
+        },
+        {
+          "id": "occlusionDistance",
+          "label": "Occlusion Distance",
+          "kind": "float",
+          "group": "Occlusion",
+          "default": 1
+        },
+        {
+          "id": "occlusionFalloff",
+          "label": "Occlusion Falloff",
+          "kind": "enum",
+          "group": "Occlusion",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "linear",
+              "label": "Linear"
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth"
+            }
+          ]
+        },
+        {
+          "id": "occlusionSpread",
+          "label": "Occlusion Spread",
+          "kind": "float",
+          "group": "Occlusion",
+          "default": 180,
+          "min": 0,
+          "max": 180
+        },
+        {
+          "id": "occlusionWeighting",
+          "label": "Occlusion Weighting",
+          "kind": "enum",
+          "group": "Occlusion",
+          "default": "cosine",
+          "options": [
+            {
+              "value": "cosine",
+              "label": "Cosine"
+            },
+            {
+              "value": "uniform",
+              "label": "Uniform"
+            }
+          ]
+        },
+        {
+          "id": "occlusionFloor",
+          "label": "Occlusion Floor",
+          "kind": "bool",
+          "group": "Occlusion",
+          "default": false
+        },
+        {
+          "id": "floorOffset",
+          "label": "Floor Offset",
+          "kind": "float",
+          "group": "Occlusion",
+          "visibleWhen": {
+            "parameter": "occlusionFloor",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "occlusionTwoSided",
+          "label": "Two-Sided Occlusion",
+          "kind": "bool",
+          "group": "Occlusion",
+          "default": false
+        },
+        {
+          "id": "occlusionSelf",
+          "label": "Own Part Only",
+          "kind": "bool",
+          "group": "Occlusion",
+          "default": false
+        },
+        {
+          "id": "thicknessSamples",
+          "label": "Thickness Samples",
+          "kind": "enum",
+          "group": "Thickness",
+          "default": "16",
+          "options": [
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "64",
+              "label": "64"
+            },
+            {
+              "value": "256",
+              "label": "256"
+            }
+          ]
+        },
+        {
+          "id": "thicknessDistance",
+          "label": "Thickness Distance",
+          "kind": "float",
+          "group": "Thickness",
+          "default": 1
+        },
+        {
+          "id": "thicknessRange",
+          "label": "Thickness Range",
+          "kind": "enum",
+          "group": "Thickness",
+          "default": "metres",
+          "options": [
+            {
+              "value": "metres",
+              "label": "Metres"
+            },
+            {
+              "value": "distance",
+              "label": "Thickness distance"
+            },
+            {
+              "value": "auto",
+              "label": "Automatic"
+            }
+          ]
+        },
+        {
+          "id": "curvatureSamples",
+          "label": "Curvature Samples",
+          "kind": "enum",
+          "group": "Curvature",
+          "default": "64",
+          "options": [
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "64",
+              "label": "64"
+            },
+            {
+              "value": "256",
+              "label": "256"
+            }
+          ]
+        },
+        {
+          "id": "curvatureRadius",
+          "label": "Curvature Radius",
+          "kind": "float",
+          "group": "Curvature",
+          "default": 0.01
+        },
+        {
+          "id": "curvatureContrast",
+          "label": "Curvature Contrast",
+          "kind": "float",
+          "group": "Curvature",
+          "default": 1
+        },
+        {
+          "id": "bevelRadius",
+          "label": "Bevel Radius",
+          "kind": "float",
+          "group": "Bevel",
+          "default": 0.01
+        },
+        {
+          "id": "bevelSamples",
+          "label": "Bevel Samples",
+          "kind": "enum",
+          "group": "Bevel",
+          "default": "64",
+          "options": [
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "64",
+              "label": "64"
+            },
+            {
+              "value": "256",
+              "label": "256"
+            }
+          ]
+        },
+        {
+          "id": "cageMargin",
+          "label": "Cage Margin",
+          "kind": "float",
+          "group": "Cage",
+          "default": 0.002
+        },
+        {
+          "id": "cageSearch",
+          "label": "Cage Search Distance",
+          "kind": "float",
+          "group": "Cage",
+          "default": 0.1
+        },
+        {
+          "id": "liveRebake",
+          "label": "Rebake While Painting",
+          "kind": "bool",
+          "group": "Cage",
+          "default": false
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat"
+            },
+            {
+              "value": "black",
+              "label": "Black"
+            },
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent"
+            }
+          ]
+        },
+        {
+          "id": "filtering",
+          "label": "Filtering",
+          "kind": "enum",
+          "group": "Sampling",
+          "default": "linear",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest"
+            },
+            {
+              "value": "linear",
+              "label": "Linear"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "skew",
       "label": "Skew",
       "category": "Transform",
@@ -20074,7 +22131,7 @@
       "type": "perspective-pin",
       "label": "Perspective Pin",
       "category": "Transform",
-      "description": "Pins the input into any four-cornered shape, in perspective, so straight lines stay straight: a label on a panel seen at an angle, a decal fitted to a face that is not square to the image, a plank laid into a parquet pattern. Drag the corners in the 2D View, or set them here, from the top left clockwise, in image widths. Outside leaves nothing beyond the quad — its edge antialiased however far it leans — or repeats the input there, as Sampling says.",
+      "description": "Pins the input into any four-cornered shape, in perspective, so straight lines stay straight: a label on a panel seen at an angle, a decal fitted to a face that is not square to the image, a plank laid into a parquet pattern. Drag the corners in the Node View, or set them here, from the top left clockwise, in image widths. Outside leaves nothing beyond the quad — its edge antialiased however far it leans — or repeats the input there, as Sampling says.",
       "tags": [
         "corner pin",
         "four corners",
@@ -22344,6 +24401,69 @@
       "parameters": []
     },
     {
+      "type": "structure-split",
+      "label": "Structure Split",
+      "category": "Channels",
+      "description": "Takes a structure apart: an output for each of its fields, named as the structure names them. The outputs follow the structure wired in, each keeping its field as fields are added, removed or reordered; a field the structure no longer has is marked missing, stays while something is wired to it, and reads as nothing. Taking a structure apart costs nothing: each output is the field itself.",
+      "tags": [
+        "structure",
+        "fields",
+        "unpack",
+        "bundle",
+        "texture set",
+        "baked maps",
+        "separate"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Structure",
+          "type": "structure"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "field1",
+          "label": "Field 1",
+          "type": "rgba",
+          "adaptive": true,
+          "repeats": true
+        }
+      ],
+      "parameters": []
+    },
+    {
+      "type": "structure-combine",
+      "label": "Structure Combine",
+      "category": "Channels",
+      "description": "Puts images together as one structure, a field for each, named in Properties. A field takes the type of what is wired to it; one left unwired reads as nothing. A structure carries a whole set of maps on one wire: through reroutes, into a subgraph’s Structure input, or to a Structure Split that takes it apart again. Putting a structure together costs nothing: each field is the image wired to it.",
+      "tags": [
+        "structure",
+        "fields",
+        "pack",
+        "bundle",
+        "texture set",
+        "merge",
+        "join"
+      ],
+      "inputs": [
+        {
+          "id": "field1",
+          "label": "Field 1",
+          "type": "rgba",
+          "repeats": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Structure",
+          "type": "structure"
+        }
+      ],
+      "parameters": []
+    },
+    {
       "type": "if",
       "label": "If",
       "category": "Conditional",
@@ -22846,7 +24966,7 @@
       "type": "text",
       "label": "Text",
       "category": "Inputs",
-      "description": "Sets a string into the texture, in an imported font or a generic one. Select it to place the text by hand in the 2D View. Expose any of its settings to wire a material’s input to it — a Text, a Font, a Float for the size, a Color — so whoever uses the material sets it in the material’s Settings.",
+      "description": "Sets a string into the texture, in an imported font or a generic one. Select it to place the text by hand in the Node View. Expose any of its settings to wire a material’s input to it — a Text, a Font, a Float for the size, a Color — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "type",
         "font",
@@ -23143,7 +25263,7 @@
       "type": "svg",
       "label": "SVG",
       "category": "Inputs",
-      "description": "Draws an imported SVG, rasterised at the resolution being rendered so it stays sharp at any size. Select it to place the drawing by hand in the 2D View. The Spline output is the drawing as curves — every path, rectangle, circle and line, its curves kept exactly — lying where the image draws it, ready to stroke with 2D Spline Render, fill with 2D Spline Fill, or bend, trim and scatter along like any curve. A path longer than a curve holds comes through as several, and at most 256 curves in all. Expose any of its settings to wire a material’s input to it — an SVG for the drawing, a Float for the scale, a Color for the tint — so whoever uses the material sets it in the material’s Settings.",
+      "description": "Draws an imported SVG, rasterised at the resolution being rendered so it stays sharp at any size. Select it to place the drawing by hand in the Node View. The Spline output is the drawing as curves — every path, rectangle, circle and line, its curves kept exactly — lying where the image draws it, ready to stroke with 2D Spline Render, fill with 2D Spline Fill, or bend, trim and scatter along like any curve. A path longer than a curve holds comes through as several, and at most 256 curves in all. Expose any of its settings to wire a material’s input to it — an SVG for the drawing, a Float for the scale, a Color for the tint — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "vector",
         "drawing",
@@ -23357,7 +25477,7 @@
       "type": "uv",
       "label": "UV",
       "category": "Inputs",
-      "description": "The texture's coordinates: U in red and V in green, V up. Bend them and read them back with a UV Transform.",
+      "description": "The texture's coordinates: U in red and V in green, V up. Bend them and read them back with a UV Transform. With a model chosen, the coordinates of its UV Set where each texel lies on it, the image laid out by its Layout Set.",
       "tags": [
         "texcoord",
         "coordinates",
@@ -23365,7 +25485,29 @@
         "gradient",
         "space"
       ],
-      "inputs": [],
+      "inputs": [
+        {
+          "id": "param:model",
+          "label": "Model",
+          "type": "model",
+          "drives": "model",
+          "fromInput": true
+        },
+        {
+          "id": "param:uvSet",
+          "label": "UV Set",
+          "type": "int",
+          "drives": "uvSet",
+          "fromInput": true
+        },
+        {
+          "id": "param:layoutSet",
+          "label": "Layout Set",
+          "type": "int",
+          "drives": "layoutSet",
+          "fromInput": true
+        }
+      ],
       "outputs": [
         {
           "id": "out",
@@ -23373,7 +25515,93 @@
           "type": "rg"
         }
       ],
-      "parameters": []
+      "parameters": [
+        {
+          "id": "model",
+          "label": "Model",
+          "kind": "model"
+        },
+        {
+          "id": "uvSet",
+          "label": "UV Set",
+          "kind": "enum",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "UV 1"
+            },
+            {
+              "value": "2",
+              "label": "UV 2"
+            },
+            {
+              "value": "3",
+              "label": "UV 3"
+            },
+            {
+              "value": "4",
+              "label": "UV 4"
+            },
+            {
+              "value": "5",
+              "label": "UV 5"
+            },
+            {
+              "value": "6",
+              "label": "UV 6"
+            },
+            {
+              "value": "7",
+              "label": "UV 7"
+            },
+            {
+              "value": "8",
+              "label": "UV 8"
+            }
+          ]
+        },
+        {
+          "id": "layoutSet",
+          "label": "Layout Set",
+          "kind": "enum",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "UV 1"
+            },
+            {
+              "value": "2",
+              "label": "UV 2"
+            },
+            {
+              "value": "3",
+              "label": "UV 3"
+            },
+            {
+              "value": "4",
+              "label": "UV 4"
+            },
+            {
+              "value": "5",
+              "label": "UV 5"
+            },
+            {
+              "value": "6",
+              "label": "UV 6"
+            },
+            {
+              "value": "7",
+              "label": "UV 7"
+            },
+            {
+              "value": "8",
+              "label": "UV 8"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "ior",
@@ -27036,6 +29264,74 @@
           "max": 0.5
         }
       ]
+    },
+    {
+      "type": "teleportSend",
+      "label": "Teleport Send",
+      "category": "Inputs",
+      "description": "Sends what is wired into it to every Teleport Receive linked to it, across the graph, with no wire drawn between them.",
+      "tags": [
+        "portal",
+        "wireless",
+        "jump",
+        "send",
+        "link",
+        "wire"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "link",
+          "label": "Link",
+          "type": "rgba",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "name",
+          "label": "Name",
+          "kind": "text",
+          "default": "Teleport"
+        }
+      ]
+    },
+    {
+      "type": "teleportReceive",
+      "label": "Teleport Receive",
+      "category": "Inputs",
+      "description": "Gives what is wired into the Teleport Send it is linked to — choose it in Properties — as if a wire ran from there.",
+      "tags": [
+        "portal",
+        "wireless",
+        "jump",
+        "receive",
+        "get",
+        "link",
+        "wire"
+      ],
+      "inputs": [
+        {
+          "id": "link",
+          "label": "Link",
+          "type": "rgba"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgba",
+          "adaptive": true
+        }
+      ],
+      "parameters": []
     }
   ]
 }
