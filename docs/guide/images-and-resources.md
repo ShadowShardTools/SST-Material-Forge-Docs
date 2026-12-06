@@ -24,14 +24,15 @@ All of them are saved inside the project file, so a project opens elsewhere with
 
 In the desktop app, an imported file can be **linked** to its file on disk rather than kept in the project. The project then keeps only where the file is, and reads it from there each time it opens. While the project is open, the editor watches the file: save a repainted texture or re-export a model in the program that made it, and the change shows in the editor a moment later, with no step of undo. A linked file keeps a project file small, but a project sent to someone else without its linked files cannot show them.
 
+To link files as you bring them in, right-click a folder of Resources and choose the **Link** entry beside its import, such as **Link textures…** under **Import textures…**; on **Resources** itself, the **Link files** submenu offers every kind. To link a file already imported, right-click it and choose **Link to file**; **Keep file in project** puts its file back in the project. Only a file whose place on disk the editor knows can be linked: one imported in the desktop app, not one from the asset library, a package or a browser.
+
 Pick an imported file in the Explorer to see its Properties: what it is (an image's size and precision, a LUT's size, a profile's light), **Imported from**, and the file's controls:
 
-- **Linked** links the file or keeps it in the project again. It can be ticked only where the editor knows where the file is: one imported in the desktop app, not one from the asset library, a package or a browser.
 - **Reload from File** reads the file again from where it came from. A model has this button in its own **Source File** section.
 - **Relink…** takes another file in the resource's place: the same file moved, or a new one. Everything that uses the resource keeps using it.
 - **Show in Folder** shows the file in your system's file browser.
 
-Linking, keeping in the project, reloading and relinking are each one step of undo. In the Explorer, a linked file has a small link mark after its name.
+Linking, keeping in the project, reloading and relinking are each one step of undo. In the Explorer, a linked file has a small link mark beside its icon.
 
 When a linked file is not where it was, as the project opens or later, the resource is kept as it was last read and marked missing: a warning mark in the Explorer, a warning in its Properties, and one notice listing the missing files. **Find in Folder…** in that notice asks for a folder and looks in it, and in the folders inside it, for each missing file by its name; every file found is linked there and read, all in one step of undo. A file that comes back where it was is read again by itself.
 
