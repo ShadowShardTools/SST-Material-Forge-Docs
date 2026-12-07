@@ -8,7 +8,7 @@ The menu lists them in the order a graph is built: make something, change it, re
 
 | Category | What it holds |
 | --- | --- |
-| 2D Noise | 2D Fractal Noise, 2D Worley Noise, 2D White Noise, 2D Blue Noise, 2D Anisotropic Noise, 2D Gabor Noise, 2D Wave Noise, 2D Flake Noise, 2D Curl Noise — every one tiles, with Scale, Seed and the Shape settings (Warp, Warp Scale, Warp Detail, Stretch) in the same places; see [2D Noise](./noise.md). |
+| 2D Noise | 2D Fractal Noise, 2D Worley Noise, 2D White Noise, 2D Blue Noise, 2D Anisotropic Noise, 2D Gabor Noise, 2D Wave Noise, 2D Flake Noise, 2D Curl Noise — every one tiles (over a material's UDIM tiles, across the whole set of them), with Scale, Seed and the Shape settings (Warp, Warp Scale, Warp Detail, Stretch) in the same places; see [2D Noise](./noise.md). |
 | Patterns | Bricks, Shape, Checkerboard, Grid, Scatter, Scatter Atlas, Create Atlas |
 | 2D Splines | 2D Spline Path, 2D Spline Paths, 2D Spline Circle, 2D Spline Shape, 2D Spline Growth, 2D Spline Flow Lines, 2D Spline Trace, 2D Spline Text Outline; 2D Spline Render, 2D Spline Fill, 2D Spline Text, 2D Spline Ribbon, 2D Spline Direction Field, 2D Spline Scatter, 2D Spline Scatter Atlas; 2D Spline Transform, 2D Spline Reverse, 2D Spline Smooth, 2D Spline Randomize, 2D Spline Warp, 2D Spline Sample, 2D Spline Profile, 2D Spline Trim, 2D Spline Dash, 2D Spline Offset, 2D Spline Wiggle, 2D Spline Resample, 2D Spline Simplify, 2D Spline Hang, 2D Spline Append, 2D Spline Join, 2D Spline Pick, 2D Spline Loft, 2D Spline Loft Ribbon, 2D Spline Instancer, 2D Spline Array |
 | Gradients | Gradient, the ramps and the splits |
