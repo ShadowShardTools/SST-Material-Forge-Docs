@@ -30,4 +30,4 @@ Each shape faces up where it has a way to face — a polygon's point, a pie's op
 - **Density** thins the copies out, and a **Mask** thins them where it is dark — read once per copy, so a copy is wholly there or wholly gone.
 - **Blend**, on the scatters of images, decides what overlapping copies do: **Max** joins them, which is what a height or a mask wants; **Add** accumulates; **Over** lets later copies cover earlier ones by their alpha.
 
-A scatter tiles: a copy running off one edge is the same copy arriving at the other. In a material On model over several UDIM tiles, Scatter, Scatter Atlas and the two 2D Spline Scatters run on across the tiles instead (see Working over a model's surface).
+A scatter tiles: a copy running off one edge is the same copy arriving at the other.
