@@ -115,7 +115,7 @@ struct Masks
 }
 ```
 
-Wired from a **Mesh Bake** node baking height, ambient occlusion and curvature, the node finds each map by its name; the Masks it gives go on through a **Structure Split**.
+Wired from a **Model Bake** node baking height, ambient occlusion and curvature, the node finds each map by its name; the Masks it gives go on through a **Structure Split**.
 
 ## The language
 
