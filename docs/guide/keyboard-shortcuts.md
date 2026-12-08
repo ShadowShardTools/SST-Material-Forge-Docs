@@ -53,6 +53,14 @@ On a handle of the Node View or a curve point (in the Node View or Properties) t
 | <kbd>Enter</kbd> | Finish nudging; on a curve's line, add a point after the picked one |
 | <kbd>Delete</kbd> / <kbd>Backspace</kbd> | Take the curve point away |
 
+In the Node View's Structure view, and on a field opened from it:
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> | Go to the next or previous field |
+| <kbd>Enter</kbd> | Open the field that has focus alone (as a double-click does) |
+| <kbd>Escape</kbd> | Go back from the field open to every field |
+
 With the Cage Brush on in the Node View, while it has focus:
 
 | Keys | Action |
