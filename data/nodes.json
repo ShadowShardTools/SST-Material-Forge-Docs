@@ -19709,21 +19709,21 @@
           "label": "Object Normal",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakePosition",
           "label": "Position",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakeHeight",
           "label": "Height",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakeId",
@@ -19737,7 +19737,7 @@
           "label": "Coverage",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakeAmbientOcclusion",
@@ -19751,14 +19751,14 @@
           "label": "Bent Normal",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakeThickness",
           "label": "Thickness",
           "kind": "bool",
           "group": "Maps",
-          "default": true
+          "default": false
         },
         {
           "id": "bakeCurvature",
