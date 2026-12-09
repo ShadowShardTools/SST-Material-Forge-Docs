@@ -6,7 +6,9 @@ description: Importing textures, environment maps, drawings and fonts into a pro
 
 Import photos or textures by right-clicking **Resources** or **Textures** in the Explorer, then pick them in a **Texture** node's settings, or drag a texture from the Explorer onto the graph.
 
-PNG, JPEG and WebP are read at 8 bits. **16-bit PNG, OpenEXR (.exr) and Radiance HDR (.hdr)** keep their full precision. EXR and HDR hold linear light, which a Texture node converts to sRGB; set its **Color Space** to **Non-color data** for normal, roughness, height and similar maps so they are used exactly as stored.
+PNG, JPEG, WebP, AVIF, BMP, GIF and TGA are read at 8 bits. **16-bit PNG, 16-bit TIFF, 32-bit float TIFF, OpenEXR (.exr) and Radiance HDR (.hdr)** keep their full precision; an 8-bit TIFF is read at 8 bits. TIFF is read uncompressed or packed with LZW, ZIP or PackBits, in gray, RGB, RGBA or indexed color; one in CMYK, or packed another way, is refused, saying so. EXR, HDR and float TIFF hold linear light, which a Texture node converts to sRGB; set its **Color Space** to **Non-color data** for normal, roughness, height and similar maps so they are used exactly as stored.
+
+A file that cannot be imported is refused, with the reason — a damaged file, a format that is not read, not enough memory — and the rest of the files chosen with it are still imported.
 
 ## Environment maps, drawings and fonts
 
