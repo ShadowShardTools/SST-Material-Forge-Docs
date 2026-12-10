@@ -102,6 +102,8 @@ const PAGES = [
     [section('Saving, opening and exporting')]],
   ['command-line', 'Command line', 'Running the application from a terminal to export, render, bake and check projects from scripts, with job files and exit codes.',
     [section('Command line'), section('Commands', 'Commands'), section('Job files', 'Job files'), section('Exit codes', 'Exit codes')]],
+  ['studio-pipeline', 'Studio pipeline', 'The command line on render nodes and in a studio pipeline — GPUs, studio licences, config files, runs from data, preset files, quality checks, reviews, watching, the server and the Python client.',
+    [section('Studio pipeline'), ...['Render nodes', 'Studio licences', 'Defaults and environment', 'Runs driven from data', 'Preset files', 'Scripts that edit projects', 'Quality checks', 'Reviews', 'Watching a project', 'The server', 'Python'].map((title) => section(title, title))]],
   ['console', 'Console', 'The Console panel, which lists what the editor says as you work, and its input line, which runs commands on the open project.',
     [section('Console'), section('The input line', 'The input line')]],
   // One part per page of the Settings window, each under its own heading, which the window's Documentation link goes to.
@@ -135,6 +137,12 @@ const LINKS = {
   ],
   'material-settings-and-presets': [['a **Model Bake** node\'s Low Poly, High Poly or Cage', 'a [Model Bake](./baking-from-models.md) node\'s Low Poly, High Poly or Cage']],
   'saving-and-exporting': [['(see *Baking maps from models*)', '(see [Baking maps from models](./baking-from-models.md))']],
+  // Said three times, each replaced once.
+  'command-line': [
+    ...Array.from({length: 3}, () => ['(see *Studio pipeline*)', '(see [Studio pipeline](./studio-pipeline.md))']),
+    [': see *Studio pipeline*.', ': see [Studio pipeline](./studio-pipeline.md).'],
+    ['under *Studio pipeline*.', 'under [Studio pipeline](./studio-pipeline.md).'],
+  ],
   'custom-nodes': [['keeps a node in your asset library (see The asset library).', 'keeps a node in your [asset library](./asset-library.md).']],
 };
 

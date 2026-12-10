@@ -1,6 +1,6 @@
 ---
 title: Settings
-sidebar_position: 29
+sidebar_position: 30
 description: Editor, 3D View, appearance, display, shortcuts and backup settings.
 ---
 

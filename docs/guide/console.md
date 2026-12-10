@@ -1,6 +1,6 @@
 ---
 title: Console
-sidebar_position: 28
+sidebar_position: 29
 description: The Console panel, which lists what the editor says as you work, and its input line, which runs commands on the open project.
 ---
 

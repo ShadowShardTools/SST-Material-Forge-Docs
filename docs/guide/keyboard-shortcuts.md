@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-sidebar_position: 31
+sidebar_position: 32
 description: The default keyboard and mouse bindings.
 ---
 
