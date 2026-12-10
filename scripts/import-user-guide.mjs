@@ -100,6 +100,10 @@ const PAGES = [
     [section('Color and tone')]],
   ['saving-and-exporting', 'Saving and exporting', 'Project and package files, and baking maps for game engines and other tools.',
     [section('Saving, opening and exporting')]],
+  ['command-line', 'Command line', 'Running the application from a terminal to export, render, bake and check projects from scripts, with job files and exit codes.',
+    [section('Command line'), section('Commands', 'Commands'), section('Job files', 'Job files'), section('Exit codes', 'Exit codes')]],
+  ['console', 'Console', 'The Console panel, which lists what the editor says as you work, and its input line, which runs commands on the open project.',
+    [section('Console'), section('The input line', 'The input line')]],
   // One part per page of the Settings window, each under its own heading, which the window's Documentation link goes to.
   ['settings', 'Settings', 'Editor, 3D View, appearance, display, shortcuts and backup settings.',
     [section('Settings'), ...['Editor', '3D View', 'Appearance', 'Display', 'Shortcuts', 'Backup'].map((title) => section(title, title))]],
