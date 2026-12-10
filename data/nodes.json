@@ -29257,6 +29257,411 @@
       ]
     },
     {
+      "type": "material-extract",
+      "label": "Material Extract",
+      "category": "Material",
+      "description": "Takes a material apart: an output for each channel of its mode, and for each output of its profile. An OpenPBR material’s optional layers — Coat, Fuzz, Thin Film, Transmission, Subsurface — give their channels once switched on here. A channel the material leaves unfilled gives its default value. Taking a material apart costs nothing: each output is the channel itself, evaluated only where something reads it.",
+      "tags": [
+        "material",
+        "channels",
+        "unpack",
+        "split",
+        "separate",
+        "base color",
+        "roughness",
+        "normal"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Material",
+          "type": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "baseWeight",
+          "label": "Base Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "baseColor",
+          "label": "Base Color",
+          "type": "rgb"
+        },
+        {
+          "id": "normal",
+          "label": "Normal (Tangent Space)",
+          "type": "rgb"
+        },
+        {
+          "id": "metallic",
+          "label": "Metallic",
+          "type": "grayscale"
+        },
+        {
+          "id": "diffuseRoughness",
+          "label": "Diffuse Roughness",
+          "type": "grayscale"
+        },
+        {
+          "id": "specularWeight",
+          "label": "Specular Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "specularColor",
+          "label": "Specular Color",
+          "type": "rgb"
+        },
+        {
+          "id": "roughness",
+          "label": "Roughness",
+          "type": "grayscale"
+        },
+        {
+          "id": "specularAnisotropy",
+          "label": "Anisotropy",
+          "type": "grayscale"
+        },
+        {
+          "id": "specularRotation",
+          "label": "Anisotropy Rotation",
+          "type": "grayscale"
+        },
+        {
+          "id": "tangent",
+          "label": "Tangent (Tangent Space)",
+          "type": "rgb"
+        },
+        {
+          "id": "specularIor",
+          "label": "Specular IOR",
+          "type": "grayscale"
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "grayscale"
+        },
+        {
+          "id": "ambientOcclusion",
+          "label": "Ambient Occlusion",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatWeight",
+          "label": "Coat Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatColor",
+          "label": "Coat Color",
+          "type": "rgb"
+        },
+        {
+          "id": "coatRoughness",
+          "label": "Coat Roughness",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatAnisotropy",
+          "label": "Coat Anisotropy",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatRotation",
+          "label": "Coat Anisotropy Rotation",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatIor",
+          "label": "Coat IOR",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatDarkening",
+          "label": "Coat Darkening",
+          "type": "grayscale"
+        },
+        {
+          "id": "coatNormal",
+          "label": "Coat Normal (Tangent Space)",
+          "type": "rgb"
+        },
+        {
+          "id": "coatTangent",
+          "label": "Coat Tangent (Tangent Space)",
+          "type": "rgb"
+        },
+        {
+          "id": "fuzzWeight",
+          "label": "Fuzz Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "fuzzColor",
+          "label": "Fuzz Color",
+          "type": "rgb"
+        },
+        {
+          "id": "fuzzRoughness",
+          "label": "Fuzz Roughness",
+          "type": "grayscale"
+        },
+        {
+          "id": "thinFilmWeight",
+          "label": "Thin Film Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "thinFilmThickness",
+          "label": "Thin Film Thickness (µm)",
+          "type": "grayscale"
+        },
+        {
+          "id": "thinFilmIor",
+          "label": "Thin Film IOR",
+          "type": "grayscale"
+        },
+        {
+          "id": "transmissionWeight",
+          "label": "Transmission Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "transmissionColor",
+          "label": "Transmission Color",
+          "type": "rgb"
+        },
+        {
+          "id": "transmissionDepth",
+          "label": "Transmission Depth (cm)",
+          "type": "grayscale"
+        },
+        {
+          "id": "transmissionScatter",
+          "label": "Transmission Scatter",
+          "type": "rgb"
+        },
+        {
+          "id": "transmissionAnisotropy",
+          "label": "Scatter Anisotropy",
+          "type": "grayscale"
+        },
+        {
+          "id": "dispersionScale",
+          "label": "Dispersion",
+          "type": "grayscale"
+        },
+        {
+          "id": "dispersionAbbe",
+          "label": "Abbe Number",
+          "type": "grayscale"
+        },
+        {
+          "id": "subsurfaceWeight",
+          "label": "Subsurface Weight",
+          "type": "grayscale"
+        },
+        {
+          "id": "subsurfaceColor",
+          "label": "Subsurface Color",
+          "type": "rgb"
+        },
+        {
+          "id": "subsurfaceRadius",
+          "label": "Subsurface Radius (cm)",
+          "type": "grayscale"
+        },
+        {
+          "id": "subsurfaceRadiusScale",
+          "label": "Radius Scale",
+          "type": "rgb"
+        },
+        {
+          "id": "subsurfaceAnisotropy",
+          "label": "Subsurface Anisotropy",
+          "type": "grayscale"
+        },
+        {
+          "id": "emission",
+          "label": "Emission",
+          "type": "rgb"
+        },
+        {
+          "id": "emissionLuminance",
+          "label": "Emission Luminance",
+          "type": "grayscale"
+        },
+        {
+          "id": "opacity",
+          "label": "Opacity",
+          "type": "grayscale"
+        },
+        {
+          "id": "custom1",
+          "label": "Output 1",
+          "type": "rgba",
+          "adaptive": true,
+          "repeats": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "coat",
+          "label": "Coat Outputs",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "fuzz",
+          "label": "Fuzz Outputs",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "thinFilm",
+          "label": "Thin Film Outputs",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "transmission",
+          "label": "Transmission Outputs",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": false
+        },
+        {
+          "id": "subsurface",
+          "label": "Subsurface Outputs",
+          "kind": "bool",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "material-blend",
+      "label": "Material Blend",
+      "category": "Material",
+      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. Only the channels something reads are blended.",
+      "tags": [
+        "material",
+        "blend",
+        "mix",
+        "layer",
+        "mask",
+        "height",
+        "combine",
+        "lerp"
+      ],
+      "inputs": [
+        {
+          "id": "background",
+          "label": "Background",
+          "type": "material"
+        },
+        {
+          "id": "foreground",
+          "label": "Foreground",
+          "type": "material"
+        },
+        {
+          "id": "mask",
+          "label": "Mask",
+          "type": "grayscale"
+        },
+        {
+          "id": "param:opacity",
+          "label": "Opacity",
+          "type": "grayscale",
+          "drives": "opacity",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightBlend",
+          "label": "Height Blend",
+          "type": "boolean",
+          "drives": "heightBlend",
+          "fromInput": true
+        },
+        {
+          "id": "param:transition",
+          "label": "Transition",
+          "type": "grayscale",
+          "drives": "transition",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Material",
+          "type": "material"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "opacity",
+          "label": "Opacity",
+          "kind": "float",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "heightBlend",
+          "label": "Height Blend",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "id": "transition",
+          "label": "Transition",
+          "kind": "float",
+          "visibleWhen": {
+            "parameter": "heightBlend",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 0.1,
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
       "type": "teleportSend",
       "label": "Teleport Send",
       "category": "Inputs",

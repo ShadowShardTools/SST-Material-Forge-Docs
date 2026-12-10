@@ -61,7 +61,7 @@ const PAGES = [
   ['material-settings-and-presets', 'Material settings and presets', 'Inputs a material offers, and named presets of their values.',
     [section('Material settings and presets')]],
   ['subgraphs', 'Reusing work with subgraphs', 'Packaging part of a graph as a node of its own, using one material inside another, and structures — several images on one wire.',
-    [section('Reusing work with subgraphs'), section('Structures', 'Structures')]],
+    [section('Reusing work with subgraphs'), section('Structures', 'Structures'), section('Materials on one wire', 'Materials on one wire')]],
   ['custom-nodes', 'Writing your own nodes', 'Custom nodes written in code — making, importing and sharing them, how one declares its inputs, controls and passes, and the language they are written in.',
     [section('Writing your own nodes'), section('Declaring a node', 'Declaring a node'), section('Passes', 'Passes'), section('The language', 'The language')]],
   ['driving-settings-with-images', 'Driving settings with images', 'Letting a setting vary across the texture by connecting a map to it.',
