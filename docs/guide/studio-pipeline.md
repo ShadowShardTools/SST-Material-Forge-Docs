@@ -28,7 +28,7 @@ A container image is not provided: build one from the list above, with the host'
 
 A render node runs on a **studio licence**: a small file the publisher issues with a studio's agreement, which says the studio's name, how many render nodes it covers, the version year and when it ends, if it does. It is checked on the machine itself, against a key inside the application, with nothing sent anywhere: no internet, no Steam on the node. The file is readable, and it is signed, so a changed one is refused.
 
-A run finds the licence in this order: `--licence <file>`, then the file SSTMF_LICENCE names, then `studio.sstmflicence` beside the application or in the user data folder (`%APPDATA%\SST Material Forge` on Windows, `~/.config/SST Material Forge` on Linux). A licence that was named but does not hold — expired, for another version year, changed — ends the run with exit code 6 and says why; one only found beside the application, that does not hold, is passed over for Steam. `sstmf licence` says what a run goes by. The editor's own window still runs through Steam.
+A run finds the licence in this order: `--licence <file>`, then the file SSTMF_LICENCE names, then `studio.sstmflicence` beside the application or in the user data folder, which is the year's own (`%APPDATA%\SST Material Forge 2027` on Windows, `~/.config/SST Material Forge 2027` on Linux). A licence that was named but does not hold — expired, for another version year, changed — ends the run with exit code 6 and says why; one only found beside the application, that does not hold, is passed over for Steam. `sstmf licence` says what a run goes by. The editor's own window still runs through Steam.
 
 ## Defaults and environment
 
