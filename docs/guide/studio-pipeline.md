@@ -84,7 +84,7 @@ A studio's own export presets live in one JSON file, shared by every artist's ed
 }
 ```
 
-Each file is one channel, or a pack of 1, 3 or 4 slots, red first. A slot is a material channel by its id, name or file suffix (`ao`, `basecolor`, `roughness`…), one component of a color (`baseColor.g`), a channel inverted (`1-roughness`), or a number. A file's format is a format's id (`png16`, `exr32`) or a type and `bits`; `"colorSpace"` is `srgb` or `linear`, where the channel's own is not wanted. `{map}` in the name template is the file's suffix.
+Each file is one channel, or a pack of 1, 3 or 4 slots, red first. A slot is a material channel by its id, name or file suffix (`ao`, `basecolor`, `roughness`…), one component of a color (`baseColor.g`), a channel inverted (`1-roughness`), or a number. A file's format is a format's id (`png16`, `exr32`, `dds-bc1`) or a type and `bits`; `"colorSpace"` is `srgb` or `linear`, where the channel's own is not wanted. `{map}` in the name template is the file's suffix.
 
 On the command line, `--preset-file studio-presets.json` (or a config file's, or SSTMF_PRESET_FILE) adds the file's presets to the engine presets: `--engine studio` picks one by its id or label, and a file of one preset needs no `--engine`. In the editor, **Settings → Editor → Export** chooses the file, and the Export dialog lists its presets first, marked "(studio)"; SSTMF_PRESET_FILE, where it is set, wins over the setting. A mistake in the file is said with where it is.
 

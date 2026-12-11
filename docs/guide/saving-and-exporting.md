@@ -47,7 +47,18 @@ Both are containers: the document and the files it uses, packed together. Import
 | OpenEXR half / full float, Radiance HDR | HDR and VFX pipelines; values outside 0–1 survive |
 | DDS, KTX2 | Textures as graphics cards read them, block compressed with every mip map, for engines that load them as they are |
 
-DDS and KTX2 files are compressed on your graphics card, each map in the block format it is read in: BC7 for color and packed maps (sRGB for color), BC5 for a normal map — its red and green, from which the engine makes blue again — and BC4 for a gray map. Each smaller mip map is averaged from the one before as light for color and as directions for a normal map, so it neither darkens nor flattens. 16-bit and float formats are baked in 32-bit float for full precision. Base color is written as sRGB in 8- and 16-bit formats and as linear light in EXR and HDR; data maps are written exactly as computed. Grayscale maps are single-channel where the format allows.
+DDS and KTX2 files are compressed on your graphics card. Left at **Auto**, each map is written in the block format it is read in: BC7 for color and packed maps (sRGB for color), BC5 for a normal map — its red and green, from which the engine makes blue again — and BC4 for a gray map. In place of the depth, a row can name one instead:
+
+| Block format | What it keeps |
+| --- | --- |
+| BC1 | Color without alpha, at half the size of BC7, with less detail |
+| BC3 | Color and alpha at the size of BC7, the color with less detail |
+| BC4 | One gray channel (red) |
+| BC5 | Red and green, as normal maps are read |
+| BC6H | HDR color in linear light, values above 1 kept |
+| BC7 | Color and alpha in the finest detail |
+
+ Each smaller mip map is averaged from the one before as light for color and as directions for a normal map, so it neither darkens nor flattens. 16-bit and float formats are baked in 32-bit float for full precision. Base color is written as sRGB in 8- and 16-bit formats and as linear light in EXR and HDR; data maps are written exactly as computed. Grayscale maps are single-channel where the format allows.
 
 **One node on its own.** The **R**, **G**, **B** and **A** buttons in the bar along the foot of the Node View choose the channels it shows: click one to hide or show it, or <kbd>Alt</kbd>-click to see it alone in gray — Alt-click it again for all four. Alpha alone shows the coverage; with alpha off, the color under transparent parts shows. **Save As** (the download button at the end of the same bar, after **Tile 3×3**) renders the node it shows at 64 to 8192 pixels, in any of the formats above, with every channel whatever the view shows, as the graph's inputs are set by default — and saves it to a file you choose (a download in a browser), into your **Asset Library**, in one of its folders, or into a **Package**'s Textures as a texture its materials can use. In a package an EXR or HDR is a texture, at full precision, like any other format.
 
