@@ -4,7 +4,7 @@ sidebar_position: 1
 description: What SST Material Forge needs to run, and how working resolution affects GPU memory.
 ---
 
-SST Material Forge is a desktop application for Windows and Linux. Every node is evaluated on the GPU through **WebGPU**, so it needs a graphics card with **Direct3D 12** (Windows) or **Vulkan** (Linux) — almost every card from the last ten years — and up-to-date drivers. Without WebGPU — usually because of out-of-date graphics drivers — the editor says so when it starts instead of loading. Virtual machines and remote-desktop sessions often offer no WebGPU even on a capable machine.
+SST Material Forge is a desktop application for Windows and Linux. Every node is evaluated on the GPU through **WebGPU**, so it needs a graphics card with **Direct3D 12** (Windows) or **Vulkan** (Linux) — almost every card from the last ten years — and up-to-date drivers. Without WebGPU — usually because of out-of-date graphics drivers — the editor says so when it starts instead of loading. Virtual machines and remote-desktop sessions often offer no WebGPU even on a capable machine. A graphics card or software renderer that lets a shader read only 16 textures — the least WebGPU allows — still draws every surface: the editor says so when it starts, and the 3D Views and renders leave out light probes, reflection probes and the lights’ IES profiles and cookies, and show OpenPBR materials as Simple PBR in the Raster view (the Ray Traced view shows them in full).
 
 Saving a project or exporting maps opens a save dialog, and links open in your browser.
 
