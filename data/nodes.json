@@ -29574,7 +29574,7 @@
       "type": "material-blend",
       "label": "Material Blend",
       "category": "Material",
-      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. Only the channels something reads are blended.",
+      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. The outputs of the two materials’ profiles are blended the same way, an output of one name in both blended together, and one only one material has blended with black. Only the channels something reads are blended.",
       "tags": [
         "material",
         "blend",
