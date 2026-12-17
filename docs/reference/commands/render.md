@@ -1,0 +1,114 @@
+---
+title: Rendering and reviews
+description: The render, thumbnails and contact-sheet commands — a scene's camera to an image or a turntable, square previews of each material, and one named grid image for reviews.
+sidebar_position: 4
+---
+
+These commands picture a project with the editor's own renderers on your GPU. They read the project and leave it as it is: a material put on the scene's models for a picture is taken off again. Each also takes `--set` for one run's input values, and the [options every command takes](../command-line.md#common-options).
+
+## render {#render}
+
+```text
+sstmf render <project> --out <file> [--scene <name>] [--camera <name>] [--renderer raster|raytraced]
+             [--profile <name>] [--size <WxH>] [--samples <count>] [--format <format>] [--raw]
+             [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [options]
+```
+
+Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Traced as the camera says, through its render profile.
+
+| Option | | Left out |
+| --- | --- | --- |
+| `--out <file>` | The image file to write. *Required.* Its extension says the format: `.png`, `.exr`, `.tif`, `.jpg`, `.webp`, `.tga`, `.hdr` (TIFF is `.tif`, not `.tiff`). | |
+| `--scene <name>` | The scene, by name. | The scene the project shows |
+| `--camera <name>` | The camera, by name. | The scene's camera |
+| `--renderer <renderer>` | `raster` or `raytraced`, in place of the camera's own. | The camera's |
+| `--profile <name>` | A render profile to use instead of the camera's own. | The camera's |
+| `--size <WxH>` | The image's size, 16 to 8192 a side: `3840x2160`, or `2048` for a square. | The camera's own |
+| `--samples <count>` | Samples a pixel, 1 to 65536, for a Ray Traced render. | The camera's render samples |
+| `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit |
+| `--raw` | In a float format (`exr16`, `exr32`, `hdr`), the light as rendered, before the render profile, for grading elsewhere. | The picture as the profile shows it |
+| `--turntable <frames>` | Render the scene's models turning once about their middle, in 2 to 3600 frames; the lights, the environment and the camera stay still. | One still |
+| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--set <input=value>` | A material input's value for this run only. Repeatable. | |
+| `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
+
+A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision.
+
+**Turntable frames** are named from `--out`: a run of `#` in its name is the frame's number, padded to as many digits (`turn/rock_####.png` writes `rock_0000.png`, `rock_0001.png`…); a name without one gets `_` and the number added before the extension, at least four digits. Frames are numbered from 0.
+
+**Output.** `<file> written (<width>x<height>, <format>)`; for a turntable, the number of frames and each file. A warning says where an option does nothing: `--raw` on a format that is not float, `--samples` on a Raster render.
+
+**Examples.**
+
+```sh
+sstmf render Rocks.sstmfproj --out shot.png
+sstmf render Rocks.sstmfproj --scene Studio --camera Close --size 3840x2160 --samples 512 --out close.exr
+sstmf render Rocks.sstmfproj --out shot.exr --raw
+sstmf render Rocks.sstmfproj --out shot.tif --format tiff16
+sstmf render Rocks.sstmfproj --turntable 120 --size 1280x720 --out turn/rock_####.png
+```
+
+A scene or camera name with spaces goes in quotes: `--scene "Court yard"`. A name the project does not have ends the run with exit code 2, listing the names it has where there are a few.
+
+## thumbnails {#thumbnails}
+
+```text
+sstmf thumbnails <project> [--material <name>]… [--scene <name>] [--camera <name>] [--size <pixels>]
+                 [--out <folder>] [--set <input=value>]… [options]
+```
+
+A square picture of each material, on a scene's models, seen by its camera: every model of the scene is dressed in the material for its picture only.
+
+| Option | | Left out |
+| --- | --- | --- |
+| `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
+| `--scene <name>` | The scene they are pictured in. | The scene the project shows |
+| `--camera <name>` | The camera. | The scene's camera |
+| `--size <pixels>` | The pictures' size, 64 to 2048. | 512 |
+| `--out <folder>` | The folder to write them into, one PNG each, named after the material — after its Explorer path where two share a name. | The working folder |
+| `--set`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
+
+**Output.** How many thumbnails were written and where, then each file.
+
+**Examples.**
+
+```sh
+sstmf thumbnails Rocks.sstmfproj --out previews
+sstmf thumbnails Rocks.sstmfproj --material Granite --size 1024
+sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/previews
+```
+
+## contact-sheet {#contact-sheet}
+
+```text
+sstmf contact-sheet <project> --out <file> [--material <name>]… [--scene <name>] [--camera <name>]
+                    [--size <pixels>] [--columns <count>] [--plain] [--format <format>]
+                    [--quality <percent>] [--set <input=value>]… [options]
+```
+
+Every material, or those named, pictured on a scene's models in one grid image, each named under its picture: a page for a review. The scene's lights, environment and camera are used as they are.
+
+| Option | | Left out |
+| --- | --- | --- |
+| `--out <file>` | The image to write: `.png`, `.jpg`, `.webp`, `.tga` or `.tif`. *Required.* | |
+| `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
+| `--scene <name>`, `--camera <name>` | Where they are pictured. | The shown scene, its camera |
+| `--size <pixels>` | Each picture's size, 64 to 1024. | 256 |
+| `--columns <count>` | Pictures across. | As near a square as they make |
+| `--plain` | No names under the pictures. | Named |
+| `--format <format>` | The format, where the extension has more than one. | The extension's first |
+| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--set <input=value>` | A material input's value for this run only. Repeatable. | |
+
+The sheet is at most 16384 pixels a side; a larger one is refused before anything is rendered, saying to give a smaller `--size` or other `--columns`.
+
+**Examples.**
+
+```sh
+sstmf contact-sheet Rocks.sstmfproj --out review.png
+sstmf contact-sheet Rocks.sstmfproj --scene "Review" --size 384 --columns 6 --out review.jpg
+```
+
+![A contact sheet written by the contact-sheet command: each material of the project on the scene's model, named under its picture](/img/guide/command-line/contact-sheet.png)
+
+*A contact sheet as the command writes it, from the example project.*

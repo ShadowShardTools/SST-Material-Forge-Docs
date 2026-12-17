@@ -1,0 +1,78 @@
+---
+title: Files
+description: Every kind of file SST Material Forge reads and writes, what each holds, and which versions of the app open it.
+sidebar_position: 8
+---
+
+## The app's own files {#own-files}
+
+| File | Holds | Made with |
+| --- | --- | --- |
+| **Project** `.sstmfproj` | The whole workspace: every package with its materials, subgraphs, profiles, custom nodes and imported files; the scenes, render profiles and baked probes; and what the project keeps so it opens fast — models converted for drawing, every material's maps as last evaluated | **File → Save project** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) |
+| **Package** `.sstmfpkg` | One package on its own, with everything it uses, to hand to someone else or add to another project. No scenes or render profiles | Right-click a package → **Export package…**; **Save to Asset Library** |
+| **Theme pack** `.sstmftheme` | One theme: its colors, style, icons, fonts and stylesheet | **Export theme…** on the Appearance page (see [Theme the app](../how-to/theme-the-app.md#share-a-theme)) |
+| **Custom node** `.sstmfsl` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./custom-node-language.md)) |
+| **Settings file** `.json` | Every setting, the shortcuts and your themes — or the shortcuts alone. No project and no material | **Export all settings…** on the Backup page; **Export keys…** on the Shortcuts page (see [Backup](./settings/backup.md)) |
+
+A project or package is one file that holds the document and the files it uses side by side. Imported images, environment maps, fonts and models go in byte for byte, as the files you chose, and a file used twice is stored once. A file **linked** to its place on disk is not inside the project; the project keeps only where it is (see [Linked files](../how-to/images-and-resources.md#linked-files)).
+
+## Which versions open a project {#versions}
+
+Every project and package records the **file format** it was saved in. This release saves format **23**.
+
+- **An older file** — saved by an earlier release — opens in this one and every later one, brought up to date as it opens, with a message saying what changed. The first time you save over it, the original is kept beside it, as `Wall (format 22).sstmfproj`, for an older version of the app to open. `sstmf upgrade` brings a file up to date without opening the editor.
+- **A newer file** — saved by a later release — does not open; the message names the release that saved it and the format this one reads up to, so you know to update.
+- **A file in this format from a later release** opens. A later release can add node types without a new format: a node of a type this version does not know is kept as it was saved and written back unchanged, but cannot be evaluated or wired here (see [Nodes made by a newer version](./troubleshooting.md#nodes-made-by-a-newer-version)).
+- **Files from pre-release builds**, older than format 2, are no longer read.
+
+`sstmf info <project>` says what format a project is in and what opening it would upgrade, without evaluating anything (see [Command line](./command-line.md#commands)).
+
+Each year of the app is an application of its own, installed beside the one before (see [Requirements](../get-started/requirements.md)). A project moves between years like any other file: a later year opens an earlier year's projects. A theme pack opens in any year; one made by another year's version opens with a note that its stylesheet may name parts of the editor that have changed since. Settings files say what they hold, so importing the wrong kind tells you rather than doing nothing.
+
+## Command line and studio files {#pipeline-files}
+
+| File | Holds | See |
+| --- | --- | --- |
+| **Job file** (JSON) | Several commands to run in one start of the application | [Job files](./command-line.md#job-files) |
+| **Config file** `sstmf.json` | Default options for every run, or for one command, beside a project or in the user data folder | [Defaults and environment](./studio-pipeline.md#defaults-and-environment) |
+| **Studio preset file** (JSON) | A studio's own export presets: files, packing, formats, bit depths, color spaces, normal convention and file names | [Preset files](./studio-pipeline.md#preset-files) |
+| **Studio licence** `.sstmflicence` | A signed licence for render nodes, for one version year | [Studio licences](./studio-pipeline.md#studio-licences) |
+| **Export manifest** (JSON) | Every file an export wrote, with its map, format, color space, size and hash | [Runs driven from data](./studio-pipeline.md#runs-driven-from-data) |
+| **Runs table** (CSV or JSON) | One run for each row, its columns a material's inputs | [Runs driven from data](./studio-pipeline.md#runs-driven-from-data) |
+
+## Files the app reads {#files-read}
+
+| Kind | Formats | Imported with |
+| --- | --- | --- |
+| Textures | PNG, JPEG, WebP, AVIF, BMP, GIF and TGA at 8 bits; 16-bit PNG, 8 and 16-bit and 32-bit float TIFF, OpenEXR and Radiance HDR at full precision | **Import textures…** |
+| Environment maps | OpenEXR, Radiance HDR | **Import environments (HDR, EXR)…** |
+| Models | `.glb`, `.gltf` (with its data inside it), `.obj`, `.fbx`, `.stl` | **Import models…** |
+| Vector images | `.svg` | **Import vector images (SVG)…** |
+| Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` | **Import fonts…** |
+| Color LUTs | `.cube`, a 3D table | **Import color LUTs (.cube)…** |
+| Light profiles | `.ies` | **Import IES profiles (.ies)…** |
+
+Each is imported by right-clicking its folder under a package's **Resources** in the Explorer, or by dropping the file on the Explorer. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
+
+## Files the app writes {#files-written}
+
+| What | Formats | Made with |
+| --- | --- | --- |
+| A material's maps | PNG 8 and 16-bit, TGA, TIFF 8 and 16-bit, JPEG, WebP, OpenEXR half and full float, Radiance HDR, DDS and KTX2 block compressed | **File → Bake current preset…**, **Bake all presets…**, `sstmf export` (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Exporting for an engine](../how-to/export-for-an-engine.md)) |
+| One node's output | The same formats | **Save as** in the Node View |
+| A camera's picture | The same formats; a float file as shown or raw, before the render profile | **Render Image**, `sstmf render` |
+| Thumbnails and contact sheets | PNG, or the image format named | `sstmf thumbnails`, `sstmf contact-sheet` |
+| What the Console says | Text | **Save…** or **Copy** in the Console (see [Copy and Save](./console.md#copy-and-save)) |
+
+Exported maps are named after the material, the map and the size — `wall_basecolor_2048.png`, with the preset's name before the map when every preset is baked — and they are ordinary image files: any version of any tool that reads the format opens them.
+
+## Where files are kept {#where-files-are-kept}
+
+| What | Where |
+| --- | --- |
+| Projects, packages, exports | Wherever you save them |
+| The asset library | On the desktop, Documents › SST Material Forge › Library, unless **Settings → Editor → Asset Library** moves it (see [The asset library](../how-to/asset-library.md)) |
+| Settings, shortcuts, themes, recent projects | In a file of the year's own, in its user data folder: `%APPDATA%\SST Material Forge 2027` on Windows, `~/.config/SST Material Forge 2027` on Linux |
+| Copies of unsaved work | Kept by the editor for recovery, apart from your project (see [Recovering work](../how-to/recover-work.md)) |
+
+In a browser rather than the desktop app, every save downloads the file, and the asset library and settings are kept in the browser's own storage.

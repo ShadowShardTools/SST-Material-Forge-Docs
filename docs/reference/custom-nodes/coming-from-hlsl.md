@@ -1,0 +1,110 @@
+---
+title: Coming from HLSL
+description: For those who write shaders already — what carries over into a custom node, what a node does differently, and what to write in place of what is left out.
+sidebar_position: 9
+---
+
+The custom node language is close to HLSL: its types, operators, statements and built-in functions are HLSL's, as far as a node needs them. What differs comes from what a node is — a function run once for every pixel of an image, with images in and images out, and nothing else around it. This page is for those who know HLSL and want to bring shader code, or habits, across.
+
+## Moving a pixel shader across {#moving-a-shader}
+
+A pixel shader that reads a texture through a sampler, scales its color by a value from a constant buffer and returns it, becomes:
+
+```hlsl shot=hlsl-shader feed="Source=bricks"
+[Node("Ported Tint", Category = "Examples")]
+
+[Input("Source")] Texture2D<float4> Source;
+[Color("Tint")] float3 Tint = float3(0.6, 0.8, 1);
+[Param("Gain", 0, 4)] float Gain = 1;
+
+[Output("Out")] float4 Main(float2 uv : TEXCOORD0) : SV_Target
+{
+    float4 c = Source.Sample(uv);
+    return float4(c.rgb * Tint * Gain, c.a);
+}
+```
+
+![The Ported Tint node's output: bricks tinted a cool blue](/img/guide/custom-nodes/hlsl-shader.png)
+
+What changed on the way:
+
+- **The texture became an input.** `Texture2D Source : register(t0);` is `[Input("Source")] Texture2D<float4> Source;`: a port on the node, wired in the graph. Registers have no meaning, and `: register(…)` is not taken.
+- **The sampler went.** `.Sample(uv)` takes the position only: how a read past the edge wraps (**Sampling**) and whether it blends between pixels (**Filtering**) are settings on the node, chosen by whoever uses it (see [Edges](how-a-node-runs.md#edges)).
+- **The constant buffer became settings.** Each value a user should change is a global marked `[Param]`, `[Color]`, `[Toggle]` or `[Option]`, shown in Properties with its range and its starting value. Values that never change are `static const`.
+- **The entry point is marked, not named.** `[Output("Out")]` makes a function one of the node's outputs, whatever it is called. It takes `float2 uv`, the pixel's place from 0 to 1, or nothing, and returns one to four floats. Semantics such as `: TEXCOORD0` and `: SV_Target` are allowed and ignored, so they can stay.
+
+## What carries over {#what-carries-over}
+
+- **Types**: `float`, `int`, `uint`, `bool`, their vectors to 4 and float matrices from `float2x2` to `float4x4`. `half`, `double`, `min16float` and the other spellings are taken, and are 32-bit floats (see [Types](types.md)).
+- **Vectors and swizzles**: `c.rgb`, `p.yx`, `v.xxyy`, writing to a swizzle, and a number spreading over a vector.
+- **Matrices**: built row by row; `mul(M, v)` treats `v` as a column and `mul(v, M)` as a row; `M[i]` is a row.
+- **Conversions**: a longer vector cut short where a shorter is wanted (with a warning), an `int` made a `float`, a float cut toward zero as an `int`.
+- **Operators**, with HLSL's precedence; `%` on floats keeps the sign of what is divided, as `fmod` does.
+- **Numbers**: suffixes `f`, `h`, `u`, `l`; hex `0xFF`; a leading `0` meaning octal (`017` is 15, with a warning); whole-number arithmetic written out worked out exactly, wrapping in 32 bits; a shift by 32 or more written out using the count's low 5 bits (with a warning).
+- **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` with `case` and `default`, `break`, `continue`, `return`. Hints such as `[unroll]`, `[loop]` and `[branch]` before a statement are allowed, and the GPU's own compiler decides.
+- **Functions**: overloads, `void` functions, `in` before a parameter, `static const` tables and `struct`s handed in and returned.
+- **Built-in functions**: `abs`, `saturate`, `lerp`, `smoothstep`, `step`, `frac`, `fmod`, `dot`, `cross`, `normalize`, `reflect`, `refract`, `mul`, `transpose`, `determinant`, the trigonometry, the powers, `asuint`, `countbits` and the rest (see [Built-in functions](functions.md)).
+
+## What a node does differently {#differences}
+
+| In HLSL | In a node |
+| --- | --- |
+| The shader draws into a render target of any size | A node draws images that are square, at the size the graph asks for. `Resolution` is that size in pixels and `TexelSize` one pixel, in `uv` units (see [Resolution](how-a-node-runs.md#resolution)). |
+| Coordinates come from the vertex shader | `uv` runs from 0 to 1 across and down, from the top-left corner, at pixel centres: `(x + 0.5) / Resolution` (see [Coordinates](how-a-node-runs.md#coordinates)). |
+| A sampler decides wrapping and filtering | The node's **Sampling** and **Filtering** settings do, for every read of its inputs. |
+| `.GetDimensions(w, h)` | `Resolution`, for the image being drawn. Inputs are read in `uv`, so their size does not matter; `.Load` counts the pixels of the image read. |
+| Several render targets, several draws | Several `[Output]` functions, and `[Pass]` functions drawn first and read by name like inputs (see [Passes](../custom-node-language.md#passes)). |
+| A ping-pong between two targets | A repeating pass, `[Pass(Repeat = …)]`, which reads its own last round (see [Passes](../custom-node-language.md#passes)). |
+| `static` before a local variable keeps its value between calls | `static` changes nothing on a local: it is set where it is declared on each call. |
+| Loops run as long as they run | Every pixel's loops share a budget of 4096 rounds, and the compiler refuses loops it can count past it, or that could do too much work (see [Limits](limits.md)). |
+| A division by a zero known when the shader compiles gives what the GPU gives | It is an error, as is any value known before the node runs that the GPU cannot hold: `sqrt(-1)`, `exp(100)`, `normalize` of a zero vector (see [Refused when known before the node runs](functions.md#refused)). |
+| `*` between matrices multiplies them element by element | It is an error, as are `*=` and `/=` on a matrix: write `mul(A, B)` for the product. |
+| `a && b` on scalars | The same, and the right side is worked out only when it is needed. On vectors, both are worked out, component by component. |
+| `c ? a : b` | Both sides are worked out before the condition picks one: a side that reads an image reads it either way. A vector condition picks component by component between two vector answers of its size. |
+| Any texture format | Images hold floats: `Texture2D<float>` to `Texture2D<float4>`. A function's `Texture2D` parameter takes images of exactly its element type. |
+| Precision chosen per variable | Every float is 32 bits as the node works. What it outputs is kept at the graph's precision; passes read only by passes are kept at 32 bits (see [Precision](how-a-node-runs.md#precision)). |
+
+## What to write instead {#instead}
+
+| Left out | Write instead |
+| --- | --- |
+| `SamplerState`, `tex2D(s, uv)`, `.Sample(s, uv)` | `T.Sample(uv)`. For an exact, unblended read, `T.SamplePoint(uv)` or `T.Load(int2(x, y))`. |
+| `cbuffer`, `uniform`, global variables | `[Param]`, `[Color]`, `[Toggle]` or `[Option]` settings, and `static const` values. |
+| `#define` | A `static const` for a value, a function for a macro. |
+| `#include` | Paste the functions into the node. A node is one file. |
+| `out` and `inout` parameters | Return a `struct` with a field for each value. |
+| `sincos(x, s, c)` | `float s = sin(x); float c = cos(x);` — see [Not available](functions.md#not-available) for the rest. |
+| `ddx`, `ddy`, `fwidth` | Read the image one pixel away: `T.Sample(uv + float2(TexelSize, 0)) - T.Sample(uv)`. |
+| `discard`, `clip` | Return the value the pixel should have: 0, or the input as it was. Every pixel of a node is written. |
+| Recursion | A loop, keeping what each round needs in variables. |
+| `float a[2][2]`, an array in a `struct`, an array parameter | A one-dimensional array indexed `a[row * 2 + column]`, a matrix, or `static const` tables read by name inside the function. |
+| `int3x3` and other whole-number matrices | A float matrix, or an array of `int3`. |
+| `Texture3D`, `TextureCube`, `RWTexture2D` | Only `Texture2D` inputs exist. Write outputs by returning values. |
+| `typedef`, methods in a `struct`, `namespace`, templates | Functions taking the `struct`. |
+
+A function the language does not have is an error naming the call, `There is no function called ‹name›`: write it as a function of your own, which may take the same name.
+
+```hlsl part
+// sincos, as a function: a struct gives back both values.
+struct SinCos
+{
+    float s;
+    float c;
+};
+
+SinCos sinCos(float x)
+{
+    SinCos result;
+    result.s = sin(x);
+    result.c = cos(x);
+    return result;
+}
+```
+
+## Pitfalls {#pitfalls}
+
+- **`uv`'s y grows downward.** A pattern that should climb up the image uses `1 - uv.y`. A normal map's green, pointing up the image, takes the slope downward as it is (see the [Cookbook](examples.md#normal-from-height)).
+- **A whole-number division stays whole.** `1 / 2` is 0, in a `static const` too: write `1.0 / 2`.
+- **A texture read is not free.** A loop of reads is counted against the [work limit](limits.md#work) as 32 operations each.
+- **An output is kept at the graph's precision.** A position or an id kept between passes stays exact in a pass; written to an output, it is kept at the graph's precision, which may round it.
+- **Colors in a graph are sRGB values**, as an ordinary image stores them, and a node reads and writes them as they are. Where a formula adds up light, convert with `srgbToLinear` first and `linearToSrgb` after (see [Colors in a graph](../../concepts/color.md#colors-in-a-graph)).

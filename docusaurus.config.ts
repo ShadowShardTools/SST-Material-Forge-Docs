@@ -32,8 +32,11 @@ const config: Config = {
 
   // Served by GitHub Pages as a project site:
   // https://shadowshardtools.github.io/SST-Material-Forge-Docs/
+  // The application builds its own copy of the site, which it ships and shows
+  // offline as its user guide, under the address it serves it at
+  // (SSTMF_GUIDE_BASE, set by the application's `npm run guide:build`).
   url: 'https://shadowshardtools.github.io',
-  baseUrl: '/SST-Material-Forge-Docs/',
+  baseUrl: process.env.SSTMF_GUIDE_BASE ?? '/SST-Material-Forge-Docs/',
   organizationName: 'ShadowShardTools',
   projectName: 'SST-Material-Forge-Docs',
   trailingSlash: false,
@@ -124,15 +127,17 @@ const config: Config = {
           title: 'Guide',
           items: [
             {label: 'Introduction', to: '/intro'},
-            {label: 'Building a material', to: '/guide/building-a-material'},
-            {label: 'Saving and exporting', to: '/guide/saving-and-exporting'},
+            {label: 'Your first material', to: '/get-started/first-material'},
+            {label: 'Tutorials', to: '/tutorials/tiling-material'},
+            {label: 'Saving and exporting', to: '/how-to/saving-and-exporting'},
           ],
         },
         {
           title: 'Reference',
           items: [
             {label: 'Node reference', to: '/nodes'},
-            {label: 'Keyboard shortcuts', to: '/guide/keyboard-shortcuts'},
+            {label: 'Keyboard shortcuts', to: '/reference/keyboard-and-mouse'},
+            {label: 'Glossary', to: '/reference/glossary'},
           ],
         },
         {
@@ -147,6 +152,8 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      // The custom node language reads as HLSL; json, sh and python come with the defaults or are close enough.
+      additionalLanguages: ['hlsl', 'powershell'],
     },
   } satisfies Preset.ThemeConfig,
 };

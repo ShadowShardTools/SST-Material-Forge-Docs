@@ -1,0 +1,425 @@
+---
+title: Errors and warnings
+description: Every message the custom node compiler gives, what it means and how to fix the code, with the mistakes met most often worked through.
+sidebar_position: 6
+---
+
+The compiler checks the whole file at each pause in typing and says everything it finds at once, each message at its line and column. An **error** stops the code from compiling; a **warning** says something is allowed but probably not meant, and the node still runs.
+
+It gives one error for each place in the code. A mistake can still lead to others after it — a declaration it could not read is missing where it is used, so the uses say `Nothing called ‹name› is declared here` — so **fix the first message first**, and the ones after it often go with it.
+
+In the tables, `‹name›`, `‹type›` and `‹n›` stand for the names, types and numbers from your code. `a ‹type›` is written with the article the type is read with: `an int2`, `an int[3]`, `a float3`, `a uint`.
+
+## Where messages appear {#where-messages-appear}
+
+- **In the Code panel**: problems are underlined in the code with a marker beside the line, and listed in the line under it — click one to go there. The line also says how the compile went:
+
+| Status line | Means |
+| --- | --- |
+| **Compiling…** | The code changed and is being checked. |
+| **Compiled — ‹n› passes, ‹n› outputs** | The node runs this code. A Structure output counts as one output, however many functions draw its fields. |
+| **Compiled with ‹n› warnings — …** | It runs this code; read the warnings. |
+| **‹n› errors — the node keeps running the last version that compiled** | Graphs using the node show its last good version until the errors are fixed. |
+| **‹n› errors — the node cannot run until they are fixed** | The code has never compiled: the node shows its first error in place of an image. |
+
+- **In the Console**: each message is a line from **Custom node**, as `‹node›, line ‹line›:‹column›: ‹message›`, with a link to the node's code; a node whose errors are all fixed says `‹node›: compiles without problems` (see [Console](../console.md)).
+- **On the node**: a node whose code has never compiled says `‹name› does not compile yet: line ‹n›: ‹message›`. A node whose code was deleted from the Explorer says `Its custom node was deleted from the project.` until you undo.
+- **From the command line**: the [check](../commands/check-and-compare.md#check) command lists every custom node of a project that does not compile, as `Custom node ‹name›, line ‹n›: ‹message›`.
+
+## Reading a message {#reading-a-message}
+
+Most messages name what they are about first, and the same words come back across them:
+
+| Words | What they point at |
+| --- | --- |
+| `The value of ‹name›` | What a variable is given where it is declared. |
+| `The value returned` | What a `return` gives back. |
+| `Argument ‹n› of ‹function›` | One argument of a call, counted from 1. |
+| `The value for ‹field›` | One value of a `struct` built with a constructor or a list. |
+| `The condition` | The test of an `if`, a loop or `?:`. |
+| `What a switch chooses by` | The value in `switch (…)`. |
+| `The position` / `The texel` | The argument of `.Sample(…)` / `.Load(…)`. |
+| `The vector` | The vector being indexed. |
+| `The value` / `This value` | Anything else: the right side of an assignment, a part of an expression. |
+
+When the compiler meets something it did not expect, it says what it looked for: `Expected ‹what› here, not '‹token›'`, where `‹what›` is a piece of punctuation (`';'`, `')'`, `'}'` …), `a value`, `a name`, `a type`, `an attribute`, `the struct’s name`, `a field name`, `a parameter name`, `a semantic`, `a variable name` or `a field, a swizzle or a method`. The place marked is where it noticed — the mistake is usually just before it. When the file ends first, a missing piece of punctuation says `Expected ‹what› here, at the end of the file`, and a missing name just `Expected ‹what› here`.
+
+A message ending `known before the node runs` (or `before the shader runs`) is about a value the compiler can work out itself: numbers written out, `static const` values, and arithmetic and built-in functions of them. Such a value is checked as it will be on the GPU, which refuses one it cannot hold (see [Refused when known before the node runs](functions.md#refused)). The same calculation on values only known as the node runs — an input, a setting, `uv` — is not checked, and gives whatever the GPU gives.
+
+## Mistakes met most often {#common-mistakes}
+
+Each block below is code with the mistake in it, followed by the message it gives.
+
+**A missing semicolon.** The message marks the next statement: the `;` belongs at the end of the line before.
+
+```hlsl body error="Expected ';' here, not 'return'"
+float glow = uv.x * 2
+return glow;
+```
+
+**A misspelt name.** Names are case-sensitive: `Uv` is not `uv`, `Smoothstep` is not `smoothstep`.
+
+```hlsl body error="Nothing called Uv is declared here"
+float r = length(Uv - 0.5);
+```
+
+**A vector where one number is wanted.** `if (uv > 0.5)` compares each component; say whether all or any must pass.
+
+```hlsl body error="A condition is one true or false; use any(…) or all(…) for a vector"
+if (uv > 0.5) return 1;
+```
+
+The fix: `if (all(uv > 0.5))`, or compare one component, `if (uv.x > 0.5)`.
+
+**A longer vector kept in a shorter one.** Allowed, and warned of: it is usually a slip.
+
+```hlsl body warning="The value of rgb is a float4 and only its first 3 components are used, as a float3"
+float4 c = float4(uv, 0, 1);
+float3 rgb = c;
+```
+
+The fix: say which components, `float3 rgb = c.rgb;`.
+
+**A shorter vector where a longer one is wanted.**
+
+```hlsl part error="The value returned is a float3, too short to be a float4; build it with float4(…)"
+[Output("Out")] float4 Paint(float2 uv)
+{
+    float3 color = float3(uv, 0.5);
+    return color;
+}
+```
+
+The fix: `return float4(color, 1);`.
+
+**Changing a setting.** Inputs, settings and constants are read-only; copy one into a variable to change it.
+
+```hlsl part error="This cannot be assigned to: inputs, parameters and const values are read-only, and a swizzle cannot repeat a component"
+[Param("Scale", 1, 10)] float Scale = 4;
+
+[Output("Out")] float Bands(float2 uv)
+{
+    Scale = Scale * 2;
+    return frac(uv.x * Scale);
+}
+```
+
+**A function that does not always return.** The compiler does not follow which way an `if` will go: end the function with a `return`.
+
+```hlsl part error="Half does not return a value on every way through it; end it with a return"
+float Half(float x)
+{
+    if (x > 0.5) return 1;
+}
+```
+
+**A missing break.** Every `case` with code but the last ends with `break` or `return`.
+
+```hlsl body error="This case runs on into the next; end it with break, or put the labels together (case 1: case 2:)"
+int band = (int)(uv.x * 3);
+float v = 0;
+switch (band)
+{
+    case 0: v = 0.2;
+    case 1: v = 0.6; break;
+    default: v = 1; break;
+}
+```
+
+**Matrices multiplied with `*`.** `*` multiplies matrices element by element in other languages; here it is refused, and `mul` gives the matrix product.
+
+```hlsl body error="Matrices are multiplied with mul(a, b); * between them is not the matrix product"
+float2x2 turn = float2x2(0, -1, 1, 0);
+float2x2 twice = turn * turn;
+```
+
+**A sum that has no answer, worked out before the node runs.**
+
+```hlsl body error="sqrt of -1 has no answer: it takes 0 or more"
+float root = sqrt(-1.0);
+```
+
+**A whole number past what an `int` holds.**
+
+```hlsl body warning="3000000000 is past what an int holds, so as an int it becomes -1294967296; write (int)(…) if that is meant"
+int seed = 3000000000;
+```
+
+The fix: `uint seed = 3000000000u;`.
+
+**A texture read with a sampler.** A node's images carry their own edges and filtering, chosen on the node (see [Edges](how-a-node-runs.md#edges)).
+
+```hlsl part error=".Sample takes 1 argument"
+[Input("Source")] Texture2D<float4> Source;
+
+[Output("Out")] float4 Copy(float2 uv)
+{
+    return Source.Sample(uv, 0);
+}
+```
+
+**A function the language does not have.** The message names the call; the [function reference](functions.md) lists what there is, and [Not available](functions.md#not-available) what to write instead.
+
+```hlsl body error="There is no function called lerp3"
+float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
+```
+
+**Too much work in a loop.** See [Limits](limits.md) for how loops are counted.
+
+```hlsl part error="The loops here take up to 4290 steps a pixel, past the 4096 a node may take in all; shorten them, or lower the maximum of a setting that bounds them"
+[Input("Source")] Texture2D<float> Source;
+[Param("Radius", 0, 32)] int Radius = 4;
+
+[Output("Out")] float Box(float2 uv)
+{
+    float sum = 0;
+    for (int y = -Radius; y <= Radius; y++)
+        for (int x = -Radius; x <= Radius; x++)
+            sum += Source.Sample(uv + float2(x, y) * TexelSize);
+    return sum / ((2 * Radius + 1) * (2 * Radius + 1));
+}
+```
+
+## Reading the code {#reading-the-code}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `This comment is never closed with */` | A `/*` comment runs to the end of the file. Close it. |
+| `Preprocessor directives (#define, #include…) are not supported; use static const values and functions` | Lines starting with `#` have no meaning. Make a value a `static const` and a macro a function. |
+| `This text is never closed with "` | Text in quotes must close on its line. |
+| `Unexpected character '‹c›'` | A character the language has no use for, such as `@` or `$`. |
+| `'‹text›' is not a number` | Letters run on after a number, as in `12abc` or `1.5x`. Put a space or an operator between, or fix the suffix (`f`, `h`, `u`, `l`). |
+| `A hex number needs digits after 0x, like 0xFF` | `0x` with nothing after it. |
+| `‹n› has a fraction or an exponent, so it cannot be a uint; leave out the u, or write a whole number` | `1.5u`: a `u` is for whole numbers. |
+| `‹n› is too large for a float, whose largest is about 3.4e38` | Write a smaller number. |
+| `‹n› is too large for 32 bits; the largest whole number is 4294967295 (0xFFFFFFFF)` | Whole numbers are 32 bits. Write it as a float (`1e10`) if a large value is meant. |
+| `‹n› starts with 0, so it is read as octal, as in HLSL, and 8 and 9 are not octal digits; leave out the leading 0` | `09`: a leading 0 means octal. |
+| `‹n› starts with 0, so it is read as octal, as in HLSL: it is ‹n›; leave out the leading 0 for ‹n›` (warning) | `017` is 15. Drop the 0 if you meant 17. |
+| `Expected ‹what› here, not '‹token›'` | Something is missing before the place marked: most often a `;`, a `)` or a `}`. See [Reading a message](#reading-a-message) for what `‹what›` may be. |
+| `Expected a value here, not '‹token›'` / `The file ends in the middle of an expression` | An expression is unfinished, as in `x = 1 + ;`. Also a list in braces given to a variable already declared: `a = { 1, 2 };`. |
+| `Expected 'while' after the do loop's body` | A `do { … }` needs its `while (…);`. |
+| `Expected 'case' or 'default' here` | Code inside a `switch` before its first `case`. |
+| `'out' parameters are not supported; return a struct to give back more than one value` | Also said of `inout`. Return a `struct` holding the values. |
+| `discard has no meaning here: every pixel of a node is written; return the value it should have` | Return a value instead — `0` for nothing. |
+| `++ changes a variable, so it goes on a line of its own (x++;) rather than inside an expression` | Also `--`. Write `x++;` on its own, then use `x`. A `++` after a name inside an expression gives `Expected ';' here, not '++'`. |
+| `This is nested more than 256 levels deep` | Brackets, blocks or operators nested past 256 levels: split the expression or the function. |
+| `This node is too large or too deeply built to read` / `This node could not be read: ‹reason›` | The file is too large or too deeply built to check. Split long expressions into variables and functions. |
+| `Arrays of arrays are not supported; use one array of all the elements, ‹name›[rows * columns], read as ‹name›[row * columns + column]` | `float a[2][3];`: an array holds numbers, vectors, matrices or `struct`s, not arrays. Keep the rows one after another in one array, as the message shows. |
+| `A struct cannot hold an array; give it a field for each element, or a vector (float4) for up to 4 numbers` | An array as a field of a `struct`. |
+| `A function cannot take an array; pass it the elements it needs, or make the array a static const it reads` | An array as a parameter. A function can read a `static const` array declared above it. |
+| `An array’s size is written between its brackets: ‹name›[‹n›] for the ‹n› values given` / `An array’s size is written between its brackets, like ‹name›[4]` | `float a[] = { … }`: write the size, the number of values in the list. |
+
+These shapes of array are left out of the language (see [Left out](syntax.md#left-out)); the name is still declared, so its uses say nothing more.
+
+```hlsl body error="Arrays of arrays are not supported; use one array of all the elements, grid[rows * columns], read as grid[row * columns + column]"
+float grid[2][3];
+grid[1][2] = uv.x;
+```
+
+The fix: `float grid[6];`, and `grid[1 * 3 + 2] = uv.x;`.
+
+## Declarations {#declarations}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle] or [Option], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
+| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `Iteration`). |
+| `An [Input] is a Texture2D of float, float2, float3 or float4: Texture2D<float4> Source;` | `[Input]` goes on a texture (or a structure). |
+| `A Texture2D holds float, float2, float3 or float4` | `Texture2D<int>` and the like: images hold floats. |
+| `There is no type called ‹name›` | A misspelt type, a type the language does not have (`SamplerState`, `Texture3D`), or a `struct` used above its declaration — at the top of the file or inside a function. The variable is still declared, so its uses say nothing more. |
+| `Matrices hold floats only, so there is no ‹type›; use a ‹type›, or an array of its rows, ‹type› m[‹n›]` | `int3x3`, `uint2x2`, `bool4x4`: write a `float3x3` and convert what you read from it, or keep the rows as an array, `int3 m[3]`. |
+| `[‹attribute›] goes on ‹what›, and ‹name› is a ‹type›` | A setting attribute on the wrong type: `[Toggle]` on a `bool`, `[Option]` on an `int`, `[Color]` on a `float3` or `float4`, `[Param]` on a `float`, `int`, `uint` or a float vector. |
+| `There is no attribute called ‹name›; did you mean ‹name›?` | A misspelt attribute, such as `[Ouput("Out")]`. Without a near one, the message lists the attributes there are: `[numthreads]` and the like have no meaning in a node. |
+| `[‹attribute›] has no ‹name› =; did you mean ‹name› =?` / `[‹attribute›] has no ‹name› =: it takes ‹names›` / `[‹attribute›] has no ‹name› =: it takes no named arguments` | A named argument the attribute does not take, such as `Stpe =` for `Step =` (see [Attributes](syntax.md#attributes)). |
+| `[Option("Label", "First", "Second", …)] needs at least two choices` | Add choices after the label. |
+| `The range ‹min›…‹max› is empty: the maximum must be above the minimum` | Swap or fix the `[Param]` range. A vector setting has one range for all its components, held to the same rule. |
+| `A parameter’s starting value is a number written out` | A setting's value after `=` must be known before the node runs: a number, a constant above it, or arithmetic on them. |
+| `Expected numbers written out here, like ‹example›` | A vector setting's, color's or input `Default`'s value must be numbers: one number for every component, or a constructor of as many numbers as it has — `float2(1, 0.5)`, `float3(1, 0.5, 0)` or `float4(1, 0.5, 0, 1)`, as the message shows. An input's `Default` takes one number or a `float4`, so its message says `like 0.5 or float4(1, 0.5, 0, 1)`. |
+| `Expected a number written out here` | A `[Param]` minimum, maximum or `Step` must be a number or a constant. |
+| `Expected text in quotes here` | A label, a choice, a category or a description must be text in quotes. |
+| `‹name› is const, so it needs a value where it is declared` | Give the constant a value with `=`. |
+| `A static const is worked out before the node runs, so it cannot read an input or a parameter` | Compute the value inside the function that needs it instead. |
+| `A static const can only use numbers, other static consts and built-in functions` | A constant cannot call a function of yours. |
+| `An array’s size is a whole number written out, or a static const one` | Also said of a size of 0 or less, or a fraction. |
+
+A setting, input or constant the compiler refused is still declared, as the type it was given, so the message is said where it is declared and not again at each use.
+
+## Types and values {#types-and-values}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `Nothing called ‹name› is declared here` | A misspelt name, a variable used outside the block it was declared in, a constant used above its declaration, or a declaration the compiler could not read for an error above, such as a missing `;`. |
+| `‹name› is a function: call it with (…)` | A function's name without parentheses. |
+| `‹what› is a ‹type› and only its first ‹n› components are used, as a ‹type›` (warning) | A longer vector given where a shorter is wanted: allowed, and usually a mistake. Pick the components you mean with a swizzle (`c.rgb`) or a cast (`(float3)c`). |
+| `‹what› is a ‹type›, too short to be a ‹type›; build it with ‹type›(…)` | A shorter vector where a longer is wanted: `float4(c, 1)`. |
+| `‹what› is a ‹type›, and a ‹type› is needed here` | No conversion between the two: a texture, a matrix or a `struct` where something else is wanted. |
+| `‹what› is a ‹type›, and a ‹type› is needed here: an array is not converted; copy it an element at a time` | An array given to one of the same length but another element type, `float a[2] = b;` for an `int b[2]`. Arrays are taken whole only as their own type: copy the elements one by one, `a[0] = b[0];`, and each converts as a number does. |
+| `A ‹type› and a ‹type› cannot be used together here` | An operator or `?:` between values that do not meet, such as a `struct` and a number. |
+| `A ‹type› and a ‹type› meet as ‹type›: the longer one is cut short` (warning) | Two vectors of different lengths in an operator. Make them one length. |
+| `‹n› is past what an int holds, so as an int it becomes ‹n›; write (int)(…) if that is meant` (warning) | A whole number written out wraps round as an `int`. Use a `u` suffix or a float if the large value is meant. |
+| `‹n› is past what 32 bits hold, so as a uint it becomes ‹n›; write (uint)(…) if that is meant` (warning) | The same, as a `uint`. |
+| `A shift uses only the low 5 bits of its count, as in HLSL, so this shifts by ‹n›` (warning) | A shift by 32 or more written out. |
+| `This shifts by ‹n›, and the GPU’s compiler refuses a shift by 32 or more known before the shader runs; HLSL shifts by its low 5 bits, ‹n›` | A shift by a constant (a `static const`, or arithmetic on one) of 32 or more. Shift by the smaller count the message gives if HLSL's meaning is wanted. |
+| `‹n› << ‹n› shifts set bits out of the ‹type›, which the GPU’s compiler refuses when both are known before the shader runs; clear them first, (x & ‹mask›) << ‹n›` | A left shift of a constant by a constant that loses set bits (for an `int`, changes its sign). Clear the bits shifted out first, as the message shows. |
+| `This divides by zero` / `This takes the remainder by zero` | A division or `%` by a zero known before the node runs — written out, a constant, or worked out from them, `sin(0.0)` too. For whole numbers it is an error whatever is divided (`i / 0`, `i %= ZERO`); for floats, when what is divided is known before the node runs too (`1.0 / 0.0`). |
+| `This divides -2147483648 by -1, past what an int holds` / `This takes the remainder of -2147483648 by -1, …` | The one `int` division whose answer an `int` cannot hold, with both known before the node runs. |
+| `‹n› is past what a float holds (about 3.4e38)` / `‹calculation› is past what a float holds (about 3.4e38)` | Arithmetic or a built-in function known before the node runs whose answer is past the largest float: `HUGE * 2` for a `static const float HUGE = 3e38`, `exp(100)`, `mul(M, v)` of constants. Numbers written out are worked out more precisely first, so the error comes where the answer has to become a `float` — kept in a variable, returned, handed to a function, built into a vector, matrix, `struct` or array, used as a texture's position, or multiplied with a matrix, or met with a value only known as the node runs — and `1e38 * 1e38 > 1` alone is fine, as is a call left alone (`exp(100);`). A function the GPU rounds its own way (`exp`, `pow`, `sinh`) is worked out before the node runs and judged by that answer, which is what the GPU is handed. A number of no type of its own is an error once it is past even what 64 bits hold (`exp(1000);`), without the hint. Whole numbers never overflow this way: `+`, `-` and `*` wrap round in 32 bits, and a float made a whole number is held to its range (`int(3e10)` is 2147483647), as on the GPU. |
+| `‹calculation› is past what a float holds` / `‹calculation› is not a number` | Numbers written out whose sum, worked out more precisely, is infinite or has no value at all — `1e38 * 1e38 - 1e38 * 1e38` — even where it never becomes a `float`. |
+| `A ‹type› has ‹n› components, and ‹n› were given` / `A ‹type› has ‹n› components, and something other than numbers was given` | A constructor given the wrong number of components: `float3(1, 2)`; or a matrix, texture or `struct` among them. A single number would spread. |
+| `A ‹type› is built from ‹n› numbers or ‹n› rows of ‹n›` | A matrix constructor given neither all its numbers nor all its rows. |
+| `‹struct› has ‹n› fields, and ‹n› values were given` | A `struct` constructor or list needs a value for every field, in order. |
+| `The array has ‹n› elements, and ‹n› values were given` | An array's list in braces must fill it exactly. |
+| `A list in braces can only set an array or struct where it is declared` | `{ … }` anywhere but a declaration's value. Use a constructor. |
+| `A ‹type› cannot be built like this` | A type with no constructor, such as a texture. |
+| `A ‹type› has no .‹name›: it has ‹n› components` | A swizzle names a component the vector does not have: `uv.z`. |
+| `A ‹type› has no .‹name›` | Not a swizzle of `xyzw` or `rgba` (or one mixing the two), or a field of nothing: `uv.q`, `c.xg`, `M._m00`. |
+| `‹struct› has no field ‹name›` | A misspelt field. |
+| `A ‹type› cannot be indexed with [ ]` | Only arrays, vectors and matrices take `[i]`. |
+| `Index ‹n› is outside the ‹type›: its elements are [0] to [‹n›]` | An index known before the node runs (written out, a constant, an element of a constant array, or worked out from them) past the end of an array (or a vector's components, or a matrix's rows), or below 0. |
+| `A ‹type› cannot be negated` | A minus sign before a `bool` or a `struct`; use `!` for a `bool`. |
+| `~ works on whole numbers (int, uint)` / `‹operator› works on whole numbers (int, uint)` | Bit operators on floats or `bool`s. Convert with `(int)` or `asuint(…)` first. |
+| `‹operator› works on numbers and vectors, not a ‹type›` | Arithmetic on a texture or a `struct`. Read the texture first: `T.Sample(uv)`. |
+| `Matrices are multiplied with mul(a, b); * between them is not the matrix product` | Use `mul(A, B)`. |
+| `‹operator› cannot be used on a matrix here` | Matrices take `+` and `-` with a matrix of their shape, and `*` or `/` by a number. |
+| `Text has no meaning in an expression; it goes in an attribute, like [Param("Label")]` | Text in quotes is for labels only. |
+
+## Functions and calls {#functions-and-calls}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `There is no function called ‹name›` | A misspelt call, or an HLSL function the language does not have (see [Not available](functions.md#not-available)). Write it as a function of your own. |
+| `‹name› takes ‹n› arguments, not ‹n›` | A built-in function given the wrong number of arguments. |
+| `‹name› works on numbers and vectors, not a ‹type›` | A built-in function given a matrix, texture or `struct`. |
+| `‹name› works on vectors, and this is a single number; …` / `‹name› works on vectors, and these are single numbers; …` | `normalize`, `dot`, `reflect` or `refract` with no vector among its arguments (for `refract`, neither the direction nor the normal is one). The message says what to write for single numbers. |
+| `‹name› works on whole numbers (int, uint), not a ‹type›; …` | `countbits` or `reversebits` of a `float` or a `bool`. Read a float's bits with `asuint(x)`, or convert a `bool`. |
+| `‹name› reads the 32 bits of an int, uint or float, and a ‹type› has none; convert it with (‹type›)x` | `asfloat`, `asint` or `asuint` of a `bool`. |
+| `sign works on ints and floats, not a ‹type›: a uint is never below 0, so its sign is (x != 0)` | |
+| `clamp’s low bound, ‹n›, is above its high bound, ‹n›; swap them` | Bounds known before the node runs the wrong way round, in any component of a vector. A `uint` clamp counts a negative bound as a uint, the largest there is. A bound a function the GPU rounds its own way gave is shown as `about ‹n›`. |
+| `smoothstep’s edges are both ‹n›, so it divides by zero; for a hard step at ‹n›, write step(‹n›, x)` | Edges known before the node runs as one number, in any component, whatever `x` is. Edges only known as the node runs are not checked. |
+| `‹name› of ‹n› has no answer: …` / `‹name› of about ‹n› has no answer: …` | `sqrt`, `rsqrt`, `log`, `log2`, `log10`, `asin`, `acos` or `rcp` of a number known before the node runs that it has no answer for — in any component of a vector, and read out of a constant array, matrix or `struct` too (`sqrt(W[0])` for a `static const float W[2] = { -1, 1 }`). `about` marks a number a function the GPU rounds its own way gave (`sqrt(sin(4.0))`, `acos(dot(a, b))`, `sqrt(determinant(M))`), as the compiler works it out and hands it to the GPU. One past the edge of `sqrt`, `asin` or `acos` only by the GPU's rounding — `acos` of a dot product of unit vectors that works out a hair above 1 — is taken as on the edge, and is no error; one past the edge of `log`, `rsqrt` or `rcp`, which have no answer at the edge itself, is. |
+| `pow of ‹n› to the power ‹n› has no answer: …` | `pow` with both known before the node runs, of a base below 0, or of 0 to a power of 0 or less. For a whole power of a negative number, multiply it out; otherwise use `pow(abs(x), y)`. |
+| `normalize of ‹type›(0, 0, 0) has no answer: a vector of length 0 has no direction; give it one that is not all zeros` | `normalize` of a vector known before the node runs to be all zeros. |
+| `asfloat of ‹bits› is infinity, which the GPU’s compiler refuses in a value known before the shader runs; …` / `… is not a number, …` | `asfloat` of bits known before the node runs that are infinity (`0x7f800000`, `0xff800000`) or not a number (`0x7fc00000`): the GPU cannot hold either as a constant. Use the largest float, 3.4028235e38, for "infinite", and `isnan(x)` to test for not a number. |
+| `No ‹name› takes (‹types›)` | No function of yours by that name takes arguments like these. Convert them, or add an overload. A `Texture2D` parameter takes images of its own element type only: a `Texture2D<float>` parameter does not take a `Texture2D<float4>` input. |
+| `More than one ‹name› fits these arguments equally well; convert them to say which` | Two overloads fit as well as each other: `(int)x` or `(uint)x` decides. |
+| `‹name› is already declared with these parameters` | Two functions with one name and the same parameter types. |
+| `Two parameters are called ‹name›` | Rename one. |
+| `‹name› is already declared in this block` | A variable declared twice in one block — or a variable with the name of one of the function's parameters. |
+| `‹name› does not return a value on every way through it; end it with a return` | Some way through the function reaches its end. A `return` inside a loop, or in an `if` without an `else`, does not count: end the function with a `return`. |
+| `This function returns a ‹type›; say which` | `return;` without a value. |
+| `This function returns nothing (void), so return takes no value` | `return x;` in a `void` function. Write `return;`, or give the function a type. |
+| `‹name› calls itself, directly or through another function; the GPU cannot recurse` | Rewrite the recursion as a loop. |
+| `mul of a ‹type› by a ‹type›: the first's columns must match the second's rows` | Matrices of shapes that cannot be multiplied, in that order. |
+| `transpose takes a matrix` / `determinant takes a square matrix` | |
+| `A ‹type› has no methods; .‹method›(…) is for a Texture2D` | A method called on something that is not an image. |
+| `A Texture2D has .Sample(uv), .SamplePoint(uv) and .Load(texel), not .‹method›` | `.SampleLevel(uv, level)` is accepted too; there is no other method. |
+| `.‹method› takes ‹n› argument(s)` | `.Sample`, `.SamplePoint` and `.Load` take the position only — no sampler; `.SampleLevel` takes two. |
+| `ddx needs neighbouring pixels drawn at the same time, which a node does not have; sample the input one texel away instead` | Also `ddy`. Read `T.Sample(uv + float2(TexelSize, 0))` and take the difference. |
+| `fwidth needs neighbouring pixels drawn at the same time, which a node does not have; sample the input one texel away instead` | The same for `fwidth`: sample the neighbours and add the differences' sizes. |
+| `clip has no meaning here: every pixel of a node is written` | Return the value the pixel should have. |
+| `tex2D is from an older HLSL; sample a Texture2D with its .Sample(uv)` | |
+
+## Statements {#statements}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `This cannot be assigned to: inputs, parameters and const values are read-only, and a swizzle cannot repeat a component` | Copy the input, setting or constant into a variable and change that; or fix a swizzle such as `c.rr = …`. |
+| `‹op› works on numbers` | `++` or `--` on a `bool` or a `struct`. |
+| `Multiply matrices with mul(a, b); *= and /= on a matrix are not the matrix product` | Write `M = mul(M, N);`, or multiply by a number with `M = M * s;`. |
+| `This does nothing: its value is not used` (warning) | An expression alone on a line that is not a call, such as `x + 1;`. Assign it, or remove it. |
+| `A condition is one true or false; use any(…) or all(…) for a vector` | An `if` or loop condition that is a vector. A `?:` takes one between two vector answers of its size, and picks component by component; with single-number answers, it uses the vector's first component and warns. |
+| `A variable cannot be void` | `void` is for functions that return nothing. |
+| `A texture cannot be kept in a variable; use the input or pass by its own name` | Read the input or pass where it is needed, or hand it to a function as a `Texture2D` parameter. |
+| `A structure cannot be kept in a variable; read the input’s fields where they are needed, like Input.‹field›` | |
+| `This case runs on into the next; end it with break, or put the labels together (case 1: case 2:)` | Every case with code but the last ends with `break` or `return`. |
+| `A case is a whole number written out, or a static const one` | A `case` label that is a variable or a setting. Use an `if` for those. |
+| `This switch has a case for ‹n› already; each value can be one case only` | Two `case` labels of one value, marked at the second. A constant counts as the value it works out to, so `case 2:` and `case TWO:` of a `static const int TWO = 2` are one value; in a `switch` on a `uint`, so are `case -1:` and `case 4294967295u:`. Put the code of both under one label. |
+| `This switch has a default already; it can have one only` | A second `default:`, marked there. |
+
+```hlsl part error="This switch has a case for 2 already; each value can be one case only"
+static const int TWO = 2;
+
+[Output("Out")] float Bands(float2 uv)
+{
+    switch ((int)(uv.x * 4))
+    {
+        case 2: return 0.5;
+        case TWO: return 1;
+        default: return 0;
+    }
+}
+```
+
+## Passes and outputs {#passes-and-outputs}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `A node needs at least one [Output("Label")] function, giving what the node outputs` | Mark the function that draws the result `[Output("Out")]`. |
+| `A pass returns float, float2, float3 or float4; ‹name› returns ‹type›` | Passes and outputs return one to four floats; convert an `int` with `float(…)`. |
+| `A pass takes the pixel’s position, float2 uv, and nothing else` | A pass or output has one parameter, `float2 uv`, or none. Read settings by name instead of passing them. |
+| `A pass cannot share its name with another function: ‹name›` | Passes cannot be overloaded; rename the other function. |
+| `‹name› is the name of an input or parameter too` | Rename the pass or the input. |
+| `‹name› reads ‹name›, which is drawn after it; passes are drawn in the order they are written` | Move the pass being read above the one reading it. Also said when a function the pass calls reads it. |
+| `‹name› reads itself; only a repeating pass ([Pass(Repeat = …)]) can, to read its last round` | Add `Repeat`, or read another pass. A pass whose `Repeat` was refused is not told this as well. |
+| `From = names a pass drawn before this one` | `From` must be the name of a pass above the repeating one. |
+| `Repeat is a whole number of rounds, 1 or more` | |
+| `Repeat is a number, or an int parameter of the node; ‹name› is neither` | `Repeat =` a number, a constant, or a setting's name: here it names an input, a pass or something else. Arithmetic on a setting says `what it is given is neither`; a name declared nowhere says `Nothing called ‹name› is declared here`. |
+| `Repeat is a number, or an int parameter of the node; ‹name› is a ‹type›` | A setting that is not a whole number: make it an `int`. |
+| `Expected the output’s name in quotes here` | `[Output(…)]` takes a label in quotes, or a structure's field such as `Wear.Edges`. |
+
+```hlsl part error="Later reads Earlier, which is drawn after it; passes are drawn in the order they are written"
+[Input("Source")] Texture2D<float> Source;
+
+[Output("Out")] float Later(float2 uv)
+{
+    return Earlier.Sample(uv) * 2;
+}
+
+[Pass] float Earlier(float2 uv)
+{
+    return Source.Sample(uv);
+}
+```
+
+The fix: move `Earlier` above `Later`.
+
+## Structures {#structures}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `A struct with a Texture2D field is a structure, which holds Texture2D fields only; ‹name› is a ‹type›` | A `struct` mixing textures with other fields. Keep values and images in separate `struct`s. |
+| `A struct cannot hold a structure; ‹name› is a ‹type›` | |
+| `‹struct› has two fields called ‹name›` | |
+| `A field of a structure takes [Field("Name")] only: the name it is shown by` | Any other attribute on a field, or an empty name. |
+| `[‹attribute›] goes on a field of a structure, a struct of Texture2D fields only` | `[Field]` on a field of a plain `struct`. |
+| `‹name› is a structure: mark it [Input("Label")] to take one, or [Output("Label")] to give one` | |
+| `A structure is one wire: ‹name› cannot be an array, const, or given a value` | |
+| `‹name› is a structure, not a value: read one of its fields, like ‹name›.‹field›` | A structure input used whole. |
+| `‹name› is a structure, not a value: its fields are written by passes` | A structure output used as a value. |
+| `‹name› is what the node outputs, written, not read: …` | A field of a structure output read as an input. Read it by the name of the function that draws it, as a pass. |
+| `‹struct› has no field ‹name›; its fields are ‹fields›` | A misspelt field, in a read or in `[Output(…)]`. |
+| `‹name› is a structure of images, which passes draw; it cannot be made in code` | A structure called like a constructor. |
+| `A function cannot take a structure; give ‹name› one of its fields, a Texture2D, instead` | |
+| `A function cannot return a structure; its fields are written by passes, [Output(Out.Field)]` | |
+| `[Output(…)] is given the output’s name in quotes, or a field of a structure output: [Output(Worn.Height)]` | |
+| `‹name› is not a structure the node outputs; declare one first: [Output("Label")] MyStructure ‹name›;` | `[Output(Name.Field)]` names no structure output. |
+| `‹name›.‹field› is written by ‹name› already; one pass writes each field` | |
+| `‹name›.‹field› is a ‹type›, so the pass writing it returns ‹type›; ‹name› returns ‹type›` | Return the field's element type: a `float` for a `Texture2D<float>`. |
+| `Nothing writes ‹name›.‹field›: mark a pass for each field, like [Output(‹name›.‹field›)]` | Every field of a structure output needs a function to draw it. |
+
+## Loops {#loops}
+
+See [Limits](limits.md#loop-budget) for how loops are counted, and the [worked example](#common-mistakes) above.
+
+| Message | What it means and what to do |
+| --- | --- |
+| `The loops here take up to ‹n› steps a pixel, past the 4096 a node may take in all; shorten them, or lower the maximum of a setting that bounds them` | The loops' known bounds allow more rounds than the budget. Lower a setting's maximum, split a square loop into two passes (see the [blur recipe](examples.md#blur)), or step further each round. |
+| `The loops here do the work of up to ‹n› image reads a pixel, past the 32768 a node may do in all; shorten them, or do less each round` | The rounds fit, but what they do in all is past the work limit. Read fewer pixels a round, or fewer rounds. |
+| `A round of the loops here does the work of up to ‹n› image reads, and a loop whose bound is not known before it runs may run all 4096 rounds: past the 32768 a pixel may do. Give it a bound the compiler can count, or do less each round` | A `while`, `do` or uncounted `for` with too much in each round. Turn it into a `for` up to a number, a constant or a setting. |
+
+## While the node runs {#while-the-node-runs}
+
+| Message | What it means and what to do |
+| --- | --- |
+| `Its loops ran out of their 4096 steps a pixel and stopped early, so part of the image may be unfinished. Shorten the loops, or lower the settings that bound them.` (warning, on the node and in its Properties) | A loop the compiler could not count ran the budget out at some pixel. The image is drawn, but those pixels stopped early. In a bake, nothing says so. |
+| `The node's ‹name› pass could not be built for the GPU (‹reason›). This is a fault in SST Material Forge's compiler, not in your code; please report it with this function.` | The code passed every check but the GPU refused what it became. Please report it with the node's code (see [Troubleshooting](../troubleshooting.md)). Until it is fixed, writing the line the reason points at another way may get round it. |

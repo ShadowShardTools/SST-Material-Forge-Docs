@@ -25,7 +25,7 @@ const FEATURES: Feature[] = [
         kernels on the same GPU.
       </>
     ),
-    to: '/guide/requirements',
+    to: '/get-started/requirements',
   },
   {
     title: `${stats.nodes} nodes`,
@@ -46,7 +46,7 @@ const FEATURES: Feature[] = [
         or every map on its own, from 8-bit PNG to 32-bit OpenEXR.
       </>
     ),
-    to: '/guide/saving-and-exporting',
+    to: '/how-to/saving-and-exporting',
   },
   {
     title: 'Materials with settings',
@@ -56,7 +56,7 @@ const FEATURES: Feature[] = [
         carries several looks without copying it.
       </>
     ),
-    to: '/guide/material-settings-and-presets',
+    to: '/how-to/material-settings-and-presets',
   },
 ];
 

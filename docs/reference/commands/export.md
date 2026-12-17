@@ -1,0 +1,172 @@
+---
+title: Exporting maps
+description: The export and watch commands — materials' maps written as the Export dialog writes them, for an engine or each a file, in any format including block-compressed DDS and KTX2, with name templates, manifests and presets.
+sidebar_position: 3
+---
+
+`export` writes materials' maps to files exactly as the editor's Export dialog does (see [Saving, opening and exporting](../../how-to/saving-and-exporting.md) and [Exporting for an engine](../../how-to/export-for-an-engine.md)); `watch` does the same again whenever the project changes. Both also take the [options every command takes](../command-line.md#common-options).
+
+## export {#export}
+
+```text
+sstmf export <project> [--material <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
+             [--normals opengl|directx] [--resolution <pixels>] [--quality <percent>] [--out <folder>]
+             [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
+             [--manifest <file>] [--skip-unchanged] [--preset-file <file>] [--list] [options]
+```
+
+Each map the material fills becomes a file — or, with `--engine`, the files that engine reads, packed maps included — at the material's own resolution or the one given. Maps larger than the GPU can hold at once are rendered in tiles, as exports from the editor are, and come out the same.
+
+| Option | | Left out |
+| --- | --- | --- |
+| `--material <name>` | A material, by its name, its path in the Explorer (`Package/Folder/Name`) or its id. Repeatable. | Every material |
+| `--engine <name>` | Write the files an engine reads, by the preset's id or name (below). | Each map a file of its own |
+| `--preset <name>` | Export as one of the material's presets, its name in each file. `all` exports every preset in turn, Default first. Repeatable. | The material as it is set now |
+| `--format <format>` | Every file in this format, by its id or its extension (below). | The engine's, or PNG 8-bit |
+| `--normals <convention>` | The normal map's green: up (`opengl`) or down (`directx`). | The preset file's, or `opengl` |
+| `--resolution <pixels>` | The maps' size: 64, 128, 256, 512, 1024, 2048, 4096 or 8192. | The material's own |
+| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--out <folder>` | The folder to write into, made if need be. | The working folder |
+| `--name <template>` | Name each file from a template (below). | `material_preset_map_size` |
+| `--layers` | Write each material's maps as the layers of one OpenEXR file (below). | A file a map |
+| `--set <input=value>` | A material input's value for this run only. Repeatable. | The material's own |
+| `--vary <input=values>` | Export once for each value (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)). Repeatable. | |
+| `--table <file>` | Export once for each row of a CSV or JSON table. | |
+| `--manifest <file>` | Also write a JSON record of every file written (below). | |
+| `--skip-unchanged` | With `--manifest`: export only the materials whose maps would differ from the last run's. | Every material is exported |
+| `--preset-file <file>` | A studio's own export presets (see [Preset files](../studio-pipeline.md#preset-files)). | `SSTMF_PRESET_FILE` |
+| `--list` | List the engines, the formats and each material's presets, and write nothing. | |
+
+**Output.** Progress with `--verbose`; then how many files were written and into which folder, and each file. With `--skip-unchanged`, how many materials were unchanged. With `--json`, `data` holds `folder`, `materials` (each with its `material` path and its `files`), `unchanged` and `manifest`.
+
+**Exit codes.** 0; 1 when a material could not be exported (the others still are) or has nothing connected to its output; 2 for a material, preset, engine or format the project or the application does not have, a resolution not in the list, or a `--name` template that would give two files one name.
+
+### Examples {#export-examples}
+
+```sh
+# Every material, each map a PNG, into ./maps
+sstmf export Rocks.sstmfproj --out maps
+
+# One material, for an engine, at 4k
+sstmf export Rocks.sstmfproj --material Granite --engine unreal --resolution 4096 --out maps
+
+# Every preset of every material, as half-float OpenEXR
+sstmf export Rocks.sstmfproj --preset all --format exr16 --out maps
+
+# One input changed for this run only
+sstmf export Rocks.sstmfproj --set Granite/Seed=12 --out maps/seed12
+
+# Block compressed for the GPU, with mip maps
+sstmf export Rocks.sstmfproj --engine godot --format ktx2 --out maps
+
+# A studio's naming, folders made as needed
+sstmf export Rocks.sstmfproj --engine unreal --out maps --name "{package}/{material}/T_{material}_{map}{variant}"
+
+# Only what changed since the last run
+sstmf export Rocks.sstmfproj --out maps --manifest maps/manifest.json --skip-unchanged
+```
+
+In PowerShell, put a `--name` template in single quotes: `--name '{package}/{material}/T_{material}_{map}{variant}'` (see [Spaces and quoting](../command-line.md#quoting)).
+
+### Engines {#engines}
+
+`--engine` takes a preset's id or its name, case ignored. A studio's own presets, from a [preset file](../studio-pipeline.md#preset-files), are looked up first and listed first by `--list`.
+
+| `--engine` | Preset |
+| --- | --- |
+| `unreal` | Unreal Engine |
+| `unity-urp` | Unity — URP Lit |
+| `unity-hdrp` | Unity — HDRP Lit |
+| `godot` | Godot 4 |
+| `gltf` | glTF — Metallic-Roughness |
+
+A material whose mode is not lit has no channels an engine packs: its maps are written each a file, with a warning.
+
+### Formats {#formats}
+
+`--format` takes a format's id, or a file extension, which picks the first format written with it: `png` is `png8`, `exr` is `exr16`, `tif` is `tiff8`, `dds` and `ktx2` choose block compression for each map.
+
+| `--format` | Format | Notes |
+| --- | --- | --- |
+| `png8` | PNG 8-bit | Lossless and universal. The default. |
+| `png16` | PNG 16-bit | Height and normal maps without banding. |
+| `tga` | TGA 8-bit | Uncompressed. |
+| `tiff8`, `tiff16` | TIFF 8-bit, 16-bit | Uncompressed. Files end `.tif`. |
+| `jpeg` | JPEG | Small, lossy; `--quality` sets how much. Avoid for normal maps. |
+| `webp` | WebP | Smaller than JPEG at the same quality; `--quality` too. |
+| `exr16`, `exr32` | OpenEXR half float, full float | HDR, ZIP-compressed; keeps values outside 0 to 1. |
+| `hdr` | Radiance HDR | HDR in RGBE; lower precision than OpenEXR, no negatives. |
+| `dds`, `ktx2` | DDS or KTX2, block compressed | Compressed as GPUs read it, with mip maps; each map in the compression that suits it (below). |
+| `dds-bc1` … `dds-bc7`, `ktx2-bc1` … `ktx2-bc7` | DDS or KTX2 in one named compression | Every map in that one. |
+
+**Block compression.** `dds` and `ktx2` choose for each map; the named formats use one for all. KTX2 is the container Vulkan and glTF tools read.
+
+| Compression | `--format` | What it holds |
+| --- | --- | --- |
+| Auto | `dds`, `ktx2` | BC7 for color and packed maps, BC5 for normal maps, BC4 for gray maps |
+| BC1 | `dds-bc1`, `ktx2-bc1` | Color without alpha at half the size of BC7, with less detail |
+| BC3 | `dds-bc3`, `ktx2-bc3` | Color and alpha at the size of BC7, with less detail |
+| BC4 | `dds-bc4`, `ktx2-bc4` | One gray channel (red) |
+| BC5 | `dds-bc5`, `ktx2-bc5` | Two channels (red and green), as normal maps are read |
+| BC6H | `dds-bc6h`, `ktx2-bc6h` | HDR color in linear light, values above 1 kept |
+| BC7 | `dds-bc7`, `ktx2-bc7` | Color and alpha in the finest detail |
+
+`sstmf export <project> --list` prints these lists as this version has them, with each material's presets.
+
+### File names {#file-names}
+
+Each file is named after the material, the preset, the map and the size, in lower case with hyphens for spaces — `brick-wall_basecolor_2048.png`, or with a preset `brick-wall_dirty_basecolor_2048.png` — as the Export dialog names them.
+
+`--name` names them from a template instead, inside `--out`; folders in it are made, and the extension is added. A studio's preset can carry its own template.
+
+| Token | Stands for |
+| --- | --- |
+| `{project}` | The project file's name |
+| `{package}` | The material's package |
+| `{material}` | The material's name, as written |
+| `{slug}` | The material's name as file names have it by default: lower case, hyphens for spaces |
+| `{map}` | The map: `basecolor`, `normal`, `orm`…; with a studio preset, the file's suffix |
+| `{size}` | The size in pixels |
+| `{preset}` | The preset exported, or nothing |
+| `{variant}` | `_` and the preset, or nothing |
+| `{format}` | The format: `png8`, `exr16`… |
+
+A template that would give two files the same name stops the run before either is written over, saying which tokens it lacks — `{map}` always, `{preset}` when exporting presets, `{material}` for several materials.
+
+### All maps in one file {#layers}
+
+`--layers` writes each material's maps as the layers of one OpenEXR file — `basecolor.R`, `basecolor.G`, `basecolor.B`, `roughness.Y` — in half float, or full float with `--format exr32` (no other format is taken). With an engine or a studio preset, its packed files are the layers. It is one file a material, or one for each preset `--preset` exports.
+
+### Manifests {#manifests}
+
+`--manifest maps/manifest.json` also writes a JSON record of the run: for every file, its material, map, channels, preset, format, bits, color space, size in bytes and SHA-256 hash; for every material its key and the settings used; the version, the build and the GPU.
+
+With `--skip-unchanged`, the next run reads that manifest first and exports only the materials whose maps would differ — because the material, a setting or anything it reads changed — or whose files were changed or deleted since. The rest are carried into the new manifest as they were. A material's key changes whenever anything that makes its maps does, so a build server can export a large project every night and write only what changed.
+
+## watch {#watch}
+
+```text
+sstmf watch <project> [export options] [--interval <seconds>] [options]
+```
+
+Exports as `export` does, then again each time the project file changes — saved from the editor — or a file it reads does: a linked texture or model written by another program, a file given to `--set`. It runs until <kbd>Ctrl</kbd>+<kbd>C</kbd>, which ends it with exit code 130.
+
+| Option | | Left out |
+| --- | --- | --- |
+| *export's options* | All of them but `--vary`, `--table` and `--list`. | |
+| `--interval <seconds>` | How often it looks at the files, 0.2 to 60 seconds. | 1 |
+
+- The project is read afresh for each export.
+- A file is read once it has stopped changing, so one still being written is not read half done.
+- A project that cannot be read is said, and watched on.
+- With `--manifest` and `--skip-unchanged`, only the materials that changed are written again.
+- `watch` always runs where it is typed, never on a `--server`, and a job file cannot hold one: it never ends.
+
+**Examples.**
+
+```sh
+sstmf watch Rocks.sstmfproj --out maps
+sstmf watch Rocks.sstmfproj --engine unreal --out maps --manifest maps/manifest.json --skip-unchanged
+```
+
+Pointing `--out` at the folder a game engine's project imports from keeps the engine's textures following the editor: save in the editor, and the maps are written again a moment later.
