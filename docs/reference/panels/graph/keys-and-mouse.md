@@ -4,7 +4,7 @@ description: Every key and mouse gesture of the Graph panel — navigating, sele
 sidebar_position: 7
 ---
 
-The Graph panel's keys work with the canvas focused: click it first, or use the **Skip to graph** link. Keys listed with a command name can be rebound under **Settings → Shortcuts**, where the command has that name; the rest are the canvas's own and the mouse's, and cannot. Press <kbd>?</kbd> in the editor, or open **Help → Keyboard shortcuts**, for every command and what it is bound to now. The editor's other keys are in [Keyboard and mouse reference](../../keyboard-and-mouse.md).
+The Graph panel's keys work with the canvas focused: click it first. Keys listed with a command name can be rebound under **Settings → Shortcuts**, where the command has that name; the rest are the canvas's own and the mouse's, and cannot. Press <kbd>?</kbd> in the editor, or open **Help → Keyboard shortcuts**, for every command and what it is bound to now. The editor's other keys are in [Keyboard and mouse reference](../../keyboard-and-mouse.md).
 
 ## Navigating {#navigating}
 

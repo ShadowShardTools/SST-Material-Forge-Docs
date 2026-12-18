@@ -3816,7 +3816,7 @@
           "id": "model",
           "label": "Value",
           "kind": "model",
-          "description": "One of the project’s models. Every model setting wired to this node uses it, such as a Model Bake’s Low Poly or a UV node’s Model.",
+          "description": "One of the project’s models. Every model setting wired to this node uses it, such as a UV node’s Model or a Model Data Extract’s Model.",
           "group": "Value",
           "visibleWhen": {
             "parameter": "type",
@@ -21718,7 +21718,7 @@
       "type": "model-bake",
       "label": "Model Bake",
       "category": "Surface",
-      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission, Opacity and a Material Channel of your choosing are carried over from the materials given to the slots of the high poly in Properties, each read through the UV set it is laid by — or the channel from an image laid on its UVs — and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it, or, with UV Tiles set to UDIM, each tile is baked as an image of its own — or those of Tiles to Bake alone — and the outputs show the one chosen; Texture Sets bakes each of the low poly’s material slots as maps of their own the same way, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
+      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission and Opacity are carried over from the materials on the slots of the high poly — those its import settings give them, or with Override on the node’s own — each read through the UV set it is laid by, and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it, or, with UV Tiles set to UDIM, each tile is baked as an image of its own — or those of Tiles to Bake alone — and the outputs show the one chosen; Texture Sets bakes each of the low poly’s material slots as maps of their own the same way, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
       "tags": [
         "mesh bake",
         "bake",
@@ -21745,30 +21745,6 @@
         "translucency"
       ],
       "inputs": [
-        {
-          "id": "param:lowPoly",
-          "label": "Low Poly",
-          "type": "model",
-          "description": "The simple model the maps are laid out on, by its texture coordinates. It needs UVs, and they should not overlap.",
-          "drives": "lowPoly",
-          "fromInput": true
-        },
-        {
-          "id": "param:highPoly",
-          "label": "High Poly",
-          "type": "model",
-          "description": "The detailed model whose surface is baked into the maps. It must sit where the low poly is, at the same size; it needs no UVs of its own.",
-          "drives": "highPoly",
-          "fromInput": true
-        },
-        {
-          "id": "param:cage",
-          "label": "Cage",
-          "type": "model",
-          "description": "Optional: a copy of the low poly with its vertices pushed out to wrap the high poly. Rays then start on it instead of Front Distance out. It must have the low poly's vertices and triangles, in the same order.",
-          "drives": "cage",
-          "fromInput": true
-        },
         {
           "id": "param:bake",
           "label": "Bake",
@@ -21957,7 +21933,7 @@
           "id": "param:storedDepth",
           "label": "Bit Depth",
           "type": "int",
-          "description": "How precisely the maps are kept. Maps of lengths in metres, Emission and Material Channel are kept as floats at any depth.",
+          "description": "How precisely the maps are kept. Maps of lengths in metres and Emission are kept as floats at any depth.",
           "drives": "storedDepth",
           "fromInput": true
         },
@@ -22157,16 +22133,8 @@
           "id": "param:bakeTransferOpacity",
           "label": "Opacity",
           "type": "boolean",
-          "description": "Carries the Opacity of the high poly's materials over onto the low poly's layout.",
+          "description": "The high poly's outline on the low poly's layout, times the Opacity of its materials: transparent where the rays meet nothing, its edges as smooth as Antialiasing takes samples — the cut-out of a card of leaves or hair.",
           "drives": "bakeTransferOpacity",
-          "fromInput": true
-        },
-        {
-          "id": "param:bakeTransferExtra",
-          "label": "Material Channel",
-          "type": "boolean",
-          "description": "Carries over the material channel chosen under Channel, or an image laid on the high poly.",
-          "drives": "bakeTransferExtra",
           "fromInput": true
         },
         {
@@ -22231,30 +22199,6 @@
           "type": "int",
           "description": "How large the high poly's materials are evaluated for the bake, in texels on a side. Where they would not fit the GPU memory budget they are read smaller, and the bake says so.",
           "drives": "transferSize",
-          "fromInput": true
-        },
-        {
-          "id": "param:transferChannel",
-          "label": "Channel",
-          "type": "int",
-          "description": "Which channel of the high poly's materials the Material Channel map carries over.",
-          "drives": "transferChannel",
-          "fromInput": true
-        },
-        {
-          "id": "param:transferSource",
-          "label": "Channel Source",
-          "type": "int",
-          "description": "Where the Material Channel map is read from.",
-          "drives": "transferSource",
-          "fromInput": true
-        },
-        {
-          "id": "param:transferTexture",
-          "label": "Channel Texture",
-          "type": "rgba",
-          "description": "The image the Material Channel map is read from, laid over the whole high poly by its first texture coordinates.",
-          "drives": "transferTexture",
           "fromInput": true
         },
         {
@@ -22925,7 +22869,7 @@
           "id": "storedDepth",
           "label": "Bit Depth",
           "kind": "enum",
-          "description": "How precisely the maps are kept. Maps of lengths in metres, Emission and Material Channel are kept as floats at any depth.",
+          "description": "How precisely the maps are kept. Maps of lengths in metres and Emission are kept as floats at any depth.",
           "default": "16",
           "options": [
             {
@@ -23251,15 +23195,7 @@
           "id": "bakeTransferOpacity",
           "label": "Opacity",
           "kind": "bool",
-          "description": "Carries the Opacity of the high poly's materials over onto the low poly's layout.",
-          "group": "Material Transfer",
-          "default": false
-        },
-        {
-          "id": "bakeTransferExtra",
-          "label": "Material Channel",
-          "kind": "bool",
-          "description": "Carries over the material channel chosen under Channel, or an image laid on the high poly.",
+          "description": "The high poly's outline on the low poly's layout, times the Opacity of its materials: transparent where the rays meet nothing, its edges as smooth as Antialiasing takes samples — the cut-out of a card of leaves or hair.",
           "group": "Material Transfer",
           "default": false
         },
@@ -23358,281 +23294,6 @@
               "description": "Maps 8192 texels on a side: the finest, much slower to bake and very large in the project."
             }
           ]
-        },
-        {
-          "id": "transferChannel",
-          "label": "Channel",
-          "kind": "enum",
-          "description": "Which channel of the high poly's materials the Material Channel map carries over.",
-          "group": "Material Transfer",
-          "visibleWhen": {
-            "parameter": "bakeTransferExtra",
-            "values": [
-              "true"
-            ]
-          },
-          "default": "height",
-          "options": [
-            {
-              "value": "baseWeight",
-              "label": "Base Weight",
-              "description": "Base Weight: how much of the base layer's color shows."
-            },
-            {
-              "value": "baseColor",
-              "label": "Base Color",
-              "description": "Base Color: the surface's own color, averaged as light."
-            },
-            {
-              "value": "normal",
-              "label": "Normal",
-              "description": "Normal: the materials' normal map values as stored, in the high poly's own tangent frame. For a normal map of the low poly, use the Normal map, which already takes them in."
-            },
-            {
-              "value": "metallic",
-              "label": "Metallic",
-              "description": "Metallic: where the surface is metal (1) or not (0)."
-            },
-            {
-              "value": "diffuseRoughness",
-              "label": "Diffuse Roughness",
-              "description": "Diffuse Roughness: how flat and dusty the diffuse light looks."
-            },
-            {
-              "value": "specularWeight",
-              "label": "Specular Weight",
-              "description": "Specular Weight: how strong the gloss is."
-            },
-            {
-              "value": "specularColor",
-              "label": "Specular Color",
-              "description": "Specular Color: the tint of the gloss."
-            },
-            {
-              "value": "roughness",
-              "label": "Roughness",
-              "description": "Roughness: how blurred the reflections are."
-            },
-            {
-              "value": "specularAnisotropy",
-              "label": "Anisotropy",
-              "description": "Anisotropy: how much the gloss stretches along one direction, as on brushed metal."
-            },
-            {
-              "value": "specularRotation",
-              "label": "Anisotropy Rotation",
-              "description": "Anisotropy Rotation: how far the stretched gloss is turned about the surface, a whole turn from 0 to 1."
-            },
-            {
-              "value": "tangent",
-              "label": "Tangent",
-              "description": "Tangent: the direction the stretched gloss runs, as the materials' tangent maps store it."
-            },
-            {
-              "value": "specularIor",
-              "label": "Specular IOR",
-              "description": "Specular IOR: the index of refraction of the gloss."
-            },
-            {
-              "value": "height",
-              "label": "Height",
-              "description": "Height: the materials' height maps, as their values stand."
-            },
-            {
-              "value": "ambientOcclusion",
-              "label": "Ambient Occlusion",
-              "description": "Ambient Occlusion: the materials' own occlusion maps."
-            },
-            {
-              "value": "coatWeight",
-              "label": "Coat Weight",
-              "description": "Coat Weight: how much clear coat lies over the surface."
-            },
-            {
-              "value": "coatColor",
-              "label": "Coat Color",
-              "description": "Coat Color: the tint of the clear coat."
-            },
-            {
-              "value": "coatRoughness",
-              "label": "Coat Roughness",
-              "description": "Coat Roughness: how blurred the coat's reflections are."
-            },
-            {
-              "value": "coatAnisotropy",
-              "label": "Coat Anisotropy",
-              "description": "Coat Anisotropy: how much the coat's gloss stretches along one direction."
-            },
-            {
-              "value": "coatRotation",
-              "label": "Coat Anisotropy Rotation",
-              "description": "Coat Anisotropy Rotation: how far the coat's stretched gloss is turned, a whole turn from 0 to 1."
-            },
-            {
-              "value": "coatIor",
-              "label": "Coat IOR",
-              "description": "Coat IOR: the index of refraction of the clear coat."
-            },
-            {
-              "value": "coatDarkening",
-              "label": "Coat Darkening",
-              "description": "Coat Darkening: how much the light caught under the coat deepens the base's color."
-            },
-            {
-              "value": "coatNormal",
-              "label": "Coat Normal",
-              "description": "Coat Normal: the coat's own tangent-space normal maps."
-            },
-            {
-              "value": "coatTangent",
-              "label": "Coat Tangent",
-              "description": "Coat Tangent: the direction the coat's stretched gloss runs."
-            },
-            {
-              "value": "fuzzWeight",
-              "label": "Fuzz Weight",
-              "description": "Fuzz Weight: how much soft sheen of fibres lies over the top."
-            },
-            {
-              "value": "fuzzColor",
-              "label": "Fuzz Color",
-              "description": "Fuzz Color: the color of the sheen."
-            },
-            {
-              "value": "fuzzRoughness",
-              "label": "Fuzz Roughness",
-              "description": "Fuzz Roughness: how spread the sheen is."
-            },
-            {
-              "value": "thinFilmWeight",
-              "label": "Thin Film Weight",
-              "description": "Thin Film Weight: how much iridescent film covers the surface."
-            },
-            {
-              "value": "thinFilmThickness",
-              "label": "Thin Film Thickness",
-              "description": "Thin Film Thickness: how thick the film is, in micrometres."
-            },
-            {
-              "value": "thinFilmIor",
-              "label": "Thin Film IOR",
-              "description": "Thin Film IOR: the index of refraction of the film."
-            },
-            {
-              "value": "transmissionWeight",
-              "label": "Transmission Weight",
-              "description": "Transmission Weight: how much light passes through the body."
-            },
-            {
-              "value": "transmissionColor",
-              "label": "Transmission Color",
-              "description": "Transmission Color: the color light takes on passing through."
-            },
-            {
-              "value": "transmissionDepth",
-              "label": "Transmission Depth",
-              "description": "Transmission Depth: how far light travels inside before it takes on the Transmission Color, in centimetres."
-            },
-            {
-              "value": "transmissionScatter",
-              "label": "Transmission Scatter",
-              "description": "Transmission Scatter: how cloudy the inside is, by color."
-            },
-            {
-              "value": "transmissionAnisotropy",
-              "label": "Transmission Scatter Anisotropy",
-              "description": "Scatter Anisotropy: whether light inside scatters mostly forward or back."
-            },
-            {
-              "value": "dispersionScale",
-              "label": "Dispersion",
-              "description": "Dispersion: how strongly white light passing through splits into colors."
-            },
-            {
-              "value": "dispersionAbbe",
-              "label": "Abbe Number",
-              "description": "Abbe Number: how the dispersion spreads across colors; lower spreads them more."
-            },
-            {
-              "value": "subsurfaceWeight",
-              "label": "Subsurface Weight",
-              "description": "Subsurface Weight: how much light wanders under the surface before coming out."
-            },
-            {
-              "value": "subsurfaceColor",
-              "label": "Subsurface Color",
-              "description": "Subsurface Color: the overall color of the light that comes back out."
-            },
-            {
-              "value": "subsurfaceRadius",
-              "label": "Subsurface Radius",
-              "description": "Subsurface Radius: how far light travels under the surface, in centimetres."
-            },
-            {
-              "value": "subsurfaceRadiusScale",
-              "label": "Subsurface Radius Scale",
-              "description": "Radius Scale: how much farther each of red, green and blue travels under the surface."
-            },
-            {
-              "value": "subsurfaceAnisotropy",
-              "label": "Subsurface Anisotropy",
-              "description": "Subsurface Anisotropy: whether light under the surface scatters mostly forward or back."
-            },
-            {
-              "value": "emission",
-              "label": "Emission",
-              "description": "Emission: the light the surface gives off, kept brighter than white where it is."
-            },
-            {
-              "value": "emissionLuminance",
-              "label": "Emission Luminance",
-              "description": "Emission Luminance: how much the emission is multiplied."
-            },
-            {
-              "value": "opacity",
-              "label": "Opacity",
-              "description": "Opacity: where the surface is solid (1) or see-through (0)."
-            }
-          ]
-        },
-        {
-          "id": "transferSource",
-          "label": "Channel Source",
-          "kind": "enum",
-          "description": "Where the Material Channel map is read from.",
-          "group": "Material Transfer",
-          "visibleWhen": {
-            "parameter": "bakeTransferExtra",
-            "values": [
-              "true"
-            ]
-          },
-          "default": "materials",
-          "options": [
-            {
-              "value": "materials",
-              "label": "Materials",
-              "description": "The chosen channel of the materials given to the high poly's slots."
-            },
-            {
-              "value": "texture",
-              "label": "Texture",
-              "description": "The Channel Texture, whatever the materials are: a map painted for the high poly elsewhere."
-            }
-          ]
-        },
-        {
-          "id": "transferTexture",
-          "label": "Channel Texture",
-          "kind": "texture",
-          "description": "The image the Material Channel map is read from, laid over the whole high poly by its first texture coordinates.",
-          "group": "Material Transfer",
-          "visibleWhen": {
-            "parameter": "transferSource",
-            "values": [
-              "texture"
-            ]
-          }
         },
         {
           "id": "displacementSpace",
@@ -28851,7 +28512,7 @@
           "id": "condition",
           "label": "Condition",
           "type": "boolean",
-          "description": "Decides per pixel: In 1 where it is true (above a half), In 2 elsewhere. Unconnected, the Condition setting decides for the whole image."
+          "description": "Decides per pixel: In 1 where it is true, In 2 elsewhere. Takes only a boolean: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the Condition setting decides for the whole image."
         },
         {
           "id": "in1",
@@ -28892,7 +28553,7 @@
           "default": true
         }
       ],
-      "notes": "If picks between two inputs pixel by pixel: In 1 where Condition is true, In 2 where it is false. The Condition input can be any map: it counts as true wherever it is above a half. Left unconnected, the Condition setting switches the whole image at once, which makes the node a simple on/off switch for a branch of a graph.\n\nWhat comes out is one of the two inputs exactly as it arrived, so If works on colors, grayscale maps, integers and booleans alike. Use it to swap whole looks in and out while building a material, or to choose between two maps by a mask without the soft mixing a blend would give.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the condition itself in black and white: a quick way to see what a boolean map holds.\n- Connect the result of a comparison, such as If Greater with its In inputs left empty, to Condition to choose by a measured value.\n- For a soft transition between two maps by a mask, use Blend with Mask instead: If makes a hard choice at every pixel.\n\n### Watch for\n- A grayscale map used as Condition is cut at a half, so its edges come out jagged rather than smooth.\n- The output takes the wider of the two inputs' types: a color and a grayscale input give a color.",
+      "notes": "If picks between two inputs pixel by pixel: In 1 where Condition is true, In 2 where it is false. The Condition input takes a boolean map — the result of a comparison, a Constant set to Boolean or a Boolean input — and nothing else. Left unconnected, the Condition setting switches the whole image at once, which makes the node a simple on/off switch for a branch of a graph.\n\nWhat comes out is one of the two inputs exactly as it arrived, so If works on colors, grayscale maps, integers and booleans alike. Use it to swap whole looks in and out while building a material, or to choose between two maps by a mask without the soft mixing a blend would give.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the condition itself in black and white: a quick way to see what a boolean map holds.\n- To choose by a grayscale map, compare it first: If Greater with its In inputs left empty gives a boolean to wire into Condition.\n- For a soft transition between two maps by a mask, use Blend with Mask instead: If makes a hard choice at every pixel.\n\n### Watch for\n- A comparison cuts its map at a hard edge, so the choice comes out jagged rather than smooth.\n- The output takes the wider of the two inputs' types: a color and a grayscale input give a color.",
       "related": [
         "if-greater",
         "if-equal",
@@ -29188,7 +28849,7 @@
           "id": "which",
           "label": "Which",
           "type": "int",
-          "description": "Which input comes out at each pixel, counted from 0 for In 1. Fractions are rounded down, values below 0 pick In 1 and values past the last input pick the last. Unconnected, the Which setting decides for the whole image."
+          "description": "Which input comes out at each pixel, counted from 0 for In 1. Takes only an integer: a Convert or Constant with Int on, an Enum or a Float input in Int mode. Values below 0 pick In 1 and values past the last input pick the last. Unconnected, the Which setting decides for the whole image."
         },
         {
           "id": "in1",
@@ -29296,7 +28957,7 @@
           "max": 9
         }
       ],
-      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or a map, choosing per pixel.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- Connect a map holding whole numbers, such as a posterized noise multiplied up, to Which to give each area its own input.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Which is rounded down, so 0.99 still picks In 1; values below 0 pick In 1 and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.",
+      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or an integer map, choosing per pixel.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- To give each area its own input, multiply a posterized noise up and Convert it to Float with Int on, then connect it to Which: Which takes only integers.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Values below 0 pick In 1, and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.",
       "related": [
         "if",
         "if-equal",
@@ -30199,6 +29860,274 @@
         "warp",
         "island-uv",
         "model-bake",
+        "constant"
+      ]
+    },
+    {
+      "type": "model-data-extract",
+      "label": "Model Data Extract",
+      "category": "Inputs",
+      "description": "A model’s own data as images laid out by its UV Set: a color for each UV island, its triangles as lines, its vertex colors (white where it has none), where the layout has the model, a color for each material slot and each mesh, its positions within its bounds, its normals and another set’s coordinates. Drawn from the model as it is, with nothing to bake.",
+      "tags": [],
+      "inputs": [
+        {
+          "id": "param:model",
+          "label": "Model",
+          "type": "model",
+          "description": "The model whose data the node draws. With none, every output is its plain value: black, and white for Vertex Color.",
+          "drives": "model",
+          "fromInput": true
+        },
+        {
+          "id": "param:uvSet",
+          "label": "UV Set",
+          "type": "int",
+          "description": "Which of the model’s sets of texture coordinates the images are laid out by: set it to the UV Set of the material’s Output.",
+          "drives": "uvSet",
+          "fromInput": true
+        },
+        {
+          "id": "param:coordinatesSet",
+          "label": "Coordinates Set",
+          "type": "int",
+          "description": "Which of the model’s sets UV Coordinates gives, at each place of the layout.",
+          "drives": "coordinatesSet",
+          "fromInput": true
+        },
+        {
+          "id": "param:idColors",
+          "label": "ID Colors",
+          "type": "int",
+          "description": "The kind of colors UV Islands, Material Slot ID and Mesh ID give what they tell apart, as the Model Bake node’s ID map gives them.",
+          "drives": "idColors",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Turns UV Islands, Material Slot ID and Mesh ID to another set of colors.",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:lineWidth",
+          "label": "Line Width",
+          "type": "grayscale",
+          "description": "How wide the lines of Wireframe are, in texels of the image the node renders.",
+          "drives": "lineWidth",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "islands",
+          "label": "UV Islands",
+          "type": "rgb",
+          "description": "A color for each UV island: triangles joined across edges whose two sides have the same texture coordinates. Black where the layout has none of the model."
+        },
+        {
+          "id": "wireframe",
+          "label": "Wireframe",
+          "type": "grayscale",
+          "description": "The model’s triangles as white lines Line Width wide on black."
+        },
+        {
+          "id": "vertexColor",
+          "label": "Vertex Color",
+          "type": "rgb",
+          "description": "The colors painted on the model’s vertices; white where it has none, and where the layout has none of the model."
+        },
+        {
+          "id": "coverage",
+          "label": "Coverage",
+          "type": "grayscale",
+          "description": "White where the layout has the model, black elsewhere: a mask of its UV islands."
+        },
+        {
+          "id": "slotId",
+          "label": "Material Slot ID",
+          "type": "rgb",
+          "description": "A color for each of the model’s material slots, the same as Model Bake’s ID map gives them. Black where the layout has none of the model."
+        },
+        {
+          "id": "meshId",
+          "label": "Mesh ID",
+          "type": "rgb",
+          "description": "A color for each of the model’s meshes. Black where the layout has none of the model."
+        },
+        {
+          "id": "position",
+          "label": "Position",
+          "type": "rgb",
+          "description": "Where each texel lies on the model, each axis from the least of its bounds to the most as 0 to 1: X in red, Y in green, Z in blue."
+        },
+        {
+          "id": "objectNormal",
+          "label": "Object Normal",
+          "type": "rgb",
+          "description": "Which way the model faces at each texel, in its own space, as a normal map keeps it: 0.5 for none of an axis."
+        },
+        {
+          "id": "uv",
+          "label": "UV Coordinates",
+          "type": "rg",
+          "description": "The coordinates of Coordinates Set at each place of the layout: U in red and V in green. Black where the layout has none of the model."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "model",
+          "label": "Model",
+          "kind": "model",
+          "description": "The model whose data the node draws. With none, every output is its plain value: black, and white for Vertex Color."
+        },
+        {
+          "id": "uvSet",
+          "label": "UV Set",
+          "kind": "enum",
+          "description": "Which of the model’s sets of texture coordinates the images are laid out by: set it to the UV Set of the material’s Output.",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "UV 1",
+              "description": "The images are laid out by the model’s first set, which every model has."
+            },
+            {
+              "value": "2",
+              "label": "UV 2",
+              "description": "The images are laid out by the model’s second set. A model without it uses its first."
+            },
+            {
+              "value": "3",
+              "label": "UV 3",
+              "description": "The images are laid out by the model’s third set. A model without it uses its first."
+            },
+            {
+              "value": "4",
+              "label": "UV 4",
+              "description": "The images are laid out by the model’s fourth set. A model without it uses its first."
+            },
+            {
+              "value": "5",
+              "label": "UV 5",
+              "description": "The images are laid out by the model’s fifth set. A model without it uses its first."
+            },
+            {
+              "value": "6",
+              "label": "UV 6",
+              "description": "The images are laid out by the model’s sixth set. A model without it uses its first."
+            },
+            {
+              "value": "7",
+              "label": "UV 7",
+              "description": "The images are laid out by the model’s seventh set. A model without it uses its first."
+            },
+            {
+              "value": "8",
+              "label": "UV 8",
+              "description": "The images are laid out by the model’s eighth set. A model without it uses its first."
+            }
+          ]
+        },
+        {
+          "id": "coordinatesSet",
+          "label": "Coordinates Set",
+          "kind": "enum",
+          "description": "Which of the model’s sets UV Coordinates gives, at each place of the layout.",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "UV 1",
+              "description": "The model’s first set of texture coordinates, which every model has."
+            },
+            {
+              "value": "2",
+              "label": "UV 2",
+              "description": "The model’s second set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "3",
+              "label": "UV 3",
+              "description": "The model’s third set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "4",
+              "label": "UV 4",
+              "description": "The model’s fourth set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "5",
+              "label": "UV 5",
+              "description": "The model’s fifth set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "6",
+              "label": "UV 6",
+              "description": "The model’s sixth set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "7",
+              "label": "UV 7",
+              "description": "The model’s seventh set of texture coordinates. A model without it uses its first."
+            },
+            {
+              "value": "8",
+              "label": "UV 8",
+              "description": "The model’s eighth set of texture coordinates. A model without it uses its first."
+            }
+          ]
+        },
+        {
+          "id": "idColors",
+          "label": "ID Colors",
+          "kind": "enum",
+          "description": "The kind of colors UV Islands, Material Slot ID and Mesh ID give what they tell apart, as the Model Bake node’s ID map gives them.",
+          "default": "hue",
+          "options": [
+            {
+              "value": "hue",
+              "label": "Hues",
+              "description": "Evenly spread hues, never dark."
+            },
+            {
+              "value": "random",
+              "label": "Random",
+              "description": "Random colors."
+            },
+            {
+              "value": "gray",
+              "label": "Grays",
+              "description": "Shades of gray, from dark to light."
+            }
+          ]
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Turns UV Islands, Material Slot ID and Mesh ID to another set of colors.",
+          "default": 0,
+          "min": 0,
+          "max": 9999
+        },
+        {
+          "id": "lineWidth",
+          "label": "Line Width",
+          "kind": "float",
+          "description": "How wide the lines of Wireframe are, in texels of the image the node renders.",
+          "default": 1,
+          "min": 0.5,
+          "max": 8
+        }
+      ],
+      "notes": "Model Data Extract gives a model's own data as images laid out by one of its sets of texture coordinates, the UV Set of the material it is for: a color for each UV island, its triangles as a wireframe, its vertex colors, where the layout has the model at all, a color for each material slot and each mesh, where each texel lies on the model, which way the model faces there, and the coordinates of another of its sets. Nothing is baked: the images are drawn from the model as it is, and drawn again when the model or its import settings change, so a graph built on them stays editable.\n\nUse UV Islands to give each island its own variation, with a Random Color, or as a mask to pick islands; Wireframe as a guide to paint over; Coverage to keep an effect inside the islands; Material Slot ID and Mesh ID to mask parts of a model; Position and Object Normal for gradients up the model or dirt on the faces that look up.\n\n### Tips\n- Set UV Set to the same set as the material Output's UV Set, so the images line up with the maps they are mixed with.\n- Wire the Model from a Model input, so the images follow whichever model is chosen in the material's Settings.\n- Only the outputs that are wired are drawn: a node with one output wired costs one image.\n- ID Colors and Seed change the colors of UV Islands, Material Slot ID and Mesh ID; with Hues and Seed 0, Material Slot ID matches the Model Bake node's ID map.\n\n### Watch for\n- Where the layout has none of the model, the outputs are black, Vertex Color white. Wireframe is black between its lines.\n- Line Width is in texels of the image the node renders: the lines look thinner in a larger export.\n- Position is within the model's bounds, each axis on its own: a long, flat model is stretched to fill 0 to 1 along every axis.\n- The first time an output is read, it shows its plain value until the model has been drawn.",
+      "related": [
+        "uv",
+        "model-bake",
+        "random-color",
         "constant"
       ]
     },

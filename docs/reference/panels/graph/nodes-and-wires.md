@@ -46,17 +46,17 @@ Point at a port for its name and what it carries, *Roughness (GRAYSCALE)*, with 
 
 ### Port colors {#port-colors}
 
-A port and its wires are colored by what they carry. Image kinds convert into one another; the others connect only to their own kind.
+A port and its wires are colored by what they carry. Image kinds convert into one another, but a boolean port takes only a boolean and an integer port only an integer; the others connect only to their own kind.
 
 | Color | Kind | What it carries | Connects to |
 | --- | --- | --- | --- |
-| Red | Boolean | One value a pixel, 0 or 1 | Any image port |
-| Teal | Integer | One whole number a pixel | Any image port |
-| Gray | Grayscale | One value a pixel | Any image port |
-| Indigo | 2D SDF | One value a pixel: a signed distance to a shape's edge, negative inside | Any image port; with grayscale it passes unchanged |
-| Green | RG | Two values a pixel | Any image port |
-| Yellow | RGB | Color, three values a pixel | Any image port |
-| Purple | RGBA | Color with alpha, four values a pixel | Any image port |
+| Red | Boolean | One value a pixel, 0 or 1 | Any image port but an integer one; a boolean port takes only this |
+| Teal | Integer | One whole number a pixel | Any image port but a boolean one; an integer port takes only this |
+| Gray | Grayscale | One value a pixel | Any image port but a boolean or integer one |
+| Indigo | 2D SDF | One value a pixel: a signed distance to a shape's edge, negative inside | Any image port but a boolean or integer one; with grayscale it passes unchanged |
+| Green | RG | Two values a pixel | Any image port but a boolean or integer one |
+| Yellow | RGB | Color, three values a pixel | Any image port but a boolean or integer one |
+| Purple | RGBA | Color with alpha, four values a pixel | Any image port but a boolean or integer one |
 | Pink | Spline | Curves, not pixels | Spline ports only |
 | Bronze | Matrix | One 2 × 2, 3 × 3 or 4 × 4 matrix for the whole image | Matrix ports only |
 | Cyan | Structure | Several images on one wire, each a named field | Structure ports only |
@@ -73,11 +73,14 @@ More on what values a port carries — negative, above 1 — is in [Ports and va
 
 ### How image kinds convert {#conversions}
 
-Every image kind fits every image port; it is converted as the node reads it, and the wire keeps its own color.
+Every image kind fits every image port but a boolean or an integer one; it is converted as the node reads it, and the wire keeps its own color.
 
-- A color — RG, RGB or RGBA — wired into a one-value port (grayscale, integer, boolean) is read as its luminance.
+- A color — RG, RGB or RGBA — wired into a grayscale port is read as its luminance.
 - One value wired into a color port is read as that value in every channel: a gray.
 - A 2D SDF and a grayscale value are both one number a pixel, and pass between each other unchanged.
+- A boolean port — an **If** node's Condition, or a switch shown as a port — takes only a boolean: a comparing If node's yes or no (In 1 and In 2 left unwired), a **Convert** set to Boolean, a **Constant** set to Boolean, or a Boolean input.
+- An integer port — a **Switch** node's Which, or a whole-number or choice setting shown as a port — takes only an integer: a **Convert** or a **Constant** set to Float with **Int** on, an Enum, or a Float input in Int mode.
+- Any other value would have to be rounded to a yes or no, or a whole number, so its wire to either is refused, through a reroute or a teleport too: convert it first. Booleans and integers go into any other image port, as their values. Wires a project was saved with are kept.
 
 Many nodes adapt to what is wired in: their output takes the widest kind of their inputs, so two grayscale inputs give a grayscale result and a color among them gives color. To use one channel of a color alone, wire it into **Separate 2**, **3** or **4** (Channels), or **Extract** for one channel by number.
 

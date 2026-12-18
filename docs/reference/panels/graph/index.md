@@ -45,7 +45,7 @@ The hints of **Group selection**, **Add comment** and **Frame all** name the key
 
 The canvas is the graph's surface: a dotted grid that pans and zooms without end. Zoom runs from 15% to 300%; **Frame all** and **Frame selection** zoom in no further than 125%, so a single node is not blown up to fill the panel. Below 30% the nodes' text — titles, setting names, formats — is not drawn, and the graph reads by its thumbnails and the colors of its categories.
 
-Click the canvas to give it the keyboard; the editor's **Skip to graph** link, the first stop of <kbd>Tab</kbd> in the window, takes the keyboard straight to the canvas of the graph being edited. How to move about it — wheel, pan, frame, the mini map — is in [Keys and mouse](./keys-and-mouse.md#navigating).
+Click the canvas to give it the keyboard. How to move about it — wheel, pan, frame, the mini map — is in [Keys and mouse](./keys-and-mouse.md#navigating).
 
 Over the canvas, in its corners:
 

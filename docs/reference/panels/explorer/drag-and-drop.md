@@ -13,7 +13,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | A texture | The graph | A Texture node reading it, where you let go |
 | A material or subgraph | The graph | A node that runs that graph inside this one. A graph cannot be used inside itself, directly or through another: that drop is refused, saying so |
 | A custom node | The graph | That node |
-| An imported model | The graph | Sets the model setting of the node you drop it on — of the port under the pointer, where it has several — or, dropped on empty graph, a Model Constant node holding it |
+| An imported model | The graph | Sets the model setting of the node you drop it on — on a Model Bake, the first still empty: its Low Poly, then its High Poly — or, dropped on empty graph, a Model Constant node holding it |
 | An imported model | A 3D View | Adds it to the scene the view shows — with the cameras and lights its file brings, where its import settings say so — picks it and frames it |
 | A material | A 3D View | Puts it on the model under the pointer: on the slot under it, or with <kbd>Shift</kbd> held on every slot of that mesh; let go beside every model, on the whole model picked last (see [3D View](../3d-view/index.md#drag-and-drop)) |
 | A material | A model's row under **Models** | Puts it on every mesh of the model, the slots' own materials taken off |
