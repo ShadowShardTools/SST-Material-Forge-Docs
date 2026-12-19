@@ -21,7 +21,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 
 | Row | Entries |
 | --- | --- |
-| A package | **Export package…**, **Import package…**, **Save to Asset Library**, **Rename**, **Delete** |
+| A package | **Export package…**, **Import package…**, **Save to Asset Library**; then everything its own folders hold, each filed in its folder — **Create material**, **Create subgraph**, **New material profile**, **New subgraph profile**, **Create node**, **Import nodes…**, and the imports Resources offers, with **Link files** in the desktop app; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
 | **Materials**, a material, or a folder of your own in Materials | On a material or folder first **Save to Asset Library**; then **Create material**, **Create folder**; on a material or folder, **Rename** and **Delete** |
 | **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **Create subgraph** |
 | **Profiles** | **New material profile**, **New subgraph profile** |

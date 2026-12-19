@@ -28,7 +28,7 @@ A project file holds both sections. Each kind of thing is explained in its own p
 | Section | Holds | Read about it in |
 | --- | --- | --- |
 | **Scenes** | The scenes, each with its **Cameras**, **Environments**, **Models**, **Lights** (in light groups), **Light Probes** and **Reflection Probes**; then the project's **Render Profiles** | [Scenes](../../../concepts/scenes/index.md), [Models](../../../concepts/scenes/models.md), [Cameras](../../../concepts/scenes/cameras.md), [Lights](../../../concepts/scenes/lights.md), [Environments and fog](../../../concepts/scenes/environments-and-fog.md), [Probes](../../../concepts/scenes/probes.md), [Render profiles](../../../concepts/scenes/render-profiles.md) |
-| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Profiles**, **Custom Nodes** and **Resources** folders | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../custom-node-language.md) |
+| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Profiles**, **Custom Nodes** and **Resources** folders — each listed once it holds something | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../custom-node-language.md) |
 
 A new project has one scene, **Default Scene**, and one package, **New Package**, holding one material, **New Material**, to build in. A project may hold any number of each, and a package is the unit that travels between projects: **Export package…** writes one as a file of its own, and **Import package…** adds one to this project.
 
@@ -40,7 +40,7 @@ A new project has one scene, **Default Scene**, and one package, **New Package**
 | **Scenes** heading | Click it to fold the section to its heading, or open it again. Right-click it for **New scene** |
 | **+** on the Scenes heading | **New scene**: a scene holding what the 3D View shows now, shown in it at once and named there and then — type its name and press <kbd>Enter</kbd> |
 | **Packages** heading | Click it to fold or open the section. Right-click it for **New package** and **Import package…** |
-| **New package** button on the Packages heading | Adds an empty package, **New Package**, with all its own folders |
+| **New package** button on the Packages heading | Adds an empty package, **New Package**, with all its own folders, none of them listed until something is made or imported into it |
 | **Create package** | Shown in place of the list while the project has no package: makes one |
 
 With both sections open, a divider between them shares the panel's height: drag it, or focus it and press the arrow keys. A section folded gives all the room to the other. Which sections are folded, and where the divider is, are remembered for the next time the editor opens.
@@ -85,8 +85,8 @@ Linked files are explained in [Linked files](../../../how-to/images-and-resource
 
 | To | Do this |
 | --- | --- |
-| Make a material | Right-click **Materials** (or any material) → **Create material**: it opens in the graph |
-| Import textures | Right-click **Resources** or **Textures** → **Import textures…**, or drop image files from your system onto the Explorer |
+| Make a material | Right-click the package, **Materials** or any material → **Create material**: it opens in the graph |
+| Import textures | Right-click the package, **Resources** or **Textures** → **Import textures…**, or drop image files from your system onto the Explorer |
 | Put a material on a model | Drag the material onto the model in the 3D View, or onto the model's row under **Models** |
 | Use a texture, subgraph or custom node in a graph | Drag its row onto the graph |
 | Show another scene | Double-click it, or drag it onto a 3D View |
