@@ -213,7 +213,7 @@ Besides `--help`, `--quiet`, `--verbose`, `--json` and `--log` (above), every co
 | --- | --- | --- |
 | `--gpu <gpu>` | The GPU to run on: its number from `sstmf gpus`, or a word of its name; `high` or `low` on Windows. In a job file, the whole run's. | `SSTMF_GPU`, else the fast GPU |
 | `--gpu-memory <MB>` | GPU memory the run may hold node outputs in, 256 to 131072 megabytes, so several runs share a GPU; exports past it are cut into tiles. | The editor's Auto: a share of the GPU's memory |
-| `--timeout <seconds>` | Stops a run that has not finished: exit code 8. | No limit |
+| `--timeout <seconds>` | Stops a run that has not finished: exit code 8. From 1 to 2,000,000 seconds (about 23 days); a value outside that is refused with exit code 2. | No limit |
 | `--remap <From=To>` | Reads linked files under one folder from another, for this run: `"D:/Assets=/mnt/assets"`. Repeatable. | — |
 | `--licence <file>` | A studio licence file. | `SSTMF_LICENCE`, else `studio.sstmflicence` beside the application or in the user data folder, else Steam |
 | `--server <name>` | Sends the command to a running server (`sstmf serve --listen <name>`). | `SSTMF_SERVER`, else runs here |
@@ -276,7 +276,7 @@ Every run ends with a code a script can test: 0 when all went well, and above 0 
 | 9 | No server answers at `--server` or `SSTMF_SERVER`. | Start it with `sstmf serve --listen <name>`, or leave `--server` out. |
 | 130 | Stopped before it finished: <kbd>Ctrl</kbd>+<kbd>C</kbd>, or cancelled. | — |
 
-A job file, `--vary` or `--table` runs several commands and ends with the worst of their codes: any failure other than 1 wins over 1.
+A job file, `--vary` or `--table` runs several commands and ends with the worst of their codes, whatever order they came in. From mildest to worst: 1, 2, 5, 4, 8, 9, 6, 3, 7, 130. Any failure wins over 0 and every other one over 1; a lost or missing GPU, a missing licence or server weighs more than a file that could not be read, and a run stopped by hand more than anything.
 
 Reading the code of the last command:
 

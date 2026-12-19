@@ -25,7 +25,7 @@ What the file comes to, read with the settings applied. Every row only shows a v
 | Real Size | Width, height and depth as the model stands at its real size, with the units and scale applied. |
 | Smoothing Groups | Whether the file sorts its faces into smoothing groups, which calculated normals can follow: *In the file*, *None*, or *Not known (the file was not read)* where it was not read this session. |
 | Tangents | Where the tangents normal maps are read along come from: calculated, from the file, or from the file for some meshes. |
-| Mesh Checks | What is wrong with the meshes, one line each — triangles of no area, vertices with invalid numbers, triangles without UVs (projected), flipped UV triangles, overlapping UV islands — or *No problems found*; *Checking…* while the checks are made. Rest the pointer on a line for what it means. |
+| Mesh Checks | What is wrong with the meshes, one line each — damaged faces left out (faces the file names at a vertex it has not got, or part of a triangle where its corners do not come in threes: the rest of the model is read, and the import says how many), triangles of no area, vertices with invalid numbers, triangles without UVs (projected), flipped UV triangles, overlapping UV islands — or *No problems found*; *Checking…* while the checks are made. Rest the pointer on a line for what it means. |
 | From the File | Shown when the checks were made from the shape the project keeps, as the file was not read this session. **Check again** reads the file for what only it knows: its smoothing groups and the tangents it brings. |
 
 ## Scale {#scale}

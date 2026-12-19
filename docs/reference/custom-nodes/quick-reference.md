@@ -149,7 +149,9 @@ Assignments and `++`/`--` are statements, not operators. See [Operators and prec
 | Loop rounds a pixel | 4096, in all of a pass's loops |
 | Work a pixel | 32768 image reads' worth: a read 32, a call 2, an operator 1, a loop round 2 |
 | Rounds of a repeating pass | 256 |
-| Nesting | 256 levels |
+| Nesting | 256 levels as written; on the GPU about 40 `if`s or loops inside one another, and about 120 terms in one sum |
+| Parameters of a function | 255; a pass reads at most 251 settings and images |
+| A value kept in a function | 32768 bytes: 8192 `float`s, 2048 `float4`; an array 65535 elements |
 
 See [Limits and performance](limits.md).
 

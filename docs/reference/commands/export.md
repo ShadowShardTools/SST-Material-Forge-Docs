@@ -133,6 +133,14 @@ Each file is named after the material, the preset, the map and the size, in lowe
 
 A template that would give two files the same name stops the run before either is written over, saying which tokens it lacks — `{map}` always, `{preset}` when exporting presets, `{material}` for several materials.
 
+Names are made safe to be files on any system, so nothing is ever written outside `--out`:
+
+- In a name — a material's, a preset's, a package's — the characters `< > : " / \ | ? *` and control characters become `_`.
+- A material called `../x` or `a/b` gives a file named `.._x` or `a_b` inside the folder, not a folder of its own. Only the slashes typed in the template itself make folders.
+- Dots and spaces at a name's end are dropped.
+- Windows's device names (`CON`, `NUL`, `COM1`…) get a `_` in front.
+- A name is cut at 200 bytes.
+
 ### All maps in one file {#layers}
 
 `--layers` writes each material's maps as the layers of one OpenEXR file — `basecolor.R`, `basecolor.G`, `basecolor.B`, `roughness.Y` — in half float, or full float with `--format exr32` (no other format is taken). With an engine or a studio preset, its packed files are the layers. It is one file a material, or one for each preset `--preset` exports.
