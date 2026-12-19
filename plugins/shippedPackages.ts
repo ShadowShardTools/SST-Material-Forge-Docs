@@ -67,7 +67,8 @@ function readPackage(folder: string): ShippedPackage | null {
 function licenseFile(folder: string): string | null {
   for (const name of LICENSE_FILES) {
     try {
-      return readFileSync(join(folder, name), 'utf8').trim();
+      // Lines end in \n alone, whatever the file has: the notices made from this are compared as git keeps them.
+      return readFileSync(join(folder, name), 'utf8').replace(/\r\n?/g, '\n').trim();
     } catch {
       // The next spelling.
     }
@@ -79,7 +80,7 @@ function licenseFile(folder: string): string | null {
 function readmeLicense(folder: string): string | null {
   let readme: string;
   try {
-    readme = readFileSync(join(folder, 'README.md'), 'utf8');
+    readme = readFileSync(join(folder, 'README.md'), 'utf8').replace(/\r\n?/g, '\n');
   } catch {
     return null;
   }
