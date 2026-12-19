@@ -85,6 +85,12 @@ The header's **Gizmos** list is this mode's own while it shows, kept apart from 
 | **Axes** | X, Y and Z in the corner: press one to look from it | On |
 | **Grid** | The ground at height 0 of the low poly's space, in metres, the X and Z axes in their colors, hidden behind the low poly | On |
 | **Wireframe** | The low poly's edges facing the view | Off |
+| **Model bake** | Over the low poly, what of the node's bake is chosen below (see [The bake overlay](../../../how-to/baking-from-models/baking-and-checks.md#the-bake-overlay)) | Off |
+| **Check map** | Under Model bake: where the kept Bake Check map says something went wrong: red no hit, blue outside the cage, orange a back face met, magenta overlapping UVs. Bake it first. | On |
+| **Problem edges** | Under Model bake: the edges the last checks found: hard edges with no UV seam in yellow, the edges round mirrored islands in cyan. Press Check first. | On |
+| **Texel density** | Under Model bake: how many texels a metre each triangle gets: green the low poly's middle, blue fewer, red more | Off |
+
+The cage shell is the brush's own **Cage** choice, among its choices in the Model Bake tools.
 
 ### Cage brush keys {#cage-brush-keys}
 

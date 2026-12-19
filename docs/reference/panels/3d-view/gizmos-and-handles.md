@@ -39,11 +39,6 @@ The **Gizmos** button on the view's bar has two halves. Its left half, *Show giz
 | **Light probes** | The scene's probe volumes, a box each in its mode's color; while the **Light Probes** heading or a volume is picked, its baked probes as dots in their light — a probe inside a model, which is not used, as a red cross | On |
 | **Probe points** | Under Light probes: the probes' dots at any time, not only while they are picked | Off |
 | **Reflection probes** | The scene's reflection probes, each its box, sphere, rectangle or outline, turned as it is, with a small ball where its picture is taken from | On |
-| **Model bake** | Over the models showing the low poly of the Model Bake node picked in a graph, what of its bake the four below choose — in the Raster view (see [Baking maps from models](../../../how-to/baking-from-models/index.md)) | Off |
-| **Check map** | Where the kept Bake Check map says something went wrong: red no hit, blue outside the cage, orange a back face met, magenta overlapping UVs. Bake it first | On |
-| **Cage** | The cage shell, see-through: where the rays start | On |
-| **Problem edges** | The edges the last checks found: hard edges with no UV seam in yellow, the edges round mirrored islands in cyan. Press Check first | On |
-| **Texel density** | How many texels a metre each triangle gets: green the low poly's middle, blue fewer, red more | Off |
 
 A view opened next starts with the toggles of the view last worked in; one opened again with the layout keeps its own. Their colors come from the theme (see [Appearance](../../settings/appearance.md#3d-view-gizmos)).
 
