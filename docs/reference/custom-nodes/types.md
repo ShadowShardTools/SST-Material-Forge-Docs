@@ -168,7 +168,7 @@ What the code declares becomes the node's ports and the controls in its Properti
 | `[Input] Texture2D<float2>` | A two-channel RG input port (green) |
 | `[Input] Texture2D<float3>` | An RGB input port (yellow) |
 | `[Input] Texture2D<float4>` | An RGBA input port (purple) |
-| `[Input]` on a structure | A Structure input port (cyan), with the structure's fields |
+| `[Input]` on a structure | A Structure input port (deep cyan), with the structure's fields |
 | `[Output]` function returning `float` | A grayscale output port |
 | … returning `float2` | An RG output port |
 | … returning `float3` | An RGB output port; its alpha is 1 |

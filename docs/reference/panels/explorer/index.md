@@ -85,8 +85,9 @@ Linked files are explained in [Linked files](../../../how-to/images-and-resource
 
 | To | Do this |
 | --- | --- |
-| Make a material | Right-click the package, **Materials** or any material → **Create material**: it opens in the graph |
-| Import textures | Right-click the package, **Resources** or **Textures** → **Import textures…**, or drop image files from your system onto the Explorer |
+| Make a material | Right-click the package, **Materials** or any material → **New** › **Material**: it opens in the graph |
+| Import textures and other files | Right-click the package, **Resources** or one of its folders → **Import files…**, or drop the files from your system onto the Explorer: each is filed in its kind's folder |
+| Make an image an environment map or a cookie | Click it and set **Texture Type** in its Properties to **Environment** or **Cookie** (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)) |
 | Put a material on a model | Drag the material onto the model in the 3D View, or onto the model's row under **Models** |
 | Use a texture, subgraph or custom node in a graph | Drag its row onto the graph |
 | Show another scene | Double-click it, or drag it onto a 3D View |

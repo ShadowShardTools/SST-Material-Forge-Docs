@@ -16,14 +16,14 @@ glTF (`.glb`, `.gltf`), FBX, OBJ and STL files are read.
 ## Import the models {#import-the-models}
 
 1. Open a project, or start one with **File → New project**.
-2. In the Explorer, open the package's **Resources**, right-click **Models** and choose **Import models…**. Pick both files.
+2. In the Explorer, right-click the package and choose **Import files…**. Pick both files: they are filed in the package's **Resources › Models**.
 
    *You see:* both models under **Models**. Click one and Properties shows how its file is read; its **Real Size** should match the object's real size. If a model comes in 100 times too large or too small, its file states its units wrongly: set its **Units** and press **Apply** (see [Model import settings](../concepts/scenes/model-import-settings.md)).
 3. Drag the low poly from the Explorer onto the 3D View. It is added to the scene beside the sphere and framed.
 
 ## Add the Model Bake node {#add-the-model-bake-node}
 
-1. In the Explorer, right-click **Materials**, choose **Create material** and name it `Crate`. It opens in the Graph.
+1. In the Explorer, right-click **Materials**, choose **New** › **Material** and name it `Crate`. It opens in the Graph.
 2. Right-click the Graph, type `model bake` and pick **Model Bake** (Surface).
 
    *You see:* a node with one output and the words *Not baked*. It does nothing until you press Bake: not when a setting changes, not on export, not on save.

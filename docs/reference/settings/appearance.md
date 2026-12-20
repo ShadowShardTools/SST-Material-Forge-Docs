@@ -200,17 +200,26 @@ The **3D View gizmos** colors are what the 3D View draws over its picture: the X
 
 ## Ports and wires {#ports-and-wires}
 
-Each data type's color, on its ports and on the wires that carry it (see [Ports and values](../../concepts/ports-and-values.md)).
+Each data type's color, on its ports and on the wires that carry it (see [Ports and values](../../concepts/ports-and-values.md)). The Light theme has a darker one of each, so a wire reads on its pale canvas.
 
 | Color | Where it is used | Variable |
 | --- | --- | --- |
-| Boolean | True-or-false ports and wires. | `--port-boolean` |
-| Int | Whole-number ports and wires. | `--port-int` |
 | Grayscale | Single-channel ports and wires. | `--port-grayscale` |
 | RG | Two-channel ports and wires. | `--port-rg` |
 | RGB | Color ports and wires. | `--port-rgb` |
 | RGBA | Color-with-alpha ports and wires. | `--port-rgba` |
+| 2D SDF | Signed distance field ports and wires. | `--port-sdf2d` |
+| Integer | Whole-number ports and wires. | `--port-int` |
+| Boolean | True-or-false ports and wires. | `--port-boolean` |
+| Text | Ports and wires carrying a string to a setting. | `--port-text` |
+| Font | Ports and wires carrying a typeface to a setting. | `--port-font` |
+| SVG | Ports and wires carrying a drawing to a setting. | `--port-svg` |
+| Gradient | Ports and wires carrying a ramp of colors to a setting. | `--port-gradient` |
+| Model | Ports and wires carrying one of the project's models. | `--port-model` |
+| Button | Ports and wires that press a button. | `--port-button` |
 | Spline | Spline ports and wires. | `--port-spline` |
+| Matrix | Ports and wires carrying a matrix. | `--port-matrix` |
+| Structure | Ports and wires carrying several images as named fields. | `--port-structure` |
 | Material | Ports and wires carrying a whole material. | `--port-material` |
 | Subgraph | Ports and wires carrying a whole subgraph. | `--port-subgraph` |
 

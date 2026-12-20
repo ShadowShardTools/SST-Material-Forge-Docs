@@ -1,7 +1,7 @@
 ---
 title: Settings by symptom
 description: What you see, and the setting that helps — memory notices, blurry maps, slow opening, large files, late models, HDR, keys, text size and themes that hide part of the editor.
-sidebar_position: 8
+sidebar_position: 9
 ---
 
 Find what you see, then the setting that helps. Each links to its full entry, with its default and what it costs. For problems no setting fixes — the GPU not found, a driver reset — see [Troubleshooting](../troubleshooting.md).

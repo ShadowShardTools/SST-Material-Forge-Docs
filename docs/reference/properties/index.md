@@ -18,7 +18,7 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | A material or subgraph in the Explorer, or nothing in the graph | Its resolution and precision, and for the one open, its presets and settings | [Material](./material.md) |
 | A material profile or subgraph profile in the Explorer | Its parent and what it adds | [Profile](./profile.md) |
 | An imported model in the Explorer's Resources | How its file is read: the import settings | [Model import](./model-import.md) |
-| Any other imported file: an image, an environment map, a vector image, a font, a color LUT, an IES profile | What the file is and where it came from | [Imported file](./file.md) |
+| Any other imported file: an image (a texture, an environment map or a cookie), a vector image, a font, a color LUT, an IES profile | What the file is and where it came from | [Imported file](./file.md) |
 | A model of a scene, in the Explorer or the 3D View | Where it stands and what it shows | [Model](./model.md) |
 | A mesh of a model, under it in the Explorer or by a double-click in the 3D View | Its own place, light layers and material slots | [Mesh](./mesh.md) |
 | A camera | Its transform, rendering and background | [Camera](./camera.md) |
@@ -57,7 +57,7 @@ Graph and resources:
 - [Material](./material.md) — a material or subgraph: resolution, precision, presets and settings.
 - [Profile](./profile.md) — a material profile or subgraph profile.
 - [Model import](./model-import.md) — an imported model's import settings.
-- [Imported file](./file.md) — an image, environment map, vector image, font, color LUT or IES profile.
+- [Imported file](./file.md) — an image (texture, environment map or cookie), vector image, font, color LUT or IES profile.
 
 Scenes:
 

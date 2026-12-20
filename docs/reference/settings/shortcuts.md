@@ -1,7 +1,7 @@
 ---
 title: Shortcuts
 description: Every command and the key that reaches it — rebinding a key, what happens when a key is taken, the 3D View's own keys, and carrying your keys as a file.
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 Every command and the key that reaches it. A key you bind applies at once, in every window of the editor; the editor never needs restarting for it.

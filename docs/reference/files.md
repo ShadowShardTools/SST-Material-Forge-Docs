@@ -18,7 +18,7 @@ A project or package is one file that holds the document and the files it uses s
 
 ## Which versions open a project {#versions}
 
-Every project and package records the **file format** it was saved in. This release saves format **23**.
+Every project and package records the **file format** it was saved in. This release saves format **24**.
 
 - **An older file** — saved by an earlier release — opens in this one and every later one, brought up to date as it opens, with a message saying what changed. The first time you save over it, the original is kept beside it, as `Wall (format 22).sstmfproj`, for an older version of the app to open. `sstmf upgrade` brings a file up to date without opening the editor.
 - **A newer file** — saved by a later release — does not open; the message names the release that saved it and the format this one reads up to, so you know to update.
@@ -44,15 +44,15 @@ Each year of the app is an application of its own, installed beside the one befo
 
 | Kind | Formats | Imported with |
 | --- | --- | --- |
-| Textures | PNG, JPEG, WebP, AVIF, BMP, GIF and TGA at 8 bits; 16-bit PNG, 8 and 16-bit and 32-bit float TIFF, OpenEXR and Radiance HDR at full precision | **Import textures…** |
-| Environment maps | OpenEXR, Radiance HDR | **Import environments (HDR, EXR)…** |
-| Models | `.glb`, `.gltf` (with its data inside it), `.obj`, `.fbx`, `.stl` | **Import models…** |
-| Vector images | `.svg` | **Import vector images (SVG)…** |
-| Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` | **Import fonts…** |
-| Color LUTs | `.cube`, a 3D table | **Import color LUTs (.cube)…** |
-| Light profiles | `.ies` | **Import IES profiles (.ies)…** |
+| Textures, environment maps and cookies | PNG, JPEG, WebP, AVIF, BMP, GIF and TGA at 8 bits; 16-bit PNG, 8 and 16-bit and 32-bit float TIFF, OpenEXR and Radiance HDR at full precision. An environment map or a light cookie is a texture whose **Texture Type** is **Environment** or **Cookie** | **Import files…** |
+| Models | `.glb`, `.gltf` (with its data inside it), `.obj`, `.fbx`, `.stl` | **Import files…** |
+| Vector images | `.svg` | **Import files…** |
+| Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` | **Import files…** |
+| Color LUTs | `.cube`, a 3D table | **Import files…** |
+| Light profiles | `.ies` | **Import files…** |
+| Custom nodes | `.sstmfsl` | **Import files…** |
 
-Each is imported by right-clicking its folder under a package's **Resources** in the Explorer, or by dropping the file on the Explorer. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
+Each is imported with **Import files…** — on a package, its **Custom Nodes**, its **Resources** or a folder of Resources in the Explorer — or by dropping the file on the Explorer, and filed in its kind's folder by its name. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
 
 ## Files the app writes {#files-written}
 

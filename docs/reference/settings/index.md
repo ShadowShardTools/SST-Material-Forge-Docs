@@ -16,7 +16,7 @@ Settings are the editor's, not a project's: they belong to this machine, and app
 
 ## The pages {#pages}
 
-The list down the left of the window holds six pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
+The list down the left of the window holds seven pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
 
 | Page | What it holds |
 | --- | --- |
@@ -24,6 +24,7 @@ The list down the left of the window holds six pages, in this order. Click one t
 | [3D View](3d-view.md) | The largest size the 3D View shows maps at, and occlusion culling. |
 | [Appearance](appearance.md) | The theme: its colors, style, icons, fonts and stylesheet, and theme files. |
 | [Display](display.md) | HDR output, and how bright this machine's display is. |
+| [Import](import.md) | The import settings each kind of file starts with as it is imported. |
 | [Shortcuts](shortcuts.md) | Every command and its key. |
 | [Backup](backup.md) | Every setting as one file, to export and import, and resetting all shortcuts. |
 
@@ -53,6 +54,18 @@ Every setting the window holds apart from the theme's colors, style and parts (s
 | [HDR output](display.md#hdr-output) | Display › HDR | On | At once, on an HDR display |
 | [Peak brightness](display.md#peak-brightness) | Display › HDR | 1000 nits | At once |
 | [Standard white](display.md#standard-white) | Display › HDR | 200 nits | At once |
+| [Color space](import.md#color-space) | Import › Images | Auto | To files imported from then on |
+| [Max size](import.md#max-size) | Import › Images | Its own | To files imported from then on |
+| [Alpha is premultiplied](import.md#alpha-is-premultiplied) | Import › Images | Off | To files imported from then on |
+| [Fill under clear pixels](import.md#fill-under-clear-pixels) | Import › Images | Off | To files imported from then on |
+| [Units](import.md#units) | Import › Models | From the file | To files imported from then on |
+| [Up axis](import.md#up-axis) | Import › Models | As in the file | To files imported from then on |
+| [Import cameras](import.md#import-cameras) | Import › Models | Off | To files imported from then on |
+| [Import lights](import.md#import-lights) | Import › Models | Off | To files imported from then on |
+| [Bounds](import.md#bounds) | Import › Vector images | Its page | To files imported from then on |
+| [Padding](import.md#padding) | Import › Vector images | 0 | To files imported from then on |
+| [Colors](import.md#colors) | Import › Vector images | As drawn | To files imported from then on |
+| [Brightness](import.md#brightness) | Import › IES profiles | Light's intensity | To files imported from then on |
 
 ## Searching {#search}
 
@@ -75,6 +88,7 @@ Nothing in Settings asks for a restart. Every change is kept the moment it is ma
 
 - **Save evaluated materials in projects** changes what the next save writes, and how the next project opened is shown.
 - **Link imported files** applies to files imported from then on; files already imported keep their own choice, set in their Properties.
+- The **Import** page's settings apply to files imported from then on; files already imported keep their own import settings.
 - **Snap to grid** places nodes moved from then on; nodes already placed stay put.
 - **Preset file** is read when the Export dialog next opens; **Read again** reads a file changed outside the editor.
 - **Autosave for recovery** keeps its next copy once that much time has passed with changes unsaved.

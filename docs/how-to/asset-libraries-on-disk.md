@@ -26,7 +26,7 @@ The empty space of a folder in the panel offers **Show in folder**, which opens 
 
 ## Built-in {#built-in}
 
-The **Built-in** section is the application's own, installed with it and replaced by each new version: never put files of yours there, and never expect to change one. Its pictures are drawn again once for each new version. **Copy to My Library** on any built-in asset puts a copy at the top of your Library to change as your own. A copy of one of Built-in's environment maps goes into an **HDRIs** folder at the top of your Library, made the first time: an EXR or HDR there is an environment map, as Built-in's are. Anywhere else in your Library it is a texture, added as an environment map from its menu.
+The **Built-in** section is the application's own, installed with it and replaced by each new version: never put files of yours there, and never expect to change one. Its pictures are drawn again once for each new version. **Copy to My Library** on any built-in asset puts a copy at the top of your Library to change as your own — a copy of one of Built-in's environment maps too. An EXR or HDR is a texture wherever it is kept, in Built-in or in your Library, and is added to a project as an environment map from its menu.
 
 ## Move the library to another folder {#move}
 
@@ -54,7 +54,7 @@ Every window of the editor reads the folder chosen. The choice is kept by the ap
 
 ## Pass single assets on {#pass-on}
 
-Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with **Import files**, or by dropping it on their Asset Library. From a project:
+Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with the Asset Library's own **Import files**, or by dropping it on their Asset Library — or brought straight into a project with **Import files…** in the Explorer. From a project:
 
 | To pass on | Use |
 | --- | --- |

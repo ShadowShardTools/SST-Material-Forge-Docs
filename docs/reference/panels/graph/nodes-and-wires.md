@@ -46,28 +46,28 @@ Point at a port for its name and what it carries, *Roughness (GRAYSCALE)*, with 
 
 ### Port colors {#port-colors}
 
-A port and its wires are colored by what they carry. Image kinds convert into one another, but a boolean port takes only a boolean and an integer port only an integer; the others connect only to their own kind.
+A port and its wires are colored by what they carry: bright for images, pale for the values a material's inputs hand to settings, deep for a whole thing on one wire. Image kinds convert into one another, but a boolean port takes only a boolean and an integer port only an integer; the others connect only to their own kind.
 
 | Color | Kind | What it carries | Connects to |
 | --- | --- | --- | --- |
-| Red | Boolean | One value a pixel, 0 or 1 | Any image port but an integer one; a boolean port takes only this |
-| Teal | Integer | One whole number a pixel | Any image port but a boolean one; an integer port takes only this |
 | Gray | Grayscale | One value a pixel | Any image port but a boolean or integer one |
-| Indigo | 2D SDF | One value a pixel: a signed distance to a shape's edge, negative inside | Any image port but a boolean or integer one; with grayscale it passes unchanged |
 | Green | RG | Two values a pixel | Any image port but a boolean or integer one |
 | Yellow | RGB | Color, three values a pixel | Any image port but a boolean or integer one |
 | Purple | RGBA | Color with alpha, four values a pixel | Any image port but a boolean or integer one |
+| Blue | 2D SDF | One value a pixel: a signed distance to a shape's edge, negative inside | Any image port but a boolean or integer one; with grayscale it passes unchanged |
+| Teal | Integer | One whole number a pixel | Any image port but a boolean one; an integer port takes only this |
+| Red | Boolean | One value a pixel, 0 or 1 | Any image port but an integer one; a boolean port takes only this |
+| Cream | Text | A string, from a material's input to the setting it sets | Text ports only |
+| Light blue | Font | A typeface, from a material's input to the setting it sets | Font ports only |
+| Peach | SVG | A drawing, from a material's input to the setting it sets | Drawing ports only |
+| Lime | Gradient | A ramp of colors, from a material's input to the setting it sets | Gradient ports only |
+| Ice blue | Model | One of the project's models, to the settings that take one | Model ports only |
+| Pale pink | Button | A press: nothing is carried, the wire says which buttons a Button input presses | Button ports only |
 | Pink | Spline | Curves, not pixels | Spline ports only |
 | Bronze | Matrix | One 2 × 2, 3 × 3 or 4 × 4 matrix for the whole image | Matrix ports only |
-| Cyan | Structure | Several images on one wire, each a named field | Structure ports only |
+| Deep cyan | Structure | Several images on one wire, each a named field | Structure ports only |
 | Magenta | Material | A whole material: every channel of its mode and its profile's outputs | Material ports only |
-| Emerald | Subgraph | A whole subgraph, chosen for a Subgraph input | Subgraph ports only |
-| Chartreuse | Gradient | A ramp of colors, from a material's input to the setting it sets | Gradient ports only |
-| Cream | Text | A string, from a material's input to the setting it sets | Text ports only |
-| Blue | Font | A typeface, from a material's input to the setting it sets | Font ports only |
-| Orange | SVG | A drawing, from a material's input to the setting it sets | Drawing ports only |
-| Deep teal | Model | One of the project's models, to the settings that take one | Model ports only |
-| Pale rose | Button | A press: nothing is carried, the wire says which buttons a Button input presses | Button ports only |
+| Dark green | Subgraph | A whole subgraph, chosen for a Subgraph input | Subgraph ports only |
 
 More on what values a port carries — negative, above 1 — is in [Ports and values](../../../concepts/ports-and-values.md).
 

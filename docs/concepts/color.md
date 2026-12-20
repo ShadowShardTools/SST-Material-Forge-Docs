@@ -24,20 +24,21 @@ The 3D View decodes the color channels from sRGB into linear light before it sha
 
 ## Images coming in {#images-coming-in}
 
-An 8-bit or 16-bit image — PNG, JPEG, TIFF and the rest — is used exactly as stored, whether it holds a photo or a roughness map. A float image (EXR, HDR, 32-bit float TIFF) holds linear light, so the **Texture** node's **Color Space** decides what happens to it:
+An 8-bit or 16-bit image — PNG, JPEG, TIFF and the rest — is used exactly as stored, whether it holds a photo or a roughness map. A float image (EXR, HDR, 32-bit float TIFF) holds linear light, so the image's own **Color Space**, one of its import settings in its Properties, decides what happens to it — wherever it is read:
 
 | Color Space | Use it for |
 | --- | --- |
-| **Color** (the default) | Photos and color maps: the image is converted from linear light to sRGB, the values the graph works in, so it looks as it should |
-| **Non-color data** | Normal, roughness, height and every other map of numbers: the image is used exactly as stored |
+| **Auto** (the default) | As the file says: a float image is converted from linear light to sRGB, the values the graph works in, so a photo or a color map looks as it should; any other image is used as stored |
+| **sRGB** | Normal, roughness, height and every other float map of numbers: the image is used exactly as stored |
+| **Linear** | An 8-bit or 16-bit image that holds linear light, such as a mask saved without a profile: converted to sRGB |
 
-See [Images](../how-to/images-and-resources.md#images) for the formats read.
+An image of Texture Type **Normal map** or **Grayscale** is data and always used as stored. See [Images](../how-to/images-and-resources.md#images) for the formats read and [Import settings](../how-to/images-and-resources.md#import-settings) for the rest. A project saved before the Color Space moved to the image opens with each float image a node read as non-color data set to **sRGB**.
 
 ## HDR values {#hdr-values}
 
 Values can go past 1 and below 0 in a graph: a light brighter than white, a height pushed past its range. In 16-bit float, the default precision, anything between about −65504 and 65504 survives from node to node; 32-bit float keeps more. Thumbnails, the Node View and 8-bit files show only 0 to 1, so such a value looks white or black there while staying exact for the nodes that read it. A material or node held in **8-bit** clips its values to 0–1 (see [Resolution and GPU memory](./resolution-and-gpu-memory.md) and [Ports and values](./ports-and-values.md#values-and-range)).
 
-An EXR or HDR file imported with **Import environments** is an **environment map**, the light of a scene, kept as it is; imported anywhere else it is a texture, at full precision (see [Environment maps, drawings and fonts](../how-to/images-and-resources.md#environment-maps-and-fonts)).
+An EXR or HDR file is imported as a texture, at full precision, like any image; set its **Texture Type** to **Environment** to make it an **environment map**, the light of a scene, kept as it is (see [Texture Type](../how-to/images-and-resources.md#texture-type)).
 
 ## Light in the 3D View {#light-in-the-3d-view}
 
@@ -52,7 +53,7 @@ Raster and Ray Traced go through the same steps. A render profile is the view's 
 
 ## Color LUTs {#color-luts}
 
-A color LUT is a color table from a grading tool, a `.cube` file holding a 3D table. Import it into a package's Resources with **Import color LUTs (.cube)…**; a 1D table, or one cut short, is refused with the reason. Then drop it on a render profile's **LUT** field, or pick it from the project or your asset library, and set its **Amount**. A LUT grades the 3D View's picture and Render Image; it never changes a material's maps.
+A color LUT is a color table from a grading tool, a `.cube` file holding a 3D table, a 1D one (a curve for each channel), or a 1D one before a 3D one, as some grading tools write them. A 1D table is made into a 3D one as the file is read — up to 65 cells a side, so a curve is kept as finely as that. Import it into a package's Resources with **Import files…**; one cut short is refused with the reason. Then drop it on a render profile's **LUT** field, or pick it from the project or your asset library, and set its **Amount**. A LUT grades the 3D View's picture and Render Image; it never changes a material's maps.
 
 ## Display and HDR output {#display-and-hdr-output}
 

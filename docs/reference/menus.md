@@ -132,10 +132,10 @@ Each row's menu offers what can be made where it is, and renaming, duplicating a
 | A light | **New light**, **Move to** a light group, **Rename**, **Duplicate**, **Delete** |
 | Light Probes, Reflection Probes | A new volume or probe, **Bake light probes** / **Bake reflection probes** |
 | **Packages** heading | **New package**, **Import package…** |
-| A package | **Export package…**, **Import package…**, **Save to Asset Library**, **Rename**, **Delete** |
-| Materials, Subgraphs | **Create material** / **Create subgraph**, **Create folder** |
-| Resources | Every kind of import, and on the desktop **Link files** |
-| A custom node | **Edit source**, **Export node…**, **Save to Asset Library** |
+| A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
+| Materials, Subgraphs | **New** › **Material** / **Subgraph**, or **Folder** |
+| Custom Nodes, Resources and its folders | **Import files…** — files of every kind, each filed in its kind's folder — and on the desktop **Link files…** |
+| A custom node | **New** › **Custom node** or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
 | Several rows picked | **Delete *N* items** |
 
 Every row's menu is listed in [Right-click menus](./panels/explorer/menus.md).

@@ -57,7 +57,7 @@ In a browser, leaving the page with unsaved changes brings up the browser's own 
 
 ## Picker windows {#picker-windows}
 
-A field that holds one thing of a kind — a material, a subgraph, a profile, a render profile, a texture, a model, a LUT, an IES profile, an environment map, a scene's environment or light group — has a round button that opens a window to choose it in, titled for the kind: **Select material**, **Select environment**, and so on.
+A field that holds one thing of a kind — a material, a subgraph, a profile, a render profile, a texture, a model, a LUT, an IES profile, an environment map, a light's cookie, a scene's environment or light group — has a round button that opens a window to choose it in, titled for the kind: **Select material**, **Select environment**, **Select cookie**, and so on. An environment map's window lists only images whose **Texture Type** is **Environment**, beside the built-in maps, and a cookie's only those of type **Cookie**; one chosen from the **Asset Library** tab comes in as that type (see [Texture Type](../../how-to/images-and-resources.md#texture-type)).
 
 - **Project** and **Asset Library** tabs, where the library holds that kind: the project's own, and the library's, which are copied into the project once chosen.
 - A search box, a view size slider from **List** to **Extra large tiles**, and how many are shown.

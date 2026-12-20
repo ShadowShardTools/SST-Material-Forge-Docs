@@ -46,7 +46,7 @@ Make it a subgraph, and use it as a node in each material; editing it updates th
 
 ### My EXR normal or roughness map looks washed out. Why? {#exr-washed-out}
 
-A float image is converted from linear light to sRGB unless you say it is not a color. Set the Texture node's **Color Space** to **Non-color data** for normal, roughness, height and other maps of numbers. See [Color](../concepts/color.md#images-coming-in).
+A float image is converted from linear light to sRGB unless you say it is not a color. Pick the image, and in its Properties set its **Color Space** to **sRGB** — used as stored — for normal, roughness, height and other maps of numbers, and press **Apply**; or set its **Texture Type** to **Normal map** or **Grayscale**. See [Color](../concepts/color.md#images-coming-in).
 
 ### Why does my height map show steps? {#height-steps}
 
@@ -78,7 +78,7 @@ On purpose: opening or picking a material never changes what a model wears, so a
 
 ### How do I look at my material on my own model? {#own-model}
 
-Import the model into a package's Resources with **Import models…**, or drop the file on the 3D View, then drag the material onto it. See [Images and resources](../how-to/images-and-resources.md#environment-maps-and-fonts) and [Models](../concepts/scenes/models.md#models).
+Import the model into a package's Resources with **Import files…**, or drop the file on the 3D View, then drag the material onto it. See [Images and resources](../how-to/images-and-resources.md#environment-maps-and-fonts) and [Models](../concepts/scenes/models.md#models).
 
 ### Why does the 3D View look different from my exported maps? {#view-differs-from-maps}
 

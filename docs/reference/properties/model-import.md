@@ -6,13 +6,13 @@ sidebar_position: 6
 
 Click an imported model in the Explorer's Resources and Properties shows how its file is read into the shape the scenes show: its import settings. What the settings mean, and when to change them, is explained in [Model import settings](../../concepts/scenes/model-import-settings.md); this page lists every row.
 
-The head has the model's name, **Imported model**, the **?** and, in the desktop app for a model whose file's place is known, **Open**, which opens the file in the app your system opens it with. Under it are two tabs, **Model** and **Materials**, with **Revert** and **Apply** beside them. A changed setting waits for **Apply**, as reading a large file again takes seconds; **Revert** puts back the settings applied, and a setting's reset arrow puts it back to its default, also waiting for Apply — but for **Screen Sizes** and **Cull When Small**, which apply at once (see [Levels of detail](#lods)). Applying is one step of undo, and with **Material Import** set, making or remapping the materials is a second; every scene showing the model shows it read again, and the file itself is never changed. Changes not yet applied are dropped if the applied settings change meanwhile — an undo, say. Each Properties panel keeps the tab last chosen. At the foot, a preview shows the model in clay as the applied settings read it — *Reading the file…* while it is read, *Nothing to show* where there is nothing: drag it to turn the model, double-click it to frame it.
+The head has the model's name, **Imported model**, the **?** and, in the desktop app for a model linked to its file, **Open**, which opens the file in the app your system opens it with. Under it are three tabs, **Model**, **Materials** and **About**, with **Revert** and **Apply** beside them. A changed setting waits for **Apply**, as reading a large file again takes seconds; **Revert** puts back the settings applied, and a setting's reset arrow puts it back to its default, also waiting for Apply — but for **Screen Sizes** and **Cull When Small**, which apply at once (see [Levels of detail](#lods)). Applying is one step of undo, and with **Material Import** set, making or remapping the materials is a second; every scene showing the model shows it read again, and the file itself is never changed. A model imported starts with the **Units**, **Up Axis**, **Import Cameras** and **Import Lights** the **Import** page of Settings gives (see [Import](../settings/import.md)). Changes not yet applied are dropped if the applied settings change meanwhile — an undo, say. Each Properties panel keeps the tab last chosen. At the foot, a preview shows the model in clay as the applied settings read it — *Reading the file…* while it is read, *Nothing to show* where there is nothing: drag it to turn the model, double-click it or press the frame button on the bar along its top to frame it.
 
-The **Model** tab holds the sections from [Model](#model) to [Scene](#scene); the **Materials** tab holds [Material slots](#materials). [Source file](#file) is at the end of both.
+The **Model** tab holds the sections from [Scale](#scale) to [Scene](#scene); the **Materials** tab holds [Material slots](#materials); the **About** tab holds [Model](#model), what the file comes to, [Used by](./file.md#users), what in the project uses the model, and, for a model linked to its file, [Source file](#file).
 
 ## Model {#model}
 
-What the file comes to, read with the settings applied. Every row only shows a value.
+On the **About** tab. What the file comes to, read with the settings applied. Every row only shows a value.
 
 | Row | What it shows |
 | --- | --- |
@@ -130,12 +130,11 @@ Under the buttons, the images the file uses and notes on what of its materials c
 
 ## Source file {#file}
 
-The file itself, apart from how it is read. See [Source file](../../concepts/scenes/model-import-settings.md#source-file).
+On the **About** tab, for a model linked to its file on disk alone: a model imported into the project is the project's own, and nothing of its file on disk is shown or looked at. See [Linked models](../../concepts/scenes/model-import-settings.md#source-file).
 
 | Row | What it does |
 | --- | --- |
-| Imported From | Where the file was imported from: its path on disk in the desktop app, else its name, or *Not known*. |
-| Reload | **Reload from file** reads the model's file again with these import settings — from where it was imported, or, where that is not known, from a file you pick (**Reload from file…**); it reads *Reloading…* meanwhile. Where the file has moved, a line says *The file is no longer where it was: pick it again.*, and where it is unchanged, that nothing changed. Its place in scenes and its materials stay; undo takes it back. |
-| File | **Relink…** picks another file to take this one's place — the same file moved, or a new one — as a step of undo, and **Show in folder** shows the file in your system's file browser (desktop app only, where the file's place is known). |
+| Linked To | The path of the file on disk it is read from. |
+| File | **Reload from file** reads the file again now, with these import settings — *Reading…* meanwhile; its place in scenes and its materials stay, and undo takes it back. Where the file has moved, a line says *The file is no longer where it was: pick it again.* and a picker opens. **Relink…** picks another file to take this one's place — the same file moved, or a new one — as a step of undo, and **Show in folder** shows the file in your system's file browser. |
 
-A notice says when the file has changed on disk since it was read: the model stays as it is until it is reloaded. A model linked to its file is read again by itself whenever the file changes, and a notice says when a linked file is missing (see [Linked files](../../how-to/images-and-resources.md#linked-files)).
+A linked model is read again by itself whenever its file changes, and a notice says when its file is missing (see [Linked files](../../how-to/images-and-resources.md#linked-files)).

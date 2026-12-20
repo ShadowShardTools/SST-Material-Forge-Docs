@@ -12,7 +12,7 @@ These commands read a project, or the application's node types, and evaluate not
 sstmf info <project> [options]
 ```
 
-What a project holds — its packages, materials, subgraphs, scenes with their cameras, models, textures, environment maps, custom nodes and linked files — and its file format. When the project was saved by an earlier version, it lists what opening it in this one would upgrade, and anything it would open without; when a newer version added nodes to it, the nodes it keeps but cannot evaluate. Nothing is evaluated.
+What a project holds — its packages, materials, subgraphs, scenes with their cameras, models, textures (environment maps among them), custom nodes and linked files — and its file format. When the project was saved by an earlier version, it lists what opening it in this one would upgrade, and anything it would open without; when a newer version added nodes to it, the nodes it keeps but cannot evaluate. Nothing is evaluated.
 
 | Argument | |
 | --- | --- |

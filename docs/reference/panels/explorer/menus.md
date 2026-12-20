@@ -17,24 +17,24 @@ Anything made or copied from these menus is picked at once — but a scene, whic
 
 ## In Packages {#package-menus}
 
-What a menu offers follows from where the row is. A row that is not a folder offers what its folder offers, so right-clicking a material offers **Create material** beside it, and right-clicking a texture offers **Import textures…** into the same folder. The entries come in this order: keeping it in the Asset Library, linking, the row's own, what can be made there, then **Rename**, **Duplicate** and **Delete**.
+What a menu offers follows from where the row is. A row that is not a folder offers what its folder offers, so right-clicking a material offers **New** › **Material** beside it, and right-clicking a texture offers **Import files…** into the same folder. Everything that can be made there is in one **New** submenu. The entries come in this order on every row: **New** and importing first, then the row's own — keeping it in the Asset Library, linking — then **Rename**, **Duplicate** and **Delete**.
 
 | Row | Entries |
 | --- | --- |
-| A package | **Export package…**, **Import package…**, **Save to Asset Library**; then everything its own folders hold, each filed in its folder — **Create material**, **Create subgraph**, **New material profile**, **New subgraph profile**, **Create node**, **Import nodes…**, and the imports Resources offers, with **Link files** in the desktop app; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
-| **Materials**, a material, or a folder of your own in Materials | On a material or folder first **Save to Asset Library**; then **Create material**, **Create folder**; on a material or folder, **Rename** and **Delete** |
-| **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **Create subgraph** |
-| **Profiles** | **New material profile**, **New subgraph profile** |
-| **Material Profiles**, or a folder in it | **New material profile**, **Create folder**; on a folder, **Save to Asset Library** first and **Rename**, **Delete** last |
-| **Subgraph Profiles**, or a folder in it | **New subgraph profile**, **Create folder**; on a folder, as above |
-| A profile | **Save to Asset Library**, **New material profile** or **New subgraph profile** (as its folder), **Create folder**, **Rename**, **Duplicate**, **Delete** |
-| **Custom Nodes**, or a folder in it | **Create node**, **Import nodes…**, **Open Asset Library folder** (desktop app), **Create folder**; on a folder, **Save to Asset Library** first and **Rename**, **Delete** last |
-| A custom node | **Edit source**, **Export node…**, **Save to Asset Library** — or, once it is kept there, **Update in Asset Library** and **Remove from Asset Library** — then what Custom Nodes offers, **Rename**, **Delete** |
-| **Resources** | **Import textures…**, **Import environments (HDR, EXR)…**, **Import models…**, **Import fonts…**, **Import vector images (SVG)…**, **Import color LUTs (.cube)…**, **Import IES profiles (.ies)…** — each filed in its own folder — and in the desktop app **Link files**, a submenu of the same kinds |
-| **Textures**, **Environments**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** or **IES Profiles**, or a folder in one | That folder's import and, in the desktop app, its **Link** twin (**Import textures…**, **Link textures…**); **Create folder**; on a folder, **Save to Asset Library** first and **Rename**, **Delete** last |
-| An imported file | **Save to Asset Library**; in the desktop app **Link to file**, or **Keep file in project** for a linked one; then its folder's import and Link entries, **Create folder**, **Rename**, **Delete** |
+| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
+| **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material or folder, then **Save to Asset Library**, **Rename** and **Delete** |
+| **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **New** › **Subgraph** |
+| **Profiles** | **New** › **Material profile** or **Subgraph profile** |
+| **Material Profiles**, or a folder in it | **New** › **Material profile** or **Folder**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| **Subgraph Profiles**, or a folder in it | **New** › **Subgraph profile** or **Folder**; on a folder, as above |
+| A profile | **New** › **Material profile** or **Subgraph profile** (as its folder) or **Folder**, **Save to Asset Library**, **Rename**, **Duplicate**, **Delete** |
+| **Custom Nodes**, or a folder in it | **New** › **Custom node** or **Folder**, **Open Asset Library folder** (desktop app), **Import files…**, **Link files…** (desktop app); on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| A custom node | What Custom Nodes offers, then **Edit source**, **Export node…**, **Save to Asset Library** — or, once it is kept there, **Update in Asset Library** and **Remove from Asset Library** — then **Rename**, **Delete** |
+| **Resources** | **Import files…** and, in the desktop app, **Link files…** — files of every kind, each filed in its own folder |
+| **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** or **IES Profiles**, or a folder in one | **New** › **Folder**; **Import files…** and, in the desktop app, **Link files…**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| An imported file | **New** › **Folder**, **Import files…** and **Link files…** as its folder offers them; then **Save to Asset Library**; in the desktop app **Link to file**, or **Keep file in project** for a linked one; then **Rename**, **Delete** |
 
-![The right-click menu of a material: Save to Asset Library, Create material, Create folder, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
+![The right-click menu of a material: New, Save to Asset Library, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
 
 ### What each entry does {#package-entries}
 
@@ -43,18 +43,18 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Export package…** | Writes the package as a file of its own (`.sstmfpkg`), with everything it uses, to hand to someone or use in another project (see [Saving, opening and exporting](../../../how-to/saving-and-exporting.md)) |
 | **Import package…** | Asks for a package file and adds it to the project as another package |
 | **Save to Asset Library** | Keeps a copy in your [Asset Library](../asset-library.md) for other projects. An imported file is kept as its file; a package, a material, a subgraph, a profile or a folder of your own is kept as a package, with everything it uses. Not offered on a package's own folders |
-| **Create material** / **Create subgraph** | A new graph, **New Material** or **New Subgraph** (numbered if the name is taken), holding only its Output node, opened in the graph panel at once. Not named at once: double-click it or press <kbd>F2</kbd> to name it |
-| **New material profile** / **New subgraph profile** | A profile of your own, filed in **Material Profiles** or **Subgraph Profiles** — or the folder of yours you asked in — and named at once (see [Profile](../../properties/profile.md)) |
-| **Create node** | A new custom node, **New Node**: a small working node to start from. Not named at once. Right-click it for **Edit source** to write it |
-| **Import nodes…** | Asks for `.sstmfsl` files and adds each as a custom node |
+| **New** | A submenu of everything that can be made where you right-clicked, each described below |
+| **Material** / **Subgraph** | A new graph, **New Material** or **New Subgraph** (numbered if the name is taken), holding only its Output node, opened in the graph panel at once. Not named at once: double-click it or press <kbd>F2</kbd> to name it |
+| **Material profile** / **Subgraph profile** | A profile of your own, filed in **Material Profiles** or **Subgraph Profiles** — or the folder of yours you asked in — and named at once (see [Profile](../../properties/profile.md)) |
+| **Custom node** | A new custom node, **New Node**: a small working node to start from. Not named at once. Right-click it for **Edit source** to write it |
 | **Open Asset Library folder** | Shows the Asset Library's folder in your system's file browser (desktop app) |
 | **Edit source** | Opens the node's code in a [Code](../code.md) panel of its own |
 | **Export node…** | Writes the node's code as a `.sstmfsl` file |
 | **Update in Asset Library** / **Remove from Asset Library** | A custom node kept in the Asset Library is kept by its name: **Update** writes this node's code over it, **Remove** takes it out of the library. The node in the project stays |
-| **Import …** | Asks for files of that kind and imports them into that folder, each kept inside the project. However many you choose, the import is one step of undo (see [Images and resources](../../../how-to/images-and-resources.md)) |
-| **Link …** / **Link files** | As the import, but each file is linked to where it is on disk instead of kept in the project (desktop app; see [Linked files](../../../how-to/images-and-resources.md#linked-files)): **Link textures…**, **Link environments (HDR, EXR)…**, **Link models…**, **Link fonts…**, **Link vector images (SVG)…**, **Link color LUTs (.cube)…** and **Link IES profiles (.ies)…** |
+| **Import files…** | Asks for files of any kind the editor reads — images, models, fonts, SVG drawings, `.cube` LUTs, `.ies` profiles and custom nodes (`.sstmfsl`) — and imports each as what its name says it is, kept inside the project: into the folder right-clicked when that is a folder for its kind (or a folder of yours in one), else into its kind's folder of the same package. Every image comes in as a texture (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)). A file of no kind the editor imports, or a package, is left out and a notice says so. However many you choose, of however many kinds, the import is one step of undo (see [Images and resources](../../../how-to/images-and-resources.md#environment-maps-and-fonts)) |
+| **Link files…** | As **Import files…**, but each file is linked to where it is on disk instead of kept in the project (desktop app; see [Linked files](../../../how-to/images-and-resources.md#linked-files)). A custom node is text kept in the project, so a `.sstmfsl` chosen here is imported as usual |
 | **Link to file** / **Keep file in project** | Links an imported file to its file on disk, or puts its file back inside the project. Offered only where the editor knows where the file is |
-| **Create folder** | A folder of your own, **New Folder**, inside the folder right-clicked (or the one holding the row), named at once. Not offered on a package, Profiles or Resources: folders go inside their folders |
+| **Folder** | A folder of your own, **New Folder**, inside the folder right-clicked (or the one holding the row), named at once. Not offered on a package, Profiles or Resources: folders go inside their folders |
 | **Rename** | Opens the row's name to type |
 | **Duplicate** | A copy of the profile beside it, named at once. Only profiles are duplicated here |
 | **Delete** | Deletes the row — a folder or a package with everything in it. Undo brings it back |

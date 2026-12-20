@@ -14,9 +14,9 @@ Every control is described on the [Asset Library panel](../reference/panels/asse
 ## Quick start {#quick-start}
 
 1. Choose **Window → Asset Library**. The panel opens under the graph, showing the top of your **Library**.
-2. Click **Built-in** in the list on the left to see what comes with the application — environment maps in **HDRIs**, primitive models in **Models**, the two themes in **Themes** — or stay in **Library** for your own. Double-click a folder to open it.
+2. Click **Built-in** in the list on the left to see what comes with the application — the 3D View's environment maps in **HDRIs**, primitive models in **Models**, the two themes in **Themes** — or stay in **Library** for your own. Double-click a folder to open it.
 3. Type part of a name in **Search assets**. The search looks through the folder shown and every folder inside it; the **Kind** menu beside it narrows it to one kind.
-4. **Drag** the asset onto the graph — a texture becomes a Texture node, a drawing an SVG node, a font a Text node, a custom node itself — or **double-click** it to add it to the project's Resources without making a node.
+4. **Drag** the asset onto the graph — a texture becomes a Constant of type Texture, a drawing an SVG node, a font a Text node, a custom node itself — or **double-click** it to add it to the project's Resources without making a node.
 5. To keep something for next time, right-click it in the Explorer and choose **Save to Asset Library**, or drop files from your system onto the panel.
 
 ![The editor with the Asset Library open under the graph: its folders on the left and the assets of the top of the Library on the right](/img/guide/asset-library/asset-library-in-editor.png)
@@ -35,7 +35,7 @@ Every way of using an asset copies it into the project first.
 | Use a custom node | Open the node menu: your library's custom nodes, from whatever folder, are under **Custom** (a search there says **Custom › My Library**) |
 | Use a theme | Double-click it, or right-click it and choose **Use theme**. A theme is the editor's look, never part of a project — it can be used from the start screen too |
 
-**An EXR or HDR file** is added as a texture, like any image. To light the 3D View with one, right-click it and choose **Add to project as environment map** — or choose it from the **Asset Library** tab of the environment's **Map** field. The maps in Built-in's **HDRIs** are environment maps as they are, and so is any EXR or HDR in an **HDRIs** folder at the top of your Library — where **Copy to My Library** puts a copy of a built-in map.
+**An EXR or HDR file** is added as a texture, like any image — Built-in's maps in **HDRIs** too. To light the 3D View with one, right-click it and choose **Add to project as environment map**, which adds it as an image of **Texture Type** **Environment** — or choose it from the **Asset Library** tab of the environment's **Map** field, which lists the built-in maps and every EXR or HDR of yours. See [Texture Type](./images-and-resources.md#texture-type).
 
 **Adding the same asset again** adds another copy, numbered beside the first. To bring a changed library asset into a project that has the old one, add it again and replace the old one where it is used.
 
@@ -49,11 +49,11 @@ Whatever comes in goes into the folder shown, or — from elsewhere in the edito
 | The library's own folder (desktop) | Copy files into it with your file manager. The panel reads the folder again when it is shown and whenever you come back to the editor's window | The files themselves |
 | A package, material, subgraph or profile in the Explorer | Right-click it → **Save to Asset Library** | A package file, `.sstmfpkg`, named after it, with everything it uses: the subgraphs and custom nodes its nodes are, and the textures, drawings and fonts they read. Added back, in this project or another, it works as it did |
 | A folder of yours in the Explorer | Right-click it → **Save to Asset Library** | A package file holding the folder and everything in it uses |
-| An imported file in the Explorer — a texture, environment map, vector image, font, model, LUT or IES profile | Right-click it → **Save to Asset Library** | Its file |
+| An imported file in the Explorer — an image, vector image, font, model, LUT or IES profile | Right-click it → **Save to Asset Library** | Its file |
 | A custom node | Right-click it in the Explorer → **Save to Asset Library**, or the library button at the top of its Code panel | Its source, `.sstmfsl`, at the top of your Library — or over the node of the same name, wherever you have filed it: the menu then says **Update in Asset Library**, beside **Remove from Asset Library** |
 | One node's output | The Node View's **Save as**, with **Save to** set to **Asset Library** and a folder of yours (see [Save as](../reference/dialogs/save-as.md)) | The rendered image, in the format chosen |
 | A theme | **Save to library** on **Settings → Appearance** | A `.sstmftheme` file in a **Themes** folder of your Library, made the first time (see [Theme the app](./theme-the-app.md)) |
-| A built-in asset | Right-click it → **Copy to My Library** | A copy at the top of your Library — an environment map in your Library's **HDRIs** folder, made the first time, so it stays one — shown and picked |
+| A built-in asset | Right-click it → **Copy to My Library** | A copy at the top of your Library, shown and picked |
 | A script or build machine | `sstmf library add` (see [Asset library from the command line](../reference/commands/library.md)) | As **Save to Asset Library** keeps it |
 
 Saving a package to the library is shown in the status bar as it goes, and a notice says where it was kept. A package is pictured by the 3D View when it is saved while the 3D View shows one of its materials: open the material you want it pictured by before saving it.
@@ -112,7 +112,7 @@ On the start screen there is no project to add to: only a theme does something t
 
 ### Dragging onto the graph does not make a node {#drag-makes-no-node}
 
-A package, an environment map, a color LUT and an IES profile are not nodes: dropped on the graph they are added to the project and nothing more. Use them where they belong — a package's materials from the Explorer, an environment map in an environment's **Map**, a LUT in a render profile, an IES profile on a light. A theme is never added to a project. The 3D View takes models only.
+A package, a color LUT and an IES profile are not nodes: dropped on the graph they are added to the project and nothing more. Use them where they belong — a package's materials from the Explorer, an environment map in an environment's **Map** (from its **Asset Library** tab), a LUT in a render profile, an IES profile on a light. A theme is never added to a project. The 3D View takes models only.
 
 ### Rename, Delete and New folder do nothing {#built-in-is-read-only}
 

@@ -13,7 +13,7 @@ The defaults below are what a setting's reset arrow puts back.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Name | The environment's name, as the Explorer and a camera's **Environment** field show it. | Environment |
-| Map | The environment map that lights the scene: drop one from the Explorer onto the field, or pick one of the project's, the asset library's or the built-in ones. **None** lights the scene evenly with a color instead: the field then reads *None: a color*. | The default map |
+| Map | The environment map that lights the scene: an imported image whose **Texture Type** is **Environment** (see [Imported file](./file.md#texture)) — drop one from the Explorer onto the field — or pick one of the project's, the asset library's or the built-in ones. **None** lights the scene evenly with a color instead: the field then reads *None: a color*. | The default map |
 | Color | The color that lights the scene from all around, and is shown behind it. Shown when Map is None, set in under it. | Light gray |
 | Intensity | How its brightness is set: **Exposure**, the map's values times 2 to the EV, in nits; or **Lux**, the map scaled so its upper half lights a surface facing up with that much, whatever the map's own values. | Exposure |
 | Exposure | The brightness in EV: a map of values about 1 at 13 EV gives a sky's light, some 25,000 lux. −10 to 20 EV. Shown when Intensity is Exposure, set in under it. | 13 EV |

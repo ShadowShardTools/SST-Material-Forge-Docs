@@ -140,7 +140,7 @@ Blend and Height Mix lay one map over another. **Material Blend** lays a whole m
 
 ### A plaster to lay {#a-plaster-to-lay}
 
-1. In the Explorer, right-click **Materials** and choose **Create material**. Rename it `Plaster`. It opens in the Graph with its Output node.
+1. In the Explorer, right-click **Materials** and choose **New** › **Material**. Rename it `Plaster`. It opens in the Graph with its Output node.
 2. Build it from four nodes:
 
    | Node | Settings | Wire to |

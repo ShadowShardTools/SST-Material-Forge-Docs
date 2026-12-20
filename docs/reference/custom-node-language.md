@@ -24,13 +24,13 @@ When no node does what you need, write one. A custom node is a short piece of co
 
 ## Making a node {#making-a-node}
 
-1. Right-click **Custom Nodes** in the Explorer and choose **Create node**: a small working node — one input, two controls, one output. Right-click it and choose **Edit source** to open its code in a **Code** panel beside the graph (see [Code](panels/code.md)). **Window → Code** opens a Code panel that shows whichever node is selected in the Explorer.
+1. Right-click **Custom Nodes** in the Explorer and choose **New** › **Custom node**: a small working node — one input, two controls, one output. Right-click it and choose **Edit source** to open its code in a **Code** panel beside the graph (see [Code](panels/code.md)). **Window → Code** opens a Code panel that shows whichever node is selected in the Explorer.
 2. Edit the code. Each pause in typing compiles it again, and every graph using the node updates. The line under the code says how it went: **Compiled**, with the number of passes and outputs, or the errors, each with its line and column — click one to go there. Problems are also underlined in the code, with a marker beside the line.
 3. Use the node like any other: pick it in the node menu under **Custom**, or drag it from the Explorer onto the canvas. Its inputs, outputs and controls are the ones the code declares, and change when the code does.
 
 While the code does not compile, its nodes keep running the last version that did, so a graph does not go black in the middle of a word. A node whose code has never compiled shows its first error instead of an image.
 
-- **Import nodes…** (right-click **Custom Nodes**) adds `.sstmfsl` files to the package; **Export node…** (right-click the node) writes one. A file that does not compile is imported all the same, to be fixed in the editor.
+- **Import files…** (right-click **Custom Nodes**, or the package) adds `.sstmfsl` files to the package; **Export node…** (right-click the node) writes one. A file that does not compile is imported all the same, to be fixed in the editor.
 - **Save to Asset Library** keeps a node in your asset library (see [The asset library](../how-to/asset-library.md)). Its nodes, in whatever folder, are offered in every project under **Custom** in the node menu (a search there says **Custom › My Library**); using one copies it into the project, so a project always carries the nodes it uses and opens the same on another computer.
 - A node's code is saved with the project. The Code panel keeps its own undo while you type; deleting a node's code from the Explorer leaves the nodes using it in place, saying their code is gone, until you undo.
 

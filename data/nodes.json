@@ -3564,7 +3564,7 @@
       "type": "constant",
       "label": "Constant",
       "category": "Inputs",
-      "description": "A constant value: a color from the picker, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, or a model of the project, which sets every Model setting wired to it — a Model Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
+      "description": "A constant value: an imported image, read as its import settings say, a color from the picker, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, a text or a font, which sets the exposed Text or Font of every Text node wired to it, an imported vector image, which sets the exposed Drawing of every SVG node wired to it, or a model of the project, which sets every Model setting wired to it — a Model Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
       "tags": [
         "value",
         "color",
@@ -3572,7 +3572,19 @@
         "fill",
         "solid",
         "vector",
-        "float"
+        "float",
+        "image",
+        "texture",
+        "photo",
+        "file",
+        "import",
+        "text",
+        "font",
+        "string",
+        "typeface",
+        "svg",
+        "drawing",
+        "logo"
       ],
       "inputs": [],
       "outputs": [
@@ -3580,7 +3592,7 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The value, the same across the whole image, on a wire of the chosen Type. A Gradient or a Model sets the settings it is wired to instead of carrying an image.",
+          "description": "The value, the same across the whole image, on a wire of the chosen Type — a Texture its image, a dark grey while none is chosen. A Gradient, a Text, a Font, an SVG or a Model sets the settings it is wired to instead of carrying an image.",
           "adaptive": true
         }
       ],
@@ -3589,7 +3601,7 @@
           "id": "type",
           "label": "Type",
           "kind": "enum",
-          "description": "What kind of value the node holds, and so what wire its output is: a number, a vector, a matrix, a switch, a named choice, a color, a gradient or a model.",
+          "description": "What kind of value the node holds, and so what wire its output is: an image, a number, a vector, a matrix, a switch, a named choice, a color, a gradient, a text, a font, a vector image or a model.",
           "default": "color",
           "options": [
             {
@@ -3641,6 +3653,26 @@
               "value": "color",
               "label": "Color",
               "description": "A color picked with its alpha."
+            },
+            {
+              "value": "texture",
+              "label": "Texture",
+              "description": "One of the project’s images, in color and alpha, at the node’s resolution."
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "description": "Words, for the exposed Text of one or more Text nodes."
+            },
+            {
+              "value": "svg",
+              "label": "SVG",
+              "description": "A vector image, for the exposed Drawing of one or more SVG nodes."
+            },
+            {
+              "value": "font",
+              "label": "Font",
+              "description": "A typeface, for the exposed Font of one or more Text nodes."
             },
             {
               "value": "gradient",
@@ -3826,6 +3858,121 @@
           }
         },
         {
+          "id": "texture",
+          "label": "Value",
+          "kind": "texture",
+          "description": "The imported image to read: one of the project’s textures, read as its import settings say — its color space, channels and size among them. Dragging a texture from the Explorer onto the graph makes a Constant with it chosen.",
+          "group": "Value",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "texture"
+            ]
+          }
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "description": "What a Texture gives past its edges, where a node after it reads there: the image repeated, or black, white or transparent.",
+          "group": "Sampling",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "texture"
+            ]
+          },
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the edge, as if the image ended there."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the edge."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "filtering",
+          "label": "Filtering",
+          "kind": "enum",
+          "description": "How a Texture is read between its texels: Linear blends the nearest four, Nearest takes the closest one, for crisp pixels.",
+          "group": "Sampling",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "texture"
+            ]
+          },
+          "default": "linear",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest",
+              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "label": "Value",
+          "kind": "text",
+          "description": "The words. Every Text node whose exposed Text is wired to this node sets them, so several can share one line. Press Enter for a new line.",
+          "group": "Value",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "text"
+            ]
+          },
+          "default": "Text"
+        },
+        {
+          "id": "font",
+          "label": "Value",
+          "kind": "font",
+          "description": "The typeface: one imported into the project, or a generic family. Every Text node whose exposed Font is wired to this node sets its words in it.",
+          "group": "Value",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "font"
+            ]
+          }
+        },
+        {
+          "id": "svg",
+          "label": "Value",
+          "kind": "svg",
+          "description": "One of the project’s vector images. Every SVG node whose exposed Drawing is wired to this node draws it, so several can share one logo or decal.",
+          "group": "Value",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "svg"
+            ]
+          }
+        },
+        {
           "id": "options",
           "label": "Options",
           "kind": "text",
@@ -3856,13 +4003,14 @@
           "max": 1000000000
         }
       ],
-      "notes": "Constant holds one value and gives it everywhere: a color, a number, a vector, a matrix, a switch, a named choice, a gradient or a model. Choose the Type first, then set the value under Value. A number, vector or color comes out as one flat value across the whole image, so it costs almost nothing however large the material is.\n\nReach for it to feed a fixed value into an input that has no setting of its own — a tint into a Blend, an index of refraction into an OpenPBR channel, an offset into a Math node — or to share one choice between several nodes. A Gradient Constant gives several Gradient Maps one palette, and a Model Constant gives every node that takes a model (a Model Bake’s Low Poly, a UV node’s Model) the same model to work from.\n\n### Tips\n- Float and vector components take any number, negative or far past 1: use them for raw values such as an IOR of 1.5 or a Transmission Depth in centimetres.\n- Int rounds every component to a whole number, and a Float in Int mode becomes an integer, which is what an integer setting’s port expects.\n- An Enum carries the index of the chosen option, counted from 0, so it can drive a Switch or a setting that takes a choice by number.\n- When whoever uses the material should be able to change the value, make it one of the material’s inputs instead and read it with an Input node.\n\n### Watch for\n- A Constant’s settings are its value: they cannot be exposed and set by wires.\n- A float or vector reads as a grey or a color in previews, but is only numbers; a Vector 2 has 0 in blue.",
+      "notes": "Constant holds one value and gives it everywhere: an image, a color, a number, a vector, a matrix, a switch, a named choice, a gradient, a text, a font, a vector image or a model. Choose the Type first, then set the value under Value. A number, vector or color comes out as one flat value across the whole image, so it costs almost nothing however large the material is.\n\nA Texture Constant brings an imported image into the graph: a photo, a scanned surface, a map made elsewhere. Pick one of the project’s textures under Value, or drag a texture from the Explorer onto the graph to make a Constant with it chosen. The image is read at the node’s resolution, as its import settings say — its color space, its channels, its size — and comes out in color and alpha, ready to be adjusted, blended or turned into other maps. Use it to start a material from a photograph, to bring in a mask or decal painted by hand, or to read back maps saved from a Model Bake.\n\nReach for it to feed a fixed value into an input that has no setting of its own — a tint into a Blend, an index of refraction into an OpenPBR channel, an offset into a Math node — or to share one choice between several nodes. A Gradient Constant gives several Gradient Maps one palette, a Text or Font Constant gives several Text nodes the same words or typeface (wire it to their exposed Text or Font), an SVG Constant gives several SVG nodes the same drawing (wire it to their exposed Drawing), and a Model Constant gives every node that takes a model (a Model Bake’s Low Poly, a UV node’s Model) the same model to work from.\n\n### Tips\n- A float image (EXR, HDR, float TIFF) holding numbers rather than color — a normal, roughness or height map — is read as stored when its import settings say so: set its Texture Type to Normal map or Grayscale, or its Color Space to sRGB. 8-bit and 16-bit images are used as stored either way.\n- To tile, scale or rotate an image, read it through a UV Transform or Tile It. A photo usually needs its lighting taken out before it makes a good base color or height: High Pass and Levels are a common next step.\n- Float and vector components take any number, negative or far past 1: use them for raw values such as an IOR of 1.5 or a Transmission Depth in centimetres.\n- Int rounds every component to a whole number, and a Float in Int mode becomes an integer, which is what an integer setting’s port expects.\n- An Enum carries the index of the chosen option, counted from 0, so it can drive a Switch or a setting that takes a choice by number.\n- When whoever uses the material should be able to change the value, make it one of the material’s inputs instead and read it with an Input node.\n\n### Watch for\n- An image is stretched to fill the square, so one that is not square comes out squashed: crop it to a square first. An image smaller than the node’s resolution is not made any sharper by it.\n- A Texture Constant with no image chosen gives a flat dark grey.\n- A Constant’s settings are its value: they cannot be exposed and set by wires.\n- A float or vector reads as a grey or a color in previews, but is only numbers; a Vector 2 has 0 in blue.",
       "related": [
+        "uv-transform",
+        "tile-it",
         "gradient-map",
-        "switch",
+        "text",
         "model-bake",
-        "uv",
-        "matrix-multiply"
+        "uv"
       ]
     },
     {
@@ -23735,7 +23883,7 @@
         "structure-split",
         "color-key",
         "material-output",
-        "texture"
+        "constant"
       ]
     },
     {
@@ -28963,146 +29111,6 @@
         "if-equal",
         "math-posterize",
         "blend"
-      ]
-    },
-    {
-      "type": "texture",
-      "label": "Texture",
-      "category": "Inputs",
-      "description": "Uses an imported image. Color Space only acts on float images (EXR, HDR, float TIFF), which hold linear light: Color converts them to sRGB, Non-color data keeps them as stored for normal, roughness or height maps. 8-bit and 16-bit images are used as stored either way.",
-      "tags": [
-        "image",
-        "texture",
-        "photo",
-        "file",
-        "import"
-      ],
-      "inputs": [
-        {
-          "id": "param:resource",
-          "label": "Resource",
-          "type": "rgba",
-          "description": "The imported image to read: one of the project’s textures. Dragging a texture from the Explorer onto the graph makes a node with it chosen.",
-          "drives": "resource",
-          "fromInput": true
-        },
-        {
-          "id": "param:colorSpace",
-          "label": "Color Space",
-          "type": "int",
-          "description": "How the image’s values are read. It only changes images stored as linear light (EXR, HDR, float TIFF); other images are used as stored either way.",
-          "drives": "colorSpace",
-          "fromInput": true
-        },
-        {
-          "id": "param:sampling",
-          "label": "Sampling",
-          "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "drives": "sampling",
-          "fromInput": true
-        },
-        {
-          "id": "param:filtering",
-          "label": "Filtering",
-          "type": "int",
-          "description": "How the node reads between pixels of its input.",
-          "drives": "filtering",
-          "fromInput": true
-        }
-      ],
-      "outputs": [
-        {
-          "id": "out",
-          "label": "Output",
-          "type": "rgba",
-          "description": "The image, in color and alpha, at the node’s resolution. With no image chosen, a dark grey."
-        }
-      ],
-      "parameters": [
-        {
-          "id": "resource",
-          "label": "Resource",
-          "kind": "texture",
-          "description": "The imported image to read: one of the project’s textures. Dragging a texture from the Explorer onto the graph makes a node with it chosen."
-        },
-        {
-          "id": "colorSpace",
-          "label": "Color Space",
-          "kind": "enum",
-          "description": "How the image’s values are read. It only changes images stored as linear light (EXR, HDR, float TIFF); other images are used as stored either way.",
-          "default": "color",
-          "options": [
-            {
-              "value": "color",
-              "label": "Color",
-              "description": "Converts a linear-light image to sRGB, the values the graph works in, so a photo or color map looks as it should."
-            },
-            {
-              "value": "data",
-              "label": "Non-color data",
-              "description": "Uses the image exactly as stored: for normal, roughness, height and other maps of numbers, whose values must not be converted."
-            }
-          ]
-        },
-        {
-          "id": "sampling",
-          "label": "Sampling",
-          "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "group": "Sampling",
-          "default": "repeat",
-          "options": [
-            {
-              "value": "repeat",
-              "label": "Repeat",
-              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
-            },
-            {
-              "value": "black",
-              "label": "Black",
-              "description": "Reads black past the edge, as if the image ended there."
-            },
-            {
-              "value": "white",
-              "label": "White",
-              "description": "Reads white past the edge."
-            },
-            {
-              "value": "transparent",
-              "label": "Transparent",
-              "description": "Reads transparent black past the edge: nothing is there."
-            }
-          ]
-        },
-        {
-          "id": "filtering",
-          "label": "Filtering",
-          "kind": "enum",
-          "description": "How the node reads between pixels of its input.",
-          "group": "Sampling",
-          "default": "linear",
-          "options": [
-            {
-              "value": "nearest",
-              "label": "Nearest",
-              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
-            },
-            {
-              "value": "linear",
-              "label": "Linear",
-              "description": "Blends the four nearest pixels: smooth."
-            }
-          ]
-        }
-      ],
-      "notes": "Texture brings an imported image into the graph: a photo, a scanned surface, a map made elsewhere. Pick one of the project’s textures under Resource, or drag a texture from the Explorer onto the graph to make a node with it chosen. The image is read at the node’s resolution and comes out in color and alpha, ready to be adjusted, blended or turned into other maps.\n\nUse it to start a material from a photograph, to bring in a mask or decal painted by hand, or to read back maps saved from a Model Bake.\n\n### Tips\n- Set Color Space to Non-color data for normal, roughness, height and other maps of numbers, so they are used exactly as stored. It only makes a difference for EXR, HDR and float TIFF files.\n- A photo usually needs its lighting taken out before it makes a good base color or height: High Pass and Levels are a common next step.\n- To tile, scale or rotate the image, read it through a UV Transform or Tile It.\n\n### Watch for\n- Color Space only changes images stored as linear light (EXR, HDR, float TIFF); 8-bit and 16-bit images are used as stored either way.\n- The image is stretched to fill the square, so an image that is not square comes out squashed: crop it to a square first for undistorted results.\n- An image smaller than the node’s resolution is not made any sharper by it: it is read up to its own size and filtered from there.\n- With no image chosen, the node gives a flat dark grey.",
-      "related": [
-        "uv-transform",
-        "tile-it",
-        "make-seamless",
-        "levels",
-        "height-to-normal"
       ]
     },
     {

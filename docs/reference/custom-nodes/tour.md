@@ -4,7 +4,7 @@ description: The custom node language in twelve short steps, each a whole node t
 sidebar_position: 1
 ---
 
-This tour meets the whole language in twelve steps. Each step is a complete node: paste it into a **Code** panel (right-click **Custom Nodes** in the Explorer, **Create node**, then **Edit source**, and replace the code), and it compiles and draws. Each step adds one idea and says only what is new; the pages it links to say the rest.
+This tour meets the whole language in twelve steps. Each step is a complete node: paste it into a **Code** panel (right-click **Custom Nodes** in the Explorer, **New** › **Custom node**, then **Edit source**, and replace the code), and it compiles and draws. Each step adds one idea and says only what is new; the pages it links to say the rest.
 
 If you have never written code, start with [Your first custom node](../../tutorials/your-first-custom-node.md) instead, and come back here after it.
 

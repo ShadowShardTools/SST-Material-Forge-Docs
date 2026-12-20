@@ -17,7 +17,7 @@ sidebar_position: 10
 - **Channel** — One of the maps a material gives — Base Color, Normal, Roughness and the rest — each a slot on its Output; or one of an image's red, green, blue and alpha. See [Building a material](../get-started/first-material.md).
 - **Color data** — A map that is a color, held as sRGB and decoded to light for shading, such as Base Color and Emission. See [Color](../concepts/color.md#color-and-non-color-data).
 - **Color LUT** — A color table from a grading tool, a `.cube` file, applied by a render profile after tone mapping. See [Color LUTs](../concepts/color.md#color-luts).
-- **Constant** — A node that gives one value everywhere, of any type, from a boolean to a color, a gradient or a model. See [Node categories](../concepts/node-categories.md).
+- **Constant** — A node that gives one value everywhere, of any type, from a boolean to a color, a gradient, a text, a font, a vector image or a model. See [Node categories](../concepts/node-categories.md).
 - **Custom node** — A node you write in code, a `.sstmfsl` file, which runs on the GPU like every other. See [Writing your own nodes](./custom-node-language.md).
 - **Custom output** — An output a material declares on its Output node, baked and saved beside its channels but not shaded. See [Material profiles](../concepts/material-profiles.md#profiles-of-your-own).
 
@@ -84,7 +84,7 @@ sidebar_position: 10
 - **Scene** — Models, environments, lights and cameras under a name, saved with the project. See [Scenes](../concepts/scenes/index.md).
 - **Setting** — A value of one node, set in its Properties; a plug beside it shows a port to set it from a wire. See [Driving settings with images](../how-to/driving-settings-with-images.md).
 - **Simple PBR** — The built-in profile for a lit surface with the usual channels. See [Material profiles](../concepts/material-profiles.md#built-in-profiles).
-- **Structure** — Several images on one cyan wire, each a named **field**, such as a Model Bake's maps. See [Structures](../how-to/subgraphs-and-structures.md#structures).
+- **Structure** — Several images on one deep cyan wire, each a named **field**, such as a Model Bake's maps. See [Structures](../how-to/subgraphs-and-structures.md#structures).
 - **Subgraph** — A piece of a graph used as one node in other graphs. See [Subgraphs](../how-to/subgraphs-and-structures.md#subgraphs).
 - **Subgraph profile** — An interface of inputs and outputs that several subgraphs share. See [Material settings and presets](../how-to/material-settings-and-presets.md).
 
@@ -93,6 +93,7 @@ sidebar_position: 10
 - **Teleport** — A pair of nodes that carries a wire across a graph without drawing it. See [Organising a graph](../how-to/organising-a-graph.md).
 - **Tessellation** — Subdividing a model's triangles so its material's height has detail to move. See [Building a material](../get-started/first-material.md).
 - **Texture set** — The maps a Model Bake makes for one material slot of the low poly, or for the whole model. See [Texture sets](../how-to/baking-from-models/parts-and-uvs.md#texture-sets).
+- **Texture Type** — What an imported image is for: **Texture**, sampled by the graph; **Environment**, an environment map that lights a scene; or **Cookie**, a picture a light shines through. Set in the image's Properties. See [Texture Type](../how-to/images-and-resources.md#texture-type).
 - **Theme** — How the editor looks: colors, style, icons, fonts and a stylesheet; shared as a `.sstmftheme` theme pack. See [Theme the app](../how-to/theme-the-app.md).
 - **Tiles** — Parts of a large image rendered one at a time, so a material or a bake fits in GPU memory. See [Graphs and evaluation](../concepts/graphs-and-evaluation.md#large-images-in-tiles).
 - **Tiling** — A texture repeating without a seam; also how many times a material repeats across a model's slot. See [Making a texture tile](../how-to/make-a-texture-tile.md).

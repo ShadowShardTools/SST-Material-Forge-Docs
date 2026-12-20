@@ -1,7 +1,7 @@
 ---
 title: Backup
 description: Every setting as one file — exporting and importing it to keep a copy or move to another machine — and putting every shortcut back.
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 Every setting as one file: the editor's own, the 3D View's, the display's, the shortcuts and your themes. It holds no project and no material — those are saved with the project. Importing one applies the settings it carries and leaves the rest as they are.

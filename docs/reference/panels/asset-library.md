@@ -28,7 +28,7 @@ Both show the same library and offer the same folders, search, views, menus and 
 
 | Row | What it is |
 | --- | --- |
-| **Built-in** (a padlock) | What SST Material Forge comes with: today **HDRIs** (the environment maps of the 3D View), **Models** (the primitives) and **Themes** (**Dark** and **Light**). Used and copied, never changed |
+| **Built-in** (a padlock) | What SST Material Forge comes with: today **HDRIs** (the environment maps of the 3D View, textures that can be added as environment maps), **Models** (the primitives) and **Themes** (**Dark** and **Light**). Used and copied, never changed |
 | **Library** | Your own assets, kept between projects, in folders of your own |
 | A folder | Shown in its color, if it has one, under the section or folder it is in |
 
@@ -44,7 +44,7 @@ Both show the same library and offer the same folders, search, views, menus and 
 | **Up one folder** | Goes up to the folder the shown one is in. Shown only inside a folder |
 | The folder path | The section's name, then each folder down to the one shown: click one to go back to it. At the top of a section it is empty |
 | **Search assets** | Shows the assets whose names hold every word typed, from the folder shown and every folder inside it (see [Search and kind](#search-and-kind)) |
-| **Kind** | **All kinds**, or one: **Packages**, **Textures**, **Environments**, **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes) or **Themes** |
+| **Kind** | **All kinds**, or one: **Packages**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes) or **Themes** |
 | **View size** | A slider with five stops: **List**, **Small tiles**, **Medium tiles**, **Large tiles**, **Extra large tiles** (see [Views](#views)) |
 | **New folder** | Makes a folder in the folder shown, called New Folder, with its name ready to type over |
 | **Import files** | Asks for files and keeps them in the folder shown. A file of a kind the library does not hold is left out, and named in a notice |
@@ -92,8 +92,7 @@ What a file is follows from its extension. A file whose extension is not one of 
 | Kind | Files | Double-click, or **Add to project** | Dropped on the graph |
 | --- | --- | --- | --- |
 | **Packages** | `.sstmfpkg` | Added to the project as a package of its own, beside its packages, with everything it holds | Added to the project, as on a double-click; no node is made |
-| **Textures** | `.png` `.jpg` `.jpeg` `.webp` `.gif` `.bmp` `.tga` `.tif` `.tiff` `.exr` `.hdr` | Copied into **Resources › Textures** | A **Texture** node reading it |
-| **Environments** | `.hdr` `.exr`, in an **HDRIs** folder at the top of Built-in or of your Library | Copied into **Resources › Environments** | Added to the project only |
+| **Textures** | `.png` `.jpg` `.jpeg` `.webp` `.gif` `.bmp` `.tga` `.tif` `.tiff` `.exr` `.hdr` | Copied into **Resources › Textures** | A **Constant** of type **Texture** reading it |
 | **Vector Images** | `.svg` | Copied into **Resources › Vector Images** | An **SVG** node drawing it |
 | **Fonts** | `.ttf` `.otf` `.woff` `.woff2` | Copied into **Resources › Fonts** | A **Text** node set in it |
 | **Models** | `.glb` `.gltf` `.obj` `.fbx` `.stl` | Copied into **Resources › Models** | A **Constant** holding the model — or, dropped on a node that takes a model, that node's model setting |
@@ -106,7 +105,7 @@ An asset added to the project goes into that folder of the package of what is pi
 
 ### EXR and HDR files {#exr-and-hdr}
 
-An `.exr` or `.hdr` file is a **texture** by its name, as any image is: a height map, a bake in float. Double-clicking one of yours adds it as a texture, and so does dragging it onto the graph. Its menu offers both: **Add to project as texture** or **Add to project as environment map**. Those in an **HDRIs** folder are environments as they are: Built-in's, the 3D View's own maps, and your Library's own **HDRIs** folder at its top (any folder inside it too). **Copy to My Library** puts a copy of a built-in map there, making the folder the first time, so the copy stays an environment; moved out of it, an EXR or HDR is a texture again.
+An `.exr` or `.hdr` file is a **texture** by its name, as any image is: a height map, a bake in float, a panorama — wherever it is kept, Built-in's **HDRIs** among them. Double-clicking one adds it as a texture, and so does dragging it onto the graph. Its menu offers both: **Add to project as texture**, or **Add to project as environment map**, which adds it into **Resources › Textures** as an image whose **Texture Type** is **Environment**, ready for an environment's **Map** (see [Texture Type](../../how-to/images-and-resources.md#texture-type)). The **Asset Library** tab of the **Map** field's window lists the built-in maps and every EXR or HDR of yours, and adds one chosen there the same way. **Copy to My Library** copies a built-in map to the top of your Library, like any asset, where it is a texture as it was.
 
 ### Packages {#packages}
 
@@ -131,7 +130,7 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | Kind | Pictured by |
 | --- | --- |
 | Package | The 3D View's picture saved in the file, when it was saved while the 3D View showed one of its materials; otherwise its icon |
-| Texture, environment | The image, its middle square; a high dynamic range image brought down to the screen's range |
+| Texture | The image, its middle square; a high dynamic range image brought down to the screen's range |
 | Vector image | The whole drawing |
 | Font | "Aa" set in it |
 | Model | The model in grey clay, seen from a little above |
@@ -164,7 +163,7 @@ On the start screen there is no project, so the **Add to project** entries are l
 | --- | --- |
 | **Add to project** | Copies the asset into the project (see [Kinds of asset](#kinds)) |
 | **Use theme** | Makes the theme the editor's |
-| **Copy to My Library** | Copies a built-in asset to the top of your Library — an environment map into your Library's **HDRIs** folder — shows it there and picks it, to change as your own |
+| **Copy to My Library** | Copies a built-in asset to the top of your Library, shows it there and picks it, to change as your own |
 | **Open** | Shows the folder |
 | **New folder**, **New folder inside** | Makes a folder in the folder shown, or in the one right-clicked, with its name ready to type |
 | **Import files…** | Asks for files and keeps them in the folder shown |

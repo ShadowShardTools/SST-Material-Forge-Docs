@@ -107,6 +107,6 @@ Titled **Cookie**, **IES** or **Cookie and IES** by what the light can take: a c
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Cookie | A texture the light is shaped by: a spot throws it, a directional light tiles it across the scene, a rectangle shows it as the image it gives off. Drop one from the Explorer onto the field, or pick one. | None |
+| Cookie | An image the light is shaped by: a spot throws it, a directional light tiles it across the scene, a rectangle shows it as the image it gives off. It takes an image whose **Texture Type** is **Cookie**, set in the image's Properties (see [Imported file](./file.md#texture)): drop one from the Explorer onto the field, or pick one — the field's window lists only those. | None |
 | Size | How large one tile of a directional light's cookie is. 0.1 to 100. Shown for a directional light with a cookie, set in under it. | 10 |
 | IES Profile | An IES profile the light spreads by, as a real fixture's measurements have it; its intensity is still set under Emission. The field's hover says the lumens the profile measured and its brightest candela. | None |

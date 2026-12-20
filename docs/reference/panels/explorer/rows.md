@@ -54,8 +54,7 @@ Every package has the same folders, made with it, which cannot be renamed, moved
 | **Subgraph Profiles** | A card of rows, in the subgraph color | Profiles for subgraphs, and folders of them | No | No | — |
 | **Custom Nodes** | A function sign, in the custom-node color | Custom nodes, and folders of them | No | No | — |
 | **Resources** | A picture and a cube, in the input color | One folder for each kind of imported file — nothing is filed in Resources itself | No | No | — |
-| **Textures** | A picture | Images, for Texture nodes and image fields | No | No | — |
-| **Environments** | An environment | Environment maps (HDR, EXR), for scene environments | No | No | — |
+| **Textures** | A picture | Images — textures, and those whose Texture Type makes them environment maps or cookies — for Constants of type Texture, image fields, scene environments and lights | No | No | — |
 | **Models** | A cube | Imported models, for scene models, bakes and Model Constant nodes | No | No | — |
 | **Fonts** | A letter | Fonts, for the Text node | No | No | — |
 | **Vector Images** | A vector drawing | SVG drawings, for the SVG node | No | No | — |
@@ -70,7 +69,7 @@ The rows filed in them:
 | A subgraph | Two linked nodes | A graph used inside others. Marked as a material is while open | Yes | Yes | Within Subgraphs; onto the graph or a subgraph field |
 | A profile | A card of rows | A [material or subgraph profile](../../properties/profile.md) of your own | Yes | Yes | Within its own profiles folder; onto an Output's custom profile field |
 | A custom node | A function sign | A [custom node](../../custom-node-language.md), written in code | Yes | Yes | Within Custom Nodes; onto the graph |
-| An imported file | Its folder's icon | A texture, environment map, model, font, vector image, color LUT or IES profile. A link mark beside the icon while it is linked to its file on disk, in the warning color while that file is missing | Yes | Yes | Within its kind's folder; a texture or a model onto the graph, a model onto the 3D View, any of them onto a field taking its kind |
+| An imported file | Its folder's icon — for an image whose Texture Type is **Environment**, the environment icon; **Cookie**, the spot light's | A texture, model, font, vector image, color LUT or IES profile. A link mark beside the icon while it is linked to its file on disk, in the warning color while that file is missing | Yes | Yes | Within its kind's folder; a texture or a model onto the graph, a model onto the 3D View, any of them onto a field taking its kind |
 | A folder of your own | A plain folder | What you file in it, of the kind of the folder it was made in | Yes | Yes, with all it holds | Within the folder it was made in, of any package |
 
 Unlike a scene folder, a folder of your own in a package is deleted **with** what it holds. Undo brings it all back.

@@ -59,13 +59,13 @@ This is the quickest way to build a chain: drag from the last node's output, typ
 
 | Dropped on the canvas | What it adds |
 | --- | --- |
-| A texture from the Explorer | A **Texture** node reading it |
+| A texture from the Explorer | A **Constant** of type **Texture** reading it |
 | A material or subgraph from the Explorer | A node that runs it inside this graph. A graph that would run inside itself, directly or through another, is refused: *That graph cannot go here* |
 | A custom node from the Explorer | That node |
 | A model from the Explorer | Dropped on a node that has a model setting, sets that setting — the first still empty, where it has several; elsewhere, a **Constant** set to that model, which sets every model setting wired to it |
 | An input from the Inputs list | An **Input** node that reads it — as many as you like, for the same input |
 | A node from the [Nodes](../nodes.md) panel | That node |
-| An asset from the [Asset Library](../asset-library.md) | Copied into the project first, then a texture as a Texture node, a drawing as an **SVG** node, a font in a **Text** node, a custom node as itself, a model as above. A package or an environment map is only added to the project |
+| An asset from the [Asset Library](../asset-library.md) | Copied into the project first, then a texture (an EXR or HDR too) as a **Constant** of type **Texture**, a drawing as an **SVG** node, a font in a **Text** node, a custom node as itself, a model as above. A package, a color LUT or an IES profile is only added to the project |
 
 A node dropped is placed centred across the pointer, its top just above it; a node picked from the node menu has its top left corner where the menu opened.
 

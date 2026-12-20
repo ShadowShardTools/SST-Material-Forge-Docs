@@ -11,7 +11,7 @@ A custom node is a short text in a language made for drawing images: it declares
 ## Create the node {#create-the-node}
 
 1. Open a project, or start one with **File → New project**.
-2. In the Explorer, right-click the package's **Custom Nodes** folder and choose **Create node**.
+2. In the Explorer, right-click the package's **Custom Nodes** folder and choose **New** › **Custom node**.
 
    *You see:* **New Node** in Custom Nodes: a small working node that tints its input.
 3. Right-click **New Node** and choose **Edit source**.
@@ -71,7 +71,7 @@ While the code does not compile, every node using it keeps running the last vers
 
 ## Use the node in a material {#use-the-node}
 
-1. In the Explorer, right-click **Materials**, choose **Create material**, and rename it `Corrugated Metal`. Drag it onto the sphere in the 3D View so you can see it.
+1. In the Explorer, right-click **Materials**, choose **New** › **Material**, and rename it `Corrugated Metal`. Drag it onto the sphere in the 3D View so you can see it.
 2. Right-click the Graph, open **Custom › Patterns** in the node menu (or type `soft stripes`) and pick **Soft Stripes**.
 
    *You see:* eight soft horizontal stripes in its thumbnail. Select it, and its Properties show **Count**, **Width**, **Softness** and **Vertical** — the settings the code declared — and the **Sampling** and **Filtering** every node that reads an image has.

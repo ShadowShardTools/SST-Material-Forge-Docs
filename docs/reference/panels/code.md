@@ -18,7 +18,7 @@ From top to bottom:
 
 ## Quick start {#quick-start}
 
-1. In the Explorer, right-click **Custom Nodes** and choose **Create node**. A working node, **New Node**, is added.
+1. In the Explorer, right-click **Custom Nodes** and choose **New** › **Custom node**. A working node, **New Node**, is added.
 2. Right-click **New Node** and choose **Edit source**. A Code panel opens beside the graph, holding the node's code, and its status line says **Compiled — 1 pass, 1 output**.
 3. Change something: in `float Amount = 0.5;`, make it `0.9`. A moment after you stop typing, the status line says **Compiled** again, and **Amount** starts at 0.9 on the nodes you add from now on.
 4. Make a mistake: delete that line's `;`. The next line is underlined, the status line turns to the error color and counts the errors, and the problem list says what the compiler expected. The node keeps drawing as it did.

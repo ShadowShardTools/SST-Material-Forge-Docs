@@ -10,7 +10,7 @@ The Explorer is where a project is kept in order. Everything here is a step of u
 
 A project holds any number of packages. Keep things that belong together — a set of materials, the subgraphs and textures they use — in one package, and it can be exported as a file of its own (**Export package…**), saved to the [Asset Library](../asset-library.md) whole, and added to another project (**Import package…**). A package can be renamed, moved above or below another package by dragging, and deleted with everything in it.
 
-Every package has its own folders, made with it and given back to a package read from a file that lacks them: **Materials**, **Subgraphs**, **Profiles** (holding **Material Profiles** and **Subgraph Profiles**), **Custom Nodes** and **Resources** (holding **Textures**, **Environments**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** and **IES Profiles**). They cannot be renamed, moved or deleted, and each holds only its own kind: a material lives in Materials, an image in Textures. Profiles and Resources hold only their folders.
+Every package has its own folders, made with it and given back to a package read from a file that lacks them: **Materials**, **Subgraphs**, **Profiles** (holding **Material Profiles** and **Subgraph Profiles**), **Custom Nodes** and **Resources** (holding **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** and **IES Profiles**). They cannot be renamed, moved or deleted, and each holds only its own kind: a material lives in Materials, an image in Textures. Profiles and Resources hold only their folders.
 
 A thing can be moved anywhere within its own kind's folder, of this package or another: drag a material from one package's Materials into another's. It can never go into another kind's folder, nor loose in a package.
 
@@ -20,7 +20,7 @@ Folders of your own keep long lists short. There are two kinds, and they behave 
 
 | | In a package | Under a scene |
 | --- | --- | --- |
-| Made by | Right-click a package's folder, or a row in it → **Create folder** | Right-click **Cameras**, **Environments**, **Models**, **Light Probes** or **Reflection Probes**, or a folder under one → **New folder** |
+| Made by | Right-click a package's folder, or a row in it → **New** › **Folder** | Right-click **Cameras**, **Environments**, **Models**, **Light Probes** or **Reflection Probes**, or a folder under one → **New folder** |
 | Made in | Any folder of a package but Profiles and Resources themselves — inside **Material Profiles** or **Textures**, say | Those five headings; not **Lights**, whose light groups do that work, nor **Render Profiles** |
 | Holds | Things of the kind of the folder it was made in, and folders | Things of its heading, and folders |
 | Order | Yours: drag a row above or below another | The heading's own, the order things were made; folders come first |

@@ -22,7 +22,7 @@ The engine export presets read Simple PBR's channels, which OpenPBR shares, so e
 
 A profile you make adds **outputs** to one above it, its **Parent** — a built-in profile or another of yours. Each output is a name and a type (Float, Vector 2, Vector 3 or Vector 4), and a profile has every output of the profiles above it: "Wet Terrain" under "Terrain" under Simple PBR has Simple PBR's channels, Terrain's outputs and its own.
 
-- **Make one**: right-click **Material Profiles**, in the package's **Profiles** folder, and choose **New material profile**. Set its Parent and Outputs in Properties.
+- **Make one**: right-click **Material Profiles**, in the package's **Profiles** folder, and choose **New** › **Material profile**. Set its Parent and Outputs in Properties.
 - **Use one**: choose **Custom** as a material's **Profile**, then drag the profile onto the field under it, or press the field's round button to pick one from the project or the asset library.
 - **Change one**: an output added to the profile appears on every material of it; one taken away stays on those materials as their own.
 

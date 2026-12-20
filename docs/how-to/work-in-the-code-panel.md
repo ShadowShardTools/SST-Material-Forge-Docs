@@ -39,14 +39,14 @@ A setting's name, shown in Properties, is the text in its attribute (`[Param("Wi
 
 The Code panel's undo is its own, and lasts only while the panel shows the node. To keep a version for longer:
 
-- **Export as .sstmfsl**, the panel's second button, writes the code as a file. **Import nodes…** on **Custom Nodes** in the Explorer brings it back, as a node beside the one you are changing.
+- **Export as .sstmfsl**, the panel's second button, writes the code as a file. **Import files…** on **Custom Nodes** in the Explorer brings it back, as a node beside the one you are changing.
 - **Save to Asset Library** keeps it in your library under the node's name; once one of that name is there, the button is **Update in Asset Library** and replaces it. To keep the old one too, rename the node in the Explorer before you save.
 - Saving the project keeps the code as it is. A project saved while the code has errors opens with the node unable to run until they are fixed: the last version that compiled is not saved with it.
 
 ## Share a node, or use it in another project {#share-a-node}
 
 - **Save to Asset Library** puts the node in your library: every project then offers it under **Custom** in the node menu (a search there says **Custom › My Library**). Picking it there copies it into the project, so the project carries its own copy and opens the same elsewhere. Change that copy in the Code panel and click **Update in Asset Library** to update the library's.
-- **Export as .sstmfsl** writes a file to send to someone; they bring it in with **Import nodes…** on **Custom Nodes**, or by dropping the file on the Explorer.
+- **Export as .sstmfsl** writes a file to send to someone; they bring it in with **Import files…** on **Custom Nodes**, or by dropping the file on the Explorer.
 
 How the library is laid out is in [Using the asset library](asset-library.md).
 

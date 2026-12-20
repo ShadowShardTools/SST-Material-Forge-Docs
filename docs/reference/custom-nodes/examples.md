@@ -4,7 +4,7 @@ description: Complete custom nodes for the jobs met most often — tints and lev
 sidebar_position: 8
 ---
 
-Each recipe is a whole node, with a picture of what it draws and notes on how it works. To try one, right-click **Custom Nodes** in the Explorer, choose **Create node**, replace its code with the recipe's in the **Code** panel, and use the node from **Custom › Examples** in the node menu (see [Writing your own nodes](../custom-node-language.md)). Each one is a starting point: change it.
+Each recipe is a whole node, with a picture of what it draws and notes on how it works. To try one, right-click **Custom Nodes** in the Explorer, choose **New** › **Custom node**, replace its code with the recipe's in the **Code** panel, and use the node from **Custom › Examples** in the node menu (see [Writing your own nodes](../custom-node-language.md)). Each one is a starting point: change it.
 
 | Recipe | Shows how to |
 | --- | --- |

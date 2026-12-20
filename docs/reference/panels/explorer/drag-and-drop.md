@@ -10,7 +10,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 
 | Row dragged | Dropped on | What happens |
 | --- | --- | --- |
-| A texture | The graph | A Texture node reading it, where you let go |
+| A texture | The graph | A Constant of type Texture reading it, where you let go |
 | A material or subgraph | The graph | A node that runs that graph inside this one. A graph cannot be used inside itself, directly or through another: that drop is refused, saying so |
 | A custom node | The graph | That node |
 | An imported model | The graph | Sets the model setting of the node you drop it on — on a Model Bake, the first still empty: its Low Poly, then its High Poly — or, dropped on empty graph, a Model Constant node holding it |
@@ -21,8 +21,8 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | A material | A model's, mesh's or slot's material field in Properties — of a model, a mesh, an imported model's materials, a Model Bake | Sets the field; a graph that is not a material is refused, saying so |
 | A material or subgraph | A material or subgraph input's field | Sets the field |
 | A profile | An Output's custom profile field, on the node or in Properties | Sets its profile |
-| Any imported file | A field that takes its kind — an image field, a light's cookie, a LUT, an IES profile, a model's file, a bake's Low Poly or High Poly | Sets the field; a file of another kind is refused, saying so |
-| An environment map | An environment's **Map** field | Lights the environment with it |
+| Any imported file | A field that takes its kind — an image field, a font field, a vector image's **Drawing**, a light's cookie (an image of Texture Type **Cookie**), a LUT, an IES profile, a model's file, a bake's Low Poly or High Poly | Sets the field; a file of another kind is refused, saying so |
+| An image of Texture Type **Environment** | An environment's **Map** field | Lights the environment with it; an image of another type is refused, saying so |
 | A scene | A 3D View | That view shows the scene |
 | A render profile | A camera's **Render Profile** field | The camera is shown through it |
 | An environment | A camera's **Environment** field | The camera is lit by it |
