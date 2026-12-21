@@ -1297,11 +1297,11 @@
           "max": 1
         }
       ],
-      "notes": "Shape draws one primitive shape as a mask: discs, polygons, stars, hearts, arrows, gears, spirals and more, over thirty in all. Size sets how big it is in image widths, Stretch X and Y make it wider or taller, Rotation turns it and Centre places it; Corner Rounding rounds the corners of shapes that have them, Outline keeps only a band inside the edge, and Softness fades the edge inward. Line, Arc, Cross, X, Arrow, Chevron and Spiral are drawn as strokes of a set Thickness rather than filled. Dome is the odd one out: a rounded height rather than a flat mask.\n\nUse it as the single piece that patterns are made from: feed it into Scatter for rivets, studs, holes and pebbles, into Create Atlas for a set of shapes, or use it alone for a decal, a stamp or a vignette mask.\n\n### Tips\n- Keep a little Softness for a smooth edge; at 0 the edge is hard and aliased.\n- For a rounded bump rather than a flat disc, use Dome, or a high Softness on a circle, and turn it into a normal with Height to Normal.\n- Outline with a thin width gives rings, frames and borders; combine it with Corner Rounding for rounded-rectangle frames.\n- To join shapes smoothly, cut one from another, grow, shrink or repeat them, start from 2D SDF Shape instead and turn it into a mask at the end.\n\n### Watch for\n- Softness is a share of the distance from edge to middle, not a pixel width: the same Softness gives a wider fade on a bigger shape.\n- A shape placed across the image edge comes back in at the opposite edge, so a large shape near a border wraps round.\n- Shapes other than Square, Ellipse, Rhombus, Isosceles Triangle and Tunnel are stretched as a whole, so their outline and edge fade grow uneven at strong stretches.",
+      "notes": "Shape draws one primitive shape as a mask: discs, polygons, stars, hearts, arrows, gears, spirals and more, over thirty in all. Size sets how big it is in image widths, Stretch X and Y make it wider or taller, Rotation turns it and Centre places it; Corner Rounding rounds the corners of shapes that have them, Outline keeps only a band inside the edge, and Softness fades the edge inward. Line, Arc, Cross, X, Arrow, Chevron and Spiral are drawn as strokes of a set Thickness rather than filled. Dome is the odd one out: a rounded height rather than a flat mask.\n\nUse it as the single piece that patterns are made from: feed it into Scatter for rivets, studs, holes and pebbles, into a Structure Combine for a set of shapes for Scatter on Multi, or use it alone for a decal, a stamp or a vignette mask.\n\n### Tips\n- Keep a little Softness for a smooth edge; at 0 the edge is hard and aliased.\n- For a rounded bump rather than a flat disc, use Dome, or a high Softness on a circle, and turn it into a normal with Height to Normal.\n- Outline with a thin width gives rings, frames and borders; combine it with Corner Rounding for rounded-rectangle frames.\n- To join shapes smoothly, cut one from another, grow, shrink or repeat them, start from 2D SDF Shape instead and turn it into a mask at the end.\n\n### Watch for\n- Softness is a share of the distance from edge to middle, not a pixel width: the same Softness gives a wider fade on a bigger shape.\n- A shape placed across the image edge comes back in at the opposite edge, so a large shape near a border wraps round.\n- Shapes other than Square, Ellipse, Rhombus, Isosceles Triangle and Tunnel are stretched as a whole, so their outline and edge fade grow uneven at strong stretches.",
       "related": [
         "sdf2d-shape",
         "scatter",
-        "create-atlas",
+        "structure-combine",
         "bevel",
         "height-to-normal"
       ]
@@ -9374,7 +9374,7 @@
       "type": "scatter",
       "label": "Scatter",
       "category": "Patterns",
-      "description": "Places Pattern many times over the image, each copy with its own size, angle and shade. Mode decides where they go: Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it. Rotation turns every copy clockwise. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way by up to half that share of the way to its neighbour, and Random Value darkens it — each from its own part of the seed, so turning one up leaves the others as they were. Density thins the copies out, and a Mask thins them where it is dark, read once per copy so a copy is wholly there or wholly gone. Blend decides what overlapping copies do: Max joins them, which is what a height or a mask wants; Add accumulates; Over lets later copies cover earlier ones by their alpha. Tileable: a copy running off one edge is the same copy arriving at the other.",
+      "description": "Places Pattern many times over the image, each copy with its own size, angle and shade. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it. Rotation turns every copy clockwise. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way by up to half that share of the way to its neighbour, and Random Value darkens it — each from its own part of the seed, so turning one up leaves the others as they were. Density thins the copies out, and a Mask thins them where it is dark, read once per copy so a copy is wholly there or wholly gone. Blend decides what overlapping copies do: Max joins them, which is what a height or a mask wants; Add accumulates; Over lets later copies cover earlier ones by their alpha. Tileable: a copy running off one edge is the same copy arriving at the other.",
       "tags": [
         "splatter",
         "stamp",
@@ -9387,14 +9387,24 @@
         "circular",
         "stagger",
         "brick",
-        "pebbles"
+        "pebbles",
+        "variations",
+        "random shapes",
+        "multi shape scatter",
+        "atlas"
       ],
       "inputs": [
         {
           "id": "pattern",
           "label": "Pattern",
           "type": "rgba",
-          "description": "The image placed at every copy, fitted into a square. Nothing connected places plain white squares."
+          "description": "The image placed at every copy, fitted into a square, on Single. Nothing connected places plain white squares."
+        },
+        {
+          "id": "shapes",
+          "label": "Shapes",
+          "type": "structure",
+          "description": "A structure whose fields are the shapes — put them together with Structure Combine. Each copy picks one of them at random, each as likely; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Nothing connected places nothing. Read on Multi."
         },
         {
           "id": "mask",
@@ -9422,6 +9432,14 @@
           "type": "grayscale",
           "description": "The chance that each copy appears: lower thins the copies out at random, by the seed.",
           "drives": "density"
+        },
+        {
+          "id": "param:shapeMode",
+          "label": "Shapes",
+          "type": "int",
+          "description": "Whether every copy is the one image wired in, or one of the fields of a structure.",
+          "drives": "shapeMode",
+          "fromInput": true
         },
         {
           "id": "param:mode",
@@ -9557,11 +9575,30 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The copies, as the same kind of image as the pattern: on black for Max and Add, on transparency for Over.",
+          "description": "The copies, as the same kind of image as the pattern — in color on Multi: on black for Max and Add, on transparency for Over.",
           "adaptive": true
         }
       ],
       "parameters": [
+        {
+          "id": "shapeMode",
+          "label": "Shapes",
+          "kind": "enum",
+          "description": "Whether every copy is the one image wired in, or one of the fields of a structure.",
+          "default": "single",
+          "options": [
+            {
+              "value": "single",
+              "label": "Single",
+              "description": "Every copy is the one image wired to the node."
+            },
+            {
+              "value": "multi",
+              "label": "Multi",
+              "description": "Each copy is one of the fields of the structure wired to Shapes, picked at random, each as likely: up to the first 16, each at its own size."
+            }
+          ]
+        },
         {
           "id": "mode",
           "label": "Mode",
@@ -9857,754 +9894,13 @@
           ]
         }
       ],
-      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position and brightness, Density thins them out, and a Mask decides where they may appear.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- For several different shapes in one scatter, build an atlas with Create Atlas and use Scatter Atlas.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map.",
+      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position and brightness, Density thins them out, and a Mask decides where they may appear.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\nShapes says what each copy is. On Single every copy is the image on Pattern. On Multi every copy can be a different shape: the Shapes input takes a structure, the shapes put together with Structure Combine, and each copy picks one of its fields at random, each as likely. Up to 16 shapes are read, each at its own size. Use Multi where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- On Multi, wire the same shape into two fields to make it twice as likely as the others, and wire a clear Constant (alpha 0) into a field to make a share of the copies not appear.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- On Multi a field left unwired is not one of the shapes: it does not leave copies empty, it is simply never picked. Past 16 fields, the rest are not read.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map.",
       "related": [
         "shape",
-        "scatter-atlas",
+        "structure-combine",
         "sdf2d-scatter",
-        "create-atlas",
+        "spline2d-scatter",
         "height-to-normal"
-      ]
-    },
-    {
-      "type": "scatter-atlas",
-      "label": "Scatter Atlas",
-      "category": "Patterns",
-      "description": "Scatter where each copy may be a different shape, taken from an atlas. Everything works as it does in Scatter; what is added is Atlas Columns, Atlas Rows and Atlas Count, which say how the atlas is laid out so a copy can pick a cell of it at random. Set them to match the Create Atlas that made it — a texture carries pixels, not the arrangement they were put in, so this cannot be read from the image. A cell left empty in the atlas scatters as a copy that does not appear.",
-      "tags": [
-        "splatter",
-        "variations",
-        "random shapes",
-        "multi shape scatter",
-        "grid",
-        "radial",
-        "ring",
-        "stagger"
-      ],
-      "inputs": [
-        {
-          "id": "pattern",
-          "label": "Atlas",
-          "type": "rgba",
-          "description": "The atlas each copy picks its shape from, laid out as Create Atlas lays it. Nothing connected places plain white squares."
-        },
-        {
-          "id": "mask",
-          "label": "Mask",
-          "type": "grayscale",
-          "description": "Where copies may appear: each copy reads the mask’s brightness once, at its centre, as its chance of being kept, so it is wholly there or wholly gone. Nothing connected keeps them all."
-        },
-        {
-          "id": "param:scale",
-          "label": "Scale",
-          "type": "grayscale",
-          "description": "How big each copy is, as a share of a cell’s shorter side: 1 just fills a cell, more overlaps the neighbours.",
-          "drives": "scale"
-        },
-        {
-          "id": "param:size",
-          "label": "Size",
-          "type": "grayscale",
-          "description": "How big each copy is, in image widths.",
-          "drives": "size"
-        },
-        {
-          "id": "param:density",
-          "label": "Density",
-          "type": "grayscale",
-          "description": "The chance that each copy appears: lower thins the copies out at random, by the seed.",
-          "drives": "density"
-        },
-        {
-          "id": "param:mode",
-          "label": "Mode",
-          "type": "int",
-          "description": "Where the copies go.",
-          "drives": "mode",
-          "fromInput": true
-        },
-        {
-          "id": "param:columns",
-          "label": "X Amount",
-          "type": "int",
-          "description": "How many grid cells across the image, a copy in each.",
-          "drives": "columns",
-          "fromInput": true
-        },
-        {
-          "id": "param:rows",
-          "label": "Y Amount",
-          "type": "int",
-          "description": "How many grid cells down the image, a copy in each. Keep it even with Stagger for the rows to tile top to bottom.",
-          "drives": "rows",
-          "fromInput": true
-        },
-        {
-          "id": "param:stagger",
-          "label": "Stagger",
-          "type": "grayscale",
-          "description": "How far every other row slides along, as a share of a cell: 0.5 gives brickwork, 0 keeps the copies in straight columns.",
-          "drives": "stagger",
-          "fromInput": true
-        },
-        {
-          "id": "param:count",
-          "label": "Count",
-          "type": "int",
-          "description": "How many copies: round the ring exactly in Radial, and on average in Random.",
-          "drives": "count",
-          "fromInput": true
-        },
-        {
-          "id": "param:radius",
-          "label": "Radius",
-          "type": "grayscale",
-          "description": "How far the ring of copies is from the middle of the image, in image widths.",
-          "drives": "radius",
-          "fromInput": true
-        },
-        {
-          "id": "param:faceOutward",
-          "label": "Face Outward",
-          "type": "boolean",
-          "description": "Turns each copy so its top points away from the middle of the ring. Off, every copy keeps the same angle.",
-          "drives": "faceOutward",
-          "fromInput": true
-        },
-        {
-          "id": "param:rotation",
-          "label": "Rotation",
-          "type": "grayscale",
-          "description": "Turns every copy clockwise by this many degrees.",
-          "drives": "rotation",
-          "fromInput": true
-        },
-        {
-          "id": "param:scaleRandom",
-          "label": "Random Scale",
-          "type": "grayscale",
-          "description": "Shrinks each copy by a random amount, up to this share of its size.",
-          "drives": "scaleRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:rotationRandom",
-          "label": "Random Rotation",
-          "type": "grayscale",
-          "description": "Turns each copy by a random angle, up to this many degrees either way.",
-          "drives": "rotationRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:offsetRandom",
-          "label": "Random Offset",
-          "type": "grayscale",
-          "description": "Moves each copy by a random amount either way, up to half this share of the way to its neighbour, so at 1 a copy can reach halfway: off its grid point, or along the ring.",
-          "drives": "offsetRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueRandom",
-          "label": "Random Value",
-          "type": "grayscale",
-          "description": "Darkens each copy by a random amount, up to this share of its brightness. Alpha is left as it is.",
-          "drives": "valueRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:seed",
-          "label": "Seed",
-          "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
-          "drives": "seed",
-          "fromInput": true
-        },
-        {
-          "id": "param:blend",
-          "label": "Blend",
-          "type": "int",
-          "description": "What happens where copies overlap.",
-          "drives": "blend",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasColumns",
-          "label": "Atlas Columns",
-          "type": "int",
-          "description": "How many cells across the atlas is. Set it to the Columns of the Create Atlas that made it.",
-          "drives": "atlasColumns",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasRows",
-          "label": "Atlas Rows",
-          "type": "int",
-          "description": "How many cells down the atlas is. Set it to the Rows of the Create Atlas that made it.",
-          "drives": "atlasRows",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasCount",
-          "label": "Atlas Count",
-          "type": "int",
-          "description": "How many of the atlas’s cells, in reading order, each copy picks from at random. Set it to the Create Atlas Count; it is held to Atlas Columns × Atlas Rows.",
-          "drives": "atlasCount",
-          "fromInput": true
-        },
-        {
-          "id": "param:sampling",
-          "label": "Sampling",
-          "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "drives": "sampling",
-          "fromInput": true
-        },
-        {
-          "id": "param:filtering",
-          "label": "Filtering",
-          "type": "int",
-          "description": "How the node reads between pixels of its input.",
-          "drives": "filtering",
-          "fromInput": true
-        }
-      ],
-      "outputs": [
-        {
-          "id": "out",
-          "label": "Output",
-          "type": "rgb",
-          "description": "The copies, as the same kind of image as the pattern: on black for Max and Add, on transparency for Over.",
-          "adaptive": true
-        }
-      ],
-      "parameters": [
-        {
-          "id": "mode",
-          "label": "Mode",
-          "kind": "enum",
-          "description": "Where the copies go.",
-          "default": "grid",
-          "options": [
-            {
-              "value": "grid",
-              "label": "Grid",
-              "description": "One copy in each cell of an X Amount by Y Amount grid, every other row slid along by Stagger."
-            },
-            {
-              "value": "random",
-              "label": "Random",
-              "description": "Count copies anywhere over the image, spread so none is far from the next but in no grid: pebbles, rivets, debris."
-            },
-            {
-              "value": "radial",
-              "label": "Radial",
-              "description": "Count copies evenly round a ring Radius from the middle of the image, the first straight up."
-            }
-          ]
-        },
-        {
-          "id": "columns",
-          "label": "X Amount",
-          "kind": "int",
-          "description": "How many grid cells across the image, a copy in each.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid"
-            ]
-          },
-          "default": 8,
-          "min": 1,
-          "max": 64
-        },
-        {
-          "id": "rows",
-          "label": "Y Amount",
-          "kind": "int",
-          "description": "How many grid cells down the image, a copy in each. Keep it even with Stagger for the rows to tile top to bottom.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid"
-            ]
-          },
-          "default": 8,
-          "min": 1,
-          "max": 64
-        },
-        {
-          "id": "stagger",
-          "label": "Stagger",
-          "kind": "float",
-          "description": "How far every other row slides along, as a share of a cell: 0.5 gives brickwork, 0 keeps the copies in straight columns.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid"
-            ]
-          },
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "scale",
-          "label": "Scale",
-          "kind": "float",
-          "description": "How big each copy is, as a share of a cell’s shorter side: 1 just fills a cell, more overlaps the neighbours.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid"
-            ]
-          },
-          "default": 0.8,
-          "min": 0.05,
-          "max": 3
-        },
-        {
-          "id": "count",
-          "label": "Count",
-          "kind": "int",
-          "description": "How many copies: round the ring exactly in Radial, and on average in Random.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "random",
-              "radial"
-            ]
-          },
-          "default": 24,
-          "min": 1,
-          "max": 4096
-        },
-        {
-          "id": "size",
-          "label": "Size",
-          "kind": "float",
-          "description": "How big each copy is, in image widths.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "random",
-              "radial"
-            ]
-          },
-          "default": 0.15,
-          "min": 0.005,
-          "max": 2
-        },
-        {
-          "id": "radius",
-          "label": "Radius",
-          "kind": "float",
-          "description": "How far the ring of copies is from the middle of the image, in image widths.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "radial"
-            ]
-          },
-          "default": 0.3,
-          "min": 0,
-          "max": 0.5
-        },
-        {
-          "id": "faceOutward",
-          "label": "Face Outward",
-          "kind": "bool",
-          "description": "Turns each copy so its top points away from the middle of the ring. Off, every copy keeps the same angle.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "radial"
-            ]
-          },
-          "default": true
-        },
-        {
-          "id": "rotation",
-          "label": "Rotation",
-          "kind": "float",
-          "description": "Turns every copy clockwise by this many degrees.",
-          "default": 0,
-          "min": -180,
-          "max": 180
-        },
-        {
-          "id": "density",
-          "label": "Density",
-          "kind": "float",
-          "description": "The chance that each copy appears: lower thins the copies out at random, by the seed.",
-          "default": 1,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "scaleRandom",
-          "label": "Random Scale",
-          "kind": "float",
-          "description": "Shrinks each copy by a random amount, up to this share of its size.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "rotationRandom",
-          "label": "Random Rotation",
-          "kind": "float",
-          "description": "Turns each copy by a random angle, up to this many degrees either way.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 180
-        },
-        {
-          "id": "offsetRandom",
-          "label": "Random Offset",
-          "kind": "float",
-          "description": "Moves each copy by a random amount either way, up to half this share of the way to its neighbour, so at 1 a copy can reach halfway: off its grid point, or along the ring.",
-          "group": "Variation",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid",
-              "radial",
-              "even"
-            ]
-          },
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "valueRandom",
-          "label": "Random Value",
-          "kind": "float",
-          "description": "Darkens each copy by a random amount, up to this share of its brightness. Alpha is left as it is.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "seed",
-          "label": "Seed",
-          "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 9999
-        },
-        {
-          "id": "blend",
-          "label": "Blend",
-          "kind": "enum",
-          "description": "What happens where copies overlap.",
-          "default": "max",
-          "options": [
-            {
-              "value": "max",
-              "label": "Max",
-              "description": "The brightest copy wins, so overlapping copies join rather than adding up to white. Right for heights and masks."
-            },
-            {
-              "value": "add",
-              "label": "Add",
-              "description": "Copies add up, so overlaps grow brighter."
-            },
-            {
-              "value": "over",
-              "label": "Over",
-              "description": "Later copies cover earlier ones by their own alpha; the image is transparent where no copy lands."
-            }
-          ]
-        },
-        {
-          "id": "atlasColumns",
-          "label": "Atlas Columns",
-          "kind": "int",
-          "description": "How many cells across the atlas is. Set it to the Columns of the Create Atlas that made it.",
-          "group": "Atlas",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasRows",
-          "label": "Atlas Rows",
-          "kind": "int",
-          "description": "How many cells down the atlas is. Set it to the Rows of the Create Atlas that made it.",
-          "group": "Atlas",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasCount",
-          "label": "Atlas Count",
-          "kind": "int",
-          "description": "How many of the atlas’s cells, in reading order, each copy picks from at random. Set it to the Create Atlas Count; it is held to Atlas Columns × Atlas Rows.",
-          "group": "Atlas",
-          "default": 4,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "sampling",
-          "label": "Sampling",
-          "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "group": "Sampling",
-          "default": "repeat",
-          "options": [
-            {
-              "value": "repeat",
-              "label": "Repeat",
-              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
-            },
-            {
-              "value": "black",
-              "label": "Black",
-              "description": "Reads black past the edge, as if the image ended there."
-            },
-            {
-              "value": "white",
-              "label": "White",
-              "description": "Reads white past the edge."
-            },
-            {
-              "value": "transparent",
-              "label": "Transparent",
-              "description": "Reads transparent black past the edge: nothing is there."
-            }
-          ]
-        },
-        {
-          "id": "filtering",
-          "label": "Filtering",
-          "kind": "enum",
-          "description": "How the node reads between pixels of its input.",
-          "group": "Sampling",
-          "default": "linear",
-          "options": [
-            {
-              "value": "nearest",
-              "label": "Nearest",
-              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
-            },
-            {
-              "value": "linear",
-              "label": "Linear",
-              "description": "Blends the four nearest pixels: smooth."
-            }
-          ]
-        }
-      ],
-      "notes": "Scatter Atlas is Scatter where every copy can be a different shape. Its input is an atlas, a grid of shapes made by Create Atlas, and each copy picks one cell of it at random. Everything else works as in Scatter: Grid, Random or Radial layouts, random size, rotation, offset and value, Density and Mask.\n\nUse it where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Atlas Columns, Atlas Rows and Atlas Count must match the Create Atlas that made the atlas: the image itself does not say how it was laid out.\n- Leave a slot of Create Atlas unconnected within its Count to make some copies not appear, a share of the copies left empty.\n- Combine it with Random Scale and Random Rotation so even copies of the same shape look different.\n\n### Watch for\n- Settings that do not match the atlas read across cell borders: copies come back holding parts of two shapes.\n- Each shape is only as sharp as its cell in the atlas; with many cells in a small atlas, large copies look soft.",
-      "related": [
-        "create-atlas",
-        "scatter",
-        "shape",
-        "sdf2d-scatter"
-      ]
-    },
-    {
-      "type": "create-atlas",
-      "label": "Create Atlas",
-      "category": "Patterns",
-      "description": "Lays several shapes out in a grid as one image, for Scatter Atlas to pick from — the difference between a field of identical pebbles and a field of pebbles. Slots fill the grid in reading order; Columns and Rows set its shape, and Count how many of the slots are used. A cell with no slot behind it is left empty rather than repeating the last one, which is how you ask for a copy that sometimes does not appear. Give Scatter Atlas the same Columns, Rows and Count.",
-      "tags": [
-        "atlas",
-        "sheet",
-        "pack shapes",
-        "variations",
-        "sprite sheet"
-      ],
-      "inputs": [
-        {
-          "id": "slot1",
-          "label": "1",
-          "type": "rgba",
-          "description": "The first shape, stretched to fill the top-left cell. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot2",
-          "label": "2",
-          "type": "rgba",
-          "description": "The second shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot3",
-          "label": "3",
-          "type": "rgba",
-          "description": "The third shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot4",
-          "label": "4",
-          "type": "rgba",
-          "description": "The fourth shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot5",
-          "label": "5",
-          "type": "rgba",
-          "description": "The fifth shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot6",
-          "label": "6",
-          "type": "rgba",
-          "description": "The sixth shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot7",
-          "label": "7",
-          "type": "rgba",
-          "description": "The seventh shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "slot8",
-          "label": "8",
-          "type": "rgba",
-          "description": "The eighth shape, in the next cell in reading order. Nothing connected leaves its cell empty, so a copy that picks it does not appear."
-        },
-        {
-          "id": "param:columns",
-          "label": "Columns",
-          "type": "int",
-          "description": "How many cells across the atlas.",
-          "drives": "columns",
-          "fromInput": true
-        },
-        {
-          "id": "param:rows",
-          "label": "Rows",
-          "type": "int",
-          "description": "How many cells down the atlas.",
-          "drives": "rows",
-          "fromInput": true
-        },
-        {
-          "id": "param:count",
-          "label": "Count",
-          "type": "int",
-          "description": "How many slots are used, filling the cells in reading order from the top left. Cells past it are left empty.",
-          "drives": "count",
-          "fromInput": true
-        },
-        {
-          "id": "param:sampling",
-          "label": "Sampling",
-          "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "drives": "sampling",
-          "fromInput": true
-        },
-        {
-          "id": "param:filtering",
-          "label": "Filtering",
-          "type": "int",
-          "description": "How the node reads between pixels of its input.",
-          "drives": "filtering",
-          "fromInput": true
-        }
-      ],
-      "outputs": [
-        {
-          "id": "out",
-          "label": "Output",
-          "type": "rgba",
-          "description": "The atlas: each slot in a cell of its own, transparent where a cell is empty."
-        }
-      ],
-      "parameters": [
-        {
-          "id": "columns",
-          "label": "Columns",
-          "kind": "int",
-          "description": "How many cells across the atlas.",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "rows",
-          "label": "Rows",
-          "kind": "int",
-          "description": "How many cells down the atlas.",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "count",
-          "label": "Count",
-          "kind": "int",
-          "description": "How many slots are used, filling the cells in reading order from the top left. Cells past it are left empty.",
-          "default": 4,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "sampling",
-          "label": "Sampling",
-          "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "group": "Sampling",
-          "default": "repeat",
-          "options": [
-            {
-              "value": "repeat",
-              "label": "Repeat",
-              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
-            },
-            {
-              "value": "black",
-              "label": "Black",
-              "description": "Reads black past the edge, as if the image ended there."
-            },
-            {
-              "value": "white",
-              "label": "White",
-              "description": "Reads white past the edge."
-            },
-            {
-              "value": "transparent",
-              "label": "Transparent",
-              "description": "Reads transparent black past the edge: nothing is there."
-            }
-          ]
-        },
-        {
-          "id": "filtering",
-          "label": "Filtering",
-          "kind": "enum",
-          "description": "How the node reads between pixels of its input.",
-          "group": "Sampling",
-          "default": "linear",
-          "options": [
-            {
-              "value": "nearest",
-              "label": "Nearest",
-              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
-            },
-            {
-              "value": "linear",
-              "label": "Linear",
-              "description": "Blends the four nearest pixels: smooth."
-            }
-          ]
-        }
-      ],
-      "notes": "Create Atlas lays up to eight images out in a grid as one image, Columns cells across and Rows down, for Scatter Atlas to pick from. Slots fill the cells in reading order from the top left, each stretched to fill its cell, and Count sets how many of the slots are used. A cell with no slot behind it is left empty rather than repeating the last one.\n\nIt is the step between a few hand-made pieces, such as several Shape nodes or small heightmaps of stones, and a scatter in which each copy can be a different one of them.\n\n### Tips\n- Give Scatter Atlas the same Columns, Rows and Count.\n- To make some copies not appear, raise Count past the connected slots: the cells left without a shape scatter as empty copies.\n- Square cells (as many columns as rows) keep each shape's proportions without any squeezing.\n\n### Watch for\n- Each slot is shrunk into one cell, so a shape keeps only the atlas's resolution divided by Columns across: use a higher material resolution if scattered copies look soft.\n- Sampling decides what a slot's outermost pixels blend with when Filtering is Linear; use a border rather than Repeat if a shape touches its own edge.",
-      "related": [
-        "scatter-atlas",
-        "shape",
-        "scatter"
       ]
     },
     {
@@ -12218,7 +11514,7 @@
       "type": "sdf2d-scatter",
       "label": "2D SDF Scatter",
       "category": "2D SDF",
-      "description": "Scatters copies of a signed distance field, each copy the whole input made smaller, placed as Scatter places its copies — the same Seed gives the same copies in both. Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across, so at 1 neighbours touch; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, spots, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it — petals, spokes, a clock face. Rotation turns every copy clockwise; Random Scale shrinks each by up to that share of its size, Random Rotation turns it up to that many degrees either way and Random Offset moves it either way by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. Every copy is measured where it reaches, its neighbours’ included, so the field runs on unbroken from one copy to the next and can be offset, glowed or smoothly joined across them. Join decides how copies meet: Separate keeps each its own shape; Melt runs them into one another like metaballs, Smoothness wide, as 2D SDF Blend does, with the same Falloff choices: Exponential, soft; Classic metaball, reaching furthest with the fullest necks; Polynomial, tight. Color gives each copy a color of its own and blends them as the shapes do, over Color Blend when melting: Color From takes the Color image under each copy’s centre — a gradient or a noise gives every blob its own tint — or lays the image onto each copy, a random cell of it per copy when Atlas Columns, Rows and Count say it is an atlas. Its alpha is the shape. ID gives every copy a value of its own, for a shade or a height per tile. Scatter before combining, so the copies can be joined, cut and rounded together.",
+      "description": "Scatters copies of a signed distance field, each copy the whole input made smaller — or, with Shapes on Multi, one of the fields of the structure wired to Shapes, picked at random, up to 16 — placed as Scatter places its copies — the same Seed gives the same copies in both. Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across, so at 1 neighbours touch; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, spots, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it — petals, spokes, a clock face. Rotation turns every copy clockwise; Random Scale shrinks each by up to that share of its size, Random Rotation turns it up to that many degrees either way and Random Offset moves it either way by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. Every copy is measured where it reaches, its neighbours’ included, so the field runs on unbroken from one copy to the next and can be offset, glowed or smoothly joined across them. Join decides how copies meet: Separate keeps each its own shape; Melt runs them into one another like metaballs, Smoothness wide, as 2D SDF Blend does, with the same Falloff choices: Exponential, soft; Classic metaball, reaching furthest with the fullest necks; Polynomial, tight. Color gives each copy a color of its own and blends them as the shapes do, over Color Blend when melting: on Single, Color From takes the Color image under each copy’s centre — a gradient or a noise gives every blob its own tint — or lays the image onto each copy; on Multi, each copy has the field of the structure wired to Colors of the same number as its shape’s laid onto it, so each shape has its own picture — put the pictures together with Structure Combine. Its alpha is the shape. ID gives every copy a value of its own, for a shade or a height per tile. Scatter before combining, so the copies can be joined, cut and rounded together.",
       "tags": [
         "signed distance",
         "repeat",
@@ -12239,14 +11535,22 @@
         "metaball",
         "melt",
         "blobs",
-        "goo"
+        "goo",
+        "variations",
+        "random shapes"
       ],
       "inputs": [
         {
           "id": "in",
           "label": "2D SDF",
           "type": "sdf2d",
-          "description": "The field to copy. Each copy is the whole input image made smaller, so a shape filling most of its image gives copies as large as Size or Scale says. Unconnected there is nothing to copy."
+          "description": "The field to copy. Each copy is the whole input image made smaller, so a shape filling most of its image gives copies as large as Size or Scale says. Read on Single; unconnected there is nothing to copy."
+        },
+        {
+          "id": "shapes",
+          "label": "Shapes",
+          "type": "structure",
+          "description": "A structure of fields — put them together with Structure Combine, 2D SDF Shapes for instance. Each copy is one of them made smaller, picked at random, each as likely; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Read on Multi; nothing connected places nothing."
         },
         {
           "id": "mask",
@@ -12258,7 +11562,21 @@
           "id": "color",
           "label": "Color",
           "type": "rgba",
-          "description": "The image the copies take their colors from, as Color From says. Unconnected, white."
+          "description": "The image the copies take their colors from, as Color From says, on Single. Unconnected, white."
+        },
+        {
+          "id": "colors",
+          "label": "Colors",
+          "type": "structure",
+          "description": "A structure of pictures — put them together with Structure Combine — read on Multi: each copy has the field of the same number as its shape laid onto it, counted round from the first where there are fewer pictures than shapes; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Nothing connected leaves the copies white."
+        },
+        {
+          "id": "param:shapeMode",
+          "label": "Shapes",
+          "type": "int",
+          "description": "Whether every copy is the one field wired in, colored from one image, or one of the fields of a structure, colored from another.",
+          "drives": "shapeMode",
+          "fromInput": true
         },
         {
           "id": "param:mode",
@@ -12416,32 +11734,8 @@
           "id": "param:colorFrom",
           "label": "Color From",
           "type": "int",
-          "description": "Where each copy’s color, on the Color output, comes from.",
+          "description": "Where each copy’s color, on the Color output, comes from, on Single.",
           "drives": "colorFrom",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasColumns",
-          "label": "Atlas Columns",
-          "type": "int",
-          "description": "How many cells across the Color image holds, when it is an atlas of several pictures.",
-          "drives": "atlasColumns",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasRows",
-          "label": "Atlas Rows",
-          "type": "int",
-          "description": "How many rows of cells the Color image holds, when it is an atlas.",
-          "drives": "atlasRows",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasCount",
-          "label": "Atlas Count",
-          "type": "int",
-          "description": "How many cells of the atlas hold pictures, counted along each row from the top left: the copies pick among these only.",
-          "drives": "atlasCount",
           "fromInput": true
         }
       ],
@@ -12466,6 +11760,25 @@
         }
       ],
       "parameters": [
+        {
+          "id": "shapeMode",
+          "label": "Shapes",
+          "kind": "enum",
+          "description": "Whether every copy is the one field wired in, colored from one image, or one of the fields of a structure, colored from another.",
+          "default": "single",
+          "options": [
+            {
+              "value": "single",
+              "label": "Single",
+              "description": "Every copy is the field wired to 2D SDF, its color from the Color image as Color From says."
+            },
+            {
+              "value": "multi",
+              "label": "Multi",
+              "description": "Each copy is one of the fields of the structure wired to Shapes, picked at random, each as likely: up to the first 16, each at its own size. Its color is the field of Colors of the same number."
+            }
+          ]
+        },
         {
           "id": "mode",
           "label": "Mode",
@@ -12759,7 +12072,13 @@
           "id": "colorFrom",
           "label": "Color From",
           "kind": "enum",
-          "description": "Where each copy’s color, on the Color output, comes from.",
+          "description": "Where each copy’s color, on the Color output, comes from, on Single.",
+          "visibleWhen": {
+            "parameter": "shapeMode",
+            "values": [
+              "single"
+            ]
+          },
           "default": "under",
           "options": [
             {
@@ -12770,64 +12089,17 @@
             {
               "value": "mapped",
               "label": "Image on each copy",
-              "description": "The Color image is laid onto each copy, fitted to it; with an atlas, a random cell of it per copy."
+              "description": "The Color image is laid onto each copy, fitted to it."
             }
           ]
-        },
-        {
-          "id": "atlasColumns",
-          "label": "Atlas Columns",
-          "kind": "int",
-          "description": "How many cells across the Color image holds, when it is an atlas of several pictures.",
-          "group": "Atlas",
-          "visibleWhen": {
-            "parameter": "colorFrom",
-            "values": [
-              "mapped"
-            ]
-          },
-          "default": 1,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasRows",
-          "label": "Atlas Rows",
-          "kind": "int",
-          "description": "How many rows of cells the Color image holds, when it is an atlas.",
-          "group": "Atlas",
-          "visibleWhen": {
-            "parameter": "colorFrom",
-            "values": [
-              "mapped"
-            ]
-          },
-          "default": 1,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasCount",
-          "label": "Atlas Count",
-          "kind": "int",
-          "description": "How many cells of the atlas hold pictures, counted along each row from the top left: the copies pick among these only.",
-          "group": "Atlas",
-          "visibleWhen": {
-            "parameter": "colorFrom",
-            "values": [
-              "mapped"
-            ]
-          },
-          "default": 1,
-          "min": 1,
-          "max": 8
         }
       ],
-      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. Each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- Color From with the image under each copy and a noise wired into Color gives every copy its own tint; with an atlas laid onto each copy, every copy can show a different picture.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
+      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. On Single, each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both. On Multi, each copy is one of the fields of the structure on Shapes — 2D SDF Shapes put together with Structure Combine — picked at random, up to 16, and its color the field of the same number of the structure on Colors.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- On Single, Color From with the image under each copy and a noise wired into Color gives every copy its own tint.\n- On Multi, line Colors up with Shapes: a copy that is the third shape shows the third picture, so each shape keeps its own look. With fewer pictures than shapes they are counted round from the first; with none, the copies are white.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
       "related": [
         "scatter",
         "sdf2d-blend",
         "sdf2d-shape",
+        "structure-combine",
         "sdf2d-to-mask",
         "island-random-color"
       ]
@@ -19349,7 +18621,7 @@
       "type": "spline2d-scatter",
       "label": "2D Spline Scatter",
       "category": "2D Splines",
-      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the Node View. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and Closed spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it. Up to 16384 over every curve together. Size is a copy’s width in image widths. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way along the curve by up to half that share of the way to its neighbour, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
+      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the Node View. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and Closed spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it. Up to 16384 over every curve together. Size is a copy’s width in image widths. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way along the curve by up to half that share of the way to its neighbour, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
       "tags": [
         "curve",
         "path",
@@ -19357,7 +18629,9 @@
         "along",
         "repeat",
         "sleepers",
-        "random along"
+        "random along",
+        "atlas",
+        "variants"
       ],
       "inputs": [
         {
@@ -19370,7 +18644,13 @@
           "id": "pattern",
           "label": "Pattern",
           "type": "rgba",
-          "description": "The image placed at each copy, filling a square Size wide. Unconnected, each copy is a white square."
+          "description": "The image placed at each copy, filling a square Size wide, on Single. Unconnected, each copy is a white square."
+        },
+        {
+          "id": "shapes",
+          "label": "Shapes",
+          "type": "structure",
+          "description": "A structure whose fields are the shapes — put them together with Structure Combine. Each copy picks one of them at random, each as likely; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Nothing connected places nothing. Read on Multi."
         },
         {
           "id": "mask",
@@ -19398,6 +18678,14 @@
           "type": "grayscale",
           "description": "The chance that each copy is kept: 1 keeps them all, 0.5 about half, picked by Seed. Multiplied by the Mask where the copy sits.",
           "drives": "density"
+        },
+        {
+          "id": "param:shapeMode",
+          "label": "Shapes",
+          "type": "int",
+          "description": "Whether every copy is the one image wired in, or one of the fields of a structure.",
+          "drives": "shapeMode",
+          "fromInput": true
         },
         {
           "id": "param:curve",
@@ -19525,11 +18813,30 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The copies along the curves, on black. The result tiles: a copy running off one edge arrives at the other.",
+          "description": "The copies along the curves, on black — in color on Multi. The result tiles: a copy running off one edge arrives at the other.",
           "adaptive": true
         }
       ],
       "parameters": [
+        {
+          "id": "shapeMode",
+          "label": "Shapes",
+          "kind": "enum",
+          "description": "Whether every copy is the one image wired in, or one of the fields of a structure.",
+          "default": "single",
+          "options": [
+            {
+              "value": "single",
+              "label": "Single",
+              "description": "Every copy is the one image wired to the node."
+            },
+            {
+              "value": "multi",
+              "label": "Multi",
+              "description": "Each copy is one of the fields of the structure wired to Shapes, picked at random, each as likely: up to the first 16, each at its own size."
+            }
+          ]
+        },
         {
           "id": "curve",
           "label": "Curve",
@@ -19776,504 +19083,12 @@
           ]
         }
       ],
-      "notes": "2D Spline Scatter places copies of an image along a curve — its own, or every curve on its Spline input. Even spaces them by distance, so they stay even through bends, and spreads them the whole way round a closed curve; Random puts them anywhere along it. Follow Curve turns each copy to the way the curve is heading, and the usual scatter variations shrink, turn, move and darken copies at random.\n\nUse it for anything placed along a path: stones along a border, sleepers down a track, rivets along a seam, stitches, footprints, beads on a string, leaves along a stem, studs round a rim.\n\n### Tips\n- Make the copy as its own small image — a stone, a rivet head, a stitch — on black, then scatter it with Max blend for a height map.\n- Turn on Follow Curve for things with a direction, like stitches, footprints or arrows.\n- Feed the output into Height to Normal for raised or sunken details along the path.\n\n### Watch for\n- Each copy is a square of the pattern image, Size wide; anything in the image’s corners is turned with it.\n- At most 16384 copies over every curve together.\n- The result always tiles: a copy running off one edge arrives at the opposite one.",
+      "notes": "2D Spline Scatter places copies of an image along a curve — its own, or every curve on its Spline input. Even spaces them by distance, so they stay even through bends, and spreads them the whole way round a closed curve; Random puts them anywhere along it. Follow Curve turns each copy to the way the curve is heading, and the usual scatter variations shrink, turn, move and darken copies at random.\n\nUse it for anything placed along a path: stones along a border, sleepers down a track, rivets along a seam, stitches, footprints, beads on a string, leaves along a stem, studs round a rim.\n\nShapes says what each copy is: on Single, the image on Pattern; on Multi, one of the fields of the structure on the Shapes input, picked at random — put the shapes together with Structure Combine; up to 16 are read, each at its own size. Use Multi when a row of things should not all be alike: mixed pebbles along a path, different leaves along a vine, assorted bolts along a seam.\n\n### Tips\n- Make the copy as its own small image — a stone, a rivet head, a stitch — on black, then scatter it with Max blend for a height map.\n- Turn on Follow Curve for things with a direction, like stitches, footprints or arrows.\n- Feed the output into Height to Normal for raised or sunken details along the path.\n- On Multi, wire the same shape into two fields to make it twice as likely; to leave gaps in the row, wire a clear Constant (alpha 0) into a field — a field left unwired is never picked.\n\n### Watch for\n- Each copy is a square of the pattern image, Size wide; anything in the image’s corners is turned with it.\n- At most 16384 copies over every curve together.\n- The result always tiles: a copy running off one edge arrives at the opposite one.",
       "related": [
         "scatter",
-        "spline2d-scatter-atlas",
+        "structure-combine",
         "spline2d-instancer",
         "spline2d-dash",
-        "spline2d-path"
-      ]
-    },
-    {
-      "type": "spline2d-scatter-atlas",
-      "label": "2D Spline Scatter Atlas",
-      "category": "2D Splines",
-      "description": "Places copies along curves — its own, or every curve on its Spline input — where each copy may be a different shape, taken from an atlas. Everything works as it does in 2D Spline Scatter; what is added is Atlas Columns, Atlas Rows and Atlas Count, which say how the atlas is laid out so a copy can pick a cell of it at random. Set them to match the Create Atlas that made it — a texture carries pixels, not the arrangement they were put in, so this cannot be read from the image. A cell left empty in the atlas scatters as a copy that does not appear.",
-      "tags": [
-        "curve",
-        "path",
-        "scatter",
-        "atlas",
-        "along",
-        "variants"
-      ],
-      "inputs": [
-        {
-          "id": "spline",
-          "label": "Spline",
-          "type": "spline",
-          "description": "Curves to use in place of the node’s own. Every curve wired here is used; unconnected, the node uses its own curve."
-        },
-        {
-          "id": "pattern",
-          "label": "Atlas",
-          "type": "rgba",
-          "description": "The atlas of shapes, such as from Create Atlas; each copy shows one of its cells. Unconnected, each copy is a white square."
-        },
-        {
-          "id": "mask",
-          "label": "Mask",
-          "type": "grayscale",
-          "description": "Thins the copies where it is dark: each copy is kept with a chance of Density times the mask’s brightness at its centre. Unconnected, the mask is white and only Density thins them."
-        },
-        {
-          "id": "param:size",
-          "label": "Size",
-          "type": "grayscale",
-          "description": "How wide each copy is, in image widths: the pattern is drawn as a square this size.",
-          "drives": "size"
-        },
-        {
-          "id": "param:offset",
-          "label": "Offset",
-          "type": "grayscale",
-          "description": "Slides every copy off its curve to one side, in image widths: positive moves it below a curve drawn left to right.",
-          "drives": "offset"
-        },
-        {
-          "id": "param:density",
-          "label": "Density",
-          "type": "grayscale",
-          "description": "The chance that each copy is kept: 1 keeps them all, 0.5 about half, picked by Seed. Multiplied by the Mask where the copy sits.",
-          "drives": "density"
-        },
-        {
-          "id": "param:curve",
-          "label": "Curve",
-          "type": "spline",
-          "description": "The node’s own curve, used when nothing is wired into its Spline input. Select the node to edit it in the Node View: drag a point to move it, click the curve to add one, alt-click a point to remove it.",
-          "drives": "curve",
-          "fromInput": true
-        },
-        {
-          "id": "param:closed",
-          "label": "Closed",
-          "type": "boolean",
-          "description": "Joins the last point of the node’s own curve back to the first, making a loop.",
-          "drives": "closed",
-          "fromInput": true
-        },
-        {
-          "id": "param:interpolation",
-          "label": "Interpolation",
-          "type": "int",
-          "description": "How the node’s own curve passes between its points.",
-          "drives": "interpolation",
-          "fromInput": true
-        },
-        {
-          "id": "param:mode",
-          "label": "Mode",
-          "type": "int",
-          "description": "Where along each curve the copies go.",
-          "drives": "mode",
-          "fromInput": true
-        },
-        {
-          "id": "param:count",
-          "label": "Count",
-          "type": "int",
-          "description": "How many copies to place along each curve. Over every curve together the copies stop at 16384.",
-          "drives": "count",
-          "fromInput": true
-        },
-        {
-          "id": "param:follow",
-          "label": "Follow Curve",
-          "type": "boolean",
-          "description": "Turns each copy to the direction its curve is heading there; off, every copy keeps the same upright angle.",
-          "drives": "follow",
-          "fromInput": true
-        },
-        {
-          "id": "param:rotation",
-          "label": "Rotation",
-          "type": "grayscale",
-          "description": "Turns every copy by this many degrees, clockwise, on top of Follow Curve.",
-          "drives": "rotation",
-          "fromInput": true
-        },
-        {
-          "id": "param:scaleRandom",
-          "label": "Random Scale",
-          "type": "grayscale",
-          "description": "Shrinks each copy by a random amount, up to this share of its size: 0.5 makes some copies as small as half size.",
-          "drives": "scaleRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:rotationRandom",
-          "label": "Random Rotation",
-          "type": "grayscale",
-          "description": "Turns each copy by a random angle, up to this many degrees either way.",
-          "drives": "rotationRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:offsetRandom",
-          "label": "Random Offset",
-          "type": "grayscale",
-          "description": "Moves each copy along its curve by a random amount, up to half the gap to its neighbour at 1, so an even row looks hand-placed.",
-          "drives": "offsetRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueRandom",
-          "label": "Random Value",
-          "type": "grayscale",
-          "description": "Darkens each copy by a random amount, up to this share of its brightness, so the copies differ in tone.",
-          "drives": "valueRandom",
-          "fromInput": true
-        },
-        {
-          "id": "param:seed",
-          "label": "Seed",
-          "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
-          "drives": "seed",
-          "fromInput": true
-        },
-        {
-          "id": "param:blend",
-          "label": "Blend",
-          "type": "int",
-          "description": "What happens where copies overlap.",
-          "drives": "blend",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasColumns",
-          "label": "Atlas Columns",
-          "type": "int",
-          "description": "How many cells across the atlas has. Set it to match the Create Atlas that made the atlas.",
-          "drives": "atlasColumns",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasRows",
-          "label": "Atlas Rows",
-          "type": "int",
-          "description": "How many cells down the atlas has. Set it to match the Create Atlas that made the atlas.",
-          "drives": "atlasRows",
-          "fromInput": true
-        },
-        {
-          "id": "param:atlasCount",
-          "label": "Atlas Count",
-          "type": "int",
-          "description": "How many cells hold a shape, counted across and then down. Each copy picks one of them at random.",
-          "drives": "atlasCount",
-          "fromInput": true
-        },
-        {
-          "id": "param:sampling",
-          "label": "Sampling",
-          "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "drives": "sampling",
-          "fromInput": true
-        },
-        {
-          "id": "param:filtering",
-          "label": "Filtering",
-          "type": "int",
-          "description": "How the node reads between pixels of its input.",
-          "drives": "filtering",
-          "fromInput": true
-        }
-      ],
-      "outputs": [
-        {
-          "id": "out",
-          "label": "Output",
-          "type": "rgb",
-          "description": "The copies along the curves, each showing a shape from the atlas, on black. The result tiles.",
-          "adaptive": true
-        }
-      ],
-      "parameters": [
-        {
-          "id": "curve",
-          "label": "Curve",
-          "kind": "spline",
-          "description": "The node’s own curve, used when nothing is wired into its Spline input. Select the node to edit it in the Node View: drag a point to move it, click the curve to add one, alt-click a point to remove it."
-        },
-        {
-          "id": "closed",
-          "label": "Closed",
-          "kind": "bool",
-          "description": "Joins the last point of the node’s own curve back to the first, making a loop.",
-          "default": false
-        },
-        {
-          "id": "interpolation",
-          "label": "Interpolation",
-          "kind": "enum",
-          "description": "How the node’s own curve passes between its points.",
-          "default": "smooth",
-          "options": [
-            {
-              "value": "smooth",
-              "label": "Smooth",
-              "description": "A smooth curve that runs through every point."
-            },
-            {
-              "value": "bezier",
-              "label": "Bézier",
-              "description": "Runs through every point, steered by two handles on each that the Node View shows. Dragging one handle turns the other with it; hold Alt to move one alone and make a corner."
-            },
-            {
-              "value": "quadratic",
-              "label": "Quadratic",
-              "description": "A softer curve pulled towards each point without passing through it, so it never overshoots."
-            },
-            {
-              "value": "linear",
-              "label": "Linear",
-              "description": "Straight lines from point to point, for polygons and zig-zags."
-            }
-          ]
-        },
-        {
-          "id": "mode",
-          "label": "Mode",
-          "kind": "enum",
-          "description": "Where along each curve the copies go.",
-          "default": "even",
-          "options": [
-            {
-              "value": "even",
-              "label": "Even",
-              "description": "Spaces Count copies evenly by distance along each curve, from end to end of an open one and the whole way round a closed one without doubling up at the join. A single copy sits at the middle."
-            },
-            {
-              "value": "random",
-              "label": "Random",
-              "description": "Puts Count copies at random places along each curve, from Seed. They can bunch up or overlap."
-            }
-          ]
-        },
-        {
-          "id": "count",
-          "label": "Count",
-          "kind": "int",
-          "description": "How many copies to place along each curve. Over every curve together the copies stop at 16384.",
-          "default": 12,
-          "min": 1,
-          "max": 1024
-        },
-        {
-          "id": "size",
-          "label": "Size",
-          "kind": "float",
-          "description": "How wide each copy is, in image widths: the pattern is drawn as a square this size.",
-          "default": 0.14,
-          "min": 0.005,
-          "max": 2
-        },
-        {
-          "id": "offset",
-          "label": "Offset",
-          "kind": "float",
-          "description": "Slides every copy off its curve to one side, in image widths: positive moves it below a curve drawn left to right.",
-          "default": 0,
-          "min": -0.5,
-          "max": 0.5
-        },
-        {
-          "id": "follow",
-          "label": "Follow Curve",
-          "kind": "bool",
-          "description": "Turns each copy to the direction its curve is heading there; off, every copy keeps the same upright angle.",
-          "default": true
-        },
-        {
-          "id": "rotation",
-          "label": "Rotation",
-          "kind": "float",
-          "description": "Turns every copy by this many degrees, clockwise, on top of Follow Curve.",
-          "default": 0,
-          "min": -180,
-          "max": 180
-        },
-        {
-          "id": "density",
-          "label": "Density",
-          "kind": "float",
-          "description": "The chance that each copy is kept: 1 keeps them all, 0.5 about half, picked by Seed. Multiplied by the Mask where the copy sits.",
-          "default": 1,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "scaleRandom",
-          "label": "Random Scale",
-          "kind": "float",
-          "description": "Shrinks each copy by a random amount, up to this share of its size: 0.5 makes some copies as small as half size.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "rotationRandom",
-          "label": "Random Rotation",
-          "kind": "float",
-          "description": "Turns each copy by a random angle, up to this many degrees either way.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 180
-        },
-        {
-          "id": "offsetRandom",
-          "label": "Random Offset",
-          "kind": "float",
-          "description": "Moves each copy along its curve by a random amount, up to half the gap to its neighbour at 1, so an even row looks hand-placed.",
-          "group": "Variation",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "grid",
-              "radial",
-              "even"
-            ]
-          },
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "valueRandom",
-          "label": "Random Value",
-          "kind": "float",
-          "description": "Darkens each copy by a random amount, up to this share of its brightness, so the copies differ in tone.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 1
-        },
-        {
-          "id": "seed",
-          "label": "Seed",
-          "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
-          "group": "Variation",
-          "default": 0,
-          "min": 0,
-          "max": 9999
-        },
-        {
-          "id": "blend",
-          "label": "Blend",
-          "kind": "enum",
-          "description": "What happens where copies overlap.",
-          "default": "max",
-          "options": [
-            {
-              "value": "max",
-              "label": "Max",
-              "description": "The brightest copy wins at each pixel. Best for heights and masks; the result is opaque."
-            },
-            {
-              "value": "add",
-              "label": "Add",
-              "description": "Overlapping copies add up and brighten, held at white; the result is opaque."
-            },
-            {
-              "value": "over",
-              "label": "Over",
-              "description": "Later copies cover earlier ones by their own alpha, and the result keeps the copies’ coverage in its alpha."
-            }
-          ]
-        },
-        {
-          "id": "atlasColumns",
-          "label": "Atlas Columns",
-          "kind": "int",
-          "description": "How many cells across the atlas has. Set it to match the Create Atlas that made the atlas.",
-          "group": "Atlas",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasRows",
-          "label": "Atlas Rows",
-          "kind": "int",
-          "description": "How many cells down the atlas has. Set it to match the Create Atlas that made the atlas.",
-          "group": "Atlas",
-          "default": 2,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "atlasCount",
-          "label": "Atlas Count",
-          "kind": "int",
-          "description": "How many cells hold a shape, counted across and then down. Each copy picks one of them at random.",
-          "group": "Atlas",
-          "default": 4,
-          "min": 1,
-          "max": 8
-        },
-        {
-          "id": "sampling",
-          "label": "Sampling",
-          "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
-          "group": "Sampling",
-          "default": "repeat",
-          "options": [
-            {
-              "value": "repeat",
-              "label": "Repeat",
-              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
-            },
-            {
-              "value": "black",
-              "label": "Black",
-              "description": "Reads black past the edge, as if the image ended there."
-            },
-            {
-              "value": "white",
-              "label": "White",
-              "description": "Reads white past the edge."
-            },
-            {
-              "value": "transparent",
-              "label": "Transparent",
-              "description": "Reads transparent black past the edge: nothing is there."
-            }
-          ]
-        },
-        {
-          "id": "filtering",
-          "label": "Filtering",
-          "kind": "enum",
-          "description": "How the node reads between pixels of its input.",
-          "group": "Sampling",
-          "default": "linear",
-          "options": [
-            {
-              "value": "nearest",
-              "label": "Nearest",
-              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
-            },
-            {
-              "value": "linear",
-              "label": "Linear",
-              "description": "Blends the four nearest pixels: smooth."
-            }
-          ]
-        }
-      ],
-      "notes": "2D Spline Scatter Atlas places copies along curves as 2D Spline Scatter does, but each copy may be a different shape, picked at random from an atlas. Atlas Columns, Atlas Rows and Atlas Count say how the atlas is laid out, and must match the Create Atlas that made it.\n\nUse it when a row of things should not all be alike: mixed pebbles along a path, different leaves along a vine, assorted rivets or bolts along a seam, varied flowers in a border.\n\n### Tips\n- Build the atlas with Create Atlas from a few shapes, then copy its layout into the three Atlas settings.\n- Combine with Random Scale and Random Rotation for a natural mix.\n\n### Watch for\n- The layout cannot be read from the atlas image: if the Atlas settings do not match it, copies show parts of several shapes.\n- A cell left empty in the atlas scatters as a copy that does not appear.",
-      "related": [
-        "create-atlas",
-        "spline2d-scatter",
-        "scatter-atlas",
         "spline2d-path"
       ]
     },
@@ -28637,10 +27452,11 @@
         }
       ],
       "parameters": [],
-      "notes": "Puts images together as one structure, a field for each, named in Properties. A structure carries a whole set of maps on one wire: through reroutes, into a subgraph's Structure input, or to a Structure Split that takes it apart again.\n\nUse it to keep a set of maps that belong together, such as a full texture set, on one tidy wire across a large graph.\n\n### Tips\n- Name the fields after what they hold, so a Structure Split downstream labels its outputs clearly.\n\n### Watch for\n- A field takes the type of what is wired to it; one left unwired reads as if nothing were connected.\n- Putting a structure together costs nothing: each field is the image wired to it.",
+      "notes": "Puts images together as one structure, a field for each, named in Properties. A structure carries a whole set of maps on one wire: through reroutes, into a subgraph's Structure input, or to a Structure Split that takes it apart again.\n\nUse it to keep a set of maps that belong together, such as a full texture set, on one tidy wire across a large graph, or to give Scatter, 2D Spline Scatter and 2D SDF Scatter, on Multi, their set of shapes, each copy picking one of its fields.\n\n### Tips\n- Name the fields after what they hold, so a Structure Split downstream labels its outputs clearly.\n\n### Watch for\n- A field takes the type of what is wired to it; one left unwired reads as if nothing were connected.\n- Putting a structure together costs nothing: each field is the image wired to it.",
       "related": [
         "structure-split",
-        "model-bake"
+        "model-bake",
+        "scatter"
       ]
     },
     {

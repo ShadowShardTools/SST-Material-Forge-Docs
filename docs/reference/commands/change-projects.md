@@ -47,7 +47,7 @@ Changes a project as the editor would, and saves it. The changes are made in thi
 | Option | | |
 | --- | --- | --- |
 | `--default <Material/Input=value>` | An input's default, read as `--set` reads a value. | Repeatable |
-| `--setting <Material/Node.Setting=value>` | A node's setting: the node by its id, or by its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. | Repeatable |
+| `--setting <Material/Node.Setting=value>` | A node's setting: the node by its id, or by its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. A number past the setting's range is held to it, as typing it is, and the command says so. | Repeatable |
 | `--rename <Path=Name>` | Renames a material, folder, package or any resource. A path is its place in the Explorer: `Package/Folder/Name`. | Repeatable |
 | `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile or custom node. | Repeatable |
 | `--into <Package/Folder>` | The folder `--add` puts files in. | Left out: each kind's folder of the first package |

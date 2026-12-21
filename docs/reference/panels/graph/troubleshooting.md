@@ -17,7 +17,7 @@ The wire springs back and nothing is joined, and a message — **That wire canno
 | The wire would close a loop: the node you are wiring into already feeds, however far round, the node the wire comes from | Follow the wires downstream; a graph flows one way |
 | The port is a setting that takes one value — a model, a choice — and the wire varies across the image | Wire a material input into it, or an output made to set such a setting (see [Setting ports](./nodes-and-wires.md#setting-ports)) |
 | The port is a teleport's link | A Receive is linked by choosing its **Send** in Properties, not by a wire (see [Teleports](../../../how-to/organising-a-graph.md#teleports)) |
-| You let go over the node's body, not on the port | Let go on the diamond itself; the pointer is a crosshair there |
+| You let go over the node's body, not on the port | Let go on the port itself, diamond or circle; the pointer is a crosshair there |
 | You dragged from an output onto another output | Wires run from an output to an input |
 
 A wire into an input that already had one is not refused: it replaces the old one.

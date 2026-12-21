@@ -137,7 +137,9 @@ Keeps every material as it was last evaluated in the project's own file, and now
 - **Control:** checkbox. **Default:** on.
 - **Applies:** to the next save and the next project opened. Turned off, every material is evaluated as a project opens, and a project saved then is written without them.
 
-**When to change it:** turn it off to make project files smaller — for sharing, or for version control — at the cost of a slower open, as every material shown is evaluated again. Turn it back on and save to keep them again.
+Each material is kept with smaller copies of its maps, from a quarter of its size down to 64 × 64 — about a twelfth more — so the 3D View shows a material far away without reading its full maps.
+
+**When to change it:** turn it off to make project files smaller — for sharing, or for version control — at the cost of a slower open, as every material shown is evaluated again. Turn it back on and save to keep them again. Off, while [Stream 3D View maps](3d-view.md#stream-3d-view-maps) is on, the maps of materials you are not editing are still kept in memory, never in the file, so they can be shown at the size the 3D Views need.
 
 ## Imported files {#imports}
 

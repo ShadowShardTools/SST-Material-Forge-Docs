@@ -23,7 +23,7 @@ The editor evaluates only what someone is looking at:
 | A bake of a material's maps, Render Image, the command line | What the maps or the picture need, and nothing else |
 | Nobody | Nothing |
 
-A material nobody looks at is never evaluated — not in the background, not when the project is saved. If the project kept its maps from the last time it was evaluated (**Settings → Editor → Save evaluated materials in projects**, on to begin with), those are shown instead, so a scene full of materials opens at once and only a material that has changed since is evaluated again.
+A material nobody looks at is never evaluated — not in the background, not when the project is saved — nor one in the scene that no 3D View's camera faces, until one turns to it (**Settings → 3D View → Stream 3D View maps**). If the project kept its maps from the last time it was evaluated (**Settings → Editor → Save evaluated materials in projects**, on to begin with), those are shown instead, so a scene full of materials opens at once and only a material that has changed since is evaluated again.
 
 When you change something, only the node you changed and the nodes downstream of it run again; everything upstream keeps its result. While you drag a slider, what it changes renders at a lower size for the moment and at full size as you let go (see [Resolution and GPU memory](./resolution-and-gpu-memory.md)). The foot of each Graph panel says how long the graph last took to evaluate, or that it is evaluating now, and the **GPU cost heatmap** button in the graph's header shows on each node how much GPU time it took — the place to look when a graph feels slow.
 
@@ -34,7 +34,7 @@ A node that cannot be evaluated shows a red badge; select it and Properties says
 - **Thumbnails** are taken as each node renders, and kept.
 - **Intermediate results** are let go as soon as nothing left to render needs them. The ones most costly to make again are kept longest, and some of those are moved into your computer's memory rather than thrown away. How much the graph's results may hold on the card is **Settings → Editor → GPU memory for node outputs**.
 - **One-value results** — a Constant, an input's value, a blend or math node fed only such values, an Output channel set to one value — are held as that single value rather than an image of it, and cost next to nothing. Such a node says *Uniform* under its thumbnail.
-- **Only the material you are editing** keeps its intermediate results. Every other material keeps just its finished maps, for the 3D View.
+- **Only the material you are editing** keeps its intermediate results. Every other material keeps just its finished maps, for the 3D View — and once it is kept as evaluated, not even those on the graphics card: the 3D View shows it from the kept maps at the size its picture needs (**Settings → 3D View → Stream 3D View maps**).
 - **The finished maps** of every material evaluated are kept in the project file when it is saved, so it opens without evaluating them again (see [Saving, opening and exporting](../how-to/saving-and-exporting.md)).
 
 ## Resolution, precision and bit depth {#resolution-and-precision}

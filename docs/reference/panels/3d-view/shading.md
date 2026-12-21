@@ -71,6 +71,7 @@ Directions are shown as colors: −1 to 1 along each axis becomes 0 to 1, X as r
 | **UV** | U as red, V as green, starting again past each whole unit | Smooth ramps where the UVs are even; jumps at seams |
 | **UV checker** | A checker over the UVs | Squares should stay square and the same size: stretched squares are stretched texture, broken rows are seams |
 | **Level of detail** | Each part colored by the level of detail it is drawn at: 0 green, 1 yellow, 2 orange, 3 red, 4 magenta, 5 blue, 6 cyan | Changes as you move nearer or further; parts without levels show as 0. Ray Traced always draws level 0. The camera's render profile's **LOD Bias** moves the changes nearer or further (see [Levels of detail](../../properties/render-profile.md#levels-of-detail)) |
+| **Map size** | Each part colored by the size its maps need for the picture — one texel a pixel, by how near it is and how its UVs spread the material — as a share of its material's own size: its own size green, half yellow, a quarter orange, an eighth red, a 16th magenta, a 32nd blue, a 64th or less cyan | Changes as you move, a few times a second; parts out of view need nothing. Repeated (tiled) materials and far surfaces need less. With [Stream 3D View maps](../../settings/3d-view.md#stream-3d-view-maps) on, the maps are held at about these sizes |
 
 ### OpenPBR {#openpbr}
 

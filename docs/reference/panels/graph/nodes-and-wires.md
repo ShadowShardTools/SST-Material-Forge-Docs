@@ -42,7 +42,9 @@ Inputs are on a node's left, outputs on its right. A port is a small diamond:
 - **filled** when a wire reaches it, **hollow** when none does — how much of a graph is wired up reads at a glance;
 - **dimmed and dashed** for a field a structure no longer has, kept while a wire still leaves it.
 
-Point at a port for its name and what it carries, *Roughness (GRAYSCALE)*, with what it is for where the node says. The pointer turns to a crosshair over a port: drag from there to draw a wire.
+A port that takes whatever type is wired to it — **If Greater**'s **In 1** and **In 2** and its result, a reroute's ends — is a **dashed gray circle** until a wire decides its type. Wire one of them and the node's other such ports take that type too, becoming diamonds in its color. A wire from another undecided port decides nothing, so a chain of reroutes stays open until something feeds its start.
+
+Point at a port for its name and what it carries, *Roughness (GRAYSCALE)*, or *In 1 (ANY TYPE)* while it is undecided, with what it is for where the node says. The pointer turns to a crosshair over a port: drag from there to draw a wire.
 
 ### Port colors {#port-colors}
 
