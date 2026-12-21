@@ -69,4 +69,4 @@ The thumbnail button beside it sets how nodes show their output: **None** (no th
 
 ## Copying parts between graphs {#copying}
 
-<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> and <kbd>Ctrl</kbd>+<kbd>V</kbd> copy, cut and paste a selection — nodes, the wires between them, groups and comments — into any material or subgraph, even in another window or project. Pasted items land under the pointer. A part used in several materials is better made a subgraph: see [Subgraphs](./subgraphs-and-structures.md#subgraphs).
+<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd> and <kbd>Ctrl</kbd>+<kbd>V</kbd> copy, cut and paste a selection — nodes, the wires between them, groups and comments — into any material or subgraph, even in another window or project. Pasted items land under the pointer. An input node pasted into another graph brings its input along — or reads that graph's input of the same name and type, where it has one; one of a type the graph cannot take (a Color input into a subgraph) is left out. A part used in several materials is better made a subgraph: see [Subgraphs](./subgraphs-and-structures.md#subgraphs).

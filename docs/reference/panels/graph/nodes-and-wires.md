@@ -40,7 +40,7 @@ A node whose ports are named by its settings — a **Structure Split** with a fi
 Inputs are on a node's left, outputs on its right. A port is a small diamond:
 
 - **filled** when a wire reaches it, **hollow** when none does — how much of a graph is wired up reads at a glance;
-- **dimmed and dashed** for a field a structure no longer has, kept while a wire still leaves it.
+- **dimmed and dashed** for a field a structure no longer has, kept while a wire still leaves it — and for a port a subgraph no longer has: an input or output removed from it while a graph using it is wired there. The wire is kept and reads nothing, *Missing* when you point at the port. Undo in the subgraph brings the port back with its wire; delete the wire if the port is gone for good.
 
 A port that takes whatever type is wired to it — **If Greater**'s **In 1** and **In 2** and its result, a reroute's ends — is a **dashed gray circle** until a wire decides its type. Wire one of them and the node's other such ports take that type too, becoming diamonds in its color. A wire from another undecided port decides nothing, so a chain of reroutes stays open until something feeds its start.
 
