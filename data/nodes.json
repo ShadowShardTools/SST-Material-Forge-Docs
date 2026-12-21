@@ -133,7 +133,7 @@
       "type": "checkerboard",
       "label": "Checkerboard",
       "category": "Patterns",
-      "description": "Checkerboard of Color 1 and Color 2, Columns squares across and Rows down.",
+      "description": "Checkerboard of white and black squares, Columns across and Rows down, the bottom-left square white. Color it with a Gradient Map, or use it as a mask.",
       "tags": [
         "checker",
         "chess",
@@ -141,22 +141,6 @@
         "uv test"
       ],
       "inputs": [
-        {
-          "id": "param:color1",
-          "label": "Color 1",
-          "type": "rgb",
-          "description": "The colour of one set of squares, the corner square’s among them.",
-          "drives": "color1",
-          "fromInput": true
-        },
-        {
-          "id": "param:color2",
-          "label": "Color 2",
-          "type": "rgb",
-          "description": "The colour of the other set of squares.",
-          "drives": "color2",
-          "fromInput": true
-        },
         {
           "id": "param:columns",
           "label": "Columns",
@@ -178,33 +162,11 @@
         {
           "id": "out",
           "label": "Output",
-          "type": "rgb",
-          "description": "The checkerboard, in Color 1 and Color 2, with hard edges."
+          "type": "grayscale",
+          "description": "The checkerboard, white squares and black, with hard edges: the bottom-left square white."
         }
       ],
       "parameters": [
-        {
-          "id": "color1",
-          "label": "Color 1",
-          "kind": "color",
-          "description": "The colour of one set of squares, the corner square’s among them.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        },
-        {
-          "id": "color2",
-          "label": "Color 2",
-          "kind": "color",
-          "description": "The colour of the other set of squares.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
         {
           "id": "columns",
           "label": "Columns",
@@ -224,7 +186,7 @@
           "max": 64
         }
       ],
-      "notes": "Checkerboard fills the image with squares of two colours in alternation, Columns across and Rows down. Its edges are hard, with no smoothing between squares.\n\nUse it as a test pattern to check a model's UVs for stretching and seams, as a base for chequered floor tiles and flags, or as a quick two-value mask that alternates cell by cell.\n\n### Tips\n- Set Columns and Rows to the same even number for square checks on a square texture; unequal counts make oblong ones.\n- For checks with bevelled or grouted edges, start from Bricks with Row Offset 0, or draw Grid lines over the checkerboard.\n- Use black and white colours and blend two materials through it for a chequered floor.\n\n### Watch for\n- An odd count puts two squares of the same colour side by side where the texture repeats, so the pattern no longer tiles as a checkerboard.\n- The hard edges alias when the texture is seen small or at a grazing angle; blur it slightly if that shows.",
+      "notes": "Checkerboard fills the image with white and black squares in alternation, Columns across and Rows down, the bottom-left square white. Its edges are hard, with no smoothing between squares.\n\nUse it as a test pattern to check a model's UVs for stretching and seams, as a base for chequered floor tiles and flags, or as a quick two-value mask that alternates cell by cell.\n\n### Tips\n- Set Columns and Rows to the same even number for square checks on a square texture; unequal counts make oblong ones.\n- For checks with bevelled or grouted edges, start from Bricks with Row Offset 0, or draw Grid lines over the checkerboard.\n- For squares of two colours, wire it into a Gradient Map and set the gradient's two ends; for two materials in checks, use it as the mask of a Blend.\n\n### Watch for\n- An odd count puts two squares of the same shade side by side where the texture repeats, so the pattern no longer tiles as a checkerboard.\n- The hard edges alias when the texture is seen small or at a grazing angle; blur it slightly if that shows.",
       "related": [
         "grid",
         "tile-it",

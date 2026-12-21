@@ -37,6 +37,8 @@ Every way of using an asset copies it into the project first.
 
 **An EXR or HDR file** is added as a texture, like any image — Built-in's maps in **HDRIs** too. To light the 3D View with one, right-click it and choose **Add to project as environment map**, which adds it as an image of **Texture Type** **Environment** — or choose it from the **Asset Library** tab of the environment's **Map** field, which lists the built-in maps and every EXR or HDR of yours. See [Texture Type](./images-and-resources.md#texture-type).
 
+**A file saved with its import settings** comes in read as they say, not as **Settings → Import** says, and of the **Texture Type** it was saved as. Where the place it goes needs another type, that one wins: chosen for an environment's **Map** it is an environment map, for a light's cookie a cookie. **Add to project as texture** on an EXR or HDR saved as a normal or grayscale map keeps that type. A file put in the library by other means has no settings file and comes in as **Settings → Import** says.
+
 **Adding the same asset again** adds another copy, numbered beside the first. To bring a changed library asset into a project that has the old one, add it again and replace the old one where it is used.
 
 ## Keep something in the library {#keep}
@@ -49,7 +51,7 @@ Whatever comes in goes into the folder shown, or — from elsewhere in the edito
 | The library's own folder (desktop) | Copy files into it with your file manager. The panel reads the folder again when it is shown and whenever you come back to the editor's window | The files themselves |
 | A package, material, subgraph or profile in the Explorer | Right-click it → **Save to Asset Library** | A package file, `.sstmfpkg`, named after it, with everything it uses: the subgraphs and custom nodes its nodes are, and the textures, drawings and fonts they read. Added back, in this project or another, it works as it did |
 | A folder of yours in the Explorer | Right-click it → **Save to Asset Library** | A package file holding the folder and everything in it uses |
-| An imported file in the Explorer — an image, vector image, font, model, LUT or IES profile | Right-click it → **Save to Asset Library** | Its file |
+| An imported file in the Explorer — an image, vector image, font, model, LUT or IES profile | Right-click it → **Save to Asset Library** | Its file, and beside it its import settings — its **Texture Type**, color space, a model's units and the rest — in a small `.sstmfimport` file of the same name (`Bricks.png.sstmfimport`). Added back, in this project or another, it is read as it was. A LUT has no import settings and is kept alone |
 | A custom node | Right-click it in the Explorer → **Save to Asset Library**, or the library button at the top of its Code panel | Its source, `.sstmfsl`, at the top of your Library — or over the node of the same name, wherever you have filed it: the menu then says **Update in Asset Library**, beside **Remove from Asset Library** |
 | One node's output | The Node View's **Save as**, with **Save to** set to **Asset Library** and a folder of yours (see [Save as](../reference/dialogs/save-as.md)) | The rendered image, in the format chosen |
 | A theme | **Save to library** on **Settings → Appearance** | A `.sstmftheme` file in a **Themes** folder of your Library, made the first time (see [Theme the app](./theme-the-app.md)) |

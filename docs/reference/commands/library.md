@@ -26,7 +26,7 @@ sstmf library remove <file|folder> [--library <folder>] [options]
 | `--built-in` | `list`: also what the application ships with. | |
 
 - **list** prints the library's folder, then a line a file: its path in the library, its kind and its size, and with `--materials` the materials of each package file under it.
-- **add** keeps a file of a kind the library holds — a texture (an EXR or HDR environment map among them), model, vector image and so on — or, from a project, its materials and packages as package files, as **Save to Asset Library** in the Explorer keeps them. What the application ships with cannot be added to.
+- **add** keeps a file of a kind the library holds — a texture (an EXR or HDR environment map among them), model, vector image and so on — or, from a project, its materials and packages as package files, as **Save to Asset Library** in the Explorer keeps them. A file's import settings file beside it (`Bricks.png.sstmfimport`, see [What the folder holds](../../how-to/asset-libraries-on-disk.md#folder)) is kept beside it in the library too. What the application ships with cannot be added to.
 - **remove** takes a file or folder out, to the system's recycle bin where it has one.
 
 `--library` and `SSTMF_LIBRARY` point one run at another library; neither ever changes the library the editor uses.

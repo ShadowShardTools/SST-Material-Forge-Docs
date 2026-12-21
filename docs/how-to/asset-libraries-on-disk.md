@@ -18,6 +18,7 @@ The empty space of a folder in the panel offers **Show in folder**, which opens 
 ## What the folder holds {#folder}
 
 - **Your files, as they are.** What you keep from the editor is an ordinary file — a `.png`, a `.glb`, a `.sstmfpkg` package, a `.sstmfsl` custom node, a `.sstmftheme` theme — in the folder you kept it in. Files you put there with a file manager, a script or a sync service are assets as well, whatever folders they are in: what a file is follows from its extension (see [Kinds of asset](../reference/panels/asset-library.md#kinds)).
+- **Import settings travel with their file.** An image, model, vector image, font or IES profile saved to the library from a project has its import settings beside it, in a small file of the same name and `.sstmfimport` (`Bricks.png.sstmfimport`), which the library does not list. Renamed, moved, copied or deleted in the editor, the settings file goes with its file. Doing the same with a file manager, take both. Delete the settings file and the asset comes in as **Settings → Import** says.
 - **Folder colors travel with the folder.** A folder's color is kept in a small hidden file inside it, `.folder.json`, so a folder copied or synced elsewhere keeps its color.
 - **Nothing else is written there.** Thumbnails are kept in the application's own data, not the library's folder, so the folder holds only what you put in it. A file being written is written beside its place and renamed over it when whole, so a library file is never left half written; a leftover from a write cut short is cleared away the next time the folder is read.
 - **What is not listed.** Names starting with a dot, names with characters Windows refuses (`< > : " \ | ? *`) and names longer than 120 characters are left out, so a library synced between Windows, macOS and Linux shows the same files on each. Folders deeper than eight levels are not read into, and the library is read up to 5000 files and folders.
@@ -54,7 +55,7 @@ Every window of the editor reads the folder chosen. The choice is kept by the ap
 
 ## Pass single assets on {#pass-on}
 
-Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with the Asset Library's own **Import files**, or by dropping it on their Asset Library — or brought straight into a project with **Import files…** in the Explorer. From a project:
+Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with the Asset Library's own **Import files**, or by dropping it on their Asset Library — or brought straight into a project with **Import files…** in the Explorer. Send its `.sstmfimport` file with it to pass its import settings on: brought into the Asset Library together, they are kept together. From a project:
 
 | To pass on | Use |
 | --- | --- |

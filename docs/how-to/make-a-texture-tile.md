@@ -43,7 +43,7 @@ Tiling breaks where a node reaches past an edge and finds something other than t
 - **Sampling set to Black, White or Transparent.** Every node that reads a texture has it, under **Sampling**: anything but **Repeat** says the image has an edge, so a blur or a filter darkens, lightens or fades along it. Keep Repeat for tiling textures, and a border only for decals and trims (see [Working in coordinates](../concepts/node-families/coordinates-and-sampling.md)).
 - **Scales and turns that are not whole repeats.** A **UV Transform** scaled by 1.5, or turned by anything but a quarter turn, cuts the repeat part way. **Skew** keeps tiling only at whole-number amounts. **Polar Transform** and **Swirl** bend the image round a centre, and **Perspective Pin** draws it into a shape, which no longer meets at the edges.
 - **Crop** and **Auto Crop** stretch or cut out a rectangle, and **Mirror** folding about a line away from the middle reads past the edge.
-- **Patterns with odd counts.** A Checkerboard with an odd number of columns puts two squares of one color side by side at the seam; Bricks with a **Row Offset** and an odd number of rows breaks its bond at the top and bottom.
+- **Patterns with odd counts.** A Checkerboard with an odd number of columns puts two squares of one shade side by side at the seam; Bricks with a **Row Offset** and an odd number of rows breaks its bond at the top and bottom.
 - **A spline node with Tile turned off**: a curve that runs off one edge does not come back at the other.
 - **Text and drawings** near an edge: check them with Tile 3×3 before building on them.
 - **An image that does not tile**, wired in without Make Seamless.
