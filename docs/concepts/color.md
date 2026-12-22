@@ -67,4 +67,6 @@ A color LUT is a color table from a grading tool, a `.cube` file holding a 3D ta
 | OpenEXR, Radiance HDR | Linear light | Exactly as computed |
 | DDS, KTX2 | sRGB in BC7, BC1 and BC3; linear light in BC6H | Exactly as computed |
 
+**Color space**, in the Bake dialog and in Render Image, writes color in another space: **sRGB**, **Linear Rec. 709**, **ACEScg** and **ACES2065-1** (the ACES spaces, in linear light) or **Display P3** (wide-gamut screens, with the sRGB curve). On export only the color channels are converted; data channels stay as computed. A linear space wants a 16-bit or float file: in 8 bits its dark tones band. The command line's `--colorspace` does the same (see [Color spaces](../reference/commands/export.md#color-spaces)).
+
 **Render Image** to a float file asks what it holds: **As shown, through the render profile**, or **Raw, before the render profile**, the light as rendered, for grading elsewhere. A studio's preset file can name a file's color space where the channel's own is not wanted (see [Preset files](../reference/studio-pipeline.md#preset-files)). Normal maps are data, never converted; which way their green points is a choice of their own (see [Exporting for an engine](../how-to/export-for-an-engine.md#normal-maps)).

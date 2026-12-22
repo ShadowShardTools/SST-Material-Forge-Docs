@@ -17,6 +17,7 @@ The line at the top gives the scene, the picture's size, how it is drawn — **R
 | **File** | File type and depth: PNG, TGA, TIFF, JPEG, WebP, OpenEXR, Radiance HDR, DDS or KTX2, at the depths each allows (see [Bake](./bake.md#the-map-table)) | The last one used; PNG 8-bit at first |
 | **Quality** | For JPEG and WebP: how finely the picture is kept, 50% to 100% | 92% |
 | **Light** | For the float formats only. **As shown, through the render profile** — the picture as the 3D View shows it, graded and tone mapped, in linear light. **Raw, before the render profile** — the light as rendered, linear, at the camera's exposure, values above 1 kept, with no grading, tone mapping, color table, bloom or lens effects; for grading in another application. Depth of field is kept either way | The last one used; As shown at first |
+| **Color space** | The space the picture is written in: sRGB, Linear Rec. 709, ACEScg, ACES2065-1 or Display P3 (see [Color in exported files](../../concepts/color.md#color-in-exported-files)). A linear space in an 8-bit file bands, and says so | **sRGB (linear in float files)** |
 | **Name** | The file's name: *scene* - *camera*.*extension*. It cannot be changed here; the save dialog that follows can | |
 
 The line under the fields says what the file type is for. An 8-bit picture is written as the screen shows it, dithered so it does not band; 16-bit and float formats keep it at full precision. A see-through background keeps its transparency in a format with an alpha channel.

@@ -10,7 +10,7 @@ These commands picture a project with the editor's own renderers on your GPU. Th
 
 ```text
 sstmf render <project> --out <file> [--scene <name>] [--camera <name>] [--renderer raster|raytraced]
-             [--profile <name>] [--size <WxH>] [--samples <count>] [--format <format>] [--raw]
+             [--profile <name>] [--size <WxH>] [--samples <count>] [--format <format>] [--raw] [--colorspace <space>]
              [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [options]
 ```
 
@@ -27,16 +27,17 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 | `--samples <count>` | Samples a pixel, 1 to 65536, for a Ray Traced render. | The camera's render samples |
 | `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit |
 | `--raw` | In a float format (`exr16`, `exr32`, `hdr`), the light as rendered, before the render profile, for grading elsewhere. | The picture as the profile shows it |
+| `--colorspace <space>` | The space the picture is written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](./export.md#color-spaces)). | sRGB; linear in a float format |
 | `--turntable <frames>` | Render the scene's models turning once about their middle, in 2 to 3600 frames; the lights, the environment and the camera stay still. | One still |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
 
-A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision.
+A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision. `--colorspace` writes it in another space, raw light too: `--raw --colorspace acescg --out shot.exr` for an ACES grade.
 
 **Turntable frames** are named from `--out`: a run of `#` in its name is the frame's number, padded to as many digits (`turn/rock_####.png` writes `rock_0000.png`, `rock_0001.png`…); a name without one gets `_` and the number added before the extension, at least four digits. Frames are numbered from 0.
 
-**Output.** `<file> written (<width>x<height>, <format>)`; for a turntable, the number of frames and each file. A warning says where an option does nothing: `--raw` on a format that is not float, `--samples` on a Raster render.
+**Output.** `<file> written (<width>x<height>, <format>)`; for a turntable, the number of frames and each file. A warning says where an option does nothing: `--raw` on a format that is not float, `--samples` on a Raster render; and where a linear `--colorspace` goes into an 8-bit file, which bands.
 
 **Examples.**
 
@@ -44,6 +45,7 @@ A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the pictu
 sstmf render Rocks.sstmfproj --out shot.png
 sstmf render Rocks.sstmfproj --scene Studio --camera Close --size 3840x2160 --samples 512 --out close.exr
 sstmf render Rocks.sstmfproj --out shot.exr --raw
+sstmf render Rocks.sstmfproj --out shot.exr --raw --colorspace acescg
 sstmf render Rocks.sstmfproj --out shot.tif --format tiff16
 sstmf render Rocks.sstmfproj --turntable 120 --size 1280x720 --out turn/rock_####.png
 ```

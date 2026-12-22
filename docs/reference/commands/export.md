@@ -10,11 +10,11 @@ sidebar_position: 3
 
 ```text
 sstmf export <project> [--material <name>]… [--map <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
-             [--normals opengl|directx] [--resolution <pixels>] [--quality <percent>] [--out <folder>]
-             [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
+             [--normals opengl|directx] [--colorspace <space>] [--resolution <pixels>] [--quality <percent>]
+             [--out <folder>] [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
              [--manifest <file>] [--skip-unchanged] [--preset-file <file>] [--list] [options]
-sstmf export <project> --node <Material/Node>… [--format <format>] [--resolution <pixels>] [--out <folder>]
-             [--name <template>] [--set <input=value>]… [options]
+sstmf export <project> --node <Material/Node>… [--format <format>] [--colorspace <space>] [--resolution <pixels>]
+             [--out <folder>] [--name <template>] [--set <input=value>]… [options]
 ```
 
 Each map the material fills becomes a file — or, with `--engine`, the files that engine reads, packed maps included — at the material's own resolution or the one given. Maps larger than the GPU can hold at once are rendered in tiles, as exports from the editor are, and come out the same.
@@ -28,6 +28,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 | `--preset <name>` | Export as one of the material's presets, its name in each file. `all` exports every preset in turn, Default first. Repeatable. | The material as it is set now |
 | `--format <format>` | Every file in this format, by its id or its extension (below). | The engine's, or PNG 8-bit |
 | `--normals <convention>` | The normal map's green: up (`opengl`) or down (`directx`). | The preset file's, or `opengl` |
+| `--colorspace <space>` | The space color maps are written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](#color-spaces)). Data maps stay as computed. | The preset file's, or sRGB — linear in a float format |
 | `--resolution <pixels>` | The maps' size: 64, 128, 256, 512, 1024, 2048, 4096 or 8192. | The material's own |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--out <folder>` | The folder to write into, made if need be. | The working folder |
@@ -43,7 +44,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 
 **Output.** Progress with `--verbose`; then how many files were written and into which folder, and each file. With `--skip-unchanged`, how many materials were unchanged. With `--json`, `data` holds `folder`, `materials` (each with its `material` path and its `files`), `unchanged` and `manifest`.
 
-**Exit codes.** 0; 1 when a material or node could not be exported (the others still are) or has nothing connected to its output; 2 for a material, node, preset, engine or format the project or the application does not have, a `--map` naming no map, a resolution not in the list, or a `--name` template that would give two files one name.
+**Exit codes.** 0; 1 when a material or node could not be exported (the others still are) or has nothing connected to its output; 2 for a material, node, preset, engine, format or color space the project or the application does not have, a `--map` naming no map, a resolution not in the list, or a `--name` template that would give two files one name.
 
 ### Examples {#export-examples}
 
@@ -72,6 +73,9 @@ sstmf export Rocks.sstmfproj --out maps --manifest maps/manifest.json --skip-unc
 # Only the normal and base color maps
 sstmf export Rocks.sstmfproj --map normal --map "base*" --out maps
 
+# Color maps in ACEScg, as half-float OpenEXR
+sstmf export Rocks.sstmfproj --format exr16 --colorspace acescg --out maps
+
 # One node's output, its values kept, to check a step of the graph
 sstmf export Rocks.sstmfproj --node Granite/Blur --format exr32 --out checks
 ```
@@ -92,9 +96,23 @@ With an engine, a file it packs several maps into is written whole where any of 
 
 - `Material/Node` names the material, by its name, path or id, and the node: by its id, or its type's name where the material has one node of that type (`"Stylized Bricks/Bricks"`). In a project of one material, the node alone will do.
 - `Material/Node.Output` writes one of its outputs; left out, its main one. A reroute writes what it carries.
-- The file is PNG 8-bit, or `--format`'s: `exr32` keeps the values as they are. A grayscale output is written as gray, a color one as color.
+- The file is PNG 8-bit, or `--format`'s: `exr32` keeps the values as they are. A grayscale output is written as gray, a color one as color, in `--colorspace`'s space where it is given.
 - Each file is named `material_node_size`, or by `--name`, where `{map}` is the node as given.
 - An output that is not an image (a curve, a number, a font) is refused, as are the options of a material's maps: `--material`, `--map`, `--engine`, `--preset`, `--preset-file`, `--layers`, `--normals`, `--manifest` and `--skip-unchanged` (exit code 2). `watch` does not take `--node`.
+
+### Color spaces {#color-spaces}
+
+A material holds its colors in sRGB. Left as they are, color maps are written in sRGB, and in linear light (Rec. 709) in a float format (see [Color in exported files](../../concepts/color.md#color-in-exported-files)). `--colorspace` writes them in another space:
+
+| Space | What it is |
+| --- | --- |
+| `srgb` | Rec. 709 primaries with the sRGB curve: what screens and most programs expect. In a float file too |
+| `linear` | Rec. 709 primaries in linear light. In an 8- or 16-bit file too |
+| `acescg` | ACES AP1 primaries in linear light: the working space of ACES pipelines |
+| `aces2065-1` | ACES AP0 primaries in linear light: the space ACES files are kept and exchanged in |
+| `display-p3` | P3 primaries with D65 white and the sRGB curve: wide-gamut screens |
+
+The spaces are built in; a name is taken in any case, its spaces, `-`, `_` and `.` left out (`ACEScg`, `"Display P3"`). Only color maps are converted — base color, emission, the coat and sheen colors and the like; normal, roughness, height and the other data maps are written exactly as computed, and so is a packed file. A preset file's own `colorSpace` is kept for the files `--colorspace` does not cover, and overridden for color maps where it is given. A linear space in an 8-bit file bands in the dark tones, and the run warns: give it `png16`, `exr16` or `exr32`. In a block format only `srgb` and `display-p3` are marked as sRGB; a linear space is compressed as data. The manifest records each file's space, and `--skip-unchanged` exports again once `--colorspace` changes.
 
 ### Engines {#engines}
 
@@ -178,7 +196,7 @@ Names are made safe to be files on any system, so nothing is ever written outsid
 
 ### Manifests {#manifests}
 
-`--manifest maps/manifest.json` also writes a JSON record of the run: for every file, its material, map, channels, preset, format, bits, color space, size in bytes and SHA-256 hash; for every material its key and the settings used; the version, the build and the GPU.
+`--manifest maps/manifest.json` also writes a JSON record of the run: for every file, its material, map, channels, preset, format, bits, color space (`srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3`; `linear` for a data map, written as computed), size in bytes and SHA-256 hash; for every material its key and the settings used; the version, the build and the GPU.
 
 With `--skip-unchanged`, the next run reads that manifest first and exports only the materials whose maps would differ — because the material, a setting or anything it reads changed — or whose files were changed or deleted since. The rest are carried into the new manifest as they were. A material's key changes whenever anything that makes its maps does, so a build server can export a large project every night and write only what changed.
 
