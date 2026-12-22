@@ -24791,8 +24791,8 @@
       ]
     },
     {
-      "type": "fxaa",
-      "label": "FXAA",
+      "type": "anti-aliasing",
+      "label": "Anti-Aliasing",
       "category": "Effects",
       "description": "Smooths stepped edges by blurring along each edge rather than across it, so lines lose their stair steps while flat areas and fine texture stay as they are. Threshold is how much of a step counts as an edge; Span is how long a stretch along the edge it may average, in pixels, half of it either side — stair steps are a pixel-sized fault, so it is meant for an image at the resolution it will be used at.",
       "tags": [
@@ -24937,7 +24937,7 @@
           ]
         }
       ],
-      "notes": "FXAA smooths stepped, jagged edges by blurring along each edge rather than across it. Where the brightness changes sharply in one direction and hardly at all in the other it averages along the edge, so lines lose their stair steps; flat areas and fine texture, where no step is found, are left exactly as they were.\n\nUse it on hard-edged masks or images that came out aliased — from a nearest-pixel transform, a thresholded mask, or an imported pixel image — before they are used at the resolution they were made for.\n\n### Tips\n- Lower Threshold to catch fainter steps; raise it to leave texture untouched.\n- Increase Span for shallow, long stair steps on lines close to horizontal or vertical.\n- Use Amount below 1 for a gentler result.\n\n### Watch for\n- It works on stair steps a pixel in size, so its effect depends on resolution: a preview and a bake at different sizes look different.\n- Only brightness is used to find edges, so two colors of the same brightness are not smoothed.\n- Alpha is passed through unchanged.",
+      "notes": "Anti-Aliasing smooths stepped, jagged edges by blurring along each edge rather than across it. Where the brightness changes sharply in one direction and hardly at all in the other it averages along the edge, so lines lose their stair steps; flat areas and fine texture, where no step is found, are left exactly as they were.\n\nUse it on hard-edged masks or images that came out aliased — from a nearest-pixel transform, a thresholded mask, or an imported pixel image — before they are used at the resolution they were made for.\n\n### Tips\n- Lower Threshold to catch fainter steps; raise it to leave texture untouched.\n- Increase Span for shallow, long stair steps on lines close to horizontal or vertical.\n- Use Amount below 1 for a gentler result.\n\n### Watch for\n- It works on stair steps a pixel in size, so its effect depends on resolution: a preview and a bake at different sizes look different.\n- Only brightness is used to find edges, so two colors of the same brightness are not smoothed.\n- Alpha is passed through unchanged.",
       "related": [
         "blur",
         "denoise",

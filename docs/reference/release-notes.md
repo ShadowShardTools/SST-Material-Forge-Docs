@@ -6,7 +6,7 @@ sidebar_position: 11
 
 ## SST Material Forge 2027.0.0b {#2027-0-0b}
 
-The first release of SST Material Forge 2027. A version is written as the year, two numbers, and a letter for its channel: **b** for a beta, **r** for a release. **Help → About SST Material Forge** shows the one you have (see [Which version am I on?](./troubleshooting.md#which-version-am-i-on)). Projects are saved in file format 24 (see [Files](./files.md#versions)).
+The first release of SST Material Forge 2027. A version is written as the year, two numbers, and a letter for its channel: **b** for a beta, **r** for a release. **Help → About SST Material Forge** shows the one you have (see [Which version am I on?](./troubleshooting.md#which-version-am-i-on)). Projects are saved in file format 30 (see [Files](./files.md#versions)).
 
 ### Materials and nodes {#materials-and-nodes}
 

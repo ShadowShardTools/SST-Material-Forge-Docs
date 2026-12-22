@@ -14,7 +14,7 @@ Reach for it when a linear ramp is too even: to give a gradient a falloff, a mas
 
 ## Shaping and finding edges {#shaping-and-finding-edges}
 
-The Effects work on what is already in the image rather than on its coordinates. Every size they take — a radius, a width, a distance — is a share of the image's width, so a preview and a bake look alike; only Denoise and FXAA count in pixels, since what they repair is pixel-sized. Every angle turns clockwise from pointing right, as everywhere else in the app.
+The Effects work on what is already in the image rather than on its coordinates. Every size they take — a radius, a width, a distance — is a share of the image's width, so a preview and a bake look alike; only Denoise and Anti-Aliasing count in pixels, since what they repair is pixel-sized. Every angle turns clockwise from pointing right, as everywhere else in the app.
 
 - **Blur** softens over **Radius**. **Gaussian** is the usual choice and **Box** the plainest; **Kawase** is a quick stand-in for a wide gaussian; **Bilateral** keeps edges by blurring only across similar values; **Anisotropic** streaks along **Angle**. **Slope** smears up the slope of a map, and **Flow** along the directions of one — an angle map, or a vector map in red and green as 2D Spline Direction Field draws — curving with it, for brushed metal, hair and wood grain. **Radial** zooms towards **Centre** or spins about it; **Median** removes specks and keeps edges; **Map Driven** blurs each pixel by its own amount.
 - **Sharpen** adds back the detail a blur of **Radius** would take away. A small radius crisps fine texture; a large one lifts the local contrast of whole shapes. **Threshold** leaves flat areas alone, so fine noise is not amplified along with the detail it sits in.

@@ -14,7 +14,7 @@ The menu lists them in the order a graph is built: make something, change it, re
 | Gradients | Gradient, the ramps and the splits |
 | Values | Constant (any value type, from a boolean to a color, an imported image, a matrix, a named choice or a gradient), Random Float, Random Color |
 | Adjustments | Levels, Curves, HSL, Vibrance, Shadows/Highlights, Contrast, Color Correct, Gradient Map, Color Bands, Dither, Colorspace Conversion, Replace Color, Color Key, Luminance, Temperature, White Balance, Soft Threshold, Value Squeeze, Value Band, Value Cycle, Auto Range, Equalize |
-| Effects | Blur, Sharpen, High Pass, Morphology, Glow & Shadow, Denoise, FXAA, Edge Detect, Emboss, Bevel, Kuwahara |
+| Effects | Blur, Sharpen, High Pass, Morphology, Glow & Shadow, Denoise, Anti-Aliasing, Edge Detect, Emboss, Bevel, Kuwahara |
 | Transform | UV Transform, Perspective Pin, Crop, Auto Crop, Mirror, Skew, Swirl, Tile It, Anti-Tile, Make Seamless, Polar Transform, Warp |
 | Composite | Blend, Height Mix |
 | Masks | Find Islands (+ Island Random Value, Island Random Color, Island Random Pick, Island Order, Island UV, Island Size, Island Ramp, Island Stamp, Island Sample Color), Distance, Facing Mask |
