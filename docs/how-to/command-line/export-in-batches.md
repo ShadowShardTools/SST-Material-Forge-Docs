@@ -16,7 +16,13 @@ Every material of the project, each map packed the way that engine reads it. `--
 
 ## Several engines or sizes at once {#several-engines-or-sizes}
 
-One start of the application, its shaders compiled once, for every export — a [job file](../../reference/command-line.md#job-files), `exports.json`:
+Several sizes of one export are one run: `--resolution` takes them with commas between, and each file's name ends in its size.
+
+```sh
+sstmf export Rocks.sstmfproj --engine unreal --resolution 1024,2048,4096 --out maps
+```
+
+For several engines, or sizes each with an engine of its own, one start of the application, its shaders compiled once, for every export — a [job file](../../reference/command-line.md#job-files), `exports.json`:
 
 ```json
 {
@@ -32,20 +38,20 @@ One start of the application, its shaders compiled once, for every export — a 
 sstmf jobs exports.json
 ```
 
-The same in a loop, starting the application for each size — simpler to write, slower to run:
+The same in a loop, starting the application for each run — simpler to write, slower to run:
 
 ```powershell
 # PowerShell
-foreach ($size in 1024, 2048, 4096) {
-    sstmf export Rocks.sstmfproj --engine unreal --resolution $size --out "maps/$size"
+foreach ($engine in 'unreal', 'unity-urp', 'gltf') {
+    sstmf export Rocks.sstmfproj --engine $engine --out "maps/$engine"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 ```
 
 ```bash
 # bash
-for size in 1024 2048 4096; do
-    sstmf export Rocks.sstmfproj --engine unreal --resolution "$size" --out "maps/$size" || exit $?
+for engine in unreal unity-urp gltf; do
+    sstmf export Rocks.sstmfproj --engine "$engine" --out "maps/$engine" || exit $?
 done
 ```
 

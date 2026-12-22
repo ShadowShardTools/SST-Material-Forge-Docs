@@ -177,7 +177,7 @@ With `--json` every line is one JSON object with a `type`, so a script reads the
 | `result` | `command`, `data` — what the command found or made | Once, at the end of the work (a job file: once a job). |
 | `end` | `command`, `code` (the exit code), `errors`, `warnings` | Last. |
 
-Each command's `data` holds what its text result says, in fields: `export` gives `folder`, `materials` (each with its `files`), `unchanged` and `manifest`; `render` gives `file` (or `files` for a turntable); `info` the whole project's contents. The [command reference](./commands/inspect.md) lists them.
+Each command's `data` holds what its text result says, in fields: `export` gives `folder`, `materials` (each with its `files`), `unchanged` and `manifest`; `render` gives `file` (or `files` for a turntable or several sizes); `info` the whole project's contents. The [command reference](./commands/inspect.md) lists them.
 
 A few lines come from before the command starts and are never JSON: a run refused its licence, a GPU named that is not there, or the GPU lost and tried once more. They are on the error stream, beginning `error:` or `warning:`. The browser engine the application is built on may also write lines of its own to the error stream, beginning with `[` and a process number; scripts can pass over them.
 

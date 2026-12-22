@@ -41,7 +41,7 @@ Options a farm gives every run go in a config file rather than every command lin
 }
 ```
 
-A value is what the command line would take: a number or text, `true` for a flag, a list for an option given more than once. `set` and the other `name=value` options take an object, `{ "Seed": 4, "Tint": "#ff0000" }`, or a list of `"name=value"` texts; the command line's own `--set` for an input wins over the file's, and the file's other inputs are still set.
+A value is what the command line would take: a number or text, `true` for a flag, a list for an option given more than once or taking several values (`"resolution": [1024, 2048]`). `set` and the other `name=value` options take an object, `{ "Seed": 4, "Tint": "#ff0000" }`, or a list of `"name=value"` texts; the command line's own `--set` for an input wins over the file's, and the file's other inputs are still set.
 
 Where one option is given in several places, the first of these wins:
 

@@ -10,10 +10,10 @@ sidebar_position: 3
 
 ```text
 sstmf export <project> [--material <name>]… [--map <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
-             [--normals opengl|directx] [--colorspace <space>] [--resolution <pixels>] [--quality <percent>]
+             [--normals opengl|directx] [--colorspace <space>] [--resolution <pixels>[,…]] [--quality <percent>]
              [--out <folder>] [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
              [--manifest <file>] [--skip-unchanged] [--preset-file <file>] [--list] [options]
-sstmf export <project> --node <Material/Node>… [--format <format>] [--colorspace <space>] [--resolution <pixels>]
+sstmf export <project> --node <Material/Node>… [--format <format>] [--colorspace <space>] [--resolution <pixels>[,…]]
              [--out <folder>] [--name <template>] [--set <input=value>]… [options]
 ```
 
@@ -29,7 +29,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 | `--format <format>` | Every file in this format, by its id or its extension (below). | The engine's, or PNG 8-bit |
 | `--normals <convention>` | The normal map's green: up (`opengl`) or down (`directx`). | The preset file's, or `opengl` |
 | `--colorspace <space>` | The space color maps are written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](#color-spaces)). Data maps stay as computed. | The preset file's, or sRGB — linear in a float format |
-| `--resolution <pixels>` | The maps' size: 64, 128, 256, 512, 1024, 2048, 4096 or 8192. | The material's own |
+| `--resolution <pixels>` | The maps' size: 64, 128, 256, 512, 1024, 2048, 4096 or 8192. Several with commas between (`512,1024,2048`) write the maps at each size in turn, into the one folder: each file's name ends in its size. | The material's own |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--out <folder>` | The folder to write into, made if need be. | The working folder |
 | `--name <template>` | Name each file from a template (below). | `material_preset_map_size` |
@@ -54,6 +54,9 @@ sstmf export Rocks.sstmfproj --out maps
 
 # One material, for an engine, at 4k
 sstmf export Rocks.sstmfproj --material Granite --engine unreal --resolution 4096 --out maps
+
+# Every map at three sizes in one run, each name ending in its size
+sstmf export Rocks.sstmfproj --engine unreal --resolution 1024,2048,4096 --out maps
 
 # Every preset of every material, as half-float OpenEXR
 sstmf export Rocks.sstmfproj --preset all --format exr16 --out maps
@@ -198,7 +201,7 @@ Names are made safe to be files on any system, so nothing is ever written outsid
 
 `--manifest maps/manifest.json` also writes a JSON record of the run: for every file, its material, map, channels, preset, format, bits, color space (`srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3`; `linear` for a data map, written as computed), size in bytes and SHA-256 hash; for every material its key and the settings used; the version, the build and the GPU.
 
-With `--skip-unchanged`, the next run reads that manifest first and exports only the materials whose maps would differ — because the material, a setting or anything it reads changed — or whose files were changed or deleted since. The rest are carried into the new manifest as they were. A material's key changes whenever anything that makes its maps does, so a build server can export a large project every night and write only what changed.
+With `--skip-unchanged`, the next run reads that manifest first and exports only the materials whose maps would differ — because the material, a setting or anything it reads changed — or whose files were changed or deleted since. The rest are carried into the new manifest as they were. A material exported at several sizes has an entry for each, found again by its size. A material's key changes whenever anything that makes its maps does, so a build server can export a large project every night and write only what changed.
 
 ## watch {#watch}
 

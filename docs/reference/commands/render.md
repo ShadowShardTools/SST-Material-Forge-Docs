@@ -10,7 +10,7 @@ These commands picture a project with the editor's own renderers on your GPU. Th
 
 ```text
 sstmf render <project> --out <file> [--scene <name>] [--camera <name>] [--renderer raster|raytraced]
-             [--profile <name>] [--size <WxH>] [--samples <count>] [--format <format>] [--raw] [--colorspace <space>]
+             [--profile <name>] [--size <WxH>[,…]] [--samples <count>] [--format <format>] [--raw] [--colorspace <space>]
              [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [options]
 ```
 
@@ -23,7 +23,7 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 | `--camera <name>` | The camera, by name. | The scene's camera |
 | `--renderer <renderer>` | `raster` or `raytraced`, in place of the camera's own. | The camera's |
 | `--profile <name>` | A render profile to use instead of the camera's own. | The camera's |
-| `--size <WxH>` | The image's size, 16 to 8192 a side: `3840x2160`, or `2048` for a square. | The camera's own |
+| `--size <WxH>` | The image's size, 16 to 8192 a side: `3840x2160`, or `2048` for a square. Several with commas between (`1920x1080,3840x2160`) render each in turn, the size added to the file's name: `shot_1920x1080.png`. | The camera's own |
 | `--samples <count>` | Samples a pixel, 1 to 65536, for a Ray Traced render. | The camera's render samples |
 | `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit |
 | `--raw` | In a float format (`exr16`, `exr32`, `hdr`), the light as rendered, before the render profile, for grading elsewhere. | The picture as the profile shows it |
@@ -47,6 +47,7 @@ sstmf render Rocks.sstmfproj --scene Studio --camera Close --size 3840x2160 --sa
 sstmf render Rocks.sstmfproj --out shot.exr --raw
 sstmf render Rocks.sstmfproj --out shot.exr --raw --colorspace acescg
 sstmf render Rocks.sstmfproj --out shot.tif --format tiff16
+sstmf render Rocks.sstmfproj --size 1920x1080,3840x2160 --out shot.png
 sstmf render Rocks.sstmfproj --turntable 120 --size 1280x720 --out turn/rock_####.png
 ```
 
@@ -55,7 +56,7 @@ A scene or camera name with spaces goes in quotes: `--scene "Court yard"`. A nam
 ## thumbnails {#thumbnails}
 
 ```text
-sstmf thumbnails <project> [--material <name>]… [--scene <name>] [--camera <name>] [--size <pixels>]
+sstmf thumbnails <project> [--material <name>]… [--scene <name>] [--camera <name>] [--size <pixels>[,…]]
                  [--out <folder>] [--set <input=value>]… [options]
 ```
 
@@ -66,7 +67,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 | `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
 | `--scene <name>` | The scene they are pictured in. | The scene the project shows |
 | `--camera <name>` | The camera. | The scene's camera |
-| `--size <pixels>` | The pictures' size, 64 to 2048. | 512 |
+| `--size <pixels>` | The pictures' size, 64 to 2048. Several with commas between (`128,512`) picture each in turn, the size added to each file's name: `Granite_128.png`. | 512 |
 | `--out <folder>` | The folder to write them into, one PNG each, named after the material — after its Explorer path where two share a name. | The working folder |
 | `--set`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
 
@@ -77,6 +78,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 ```sh
 sstmf thumbnails Rocks.sstmfproj --out previews
 sstmf thumbnails Rocks.sstmfproj --material Granite --size 1024
+sstmf thumbnails Rocks.sstmfproj --size 128,512 --out previews
 sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/previews
 ```
 

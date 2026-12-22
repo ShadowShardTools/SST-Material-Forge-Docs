@@ -12,9 +12,9 @@ These commands change a project, or write a new one. Each change is made by the 
 
 ```text
 sstmf bake <project> [--node <which>]… [--save] [--out <folder>] [options]
-sstmf bake <project> --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>]
+sstmf bake <project> --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>[,…]]
            [--uv-set <set>] [--setting <Name=value>]… [--out <folder>] [options]
-sstmf bake --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>]
+sstmf bake --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>[,…]]
            [--uv-set <set>] [--setting <Name=value>]… --out <folder> [options]
 ```
 
@@ -33,11 +33,11 @@ Runs the project's Model Bake nodes one after another, as the editor queues them
 | `--high <file>` | The high poly model file baked from. | The nodes' own |
 | `--cage <file>` | A cage model file the rays start from. | The nodes' own |
 | `--maps <names>` | The maps baked, by name with commas between — `normal,ao,curvature` (`ao` for Ambient Occlusion); spaces in a name may be left out. Every other map is not baked. | The nodes' own |
-| `--size <pixels>` | The size of the maps: 256, 512, 1024, 2048, 4096 or 8192. | The nodes' own |
+| `--size <pixels>` | The size of the maps: 256, 512, 1024, 2048, 4096 or 8192. Several with commas between (`1024,2048`) bake each node at each size in turn, the size added to each map's file name (`Crate Normal_2048.png`); they need `--out`. | The nodes' own |
 | `--uv-set <set>` | The low poly's UV set baked into: `1` to `8`. | The nodes' own |
 | `--setting <Name=value>` | Any other setting of the Model Bake node, by its name as Properties shows it: `"Occlusion Samples=64"`, `"Front Distance=0.1"`. Read as `edit --setting` reads a value. Repeatable. | The nodes' own |
 
-**Output.** Each bake's warnings, then `<n> of <m> Model Bake nodes baked`, where the project was saved, and each map file written.
+**Output.** Each bake's warnings, then `<n> of <m> Model Bake nodes baked` (at several sizes, `<n> of <m> bakes done`), where the project was saved, and each map file written.
 
 **Exit codes.** 0; 1 when the project has no Model Bake node or a bake did not finish (the error says why); 2 for a model file that is not there or not a model, a map, size or setting the node has not got, `--save` with models or settings given for the run, or no `--out` with no project; 5 with `--save` while the editor has the project open.
 
