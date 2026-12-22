@@ -48,7 +48,7 @@ Some saves keep the file they replace, next to it:
 
 | Copy | When it is made |
 | --- | --- |
-| `Wall (format 22).sstmfproj` | The first save over a file from an earlier release, which was brought up to date as it opened — for an older version of the app to open |
+| `Wall (format 1).sstmfproj` | The first save over a file from an earlier release, which was brought up to date as it opened — for an older version of the app to open |
 | `Wall (as opened).sstmfproj` | The first save over a project that opened with parts that could not be read, which the save leaves out |
 
 Saving in the desktop app writes to a temporary name and renames it into place, so an interrupted save cannot destroy the file it was replacing; if the computer stops part way, the file opens as it was saved before. **Save** over a file that something else has written since you opened it — another copy of the editor, a sync program — asks first, offering **Overwrite**, **Save as…** or **Cancel**.

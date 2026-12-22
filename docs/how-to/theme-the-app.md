@@ -56,7 +56,7 @@ The Settings window takes the theme's fonts but never its stylesheet, so a rule 
 | Keep it in your asset library | **Save to library** files it under **Themes**, to use from the library on any project |
 | Bring one in | **Import theme…**, drop the file on the Appearance page, or open it from the asset library |
 
-A theme pack made by another year's version of the editor opens with a note that its stylesheet may name parts that have changed since. A theme file of colors alone, from an earlier version, imports too. Your themes also travel in a settings file of everything (see [Backup](../reference/settings/backup.md)), and a new year of the editor takes them from the year before the first time it starts.
+A theme pack made by another year's version of the editor opens with a note that its stylesheet may name parts that have changed since. Your themes also travel in a settings file of everything (see [Backup](../reference/settings/backup.md)), and a new year of the editor takes them from the year before the first time it starts.
 
 ## When a theme hides what you need {#safe-start}
 

@@ -18,12 +18,11 @@ A project or package is one file that holds the document and the files it uses s
 
 ## Which versions open a project {#versions}
 
-Every project and package records the **file format** it was saved in. This release saves format **24**.
+Every project and package records the **file format** it was saved in. This release saves format **1**.
 
-- **An older file** — saved by an earlier release — opens in this one and every later one, brought up to date as it opens, with a message saying what changed. The first time you save over it, the original is kept beside it, as `Wall (format 22).sstmfproj`, for an older version of the app to open. `sstmf upgrade` brings a file up to date without opening the editor.
+- **An older file** — saved by an earlier release — opens in this one and every later one, brought up to date as it opens, with a message saying what changed. The first time you save over it, the original is kept beside it, as `Wall (format 1).sstmfproj`, for an older version of the app to open. `sstmf upgrade` brings a file up to date without opening the editor.
 - **A newer file** — saved by a later release — does not open; the message names the release that saved it and the format this one reads up to, so you know to update.
 - **A file in this format from a later release** opens. A later release can add node types without a new format: a node of a type this version does not know is kept as it was saved and written back unchanged, but cannot be evaluated or wired here (see [Nodes made by a newer version](./troubleshooting.md#nodes-made-by-a-newer-version)).
-- **Files from pre-release builds**, older than format 2, are no longer read.
 
 `sstmf info <project>` says what format a project is in and what opening it would upgrade, without evaluating anything (see [Command line](./command-line.md#commands)).
 

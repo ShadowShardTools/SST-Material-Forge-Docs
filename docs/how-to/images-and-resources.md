@@ -28,8 +28,6 @@ A **Constant** of type **Texture** takes an image of any type. Changing the type
 
 An environment map is kept exactly as imported, because the lighting wants the whole panorama and the extra light an `.hdr` or `.exr` carries. A map wider or taller than 8192 is shown at a smaller size, half or a third of its own, each pixel the average of those it stands for so its light is kept, and a notice says so: a 16k panorama would take a gigabyte of graphics memory and more than some cards can show at all. From the asset library, an EXR or HDR is added as an image of type Environment when you add it as an environment map, or choose it in an environment's **Map** (see [The asset library](./asset-library.md)).
 
-A project or package saved before images had a type opens with its environment maps as images of type **Environment** at the end of its **Textures**, and the images its lights used as cookies set to **Cookie**.
-
 ## Import settings {#import-settings}
 
 An image also has import settings, beside its Texture Type in its Properties (see [Imported file](../reference/properties/file.md)): how its file is read, wherever the image is used. They wait for **Apply**, as a model's do, and each apply is one step of undo; the file itself is never changed, and an image never set is read as it always was.

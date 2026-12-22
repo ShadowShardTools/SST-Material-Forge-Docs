@@ -32,7 +32,7 @@ An 8-bit or 16-bit image — PNG, JPEG, TIFF and the rest — is used exactly as
 | **sRGB** | Normal, roughness, height and every other float map of numbers: the image is used exactly as stored |
 | **Linear** | An 8-bit or 16-bit image that holds linear light, such as a mask saved without a profile: converted to sRGB |
 
-An image of Texture Type **Normal map** or **Grayscale** is data and always used as stored. See [Images](../how-to/images-and-resources.md#images) for the formats read and [Import settings](../how-to/images-and-resources.md#import-settings) for the rest. A project saved before the Color Space moved to the image opens with each float image a node read as non-color data set to **sRGB**.
+An image of Texture Type **Normal map** or **Grayscale** is data and always used as stored. See [Images](../how-to/images-and-resources.md#images) for the formats read and [Import settings](../how-to/images-and-resources.md#import-settings) for the rest.
 
 ## HDR values {#hdr-values}
 

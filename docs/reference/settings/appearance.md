@@ -44,7 +44,7 @@ The palette the theme starts from: **Dark** or **Light**. Every color and style 
 | **Delete** | Deletes the theme at once and goes back to Dark. Greyed out for Dark and Light, which are part of the application. Export a theme first if you may want it back. |
 | **Export theme…** | Saves the theme as a `.sstmftheme` file, with its colors, style, icons, fonts and stylesheet in it, to move it to another computer or pass it on. |
 | **Save to library** | Keeps the theme in your asset library instead, in a Themes folder of its own, where it can be opened again (see [The asset library](../../how-to/asset-library.md)). |
-| **Import theme…** | Reads a theme file, adds it to your themes and chooses it. Dropping one on the page does the same. A theme file of colors alone, saved by an earlier version, imports too, and so does a file of every setting exported from [Backup](backup.md): the theme of your own it was using is taken from it. |
+| **Import theme…** | Reads a theme pack, a `.sstmftheme` file, adds it to your themes and chooses it. Dropping one on the page does the same. |
 
 A note under the buttons says how the last export or import went, and warns when the theme carries fonts copied from this computer, which may not be yours to share.
 

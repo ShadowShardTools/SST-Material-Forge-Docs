@@ -21,4 +21,4 @@ Every node that reads a texture carries two settings of its own, under **Samplin
 
 Reach for a border whenever a node is going to leave part of its frame empty — a UV Transform scaling an image down into the middle, a rotation that corners the frame, a crop that keeps its rectangle in place. Transparent is usually the one you want, since it leaves the alpha empty for whatever composites it next.
 
-Both default to what the node did before they existed — Repeat and Linear — so nothing changes until you change it.
+Both default to Repeat and Linear.
