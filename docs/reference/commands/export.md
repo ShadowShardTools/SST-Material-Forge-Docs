@@ -1,6 +1,6 @@
 ---
 title: Exporting maps
-description: The export and watch commands — materials' maps written as the Export dialog writes them, for an engine or each a file, in any format including block-compressed DDS and KTX2, with name templates, manifests and presets.
+description: The export and watch commands — materials' maps written as the Export dialog writes them, for an engine or each a file, in any format including block-compressed DDS and KTX2, with name templates, manifests and presets; only the maps named, or one node's output.
 sidebar_position: 3
 ---
 
@@ -9,10 +9,12 @@ sidebar_position: 3
 ## export {#export}
 
 ```text
-sstmf export <project> [--material <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
+sstmf export <project> [--material <name>]… [--map <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
              [--normals opengl|directx] [--resolution <pixels>] [--quality <percent>] [--out <folder>]
              [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
              [--manifest <file>] [--skip-unchanged] [--preset-file <file>] [--list] [options]
+sstmf export <project> --node <Material/Node>… [--format <format>] [--resolution <pixels>] [--out <folder>]
+             [--name <template>] [--set <input=value>]… [options]
 ```
 
 Each map the material fills becomes a file — or, with `--engine`, the files that engine reads, packed maps included — at the material's own resolution or the one given. Maps larger than the GPU can hold at once are rendered in tiles, as exports from the editor are, and come out the same.
@@ -20,6 +22,8 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 | Option | | Left out |
 | --- | --- | --- |
 | `--material <name>` | A material, by its name, its path in the Explorer (`Package/Folder/Name`) or its id. Repeatable. | Every material |
+| `--map <name>` | Write only the files holding this map (see [Choosing the maps](#choosing-the-maps)). Repeatable. | Every map |
+| `--node <Material/Node>` | Write one node's output as an image, in place of the materials' maps (see [One node's output](#one-nodes-output)). Repeatable. | |
 | `--engine <name>` | Write the files an engine reads, by the preset's id or name (below). | Each map a file of its own |
 | `--preset <name>` | Export as one of the material's presets, its name in each file. `all` exports every preset in turn, Default first. Repeatable. | The material as it is set now |
 | `--format <format>` | Every file in this format, by its id or its extension (below). | The engine's, or PNG 8-bit |
@@ -39,7 +43,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 
 **Output.** Progress with `--verbose`; then how many files were written and into which folder, and each file. With `--skip-unchanged`, how many materials were unchanged. With `--json`, `data` holds `folder`, `materials` (each with its `material` path and its `files`), `unchanged` and `manifest`.
 
-**Exit codes.** 0; 1 when a material could not be exported (the others still are) or has nothing connected to its output; 2 for a material, preset, engine or format the project or the application does not have, a resolution not in the list, or a `--name` template that would give two files one name.
+**Exit codes.** 0; 1 when a material or node could not be exported (the others still are) or has nothing connected to its output; 2 for a material, node, preset, engine or format the project or the application does not have, a `--map` naming no map, a resolution not in the list, or a `--name` template that would give two files one name.
 
 ### Examples {#export-examples}
 
@@ -64,9 +68,33 @@ sstmf export Rocks.sstmfproj --engine unreal --out maps --name "{package}/{mater
 
 # Only what changed since the last run
 sstmf export Rocks.sstmfproj --out maps --manifest maps/manifest.json --skip-unchanged
+
+# Only the normal and base color maps
+sstmf export Rocks.sstmfproj --map normal --map "base*" --out maps
+
+# One node's output, its values kept, to check a step of the graph
+sstmf export Rocks.sstmfproj --node Granite/Blur --format exr32 --out checks
 ```
 
 In PowerShell, put a `--name` template in single quotes: `--name '{package}/{material}/T_{material}_{map}{variant}'` (see [Spaces and quoting](../command-line.md#quoting)).
+
+### Choosing the maps {#choosing-the-maps}
+
+`--map` writes only the files holding the maps it names, given again or with commas between for several: `--map normal --map roughness`, or `--map normal,roughness`. A map is named by its id, its name or its file's suffix, in any case, its spaces, `-` and `_` left out: `basecolor`, `"Base Color"` and `base_color` are one. `*` stands for any letters and `?` for one: `--map "base*"`.
+
+With an engine, a file it packs several maps into is written whole where any of them is named, its other channels too: `--engine unreal --map roughness` writes the ORM file. The packed file may be named itself (`--map orm`). With `--layers`, only the maps named are layers of the file. A material with none of the maps named is not exported, and says so; a `--map` that names no map of any material is an error (exit code 2). The manifest records the maps a run was cut to, so `--skip-unchanged` exports again once they change.
+
+`watch` takes `--map` too.
+
+### One node's output {#one-nodes-output}
+
+`--node` writes one node's output as an image, any node of a material, not only the Output's maps: to check a step of a graph, or to keep a mask it makes. Only the node and the nodes it reads are evaluated, at the material's resolution or `--resolution`, cut into tiles where it would not fit the GPU whole, with the material's Settings and the `--set` values read.
+
+- `Material/Node` names the material, by its name, path or id, and the node: by its id, or its type's name where the material has one node of that type (`"Stylized Bricks/Bricks"`). In a project of one material, the node alone will do.
+- `Material/Node.Output` writes one of its outputs; left out, its main one. A reroute writes what it carries.
+- The file is PNG 8-bit, or `--format`'s: `exr32` keeps the values as they are. A grayscale output is written as gray, a color one as color.
+- Each file is named `material_node_size`, or by `--name`, where `{map}` is the node as given.
+- An output that is not an image (a curve, a number, a font) is refused, as are the options of a material's maps: `--material`, `--map`, `--engine`, `--preset`, `--preset-file`, `--layers`, `--normals`, `--manifest` and `--skip-unchanged` (exit code 2). `watch` does not take `--node`.
 
 ### Engines {#engines}
 
@@ -161,7 +189,7 @@ Exports as `export` does, then again each time the project file changes — save
 
 | Option | | Left out |
 | --- | --- | --- |
-| *export's options* | All of them but `--vary`, `--table` and `--list`. | |
+| *export's options* | All of them but `--node`, `--vary`, `--table` and `--list`. | |
 | `--interval <seconds>` | How often it looks at the files, 0.2 to 60 seconds. | 1 |
 
 - The project is read afresh for each export.
