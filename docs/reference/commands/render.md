@@ -12,9 +12,11 @@ These commands picture a project with the editor's own renderers on your GPU. Th
 sstmf render <project> --out <file> [--scene <name>] [--camera <name>] [--renderer raster|raytraced]
              [--profile <name>] [--size <WxH>[,…]] [--samples <count>] [--format <format>] [--raw] [--colorspace <space>]
              [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [options]
+sstmf render <project> --out <file> --shape <shape> [--material <name>] [--yaw <degrees>] [--pitch <degrees>]
+             [--scene <name>] [render options]
 ```
 
-Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Traced as the camera says, through its render profile.
+Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Traced as the camera says, through its render profile. With `--shape`, it renders one material on a built-in shape instead (see [On a built-in shape](#on-a-built-in-shape)).
 
 | Option | | Left out |
 | --- | --- | --- |
@@ -28,12 +30,32 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 | `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit |
 | `--raw` | In a float format (`exr16`, `exr32`, `hdr`), the light as rendered, before the render profile, for grading elsewhere. | The picture as the profile shows it |
 | `--colorspace <space>` | The space the picture is written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](./export.md#color-spaces)). | sRGB; linear in a float format |
+| `--shape <shape>` | Render on a built-in shape — `sphere`, `cube`, `cylinder`, `plane` or `torus-knot` — instead of the scene (below). | The scene |
+| `--material <name>` | With `--shape`: the material on it, by name, Explorer path or id. | The project's one material |
+| `--yaw <degrees>`, `--pitch <degrees>` | With `--shape`: how far round the shape the camera stands, and how far above it, −89 to 89. | 30 and 20 |
 | `--turntable <frames>` | Render the scene's models turning once about their middle, in 2 to 3600 frames; the lights, the environment and the camera stay still. | One still |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
 
 A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision. `--colorspace` writes it in another space, raw light too: `--raw --colorspace acescg --out shot.exr` for an ACES grade.
+
+### On a built-in shape {#on-a-built-in-shape}
+
+`--shape` is a quick look at a material with no scene set up: the material on one of the built-in shapes, the camera framing the whole shape whatever the picture's size.
+
+- **The look** is the built-in studio look — a new scene's environment and light, Raster, the default render profile at its default exposure — the same in every project, so previews made from different projects compare. `--scene` lends a scene's environment and lights instead: those its camera is lit by. `--renderer`, `--profile` and `--samples` work as they do on a scene.
+- **The camera** orbits the shape's middle: `--yaw` degrees round it (0 looks at its front), `--pitch` degrees above (negative looks up from below). `--camera` is refused beside `--shape`.
+- **The picture** is 1024 pixels square unless `--size` says otherwise; several sizes, a turntable, `--raw` and `--colorspace` all work.
+- The project is not changed: the scene is made for the run and let go after it.
+
+```sh
+sstmf render Rocks.sstmfproj --shape sphere --material Granite --out granite.png
+sstmf render Rocks.sstmfproj --shape cube --material Granite --yaw 45 --pitch 35 --size 2048 --out granite-cube.png
+sstmf render Rocks.sstmfproj --shape torus-knot --material Granite --scene Courtyard --out granite-court.png
+```
+
+`thumbnails` and `contact-sheet` take `--shape`, `--yaw` and `--pitch` too, picturing each material on the shape.
 
 **Turntable frames** are named from `--out`: a run of `#` in its name is the frame's number, padded to as many digits (`turn/rock_####.png` writes `rock_0000.png`, `rock_0001.png`…); a name without one gets `_` and the number added before the extension, at least four digits. Frames are numbered from 0.
 
@@ -67,6 +89,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 | `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
 | `--scene <name>` | The scene they are pictured in. | The scene the project shows |
 | `--camera <name>` | The camera. | The scene's camera |
+| `--shape <shape>`, `--yaw`, `--pitch` | Picture each material on a built-in shape instead of the scene's models, as `render` does (see [On a built-in shape](#on-a-built-in-shape)). | The scene's models |
 | `--size <pixels>` | The pictures' size, 64 to 2048. Several with commas between (`128,512`) picture each in turn, the size added to each file's name: `Granite_128.png`. | 512 |
 | `--out <folder>` | The folder to write them into, one PNG each, named after the material — after its Explorer path where two share a name. | The working folder |
 | `--set`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
@@ -79,6 +102,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 sstmf thumbnails Rocks.sstmfproj --out previews
 sstmf thumbnails Rocks.sstmfproj --material Granite --size 1024
 sstmf thumbnails Rocks.sstmfproj --size 128,512 --out previews
+sstmf thumbnails Rocks.sstmfproj --shape sphere --out previews
 sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/previews
 ```
 
@@ -86,6 +110,7 @@ sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/
 
 ```text
 sstmf contact-sheet <project> --out <file> [--material <name>]… [--scene <name>] [--camera <name>]
+                    [--shape <shape>] [--yaw <degrees>] [--pitch <degrees>]
                     [--size <pixels>] [--columns <count>] [--plain] [--format <format>]
                     [--quality <percent>] [--set <input=value>]… [options]
 ```
@@ -97,6 +122,7 @@ Every material, or those named, pictured on a scene's models in one grid image, 
 | `--out <file>` | The image to write: `.png`, `.jpg`, `.webp`, `.tga` or `.tif`. *Required.* | |
 | `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
 | `--scene <name>`, `--camera <name>` | Where they are pictured. | The shown scene, its camera |
+| `--shape <shape>`, `--yaw`, `--pitch` | Picture each on a built-in shape instead, as `render` does (see [On a built-in shape](#on-a-built-in-shape)). | The scene's models |
 | `--size <pixels>` | Each picture's size, 64 to 1024. | 256 |
 | `--columns <count>` | Pictures across. | As near a square as they make |
 | `--plain` | No names under the pictures. | Named |
@@ -111,6 +137,7 @@ The sheet is at most 16384 pixels a side; a larger one is refused before anythin
 ```sh
 sstmf contact-sheet Rocks.sstmfproj --out review.png
 sstmf contact-sheet Rocks.sstmfproj --scene "Review" --size 384 --columns 6 --out review.jpg
+sstmf contact-sheet Rocks.sstmfproj --shape sphere --out review.png
 ```
 
 ![A contact sheet written by the contact-sheet command: each material of the project on the scene's model, named under its picture](/img/guide/command-line/contact-sheet.png)

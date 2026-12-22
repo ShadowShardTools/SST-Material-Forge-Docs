@@ -1,6 +1,6 @@
 ---
 title: Renders and reviews
-description: Command lines for rendering stills and turntables from a scene's cameras, contact sheets for reviews, and thumbnails, on Windows and Linux.
+description: Command lines for rendering stills and turntables from a scene's cameras, a material on a built-in shape, contact sheets for reviews, and thumbnails, on Windows and Linux.
 sidebar_position: 2
 ---
 
@@ -57,6 +57,17 @@ sstmf render Rocks.sstmfproj --camera Hero --turntable 120 --size 1280x720 --out
 ```
 
 The scene's models turn once about their middle in 120 frames — `rock_0000.png` to `rock_0119.png` — with the camera, the lights and the environment still. Join the frames into a video with any video tool.
+
+## A material on a built-in shape {#on-a-shape}
+
+For a quick look at a material with no scene set up, `--shape` renders it on a built-in shape — `sphere`, `cube`, `cylinder`, `plane` or `torus-knot` — in the built-in studio look, the camera framing the shape:
+
+```sh
+sstmf render Rocks.sstmfproj --shape sphere --material Granite --out granite.png
+sstmf render Rocks.sstmfproj --shape cube --material Granite --yaw 45 --pitch 35 --out granite-cube.png
+```
+
+The look is the same in every project, so previews from several projects can be laid side by side. `thumbnails` and `contact-sheet` take `--shape` too. See [On a built-in shape](../../reference/commands/render.md#on-a-built-in-shape).
 
 ## A contact sheet for a review {#a-contact-sheet}
 
