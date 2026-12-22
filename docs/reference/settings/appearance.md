@@ -211,6 +211,7 @@ Each data type's color, on its ports and on the wires that carry it (see [Ports 
 | 2D SDF | Signed distance field ports and wires. | `--port-sdf2d` |
 | Integer | Whole-number ports and wires. | `--port-int` |
 | Boolean | True-or-false ports and wires. | `--port-boolean` |
+| Color | Ports and wires carrying one color, and the color settings that take it. | `--port-color` |
 | Text | Ports and wires carrying a string to a setting. | `--port-text` |
 | Font | Ports and wires carrying a typeface to a setting. | `--port-font` |
 | SVG | Ports and wires carrying a drawing to a setting. | `--port-svg` |

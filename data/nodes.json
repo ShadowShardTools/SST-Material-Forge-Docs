@@ -3526,7 +3526,7 @@
       "type": "constant",
       "label": "Constant",
       "category": "Inputs",
-      "description": "A constant value: an imported image, read as its import settings say, a color from the picker, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, a text or a font, which sets the exposed Text or Font of every Text node wired to it, an imported vector image, which sets the exposed Drawing of every SVG node wired to it, or a model of the project, which sets every Model setting wired to it — a Model Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
+      "description": "A constant value: an imported image, read as its import settings say, a color from the picker, which also sets every exposed color setting wired to it, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, a text or a font, which sets the exposed Text or Font of every Text node wired to it, an imported vector image, which sets the exposed Drawing of every SVG node wired to it, or a model of the project, which sets every Model setting wired to it — a Model Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
       "tags": [
         "value",
         "color",
@@ -3554,7 +3554,7 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The value, the same across the whole image, on a wire of the chosen Type — a Texture its image, a dark grey while none is chosen. A Gradient, a Text, a Font, an SVG or a Model sets the settings it is wired to instead of carrying an image.",
+          "description": "The value, the same across the whole image, on a wire of the chosen Type — a Texture its image, a dark grey while none is chosen. A Gradient, a Text, a Font, an SVG or a Model sets the settings it is wired to instead of carrying an image; a Color does both.",
           "adaptive": true
         }
       ],
@@ -3614,7 +3614,7 @@
             {
               "value": "color",
               "label": "Color",
-              "description": "A color picked with its alpha."
+              "description": "A color picked with its alpha, on a color wire: it goes into any image input, and is the one thing the exposed color settings of other nodes take."
             },
             {
               "value": "texture",
@@ -3672,7 +3672,7 @@
           "id": "color",
           "label": "Color",
           "kind": "color",
-          "description": "The color the node gives everywhere, with its opacity set by the alpha slider in the same picker.",
+          "description": "The color the node gives everywhere, with its opacity set by the alpha slider in the same picker. Every exposed color setting wired to this node takes it, such as a Text node’s Color.",
           "group": "Value",
           "visibleWhen": {
             "parameter": "type",
@@ -3965,7 +3965,7 @@
           "max": 1000000000
         }
       ],
-      "notes": "Constant holds one value and gives it everywhere: an image, a color, a number, a vector, a matrix, a switch, a named choice, a gradient, a text, a font, a vector image or a model. Choose the Type first, then set the value under Value. A number, vector or color comes out as one flat value across the whole image, so it costs almost nothing however large the material is.\n\nA Texture Constant brings an imported image into the graph: a photo, a scanned surface, a map made elsewhere. Pick one of the project’s textures under Value, or drag a texture from the Explorer onto the graph to make a Constant with it chosen. The image is read at the node’s resolution, as its import settings say — its color space, its channels, its size — and comes out in color and alpha, ready to be adjusted, blended or turned into other maps. Use it to start a material from a photograph, to bring in a mask or decal painted by hand, or to read back maps saved from a Model Bake.\n\nReach for it to feed a fixed value into an input that has no setting of its own — a tint into a Blend, an index of refraction into an OpenPBR channel, an offset into a Math node — or to share one choice between several nodes. A Gradient Constant gives several Gradient Maps one palette, a Text or Font Constant gives several Text nodes the same words or typeface (wire it to their exposed Text or Font), an SVG Constant gives several SVG nodes the same drawing (wire it to their exposed Drawing), and a Model Constant gives every node that takes a model (a Model Bake’s Low Poly, a UV node’s Model) the same model to work from.\n\n### Tips\n- A float image (EXR, HDR, float TIFF) holding numbers rather than color — a normal, roughness or height map — is read as stored when its import settings say so: set its Texture Type to Normal map or Grayscale, or its Color Space to sRGB. 8-bit and 16-bit images are used as stored either way.\n- To tile, scale or rotate an image, read it through a UV Transform or Tile It. A photo usually needs its lighting taken out before it makes a good base color or height: High Pass and Levels are a common next step.\n- Float and vector components take any number, negative or far past 1: use them for raw values such as an IOR of 1.5 or a Transmission Depth in centimetres.\n- Int rounds every component to a whole number, and a Float in Int mode becomes an integer, which is what an integer setting’s port expects.\n- An Enum carries the index of the chosen option, counted from 0, so it can drive a Switch or a setting that takes a choice by number.\n- When whoever uses the material should be able to change the value, make it one of the material’s inputs instead and read it with an Input node.\n\n### Watch for\n- An image is stretched to fill the square, so one that is not square comes out squashed: crop it to a square first. An image smaller than the node’s resolution is not made any sharper by it.\n- A Texture Constant with no image chosen gives a flat dark grey.\n- A Constant’s settings are its value: they cannot be exposed and set by wires.\n- A float or vector reads as a grey or a color in previews, but is only numbers; a Vector 2 has 0 in blue.",
+      "notes": "Constant holds one value and gives it everywhere: an image, a color, a number, a vector, a matrix, a switch, a named choice, a gradient, a text, a font, a vector image or a model. Choose the Type first, then set the value under Value. A number, vector or color comes out as one flat value across the whole image, so it costs almost nothing however large the material is.\n\nA Texture Constant brings an imported image into the graph: a photo, a scanned surface, a map made elsewhere. Pick one of the project’s textures under Value, or drag a texture from the Explorer onto the graph to make a Constant with it chosen. The image is read at the node’s resolution, as its import settings say — its color space, its channels, its size — and comes out in color and alpha, ready to be adjusted, blended or turned into other maps. Use it to start a material from a photograph, to bring in a mask or decal painted by hand, or to read back maps saved from a Model Bake.\n\nReach for it to feed a fixed value into an input that has no setting of its own — a tint into a Blend, an index of refraction into an OpenPBR channel, an offset into a Math node — or to share one choice between several nodes. A Gradient Constant gives several Gradient Maps one palette, a Text or Font Constant gives several Text nodes the same words or typeface (wire it to their exposed Text or Font), an SVG Constant gives several SVG nodes the same drawing (wire it to their exposed Drawing), and a Model Constant gives every node that takes a model (a Model Bake’s Low Poly, a UV node’s Model) the same model to work from.\n\n### Tips\n- A float image (EXR, HDR, float TIFF) holding numbers rather than color — a normal, roughness or height map — is read as stored when its import settings say so: set its Texture Type to Normal map or Grayscale, or its Color Space to sRGB. 8-bit and 16-bit images are used as stored either way.\n- To tile, scale or rotate an image, read it through a UV Transform or Tile It. A photo usually needs its lighting taken out before it makes a good base color or height: High Pass and Levels are a common next step.\n- Float and vector components take any number, negative or far past 1: use them for raw values such as an IOR of 1.5 or a Transmission Depth in centimetres.\n- Int rounds every component to a whole number, and a Float in Int mode becomes an integer, which is what an integer setting’s port expects.\n- An Enum carries the index of the chosen option, counted from 0, so it can drive a Switch or a setting that takes a choice by number.\n- A Color sets the exposed color settings it is wired to — a Text node’s Color, a Replace Color’s From and To — so several nodes can share one color. Those take a color and nothing else: not an image, nor a vector.\n- When whoever uses the material should be able to change the value, make it one of the material’s inputs instead and read it with an Input node.\n\n### Watch for\n- An image is stretched to fill the square, so one that is not square comes out squashed: crop it to a square first. An image smaller than the node’s resolution is not made any sharper by it.\n- A Texture Constant with no image chosen gives a flat dark grey.\n- A Constant’s settings are its value: they cannot be exposed and set by wires.\n- A float or vector reads as a grey or a color in previews, but is only numbers; a Vector 2 has 0 in blue.",
       "related": [
         "uv-transform",
         "tile-it",
@@ -3989,29 +3989,13 @@
           "id": "valueLeft",
           "label": "Left",
           "type": "rgba",
-          "description": "An image to take the left end’s value from, pixel by pixel, so the ramp fades from one image into another. Unconnected, the Left color."
+          "description": "The left end: a color wired from a Constant, or an image to take it from pixel by pixel, so the ramp fades from one image into another. Unconnected, black."
         },
         {
           "id": "valueRight",
           "label": "Right",
           "type": "rgba",
-          "description": "An image to take the right end’s value from, pixel by pixel. Unconnected, the Right color."
-        },
-        {
-          "id": "param:valueLeft",
-          "label": "Left",
-          "type": "rgb",
-          "description": "The color at the left edge, used while nothing is connected to Left.",
-          "drives": "valueLeft",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueRight",
-          "label": "Right",
-          "type": "rgb",
-          "description": "The color at the right edge, used while nothing is connected to Right.",
-          "drives": "valueRight",
-          "fromInput": true
+          "description": "The right end: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, white."
         }
       ],
       "outputs": [
@@ -4023,31 +4007,8 @@
           "adaptive": true
         }
       ],
-      "parameters": [
-        {
-          "id": "valueLeft",
-          "label": "Left",
-          "kind": "color",
-          "description": "The color at the left edge, used while nothing is connected to Left.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
-        {
-          "id": "valueRight",
-          "label": "Right",
-          "kind": "color",
-          "description": "The color at the right edge, used while nothing is connected to Right.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        }
-      ],
-      "notes": "Ramp Left-Right fades from one value at the left edge of the image to another at the right edge, in a straight line. Each end is a color chosen in Properties, or any image wired into it, so the node can also crossfade from one image to another across the width.\n\nUse it for a simple horizontal fade or as a mask that blends two materials from one side to the other; with images wired in, it is a quick left-to-right transition without a separate blend node.\n\n### Tips\n- Wire two textures into Left and Right for a sideways crossfade between them.\n- Follow it with Levels or Curves to move or shape where the change happens.\n\n### Watch for\n- The ramp does not tile: the left and right ends meet with a hard seam when the texture repeats.\n- The ramp is even from edge to edge; for a ramp at an angle, or one that repeats, use Gradient.",
+      "parameters": [],
+      "notes": "Ramp Left-Right fades from one value at the left edge of the image to another at the right edge, in a straight line. Each end is what is wired into it — a color from a Constant, or any image, so the node can also crossfade from one image to another across the width — and unwired, black at the left and white at the right.\n\nUse it for a simple horizontal fade or as a mask that blends two materials from one side to the other; with images wired in, it is a quick left-to-right transition without a separate blend node.\n\n### Tips\n- Wire two textures into Left and Right for a sideways crossfade between them.\n- Follow it with Levels or Curves to move or shape where the change happens.\n\n### Watch for\n- The ramp does not tile: the left and right ends meet with a hard seam when the texture repeats.\n- The ramp is even from edge to edge; for a ramp at an angle, or one that repeats, use Gradient.",
       "related": [
         "ramp-top-bottom",
         "ramp-4-corners",
@@ -4070,29 +4031,13 @@
           "id": "valueTop",
           "label": "Top",
           "type": "rgba",
-          "description": "An image to take the top end’s value from, pixel by pixel, so the ramp fades from one image into another. Unconnected, the Top color."
+          "description": "The top end: a color wired from a Constant, or an image to take it from pixel by pixel, so the ramp fades from one image into another. Unconnected, white."
         },
         {
           "id": "valueBottom",
           "label": "Bottom",
           "type": "rgba",
-          "description": "An image to take the bottom end’s value from, pixel by pixel. Unconnected, the Bottom color."
-        },
-        {
-          "id": "param:valueTop",
-          "label": "Top",
-          "type": "rgb",
-          "description": "The color at the top edge, used while nothing is connected to Top.",
-          "drives": "valueTop",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueBottom",
-          "label": "Bottom",
-          "type": "rgb",
-          "description": "The color at the bottom edge, used while nothing is connected to Bottom.",
-          "drives": "valueBottom",
-          "fromInput": true
+          "description": "The bottom end: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, black."
         }
       ],
       "outputs": [
@@ -4104,31 +4049,8 @@
           "adaptive": true
         }
       ],
-      "parameters": [
-        {
-          "id": "valueTop",
-          "label": "Top",
-          "kind": "color",
-          "description": "The color at the top edge, used while nothing is connected to Top.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        },
-        {
-          "id": "valueBottom",
-          "label": "Bottom",
-          "kind": "color",
-          "description": "The color at the bottom edge, used while nothing is connected to Bottom.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        }
-      ],
-      "notes": "Ramp Top-Bottom fades from one value at the top edge of the image to another at the bottom edge, in a straight line. Each end is a color chosen in Properties, or any image wired into it, so the node can also crossfade from one image to another down the height.\n\nUse it for height-based effects on a flat texture: dirt gathering at the bottom of a wall, a sky fading to the horizon, moss at the base of a panel, or any mask that should change from top to bottom.\n\n### Tips\n- Into the mask of a Blend, it puts grime or moss along the bottom of a texture; shape it with Levels to set how high it reaches.\n- Wire two textures into Top and Bottom for a vertical crossfade between them.\n\n### Watch for\n- The ramp does not tile vertically: top and bottom meet with a hard seam when the texture repeats.",
+      "parameters": [],
+      "notes": "Ramp Top-Bottom fades from one value at the top edge of the image to another at the bottom edge, in a straight line. Each end is what is wired into it — a color from a Constant, or any image, so the node can also crossfade from one image to another down the height — and unwired, white at the top and black at the bottom.\n\nUse it for height-based effects on a flat texture: dirt gathering at the bottom of a wall, a sky fading to the horizon, moss at the base of a panel, or any mask that should change from top to bottom.\n\n### Tips\n- Into the mask of a Blend, it puts grime or moss along the bottom of a texture; shape it with Levels to set how high it reaches.\n- Wire two textures into Top and Bottom for a vertical crossfade between them.\n\n### Watch for\n- The ramp does not tile vertically: top and bottom meet with a hard seam when the texture repeats.",
       "related": [
         "ramp-left-right",
         "ramp-4-corners",
@@ -4152,57 +4074,25 @@
           "id": "valueTopLeft",
           "label": "Top Left",
           "type": "rgba",
-          "description": "An image to take the top left corner’s value from, pixel by pixel. Unconnected, the Top Left color."
+          "description": "The top left corner: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, black."
         },
         {
           "id": "valueTopRight",
           "label": "Top Right",
           "type": "rgba",
-          "description": "An image to take the top right corner’s value from, pixel by pixel. Unconnected, the Top Right color."
+          "description": "The top right corner: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, a dark gray (0.33)."
         },
         {
           "id": "valueBottomLeft",
           "label": "Bottom Left",
           "type": "rgba",
-          "description": "An image to take the bottom left corner’s value from, pixel by pixel. Unconnected, the Bottom Left color."
+          "description": "The bottom left corner: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, a light gray (0.66)."
         },
         {
           "id": "valueBottomRight",
           "label": "Bottom Right",
           "type": "rgba",
-          "description": "An image to take the bottom right corner’s value from, pixel by pixel. Unconnected, the Bottom Right color."
-        },
-        {
-          "id": "param:valueTopLeft",
-          "label": "Top Left",
-          "type": "rgb",
-          "description": "The color at the top left corner, used while nothing is connected to Top Left.",
-          "drives": "valueTopLeft",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueTopRight",
-          "label": "Top Right",
-          "type": "rgb",
-          "description": "The color at the top right corner, used while nothing is connected to Top Right.",
-          "drives": "valueTopRight",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueBottomLeft",
-          "label": "Bottom Left",
-          "type": "rgb",
-          "description": "The color at the bottom left corner, used while nothing is connected to Bottom Left.",
-          "drives": "valueBottomLeft",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueBottomRight",
-          "label": "Bottom Right",
-          "type": "rgb",
-          "description": "The color at the bottom right corner, used while nothing is connected to Bottom Right.",
-          "drives": "valueBottomRight",
-          "fromInput": true
+          "description": "The bottom right corner: a color wired from a Constant, or an image to take it from pixel by pixel. Unconnected, white."
         }
       ],
       "outputs": [
@@ -4214,53 +4104,8 @@
           "adaptive": true
         }
       ],
-      "parameters": [
-        {
-          "id": "valueTopLeft",
-          "label": "Top Left",
-          "kind": "color",
-          "description": "The color at the top left corner, used while nothing is connected to Top Left.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
-        {
-          "id": "valueTopRight",
-          "label": "Top Right",
-          "kind": "color",
-          "description": "The color at the top right corner, used while nothing is connected to Top Right.",
-          "default": {
-            "r": 0.33,
-            "g": 0.33,
-            "b": 0.33
-          }
-        },
-        {
-          "id": "valueBottomLeft",
-          "label": "Bottom Left",
-          "kind": "color",
-          "description": "The color at the bottom left corner, used while nothing is connected to Bottom Left.",
-          "default": {
-            "r": 0.66,
-            "g": 0.66,
-            "b": 0.66
-          }
-        },
-        {
-          "id": "valueBottomRight",
-          "label": "Bottom Right",
-          "kind": "color",
-          "description": "The color at the bottom right corner, used while nothing is connected to Bottom Right.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        }
-      ],
-      "notes": "Ramp 4 Corners blends smoothly between four values, one at each corner of the image: each pixel mixes the four by how near it is to each corner. Each corner is a color chosen in Properties, or any image wired into it.\n\nUse it for gentle, broad color variation across a texture, a tinted background, or a mask that mixes four materials or four looks of one material, one from each corner.\n\n### Tips\n- Four similar colors give subtle large-scale variation that breaks up a flat albedo.\n- Wire four images into the corners to blend between four textures.\n\n### Watch for\n- The result does not tile: opposite edges hold different values, so a repeating texture shows seams.",
+      "parameters": [],
+      "notes": "Ramp 4 Corners blends smoothly between four values, one at each corner of the image: each pixel mixes the four by how near it is to each corner. Each corner is what is wired into it — a color from a Constant, or any image — and unwired, a gray: black at the top left, through 0.33 and 0.66, to white at the bottom right.\n\nUse it for gentle, broad color variation across a texture, a tinted background, or a mask that mixes four materials or four looks of one material, one from each corner.\n\n### Tips\n- Four similar colors give subtle large-scale variation that breaks up a flat albedo.\n- Wire four images into the corners to blend between four textures.\n\n### Watch for\n- The result does not tile: opposite edges hold different values, so a repeating texture shows seams.",
       "related": [
         "ramp-left-right",
         "ramp-top-bottom",
@@ -4284,13 +4129,13 @@
           "id": "valueLeft",
           "label": "Left",
           "type": "rgba",
-          "description": "An image to show left of the split. Unconnected, the Left color."
+          "description": "What shows left of the split: a color wired from a Constant, or an image. Unconnected, black."
         },
         {
           "id": "valueRight",
           "label": "Right",
           "type": "rgba",
-          "description": "An image to show right of the split. Unconnected, the Right color."
+          "description": "What shows right of the split: a color wired from a Constant, or an image. Unconnected, white."
         },
         {
           "id": "param:center",
@@ -4298,22 +4143,6 @@
           "type": "grayscale",
           "description": "Where the split falls, as a share of the image width from the left edge.",
           "drives": "center"
-        },
-        {
-          "id": "param:valueLeft",
-          "label": "Left",
-          "type": "rgb",
-          "description": "The color left of the split, used while nothing is connected to Left.",
-          "drives": "valueLeft",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueRight",
-          "label": "Right",
-          "type": "rgb",
-          "description": "The color right of the split, used while nothing is connected to Right.",
-          "drives": "valueRight",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -4327,28 +4156,6 @@
       ],
       "parameters": [
         {
-          "id": "valueLeft",
-          "label": "Left",
-          "kind": "color",
-          "description": "The color left of the split, used while nothing is connected to Left.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
-        {
-          "id": "valueRight",
-          "label": "Right",
-          "kind": "color",
-          "description": "The color right of the split, used while nothing is connected to Right.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        },
-        {
           "id": "center",
           "label": "Center",
           "kind": "float",
@@ -4358,7 +4165,7 @@
           "max": 1
         }
       ],
-      "notes": "Split Left-Right divides the image into two at a vertical line: everything left of Center takes the Left value, everything right of it the Right value, with the edge smoothed across one pixel. Each side is a color chosen in Properties, or any image wired into it.\n\nUse it as a hard mask that puts one material on one side and another on the other, for two-tone panels, comparison views, or the starting mask of a design.\n\n### Tips\n- Wire two images into Left and Right to show each on its own side of the line.\n- Wire a map into Center to move the line across the image.\n\n### Watch for\n- The edge is only a pixel soft; blur the result for a softer transition.\n- The result does not tile unless Center sits at an edge.",
+      "notes": "Split Left-Right divides the image into two at a vertical line: everything left of Center takes the Left value, everything right of it the Right value, with the edge smoothed across one pixel. Each side is what is wired into it — a color from a Constant, or any image — and unwired, black on the left and white on the right.\n\nUse it as a hard mask that puts one material on one side and another on the other, for two-tone panels, comparison views, or the starting mask of a design.\n\n### Tips\n- Wire two images into Left and Right to show each on its own side of the line.\n- Wire a map into Center to move the line across the image.\n\n### Watch for\n- The edge is only a pixel soft; blur the result for a softer transition.\n- The result does not tile unless Center sits at an edge.",
       "related": [
         "split-top-bottom",
         "ramp-left-right",
@@ -4382,13 +4189,13 @@
           "id": "valueTop",
           "label": "Top",
           "type": "rgba",
-          "description": "An image to show above the split. Unconnected, the Top color."
+          "description": "What shows above the split: a color wired from a Constant, or an image. Unconnected, white."
         },
         {
           "id": "valueBottom",
           "label": "Bottom",
           "type": "rgba",
-          "description": "An image to show below the split. Unconnected, the Bottom color."
+          "description": "What shows below the split: a color wired from a Constant, or an image. Unconnected, black."
         },
         {
           "id": "param:center",
@@ -4396,22 +4203,6 @@
           "type": "grayscale",
           "description": "Where the split falls, as a share of the image height measured up from the bottom edge.",
           "drives": "center"
-        },
-        {
-          "id": "param:valueTop",
-          "label": "Top",
-          "type": "rgb",
-          "description": "The color above the split, used while nothing is connected to Top.",
-          "drives": "valueTop",
-          "fromInput": true
-        },
-        {
-          "id": "param:valueBottom",
-          "label": "Bottom",
-          "type": "rgb",
-          "description": "The color below the split, used while nothing is connected to Bottom.",
-          "drives": "valueBottom",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -4425,28 +4216,6 @@
       ],
       "parameters": [
         {
-          "id": "valueTop",
-          "label": "Top",
-          "kind": "color",
-          "description": "The color above the split, used while nothing is connected to Top.",
-          "default": {
-            "r": 1,
-            "g": 1,
-            "b": 1
-          }
-        },
-        {
-          "id": "valueBottom",
-          "label": "Bottom",
-          "kind": "color",
-          "description": "The color below the split, used while nothing is connected to Bottom.",
-          "default": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
-        {
           "id": "center",
           "label": "Center",
           "kind": "float",
@@ -4456,7 +4225,7 @@
           "max": 1
         }
       ],
-      "notes": "Split Top-Bottom divides the image into two at a horizontal line: everything above it takes the Top value, everything below the Bottom value, with the edge smoothed across one pixel. Each half is a color chosen in Properties, or any image wired into it.\n\nUse it as a hard mask for two-tone walls, a wainscot or skirting line, a waterline, or any material that changes at a set height.\n\n### Tips\n- Wire two images into Top and Bottom to show each in its own half.\n- A Center of 0.2 puts a band of the Bottom value along the lowest fifth of the image, as a skirting or a waterline.\n\n### Watch for\n- Center is measured up from the bottom edge, where positions in most other nodes are measured down from the top.\n- The edge is only a pixel soft; blur the result for a softer transition.",
+      "notes": "Split Top-Bottom divides the image into two at a horizontal line: everything above it takes the Top value, everything below the Bottom value, with the edge smoothed across one pixel. Each half is what is wired into it — a color from a Constant, or any image — and unwired, white above and black below.\n\nUse it as a hard mask for two-tone walls, a wainscot or skirting line, a waterline, or any material that changes at a set height.\n\n### Tips\n- Wire two images into Top and Bottom to show each in its own half.\n- A Center of 0.2 puts a band of the Bottom value along the lowest fifth of the image, as a skirting or a waterline.\n\n### Watch for\n- Center is measured up from the bottom edge, where positions in most other nodes are measured down from the top.\n- The edge is only a pixel soft; blur the result for a softer transition.",
       "related": [
         "split-left-right",
         "ramp-top-bottom",
@@ -7457,7 +7226,7 @@
         {
           "id": "param:color",
           "label": "Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The color of the glow or shadow in Out.",
           "drives": "color",
           "fromInput": true
@@ -13760,7 +13529,7 @@
         {
           "id": "param:color",
           "label": "Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The color of the stroke in the main output.",
           "drives": "color",
           "fromInput": true
@@ -13768,7 +13537,7 @@
         {
           "id": "param:background",
           "label": "Background",
-          "type": "rgb",
+          "type": "color",
           "description": "The color everywhere the stroke is not, in the main output.",
           "drives": "background",
           "fromInput": true
@@ -18391,7 +18160,7 @@
         {
           "id": "param:color",
           "label": "Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The color of the letters.",
           "drives": "color",
           "fromInput": true
@@ -18399,7 +18168,7 @@
         {
           "id": "param:background",
           "label": "Background",
-          "type": "rgb",
+          "type": "color",
           "description": "The color everywhere else.",
           "drives": "background",
           "fromInput": true
@@ -20777,7 +20546,7 @@
         {
           "id": "param:paddingBackground",
           "label": "Background Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The value the texels past the padding take, written as the map holds its values: in a normal map 0.5, 0.5, 1 is flat, and in a map kept in metres the numbers are metres.",
           "drives": "paddingBackground",
           "fromInput": true
@@ -25520,7 +25289,7 @@
         {
           "id": "param:from",
           "label": "From",
-          "type": "rgb",
+          "type": "color",
           "description": "The color to find in the input.",
           "drives": "from",
           "fromInput": true
@@ -25528,7 +25297,7 @@
         {
           "id": "param:to",
           "label": "To",
-          "type": "rgb",
+          "type": "color",
           "description": "The color put in its place.",
           "drives": "to",
           "fromInput": true
@@ -25672,7 +25441,7 @@
         {
           "id": "param:color",
           "label": "Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The color to pick out of the input.",
           "drives": "color",
           "fromInput": true
@@ -28005,7 +27774,7 @@
         {
           "id": "param:color",
           "label": "Color",
-          "type": "rgb",
+          "type": "color",
           "description": "The color of the glyphs.",
           "drives": "color",
           "fromInput": true
@@ -28013,7 +27782,7 @@
         {
           "id": "param:background",
           "label": "Background",
-          "type": "rgb",
+          "type": "color",
           "description": "The color around the glyphs. The output’s alpha still carries only the glyphs, whatever this is.",
           "drives": "background",
           "fromInput": true
@@ -28312,7 +28081,7 @@
         {
           "id": "param:tint",
           "label": "Tint",
-          "type": "rgb",
+          "type": "color",
           "description": "Multiplies the drawing’s own colors. White keeps them as they are.",
           "drives": "tint",
           "fromInput": true
@@ -28320,7 +28089,7 @@
         {
           "id": "param:background",
           "label": "Background",
-          "type": "rgb",
+          "type": "color",
           "description": "The color around the drawing. The output’s alpha still carries only the drawing, whatever this is.",
           "drives": "background",
           "fromInput": true
