@@ -12,7 +12,7 @@ Each recipe is one command line, or a short script, to copy and change. The opti
 sstmf export Rocks.sstmfproj --engine unreal --out maps
 ```
 
-Every material of the project, each map packed the way that engine reads it. `--engine` takes `unreal`, `unity-urp`, `unity-hdrp`, `godot` or `gltf`, or a studio's own preset; `sstmf export Rocks.sstmfproj --list` lists them, with every format and each material's presets. Add `--material Granite` (as often as you like) for only some materials.
+Every material of the project, each map packed the way that engine reads it. `--engine` takes `unreal`, `unity-urp`, `unity-hdrp`, `godot`, `gltf` or `materialx` (each map a file, and a MaterialX document naming them), or a studio's own preset; `sstmf export Rocks.sstmfproj --list` lists them, with every format and each material's presets. Add `--material Granite` (as often as you like) for only some materials.
 
 ## Several engines or sizes at once {#several-engines-or-sizes}
 

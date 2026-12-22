@@ -107,8 +107,11 @@ With an engine, a file it packs several maps into is written whole where any of 
 | `unity-hdrp` | Unity — HDRP Lit |
 | `godot` | Godot 4 |
 | `gltf` | glTF — Metallic-Roughness |
+| `materialx` | MaterialX — OpenPBR |
 
 A material whose mode is not lit has no channels an engine packs: its maps are written each a file, with a warning.
+
+`materialx` writes every channel as a file of its own and, beside each material's maps, a MaterialX document (`.mtlx`) naming them: an OpenPBR surface with the values of what nothing is wired to (see [MaterialX](../../how-to/export-for-an-engine.md#materialx)). It is named as its maps are, `materialx` for the map — `granite_materialx_2048.mtlx`, or by `--name` — and names each map by where it was written, from its own folder. One is written for each preset exported. `--layers` is refused with it (exit code 2).
 
 ### Formats {#formats}
 

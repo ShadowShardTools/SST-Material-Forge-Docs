@@ -16,7 +16,7 @@ A game engine rarely takes one map per channel: most read occlusion, roughness a
 
 Each file is named after the material, the map and the size, in lower case with hyphens for spaces: `rusty-panel_orm_2048.png`. Under **Bake all presets…** the preset's name comes before the map: `rusty-panel_worn_orm_2048.png`.
 
-The presets are offered for **Simple PBR** and **OpenPBR** materials, as they name the channels a lit surface has; they read the channels the two share, so OpenPBR's own layers are not in them. To write every channel as a map of its own — OpenPBR's included — choose **Every map on its own**.
+The presets are offered for **Simple PBR** and **OpenPBR** materials, as they name the channels a lit surface has; the engines' presets read the channels the two share, so OpenPBR's own layers are not in them. To write every channel as a map of its own — OpenPBR's included — choose **Every map on its own**, or **MaterialX — OpenPBR** for a MaterialX document beside them ([below](#materialx)).
 
 ## The engine presets {#engine-presets}
 
@@ -27,10 +27,25 @@ The presets are offered for **Simple PBR** and **OpenPBR** materials, as they na
 | **Unity — HDRP Lit** | Base color, mask map, normal, height, emission | Mask map: R metallic · G occlusion · B detail mask · A smoothness |
 | **Godot 4** | Albedo, normal, ORM, height, emission | ORM: R occlusion · G roughness · B metallic |
 | **glTF — Metallic-Roughness** | Base color, normal, occlusion-roughness-metallic, emissive | R occlusion · G roughness · B metallic |
+| **MaterialX — OpenPBR** | Every channel the material fills, and a `.mtlx` document | Nothing: each map a file of its own |
 
 A file is written only when something in the material reaches it: a material with no Emission connected writes no emission file. A packed file is written when any one of its channels is connected, and a channel with nothing connected is written at the value the material leaves it at — an ORM with no occlusion map has white in its red channel, not black. The detail mask of HDRP's mask map is written as 0. Smoothness is roughness inverted, worked out as the file is written.
 
 Height is written as a 16-bit PNG, so a displacement map has no steps; the other files are 8-bit PNG to begin with. **All maps** changes every row at once, and a row changed afterwards keeps its own choice.
+
+## MaterialX {#materialx}
+
+**MaterialX — OpenPBR** writes every channel the material fills as a file of its own and, beside them, a MaterialX document (`.mtlx`) that names them, named as the maps are with `materialx` for the map: `granite_materialx_2048.mtlx`. A program that reads MaterialX opens the document and finds the whole material:
+
+- **An OpenPBR surface** (`open_pbr_surface`) in a `surfacematerial`, its inputs read from the files. An OpenPBR material keeps every layer it has switched on — coat, fuzz, thin film, transmission, subsurface — and Thin Walled; a Simple PBR one is OpenPBR's base, specular, normal, emission and opacity.
+- **Values.** A channel nothing is wired to is given the value the material leaves it at — Roughness 0.5, Metallic 0 — so it shades as it does in the editor, not at MaterialX's own defaults. A channel wired but left out of the export is left to MaterialX's default.
+- **Height** is the surface's displacement, about the map's middle as the 3D View moves it, by the 3D View's default Displacement (0.008 m). Set a model's own scale in the program that reads it.
+- **Normal and tangent maps** are read through a `normalmap` node; written for DirectX, the document turns their green back.
+- **Colors** are linear Rec. 709: an 8- or 16-bit color file is marked sRGB, a float one linear. **Lengths** — Subsurface Radius, Transmission Depth — are centimetres in the material, metres in the document. A UV Set past the first is the coordinates each image reads.
+- **Formats.** Values past 0 to 1 — the IORs, Thin Film Thickness, Subsurface Radius, Transmission Depth, Abbe Number, Emission Luminance — are written as half-float OpenEXR, so none is cut off; height as 16-bit PNG, the rest as 8-bit PNG. A row's format can be changed as any other's.
+- Ambient Occlusion and the anisotropy rotations have no OpenPBR input: their files are written, and the document names them in a comment.
+
+The dialog downloads each file on its own, the document naming the maps by their own names: keep them in one folder. `sstmf export --engine materialx` writes them together, the document naming each map by where it was written, in folders `--name` makes too.
 
 ## Normal maps {#normal-maps}
 
@@ -55,7 +70,7 @@ A studio that packs its maps its own way can write its presets — files, packin
 
 ## From the command line {#from-the-command-line}
 
-`sstmf export` writes the same files without opening the editor: `--engine` takes a preset by its name or id (`unreal`, `unity-urp`, `unity-hdrp`, `godot`, `gltf`), `--normals directx` or `opengl` (OpenGL unless a studio preset says otherwise), `--format` and `--resolution`; `--list` lists them all. See [Command line](../reference/command-line.md#commands).
+`sstmf export` writes the same files without opening the editor: `--engine` takes a preset by its name or id (`unreal`, `unity-urp`, `unity-hdrp`, `godot`, `gltf`, `materialx`), `--normals directx` or `opengl` (OpenGL unless a studio preset says otherwise), `--format` and `--resolution`; `--list` lists them all. See [Command line](../reference/command-line.md#commands).
 
 ```sh
 sstmf export Rocks.sstmfproj --engine unreal --normals directx --resolution 4096 --out maps
