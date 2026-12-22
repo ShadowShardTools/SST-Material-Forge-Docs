@@ -37,17 +37,26 @@ In a [job file](../command-line.md#job-files), a bake without `--save` followed 
 ## edit {#edit}
 
 ```text
-sstmf edit <project> [--default <Material/Input=value>]… [--setting <Material/Node.Setting=value>]…
-           [--rename <Path=Name>]… [--add <file>]… [--into <Package/Folder>]
-           [--assign <Scene/Model/Slot=Material>]… (--save | --out <file>) [options]
+sstmf edit <project> [--script <file>]… [--add-node <Material/Name=Type>]…
+           [--connect <Material/Node.Output=Node.Input>]… [--disconnect <Material/Node.Port>]…
+           [--remove-node <Material/Node>]… [--default <Material/Input=value>]…
+           [--setting <Material/Node.Setting=value>]… [--rename <Path=Name>]… [--add <file>]…
+           [--into <Package/Folder>] [--assign <Scene/Model/Slot=Material>]… (--save | --out <file>) [options]
 ```
 
-Changes a project as the editor would, and saves it. The changes are made in this order, whatever order they are typed in: files added, then defaults and settings set, then slots given materials, then names changed. So every change names things as the project had them before the run.
+Changes a project as the editor would, and saves it. The changes are made in this order, whatever order they are typed in: files added, then [graph scripts](#graph-scripts) run, then nodes added, wired, unwired and removed, then defaults and settings set, then slots given materials, then names changed. So every change names things as the project had them before the run. Nodes added without a place are placed by their wires before the project is saved (see [Where new nodes go](#where-new-nodes-go)).
+
+A node is named by the name its `--add-node` or script step gave it, by its id, as `Output` for the material's Output, or by its type's name where the material has one node of that type. A port is named by its name or id — `Output.Base Color`, `Output.Normal` (the part in brackets may be left out), `Blur.In` — or left out where the node has one: `Levels` is the Levels node's output, and an Input node's main output. A setting's own input is named by the setting: `Blend.Opacity`.
 
 | Option | | |
 | --- | --- | --- |
+| `--script <file>` | Runs a [graph script](#graph-scripts): JSON steps that make and choose materials, add, wire, move and remove nodes, set settings, and add inputs. Several run in turn. | Repeatable |
+| `--add-node <Material/Name=Type>` | Adds a node of a type, by its id or its name in the node menu (`sstmf nodes` lists them), called Name for the options after it: `"Granite/blur=Blur"`. | Repeatable |
+| `--connect <Material/Node.Output=Node.Input>` | Wires an output to an input, as dragging a wire does: a wire already into that input is replaced. A wire the editor would refuse is refused, with the reason. | Repeatable |
+| `--disconnect <Material/Node.Port>` | Takes away the wire into an input, or every wire from an output. | Repeatable |
+| `--remove-node <Material/Node>` | Removes a node and its wires. The Output is never removed. | Repeatable |
 | `--default <Material/Input=value>` | An input's default, read as `--set` reads a value. | Repeatable |
-| `--setting <Material/Node.Setting=value>` | A node's setting: the node by its id, or by its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. A number past the setting's range is held to it, as typing it is, and the command says so. | Repeatable |
+| `--setting <Material/Node.Setting=value>` | A node's setting: the node by the name `--add-node` gave it, its id, or its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. A number past the setting's range is held to it, as typing it is, and the command says so. | Repeatable |
 | `--rename <Path=Name>` | Renames a material, folder, package or any resource. A path is its place in the Explorer: `Package/Folder/Name`. | Repeatable |
 | `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile or custom node. | Repeatable |
 | `--into <Package/Folder>` | The folder `--add` puts files in. | Left out: each kind's folder of the first package |
@@ -55,7 +64,7 @@ Changes a project as the editor would, and saves it. The changes are made in thi
 | `--save` | Save the project in place. | |
 | `--out <file>` | Save it as another project file. | |
 
-**Output.** How many changes were made and where the project was saved, then each change.
+**Output.** How many changes were made and where the project was saved, then each change. With `--json`, the result's `changes` lists them, and `nodes` the ids of the nodes given names, by material: `{ "Rocks/Granite": { "blur": "node_8f2c…" } }`, for a later run to name them by.
 
 **Examples.**
 
@@ -63,7 +72,49 @@ Changes a project as the editor would, and saves it. The changes are made in thi
 sstmf edit Rocks.sstmfproj --default Granite/Seed=12 --save
 sstmf edit Rocks.sstmfproj --setting "Granite/Levels.Gamma=1.4" --rename "Rocks/Materials/Granite=Granite Wet" --out "Rocks wet.sstmfproj"
 sstmf edit Rocks.sstmfproj --add scans/moss.png --into Rocks/Resources --assign "Studio/Boulder/Rock=Granite" --save
+sstmf edit Rocks.sstmfproj --add-node "Granite/blur=Blur" --connect "Granite/Levels=blur.In" --connect "Granite/blur=Output.Roughness" --setting "Granite/blur.Radius=0.05" --save
+sstmf edit Rocks.sstmfproj --script granite-steps.json --save
 ```
+
+### Graph scripts {#graph-scripts}
+
+A graph script is a JSON file of steps, run in order by `--script`: it builds a material's graph, or changes one, as the editor would by hand. Its `material` is the material the steps start on; a step may name another with its own `"material"`, and a `new` step makes one and goes on in it.
+
+```json
+{
+  "material": "Granite",
+  "steps": [
+    { "add": "Blur", "as": "blur", "set": { "Radius": 0.05 } },
+    { "connect": "Levels", "to": "blur.In" },
+    { "connect": "blur", "to": ["Output.Roughness", "Output.Height"] },
+    { "input": "Wetness", "type": "Float", "default": 0.3, "min": 0, "max": 1 },
+    { "add": "Input", "input": "Wetness", "as": "wet" },
+    { "connect": "wet", "to": "Output.Coat Weight" }
+  ]
+}
+```
+
+A file may also be a list of steps alone, its first step choosing the material. Each step does one thing, named by its first key:
+
+| Step | Does | Also takes |
+| --- | --- | --- |
+| `{ "new": "Moss" }` | Makes a material, and the steps after it work on it. A name taken gets a number, as in the Explorer. | `"into"`: the folder, `Package/Folder` |
+| `{ "material": "Granite" }` | Chooses the material the steps after it work on. | |
+| `{ "add": "Blur" }` | Adds a node of a type, by its id or its name in the node menu. | `"as"`: the name later steps call it by; `"set"`: its settings, `{ "Radius": 0.05 }`; `"at"`: `[x, y]`, its place; `"input"`: for an Input node, the material's input it reads; `"texture"`: for a Constant, the texture it holds, `Package/Folder/Name` |
+| `{ "remove": "blur" }` | Removes a node, or a list of them, with their wires. | |
+| `{ "connect": "blur", "to": "Output.Roughness" }` | Wires an output to an input, or to a list of them. | `"channel"`: `r`, `g`, `b`, `a`, `rgb` or `rgba`, the part of the output read |
+| `{ "disconnect": "Output.Roughness" }` | Takes away the wire into an input, or every wire from an output. | `"to"`: of an output's wires, only those to these inputs |
+| `{ "set": { "Gamma": 1.4 }, "on": "Levels" }` | Sets a node's settings, held to their ranges as typing them is. | |
+| `{ "expose": "Opacity", "on": "Blend" }` | Shows a setting, or a list of them, as an input on the node, for an image to drive it. | `"exposed": false` hides it again |
+| `{ "input": "Wetness", "type": "Float" }` | Adds an input to the material: its type is one the Inputs panel offers (Float, Vector 3, Color, Enum, Texture…). | `"default"`; `"min"` and `"max"`, a slider's range; `"options"`, an Enum's choices |
+| `{ "default": "Wetness", "value": 0.5 }` | Sets an input's default. | |
+| `{ "move": "blur", "at": [120, 40] }` | Moves a node. | |
+
+Values are read as `--set` reads them: a number, `true` or `false`, a choice by its name, a color as `"#rrggbb"`, text, or a list of numbers (`[1, 0.5, 0]`) for a vector. A key a step does not take, or a step that says two things, stops the script before anything is changed by it; a step that cannot be done — a node or port no step named, a wire the editor would refuse — stops it there, saying which step and why, and the project is not saved. Either ends with exit code 2, as a name the project lacks does in any command.
+
+### Where new nodes go {#where-new-nodes-go}
+
+A node added with no `"at"` (and every node `--add-node` adds) is placed once every change is made, by its wires: to the left of what it feeds, level with it, a column further left for each node along the way toward the Output; to the right of what feeds it, if it feeds nothing placed; and in a column left of the graph if it is wired to nothing. A place already taken moves it down until it is clear. So a script can give no places at all and the graph still reads left to right. In the Console, the placing is one step of undo.
 
 ## new {#new}
 
