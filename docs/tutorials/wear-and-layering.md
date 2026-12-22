@@ -44,7 +44,7 @@ Edges that stand out take the knocks. **Height to Curvature** finds them.
 4. Add a **Soft Threshold** (Adjustments) and wire that Blend **→ In**. Set **Position** to **0.2** and **Contrast** to **0.8**.
 
    *You see:* white chips along the brick edges on black. This is the edge mask. Lower **Position** for more wear, raise it for less.
-5. Add a **Constant** (Inputs). Its **Type** is **Color** to begin with; set **Color** to `#C4906E`, a pale, dusty brick.
+5. Add a **Constant** (Values). Its **Type** is **Color** to begin with; set **Color** to `#C4906E`, a pale, dusty brick.
 6. Add another **Blend** and wire:
 
    - **Gradient Map → Background** (the wall's color so far),

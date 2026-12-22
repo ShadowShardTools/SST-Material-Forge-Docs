@@ -35,7 +35,7 @@ A reroute costs nothing: it renders nothing and holds no memory.
 
 ## Teleports {#teleports}
 
-A **teleport** carries a wire across a large graph without drawing it. Add a **Teleport Send** (Inputs), wire into it what you want to carry, and name it in Properties. Then add a **Teleport Receive** where you need it: it gives exactly what the Send is fed, as if a wire ran from there, with nothing evaluated twice.
+A **teleport** carries a wire across a large graph without drawing it. Add a **Teleport Send** (Routing), wire into it what you want to carry, and name it in Properties. Then add a **Teleport Receive** where you need it: it gives exactly what the Send is fed, as if a wire ran from there, with nothing evaluated twice.
 
 - A new Receive is linked to the graph's Send when there is only one; otherwise choose its **Send** in Properties — type to narrow the list by name — or press **Add Receive** in the Send's Properties for one already linked.
 - Both ends are titled with the Send's name, so renaming the Send renames its Receives. A Receive with no Send says *No Send chosen*.

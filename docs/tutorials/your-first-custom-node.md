@@ -83,7 +83,7 @@ While the code does not compile, every node using it keeps running the last vers
     | Node | Settings | Wire |
     | --- | --- | --- |
     | **Height to Normal** (Surface) | **Depth** 0.02 | Soft Stripes **→ In**, then **→ Normal (Tangent Space)** on the Output |
-    | **Constant** (Inputs) | **Color** `#9EA3A8`, a galvanised gray | **→ Base Color** |
+    | **Constant** (Values) | **Color** `#9EA3A8`, a galvanised gray | **→ Base Color** |
     | **Constant** | **Type** Float, **X** 1 | **→ Metallic** |
     | **2D Fractal Noise** (2D Noise) | **Scale** 12, **Octaves** 5 | **→ In** of a **Levels** |
     | **Levels** (Adjustments) | **Output Low** 0.25, **Output High** 0.55 | **→ Roughness** |

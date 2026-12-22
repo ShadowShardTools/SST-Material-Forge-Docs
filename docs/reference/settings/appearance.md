@@ -234,7 +234,7 @@ Each node category's color, as the node menu lists them: on its nodes in the gra
 | Patterns | `--cat-patterns` |
 | 2D Splines | `--cat-2d-splines` |
 | Gradients | `--cat-gradients` |
-| Inputs | `--cat-inputs` |
+| Values | `--cat-values` |
 | Adjustments | `--cat-adjustments` |
 | Effects | `--cat-effects` |
 | Transform | `--cat-transform` |
@@ -245,6 +245,8 @@ Each node category's color, as the node menu lists them: on its nodes in the gra
 | Channels | `--cat-channels` |
 | Math | `--cat-math` |
 | Conditional | `--cat-conditional` |
+| Routing | `--cat-routing` |
+| Inputs | `--cat-inputs`: the Input node, which reads one of the graph's own inputs |
 | Subgraphs | `--cat-subgraphs` |
 | Custom | `--cat-custom` |
 | Material | `--cat-material` |

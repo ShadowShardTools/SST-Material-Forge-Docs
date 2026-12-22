@@ -5,7 +5,7 @@
     "Patterns",
     "2D Splines",
     "Gradients",
-    "Inputs",
+    "Values",
     "Adjustments",
     "Effects",
     "Transform",
@@ -16,6 +16,8 @@
     "Channels",
     "Math",
     "Conditional",
+    "Routing",
+    "Inputs",
     "Subgraphs",
     "Custom",
     "Material"
@@ -3525,7 +3527,7 @@
     {
       "type": "constant",
       "label": "Constant",
-      "category": "Inputs",
+      "category": "Values",
       "description": "A constant value: an imported image, read as its import settings say, a color from the picker, which also sets every exposed color setting wired to it, a float or vector whose components are unbounded, a 2 × 2, 3 × 3 or 4 × 4 matrix on a matrix wire, a boolean (stored as 0 or 1), one of a list of named choices, which carries the index chosen, a gradient, which sets the exposed Gradient of every Gradient Map wired to it, a text or a font, which sets the exposed Text or Font of every Text node wired to it, an imported vector image, which sets the exposed Drawing of every SVG node wired to it, or a model of the project, which sets every Model setting wired to it — a Model Bake’s Low Poly, a UV node’s Model. Int keeps a float, vector or matrix to whole numbers, and makes a float an integer.",
       "tags": [
         "value",
@@ -4237,7 +4239,7 @@
     {
       "type": "random-float",
       "label": "Random Float",
-      "category": "Inputs",
+      "category": "Values",
       "description": "A stable random value between Min and Max for each distinct In value, such as a cell or flake ID.",
       "tags": [
         "id",
@@ -4322,7 +4324,7 @@
     {
       "type": "random-color",
       "label": "Random Color",
-      "category": "Inputs",
+      "category": "Values",
       "description": "A stable random RGB color for each distinct In value, with hue, saturation and brightness drawn from their ranges.",
       "tags": [
         "id",
@@ -27663,7 +27665,7 @@
     {
       "type": "text",
       "label": "Text",
-      "category": "Inputs",
+      "category": "Patterns",
       "description": "Sets a string into the texture, in an imported font or a generic one. Select it to place the text by hand in the Node View. Expose any of its settings to wire a material’s input to it — a Text, a Font, a Float for the size, a Color — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "type",
@@ -28010,7 +28012,7 @@
     {
       "type": "svg",
       "label": "SVG",
-      "category": "Inputs",
+      "category": "Patterns",
       "description": "Draws an imported SVG, rasterised at the resolution being rendered so it stays sharp at any size. Select it to place the drawing by hand in the Node View. The Spline output is the drawing as curves — every path, rectangle, circle and line, its curves kept exactly — lying where the image draws it, ready to stroke with 2D Spline Render, fill with 2D Spline Fill, or bend, trim and scatter along like any curve. A path longer than a curve holds comes through as several, and at most 256 curves in all. Expose any of its settings to wire a material’s input to it — an SVG for the drawing, a Float for the scale, a Color for the tint — so whoever uses the material sets it in the material’s Settings.",
       "tags": [
         "vector",
@@ -28260,7 +28262,7 @@
     {
       "type": "uv",
       "label": "UV",
-      "category": "Inputs",
+      "category": "Surface",
       "description": "The texture's coordinates: U in red and V in green, V up. Bend them and read them back with a UV Transform. With a model chosen, the coordinates of its UV Set where each texel lies on it, the image laid out by its Layout Set.",
       "tags": [
         "texcoord",
@@ -28421,7 +28423,7 @@
     {
       "type": "model-data-extract",
       "label": "Model Data Extract",
-      "category": "Inputs",
+      "category": "Surface",
       "description": "A model’s own data as images laid out by its UV Set: a color for each UV island, its triangles as lines, its vertex colors (white where it has none), where the layout has the model, a color for each material slot and each mesh, its positions within its bounds, its normals and another set’s coordinates. Drawn from the model as it is, with nothing to bake.",
       "tags": [],
       "inputs": [
@@ -33741,7 +33743,7 @@
     {
       "type": "teleportSend",
       "label": "Teleport Send",
-      "category": "Inputs",
+      "category": "Routing",
       "description": "Sends what is wired into it to every Teleport Receive linked to it, across the graph, with no wire drawn between them.",
       "tags": [
         "portal",
@@ -33787,7 +33789,7 @@
     {
       "type": "teleportReceive",
       "label": "Teleport Receive",
-      "category": "Inputs",
+      "category": "Routing",
       "description": "Gives what is wired into the Teleport Send it is linked to — choose it in Properties — as if a wire ran from there.",
       "tags": [
         "portal",

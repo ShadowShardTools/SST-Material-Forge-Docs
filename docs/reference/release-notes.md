@@ -11,7 +11,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 ### Materials and nodes {#materials-and-nodes}
 
 - **A node graph evaluated on the GPU.** Every node runs on your graphics card, so a change shows as you make it, and only what you are looking at is evaluated (see [Graphs and evaluation](../concepts/graphs-and-evaluation.md)).
-- **Sixteen node categories**, in the order a graph is built: 2D Noise, Patterns, 2D Splines, Gradients, Inputs, Adjustments, Effects, Transform, Composite, Masks, 2D SDF, Surface, Channels, Math, Conditional and Material — every noise and pattern tileable (see [Node categories](../concepts/node-categories.md)).
+- **Seventeen node categories**, in the order a graph is built: 2D Noise, Patterns, 2D Splines, Gradients, Values, Adjustments, Effects, Transform, Composite, Masks, 2D SDF, Surface, Channels, Math, Conditional, Routing and Material — every noise and pattern tileable (see [Node categories](../concepts/node-categories.md)).
 - **Three material profiles** — Simple PBR, Flat Color and OpenPBR with its Coat, Fuzz, Thin Film, Transmission and Subsurface layers — and profiles of your own that add outputs (see [Material profiles](../concepts/material-profiles.md)).
 - **Transparent and clipped surfaces**, double-sided or not, **tessellation** on the CPU or the GPU, and up to eight **UV sets** a model (see [Building a material](../get-started/first-material.md)).
 - **Inputs and presets**: settings a material offers, from numbers and colors to textures, fonts, gradients, models, whole materials and subgraphs, and named sets of their values (see [Material settings and presets](../how-to/material-settings-and-presets.md)).
