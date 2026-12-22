@@ -112,12 +112,12 @@ A color table exported by a grading tool (a `.cube` file you have imported), app
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Mode | **Manual**: the light exposed at the EV100 set, as a camera set by hand. **Automatic**: metered from the picture, weighted to its middle, within the limits and followed at the speeds below, as an eye adapts. | Automatic |
+| Mode | **Manual**: the light exposed at the EV100 set, as a camera set by hand. **Automatic**: metered from the picture, weighted to its middle, within the limits and followed at the speeds below, as an eye adapts. | Manual |
 | Limit Min | The darkest EV100 Automatic meters to: a darker picture is exposed at this. −10 to 20 EV. Shown when Mode is Automatic. | −4 EV |
 | Limit Max | The brightest EV100 Automatic meters to. −10 to 20 EV. Shown when Mode is Automatic. | 18 EV |
 | Dark to Light | How fast Automatic follows a picture growing brighter. 0.1 (slow) to 20 (all but at once). Shown when Mode is Automatic. | 3 |
 | Light to Dark | How fast Automatic follows a picture growing darker. 0.1 to 20. Shown when Mode is Automatic. | 1 |
-| EV100 | The exposure Manual uses: a clear day's sun about 15, an overcast day 12 or 13, a lit room 7 or 8, a street at night 2 or 3. −10 to 20 EV. Shown when Mode is Manual. | 13 EV |
+| EV100 | The exposure Manual uses: a clear day's sun about 15, an overcast day 12 or 13, a lit room 7 or 8, a street at night 2 or 3. 12.74, where a profile starts, shows the default environment's map as its own values. −10 to 20 EV. Shown when Mode is Manual. | 12.74 EV |
 | Compensation | Brightens or darkens either mode, in stops. −6 to +6 EV. | 0 EV |
 
 ## Color {#color}
