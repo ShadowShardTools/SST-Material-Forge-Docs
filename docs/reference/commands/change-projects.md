@@ -6,31 +6,51 @@ sidebar_position: 5
 
 These commands change a project, or write a new one. Each change is made by the editor's own actions, as one made by hand, and saved as a save in the editor saves. Each also takes the [options every command takes](../command-line.md#common-options).
 
-**Where the result goes.** `edit` and `relink` need `--save`, to save the project in place, or `--out <file>`, to save it as another file and leave this one as it was — never both; a change nobody keeps is refused (exit code 2). `bake` keeps its maps only with `--save`. `upgrade` and `pack` write a copy beside the project unless told otherwise. A command that would write over a project the editor has open is refused with exit code 5 (see [A project open in the editor](../command-line.md#open-in-the-editor)).
+**Where the result goes.** `edit` and `relink` need `--save`, to save the project in place, or `--out <file>`, to save it as another file and leave this one as it was — never both; a change nobody keeps is refused (exit code 2). `bake` keeps its maps in the project only with `--save`, or writes them as files with `--out <folder>`. `upgrade` and `pack` write a copy beside the project unless told otherwise. A command that would write over a project the editor has open is refused with exit code 5 (see [A project open in the editor](../command-line.md#open-in-the-editor)).
 
 ## bake {#bake}
 
 ```text
-sstmf bake <project> [--node <which>]… [--save] [options]
+sstmf bake <project> [--node <which>]… [--save] [--out <folder>] [options]
+sstmf bake <project> --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>]
+           [--uv-set <set>] [--setting <Name=value>]… [--out <folder>] [options]
+sstmf bake --low <file> [--high <file>] [--cage <file>] [--maps <names>] [--size <pixels>]
+           [--uv-set <set>] [--setting <Name=value>]… --out <folder> [options]
 ```
 
 Runs the project's Model Bake nodes one after another, as the editor queues them, each followed to its end. Maps already baked for the same settings are kept, not baked again.
+
+**Baking other models.** Given model files (`--low`, `--high`, `--cage`) or settings (`--maps`, `--size`, `--uv-set`, `--setting`), each node chosen bakes with them for this run alone: the files are imported as an import in the editor would import them, with the [Import settings](../settings/import.md)' defaults, and taken out again afterwards. So a project set up once — its bake settings, and its materials wired to the node's maps — is a bake setup that other models are baked with. As these change the nodes for the run only, the project is not saved with them: `--save` with any of them is refused, and the maps are kept with `--out`. To change a project's bake for good, change its settings with [`edit`](#edit).
+
+**With no project.** Given no project, `bake` bakes the model files given with one Model Bake node of the default settings, in a project made for the run and let go after it, and writes the maps into the `--out` folder, which it then needs. `--high` is needed too, unless the bake is from the low poly itself: `--setting "Bake From=Low poly itself"`.
 
 | Option | | Left out |
 | --- | --- | --- |
 | `--node <which>` | Which Model Bake nodes: a material's name, for every one in it, or a node's id (`Material/id` for one in a given material). Repeatable. | Every Model Bake node |
 | `--save` | Save the project with the baked maps in it, as saving in the editor does. | The maps are made and let go: a check that the bake runs |
+| `--out <folder>` | Write the baked maps as files into this folder, named by each node's File Names: PNG, or OpenEXR for maps baked as floats. Two maps of one name are numbered. | Not written |
+| `--low <file>` | The low poly model file baked onto (`.glb`, `.gltf`, `.obj`, `.fbx`, `.stl`), in place of the nodes' own. | The nodes' own |
+| `--high <file>` | The high poly model file baked from. | The nodes' own |
+| `--cage <file>` | A cage model file the rays start from. | The nodes' own |
+| `--maps <names>` | The maps baked, by name with commas between — `normal,ao,curvature` (`ao` for Ambient Occlusion); spaces in a name may be left out. Every other map is not baked. | The nodes' own |
+| `--size <pixels>` | The size of the maps: 256, 512, 1024, 2048, 4096 or 8192. | The nodes' own |
+| `--uv-set <set>` | The low poly's UV set baked into: `1` to `8`. | The nodes' own |
+| `--setting <Name=value>` | Any other setting of the Model Bake node, by its name as Properties shows it: `"Occlusion Samples=64"`, `"Front Distance=0.1"`. Read as `edit --setting` reads a value. Repeatable. | The nodes' own |
 
-**Output.** Each bake's warnings, then `<n> of <m> Model Bake nodes baked`, and where the project was saved.
+**Output.** Each bake's warnings, then `<n> of <m> Model Bake nodes baked`, where the project was saved, and each map file written.
 
-**Exit codes.** 0; 1 when the project has no Model Bake node or a bake did not finish (the error says why); 5 with `--save` while the editor has the project open.
+**Exit codes.** 0; 1 when the project has no Model Bake node or a bake did not finish (the error says why); 2 for a model file that is not there or not a model, a map, size or setting the node has not got, `--save` with models or settings given for the run, or no `--out` with no project; 5 with `--save` while the editor has the project open.
 
 **Examples.**
 
 ```sh
 sstmf bake Crate.sstmfproj --save
 sstmf bake Crate.sstmfproj --node "Crate Paint" --save
+sstmf bake --low Crate_low.fbx --high Crate_high.fbx --maps normal,ao,curvature --size 2048 --out maps
+sstmf bake CrateSetup.sstmfproj --low Barrel_low.fbx --high Barrel_high.fbx --out barrel-maps
 ```
+
+The [Console](../console.md) bakes the open project, and reads no model files: there, set the models on the node.
 
 In a [job file](../command-line.md#job-files), a bake without `--save` followed by an export of the same project exports the maps just baked, without saving them into the project.
 

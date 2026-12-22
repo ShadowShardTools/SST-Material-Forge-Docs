@@ -10,26 +10,30 @@ These commands read a project, or the application's node types, and evaluate not
 
 ```text
 sstmf info <project> [options]
+sstmf info <model file> [options]
 ```
 
 What a project holds — its packages, materials, subgraphs, scenes with their cameras, models, textures (environment maps among them), custom nodes and linked files — and its file format. When the project was saved by an earlier version, it lists what opening it in this one would upgrade, and anything it would open without; when a newer version added nodes to it, the nodes it keeps but cannot evaluate. Nothing is evaluated.
 
 | Argument | |
 | --- | --- |
-| `<project>` | The project file (`.sstmfproj`). |
+| `<project>` | The project file (`.sstmfproj`), or a model file (`.glb`, `.gltf`, `.obj`, `.fbx`, `.stl`) to describe alone. |
 
 **Output.** The first line names the file and its format, with the format this version writes where they differ. Then, each under its heading: what opening it upgrades, packages with their counts of materials and subgraphs, each material by its path in the Explorer with its count of inputs and presets, subgraphs, each scene with its models, lights and environments and each camera's size and renderer, the counts of models, textures, environment maps and custom nodes, and every linked file, marked `(missing)` where it is not on disk.
 
 With `--json`, `data` also holds each material's id, inputs (as [`inputs`](#inputs) describes them) and resolution, each camera's id, and each model's file format and whether it is linked.
+
+**A model file.** Given a model file in place of a project, `info` reads it as an import would, with the [Import settings](../settings/import.md)' defaults, and says what it holds: its format, vertices, triangles and size, each mesh with its triangles, each material slot with its triangles, each UV set with the UDIM tiles its triangles lie in, whether it has vertex colors, smoothing groups and tangents of its own, and the checks of its meshes as its Properties show them — triangles of no area, invalid numbers, triangles without UVs, flipped UVs and overlapping UV islands. Use it before a [bake](change-projects.md#bake) to see a model's slots and UV sets.
 
 **Examples.**
 
 ```sh
 sstmf info Rocks.sstmfproj
 sstmf info Rocks.sstmfproj --json > rocks-info.jsonl
+sstmf info Crate_low.fbx
 ```
 
-**Exit codes.** 0; 4 when the project cannot be read (see [Exit codes](../command-line.md#exit-codes)).
+**Exit codes.** 0; 2 when a model file cannot be read as a model; 4 when the project cannot be read (see [Exit codes](../command-line.md#exit-codes)).
 
 ## inputs {#inputs}
 

@@ -38,7 +38,7 @@ These run on the open project, as it is now — unsaved changes included — so 
 | `help` | [help](#help) below |
 | `history` | [History](#history) below — the Console's own, not in a terminal |
 
-`edit` and `relink` change the open project, each change a step you can undo, and save it only when given `--save` (or `--out`, to save it as another file). `bake --save` saves the project with its baked maps, as saving in the editor does.
+`edit` and `relink` change the open project, each change a step you can undo, and save it only when given `--save` (or `--out`, to save it as another file). `bake --save` saves the project with its baked maps, as saving in the editor does. The Console reads no files of your machine, so `bake --low`, `--high` and `--cage` and `info <model file>` are the command line's alone.
 
 ### Commands for a terminal only {#terminal-only}
 
