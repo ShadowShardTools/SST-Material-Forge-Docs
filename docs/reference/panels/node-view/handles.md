@@ -19,7 +19,7 @@ A node that places something on the image draws its handles over it in the [Node
 
 A node shows its handles only where it can be placed:
 
-- A frame is drawn where the thing is, from the same numbers the node draws with — a UV Transform with **Pixel Exact** on shows its frame where the snapped transform puts it.
+- A frame is drawn where the thing is, from the same numbers the node draws with — a UV Transform with **Pixel Exact** or **Keep Tiling** on shows its frame where the snapped transform puts it.
 - Text with nothing typed has no frame, and an SVG node with no drawing chosen has none.
 - A node any of whose placement settings is set by a material input — an Input node wired to the setting — shows no frame: the input decides it, not the handles.
 - A node fed its curve on a wire edits the curve of the node at the wire's other end, through any reroutes — select **2D Spline Render** and drag the points of the **2D Spline Path** drawing it; the footer says *Editing 2D Spline Path’s curve*. A curve that passed through a node changing it, such as a transform or a warp, is not where its points are, and is not offered.

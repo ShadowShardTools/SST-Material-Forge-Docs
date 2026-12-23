@@ -12,13 +12,19 @@ More of a model's own data comes the same way from **Model Data Extract**, under
 
 **Pixel Exact** — on both UV Transform and Normal UV Transform — constrains the transform to one that only rearranges texels: the rotation goes to the nearest quarter turn, each scale to a whole ratio, and the offset to a whole number of texels, and the result is read without blending. Use it when the thing being moved has to stay as crisp as it arrived, such as a mask or a pixel-art tile. It is worth more on a normal map than it looks: the rotation is a quarter turn by then, so the stored vectors are swapped and negated rather than averaged, and every direction that comes out is one that went in.
 
+**Keep Tiling**, on the same two nodes, snaps the rotation and the scale together to the nearest pair that keeps a tileable input tiling. A turned copy still tiles when each step across the output lands on a whole step across the input — a quarter turn does, and so does 45° at a size of about 0.71, two copies to each diagonal — so the turn goes to the nearest such step and the size to a whole number of copies along it, never larger than 1. The input is read as Repeat whatever Sampling says, and the frame in the Node View shows where the snapped transform puts it. With both Pixel Exact and Keep Tiling on, the turn is a quarter and the size a whole number of repeats.
+
 Every node that reads a texture carries two settings of its own, under **Sampling**:
 
 | Setting | Choices | What it decides |
 | --- | --- | --- |
-| Sampling | Repeat, Black, White, Transparent | What is there past the edge of the image. Repeat wraps around, which is what keeps a tileable texture tileable through a filter; the other three say the image has an edge and outside it is that color. |
+| Sampling | Repeat, Mirror, Black, White, Transparent | What is there past the edge of the image. Repeat wraps around, which is what keeps a tileable texture tileable through a filter. Mirror reflects, so the image goes on as its own mirror image — the one for a photo that does not tile, which a blur or a shrink would otherwise pull the far edge into. The other three say the image has an edge and outside it is that color. |
 | Filtering | Nearest, Linear | What happens between texels. Linear blends the four around the point; Nearest picks the one the point falls in, which keeps a mask or a pixel-art source hard-edged where a blend would soften it. |
+
+The filters and transforms that blend texels — Blur, Denoise, UV Transform and Normal UV Transform, Tile It, Anti-Tile, Perspective Pin, Polar Transform, Warp, Skew, Swirl and Crop — carry a third, **Alpha**, with the same two. **Straight**, the default, blends colour and alpha apart, each as it is. **Coverage** takes alpha as how much of each texel is there, so a colour counts only as far as it shows: the transparent surround of a decal, text or drawing (usually stored black) then adds nothing, and its rim keeps its own colour as it fades instead of darkening. Leave it on Straight where alpha holds data, such as a map packed into it — weighing colour by that would shift or lose the colour wherever it is low.
 
 Reach for a border whenever a node is going to leave part of its frame empty — a UV Transform scaling an image down into the middle, a rotation that corners the frame, a crop that keeps its rectangle in place. Transparent is usually the one you want, since it leaves the alpha empty for whatever composites it next.
 
 Both default to Repeat and Linear.
+
+A node that draws its input smaller — UV Transform below a half, Tile It and Anti-Tile with several copies, Perspective Pin where corners are pulled in, Polar Transform near its centre — averages the patch of the input each output pixel covers, rather than reading the one point under the pixel. A plain read would skip most of the input's pixels, so fine detail would turn into moiré and shimmer as the size changed. Drawn at half size or larger, the read is the ordinary one; with Filtering on Nearest nothing is averaged, so pixel art stays hard-edged.

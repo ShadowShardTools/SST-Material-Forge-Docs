@@ -250,7 +250,7 @@
         {
           "id": "out",
           "label": "Output",
-          "type": "rgb",
+          "type": "grayscale",
           "description": "White, antialiased grid lines on black."
         }
       ],
@@ -3854,6 +3854,11 @@
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
             },
             {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
+            },
+            {
               "value": "black",
               "label": "Black",
               "description": "Reads black past the edge, as if the image ended there."
@@ -4481,7 +4486,7 @@
       "type": "blend",
       "label": "Blend",
       "category": "Composite",
-      "description": "Composites the foreground over the background using a blending mode: Normal, which lays the foreground on, or one of Burn, Darken, Difference, Dodge, Divide, Exclusion, Hard Light, Hard Mix, Lighten, Linear Burn, Linear Dodge (Add), Linear Light, Linear Light Add Sub, Multiply, Negation, Overlay, Pin Light, Screen, Soft Light, Subtract and Vivid Light. In every mode the background is the base and the foreground the layer blended onto it. The result is kept between 0 and 1. Mask decides how much of the blend lands where — black leaves the background showing, white lets the blend through — and Opacity does the same for the whole image at once. The two multiply, so a mask at half under an opacity of a half is a quarter.",
+      "description": "Composites the foreground over the background using a blending mode: Normal, which lays the foreground on, or one of Burn, Darken, Difference, Dodge, Divide, Exclusion, Hard Light, Hard Mix, Lighten, Linear Burn, Linear Dodge (Add), Linear Light, Linear Light Add Sub, Multiply, Negation, Overlay, Pin Light, Screen, Soft Light, Subtract and Vivid Light. In every mode the background is the base and the foreground the layer blended onto it. The result is kept between 0 and 1 while Clamp is on; off, heights, bright colors and values below 0 pass through. Alpha says what the inputs’ alpha does: nothing, the foreground’s as a mask, or both laid one over the other. Mask decides how much of the blend lands where — black leaves the background showing, white lets the blend through — and Opacity does the same for the whole image at once. The two multiply, so a mask at half under an opacity of a half is a quarter.",
       "tags": [
         "mix",
         "layer",
@@ -4496,13 +4501,13 @@
           "id": "foreground",
           "label": "Foreground",
           "type": "rgb",
-          "description": "The layer laid on top. Its alpha is not used. Unconnected, it is white."
+          "description": "The layer laid on top. Its alpha is used as Alpha says. Unconnected, it is white."
         },
         {
           "id": "background",
           "label": "Background",
           "type": "rgb",
-          "description": "The layer underneath, which shows wherever Mask or Opacity hold the blend back. Its alpha is not used. Unconnected, it is black."
+          "description": "The layer underneath, which shows wherever Mask or Opacity hold the blend back. Its alpha is used as Alpha says. Unconnected, it is black."
         },
         {
           "id": "mask",
@@ -4514,7 +4519,7 @@
           "id": "param:mode",
           "label": "Blending Mode",
           "type": "int",
-          "description": "How the foreground’s colors are combined with the background’s, channel by channel. The result is kept between 0 and 1, then laid over the background as far as Mask and Opacity allow.",
+          "description": "How the foreground’s colors are combined with the background’s, channel by channel. The result is kept between 0 and 1 while Clamp is on, then laid over the background as far as Mask and Opacity allow.",
           "drives": "mode",
           "fromInput": true
         },
@@ -4525,6 +4530,22 @@
           "description": "How much of the blend is laid over the background, for the whole image at once: 0 leaves the background as it is, 1 shows the full blend. It multiplies with Mask.",
           "drives": "opacity",
           "fromInput": true
+        },
+        {
+          "id": "param:alpha",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the inputs’ alpha does: nothing, the foreground’s held back as a mask, or both laid one over the other as layers are.",
+          "drives": "alpha",
+          "fromInput": true
+        },
+        {
+          "id": "param:clamp",
+          "label": "Clamp",
+          "type": "boolean",
+          "description": "Keeps the blend between 0 and 1. Off, it passes through as it comes: heights above 1, bright colors for emission and offsets below 0 stay as they are. Divide and the dodges can then give very large values where they divide by almost nothing.",
+          "drives": "clamp",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -4532,7 +4553,7 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The blend laid over the background, kept between 0 and 1 and fully opaque.",
+          "description": "The blend laid over the background: between 0 and 1 while Clamp is on, and fully opaque unless Alpha reads the inputs’ alpha.",
           "adaptive": true
         }
       ],
@@ -4541,7 +4562,7 @@
           "id": "mode",
           "label": "Blending Mode",
           "kind": "enum",
-          "description": "How the foreground’s colors are combined with the background’s, channel by channel. The result is kept between 0 and 1, then laid over the background as far as Mask and Opacity allow.",
+          "description": "How the foreground’s colors are combined with the background’s, channel by channel. The result is kept between 0 and 1 while Clamp is on, then laid over the background as far as Mask and Opacity allow.",
           "default": "normal",
           "options": [
             {
@@ -4602,7 +4623,7 @@
             {
               "value": "add",
               "label": "Linear Dodge (Add)",
-              "description": "Adds the foreground to the background, brightening it. Sums above 1 are cut to 1."
+              "description": "Adds the foreground to the background, brightening it. Sums above 1 are cut to 1 while Clamp is on."
             },
             {
               "value": "linearlight",
@@ -4647,7 +4668,7 @@
             {
               "value": "subtract",
               "label": "Subtract",
-              "description": "The background minus the foreground. Results below 0 are cut to 0."
+              "description": "The background minus the foreground. Results below 0 are cut to 0 while Clamp is on."
             },
             {
               "value": "vividlight",
@@ -4664,9 +4685,40 @@
           "default": 1,
           "min": 0,
           "max": 1
+        },
+        {
+          "id": "alpha",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the inputs’ alpha does: nothing, the foreground’s held back as a mask, or both laid one over the other as layers are.",
+          "default": "ignore",
+          "options": [
+            {
+              "value": "ignore",
+              "label": "Ignore",
+              "description": "Neither input’s alpha is read, and the result is fully opaque."
+            },
+            {
+              "value": "mask",
+              "label": "Foreground Alpha as Mask",
+              "description": "The foreground’s alpha multiplies Mask and Opacity: where the foreground is clear the background shows. The result keeps the background’s alpha."
+            },
+            {
+              "value": "over",
+              "label": "Over",
+              "description": "The foreground, as far as its alpha, Mask and Opacity cover, laid over the background as far as its own alpha covers; the result’s alpha is the two together. Where the background is clear, the foreground shows as it is."
+            }
+          ]
+        },
+        {
+          "id": "clamp",
+          "label": "Clamp",
+          "kind": "bool",
+          "description": "Keeps the blend between 0 and 1. Off, it passes through as it comes: heights above 1, bright colors for emission and offsets below 0 stay as they are. Divide and the dodges can then give very large values where they divide by almost nothing.",
+          "default": true
         }
       ],
-      "notes": "Blend lays a foreground over a background with one of 22 blending modes, then decides how much of that lands where with Mask (per pixel) and Opacity (for the whole image). Normal simply lays the foreground on; the other modes combine the two layers' colors channel by channel to darken (Multiply, Burn, Linear Burn, Darken), lighten (Screen, Add, Dodge, Lighten), add contrast (Overlay, Soft Light, Hard Light, Linear Light, Vivid Light, Pin Light, Hard Mix) or compare (Difference, Exclusion, Negation, Subtract, Divide).\n\nIt is the everyday node for layering one map onto another: dirt over a base color, a pattern over a noise, a detail height added to a large one. Mask and Opacity multiply, so a half-grey mask under an Opacity of 0.5 lets a quarter of the blend through.\n\n### Tips\n- Multiply a grime or ambient occlusion map over a base color to darken its crevices; Screen a highlight map to lighten edges.\n- Overlay and Soft Light keep the background's light and shade while a mid-grey-centred foreground adds detail: good for putting fine noise on a base color without shifting its overall tone.\n- Linear Dodge (Add) and Subtract with a low Opacity are the usual way to stack height details onto a larger height map.\n- Feed a softened mask (blurred, or from Soft Threshold) into Mask for natural transitions; a hard mask gives hard, jagged edges.\n- For layering whole surfaces by their height, Height Mix gives a more convincing result than a masked blend in Normal mode.\n\n### Watch for\n- The result is kept between 0 and 1, so values above 1 or below 0 (from a height built up by additions, for example) are cut off.\n- The inputs' alpha is ignored and the output is always fully opaque; to lay a transparent image over another, connect its alpha to Mask.\n- Normal maps blended here are mixed as colors, which flattens and skews the relief; use Normal Blend for those.\n- In every mode the background is the base and the foreground the layer blended onto it, so swapping the inputs gives another result in all but the symmetric modes (Multiply, Screen, Add, Difference, Exclusion and the like).",
+      "notes": "Blend lays a foreground over a background with one of 22 blending modes, then decides how much of that lands where with Mask (per pixel) and Opacity (for the whole image). Normal simply lays the foreground on; the other modes combine the two layers' colors channel by channel to darken (Multiply, Burn, Linear Burn, Darken), lighten (Screen, Add, Dodge, Lighten), add contrast (Overlay, Soft Light, Hard Light, Linear Light, Vivid Light, Pin Light, Hard Mix) or compare (Difference, Exclusion, Negation, Subtract, Divide).\n\nIt is the everyday node for layering one map onto another: dirt over a base color, a pattern over a noise, a detail height added to a large one. Mask and Opacity multiply, so a half-grey mask under an Opacity of 0.5 lets a quarter of the blend through.\n\n### Tips\n- Multiply a grime or ambient occlusion map over a base color to darken its crevices; Screen a highlight map to lighten edges.\n- Overlay and Soft Light keep the background's light and shade while a mid-grey-centred foreground adds detail: good for putting fine noise on a base color without shifting its overall tone.\n- Linear Dodge (Add) and Subtract with a low Opacity are the usual way to stack height details onto a larger height map.\n- Feed a softened mask (blurred, or from Soft Threshold) into Mask for natural transitions; a hard mask gives hard, jagged edges.\n- For layering whole surfaces by their height, Height Mix gives a more convincing result than a masked blend in Normal mode.\n- Turn Clamp off to add heights above 1, keep bright emission colors, or carry signed offsets below 0.\n- To lay a decal or any image with transparency over another, choose Alpha: Over; Foreground Alpha as Mask does the same while keeping the background's alpha.\n\n### Watch for\n- With Clamp on, the default, the result is kept between 0 and 1, so values above 1 or below 0 (from a height built up by additions, for example) are cut off.\n- With Clamp off, Divide and the dodges give very large values where they divide by almost nothing.\n- With Alpha on Ignore, the default, the inputs' alpha is not read and the output is fully opaque.\n- Normal maps blended here are mixed as colors, which flattens and skews the relief; use Normal Blend for those.\n- In every mode the background is the base and the foreground the layer blended onto it, so swapping the inputs gives another result in all but the symmetric modes (Multiply, Screen, Add, Difference, Exclusion and the like).",
       "related": [
         "height-mix",
         "material-blend",
@@ -4817,7 +4869,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -4827,6 +4879,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -5112,7 +5172,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5120,6 +5180,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -5157,9 +5222,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radius under about half a pixel at the output size changes nothing.",
+      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radius under about half a pixel at the output size changes nothing.",
       "related": [
         "high-pass",
         "sharpen",
@@ -5279,7 +5364,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -5289,6 +5374,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -5511,7 +5604,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5519,6 +5612,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -5556,6 +5654,26 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
       "notes": "Warp moves an image's content around, with a grayscale Map saying how far at each point. The modes differ in which way content is pushed: Directional pushes everything towards one Angle; Gradient pushes it down the Map's slopes, as if the bright parts were raised and the image slid off them; Vector follows the directions of a vector map; Radial pushes out from a centre; Churn smears in several directions at once and combines what it passed. Steps walks a strong warp in small stages that follow the field, so it flows round shapes instead of folding over itself, and Path can keep what the walk passed rather than only where it ended.\n\nWarp is the main way to make anything look natural: it breaks up straight lines, ripples patterns, distorts bricks and tiles into worn, hand-made ones, and with Path or Churn set to Darkest or Lightest, eats away or grows edges for chipped paint, eroded stone and dripping grime.\n\n### Tips\n- Warp a pattern by a low-frequency noise with a small Intensity (0.01 to 0.05) to make it look hand-made.\n- Gradient mode with the same noise as Map and a Radius around 0.005 to 0.02 gives liquid, organic distortion that follows the noise's shapes.\n- For flow along a path, draw the path with 2D Spline Direction Field and use Vector mode.\n- Set Path to Average with several Steps for streaks and drips along the flow; Darkest or Lightest for erosion or growth.\n- Churn with Darkest and a noise Map is a quick way to chip and wear the edges of a mask.\n- Connect a mask to Intensity's port to limit the warp to some areas.\n\n### Watch for\n- Strong warps with one Step fold the image over itself and repeat features; raise Steps to keep it flowing.\n- Steps and Churn's Directions multiply the reads of the input, so high values are slow at high resolution.\n- Warps are sized in image widths, so a graph looks the same at any resolution; a Map with very fine detail still gives jagged, aliased displacement at low resolutions.\n- Darkest and Lightest work on each channel on its own, so on colors they can give hues the input did not have.",
@@ -5571,7 +5689,7 @@
       "type": "uv-transform",
       "label": "UV Transform",
       "category": "Transform",
-      "description": "Scales, turns and moves the input. Scale X and Scale Y are its size — 2 is twice as big, 0.5 half — along the image’s own axes, so a square texture stretches into a brick or a plank; a turned stretch stays a stretch rather than becoming a shear. Rotation turns it clockwise and Offset moves it, in image widths. A copy smaller than the image repeats as Sampling says; to repeat a whole image a number of times, Tile It is the node for it. Connect UV to transform coordinates of your own rather than the texture’s. Pixel Exact constrains the transform to one that rearranges texels without blending any — a quarter turn, a whole scale ratio and a whole number of texels — so a mask stays as crisp as it was.",
+      "description": "Scales, turns and moves the input. Scale X and Scale Y are its size — 2 is twice as big, 0.5 half — along the image’s own axes, so a square texture stretches into a brick or a plank; a turned stretch stays a stretch rather than becoming a shear. Rotation turns it clockwise and Offset moves it, in image widths. A copy smaller than the image repeats as Sampling says; to repeat a whole image a number of times, Tile It is the node for it. Connect UV to transform coordinates of your own rather than the texture’s. Pixel Exact constrains the transform to one that rearranges texels without blending any — a quarter turn, a whole scale ratio and a whole number of texels — so a mask stays as crisp as it was. Keep Tiling snaps the rotation and the scale to the nearest pair that keeps a tileable input tiling.",
       "tags": [
         "move",
         "offset",
@@ -5639,10 +5757,18 @@
           "fromInput": true
         },
         {
+          "id": "param:keepTiling",
+          "label": "Keep Tiling",
+          "type": "boolean",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable input tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it — 45° tiles at about 0.71. The input is read as Repeat, whatever Sampling says.",
+          "drives": "keepTiling",
+          "fromInput": true
+        },
+        {
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -5652,6 +5778,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -5718,10 +5852,17 @@
           "default": false
         },
         {
+          "id": "keepTiling",
+          "label": "Keep Tiling",
+          "kind": "bool",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable input tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it — 45° tiles at about 0.71. The input is read as Repeat, whatever Sampling says.",
+          "default": false
+        },
+        {
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5729,6 +5870,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -5766,9 +5912,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "UV Transform scales, turns and moves its input. Scale X and Scale Y set its size along its own width and height, so a square texture can be stretched into a brick or a plank, and the stretch turns with the image rather than becoming a shear. Rotation turns it clockwise about its own centre, and Offset moves it, in image widths. The transform can also be dragged in the Node View.\n\nUse it to place, size and orient any map: to zoom into a noise, turn a pattern, shift a texture so a feature sits where it should, or line up two maps. Connect UV to transform coordinates of your own instead of the image's.\n\n### Tips\n- A scale below 1 shows the image smaller, and the space round it repeats the image or shows a border, as Sampling says; set Sampling to Repeat on a tileable input to get more repeats.\n- Turn on Pixel Exact for masks, ID maps and pixel art: the transform snaps to quarter turns, whole ratios and whole pixels, so no pixel is blended with its neighbours.\n- Connect maps to the Scale or Offset ports to vary the transform across the image, for example a noise on Offset for a cheap wobble.\n- For a normal map, use Normal UV Transform, which also turns the stored directions so the lighting stays right.\n\n### Watch for\n- Rotations other than quarter turns, and scales other than whole ratios, blend neighbouring pixels and soften the image slightly.\n- A rotated image stops tiling unless the turn is a quarter turn; offsets, and scales of a half, a third and so on, keep a tileable image tiling.\n- Enlarging past the input's resolution makes it soft or blocky.",
+      "notes": "UV Transform scales, turns and moves its input. Scale X and Scale Y set its size along its own width and height, so a square texture can be stretched into a brick or a plank, and the stretch turns with the image rather than becoming a shear. Rotation turns it clockwise about its own centre, and Offset moves it, in image widths. The transform can also be dragged in the Node View.\n\nUse it to place, size and orient any map: to zoom into a noise, turn a pattern, shift a texture so a feature sits where it should, or line up two maps. Connect UV to transform coordinates of your own instead of the image's.\n\n### Tips\n- A scale below 1 shows the image smaller, and the space round it repeats the image or shows a border, as Sampling says; set Sampling to Repeat on a tileable input to get more repeats.\n- Turn on Pixel Exact for masks, ID maps and pixel art: the transform snaps to quarter turns, whole ratios and whole pixels, so no pixel is blended with its neighbours.\n- Turn on Keep Tiling to turn or shrink a tileable texture and keep it tiling: the rotation and the scale snap together to the nearest pair whose copies still meet at the edges. A quarter turn tiles at any whole number of repeats; 45° tiles at about 0.71 (one over the square root of 2), and other angles at smaller sizes. The frame in the Node View shows the snapped transform.\n- Connect maps to the Scale or Offset ports to vary the transform across the image, for example a noise on Offset for a cheap wobble.\n- For a normal map, use Normal UV Transform, which also turns the stored directions so the lighting stays right.\n\n### Watch for\n- Rotations other than quarter turns, and scales other than whole ratios, blend neighbouring pixels and soften the image slightly.\n- A rotated image stops tiling unless Keep Tiling is on or the turn is a quarter turn; offsets, and scales of a half, a third and so on, keep a tileable image tiling.\n- Keep Tiling never draws the image larger than 1, since a larger copy cannot repeat within the output; with UV connected, whether the result tiles depends on the coordinates wired in.\n- Enlarging past the input's resolution makes it soft or blocky. Shrinking below a half averages each pixel's patch of the input, so fine detail turns to an even tone rather than moiré.",
       "related": [
         "normal-uv-transform",
         "tile-it",
@@ -5815,7 +5981,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -5869,7 +6035,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5877,6 +6043,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -5973,7 +6144,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -6041,7 +6212,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6049,6 +6220,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -6227,7 +6403,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -6296,7 +6472,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6304,6 +6480,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -6449,7 +6630,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -6517,7 +6698,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6525,6 +6706,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -6618,7 +6804,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -6678,7 +6864,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6686,6 +6872,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -6890,7 +7081,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -6979,7 +7170,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6987,6 +7178,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7073,7 +7269,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7149,7 +7345,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7157,6 +7353,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7269,7 +7470,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7392,7 +7593,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7400,6 +7601,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7474,7 +7680,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7520,7 +7726,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7528,6 +7734,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7595,7 +7806,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7632,7 +7843,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7640,6 +7851,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7714,7 +7930,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -7767,7 +7983,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7775,6 +7991,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -7883,7 +8104,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -7967,7 +8188,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7975,6 +8196,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -8084,7 +8310,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -8094,6 +8320,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -8156,7 +8390,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8164,6 +8398,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -8199,6 +8438,26 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -8320,7 +8579,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -8330,6 +8589,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -8441,7 +8708,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8449,6 +8716,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -8486,9 +8758,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Tile It repeats its input in a grid of X by Y cells, with the whole input squeezed into each one. Each row can be shifted along the one above it, and each column along the one before it, for staggered layouts such as brickwork. Each copy can also be varied: mirrored in alternate rows and columns, flipped, turned by quarter turns, shrunk or slid within its cell, at random per copy. The variation repeats with the grid, so the result still tiles.\n\nUse it to make a pattern from a single tile, element or stamp: tiles, panels, studs, rivets, planks, fabric weaves. For a texture that should simply cover more ground without showing its repeat, Anti-Tile is the node instead.\n\n### Tips\n- An X Offset of 0.5 gives the half-brick arrangement; set Y to twice X for long bricks from a square input.\n- Combine Random Flip and Random Rotation on direction-free elements such as stones or studs to hide the repeat.\n- Random Scale leaves the cells round shrunk copies empty, which reads as grout; take its alpha as the Mask of a Blend to put a ground under it.\n- Use Sampling Repeat for a tileable input, so it stays seamless across cell edges; a border setting shows its color between the cells instead.\n\n### Watch for\n- Row and column shifts add up: each row is shifted by the offset more than the row above. With an odd number of rows, a 0.5 offset puts two unshifted rows next to each other where the image wraps.\n- Random Rotation turns copies about their middles by quarter turns, which only looks right in square cells and on content with no direction.\n- Each copy is the input shrunk to its cell, so a high count on a low resolution loses detail.",
+      "notes": "Tile It repeats its input in a grid of X by Y cells, with the whole input squeezed into each one. Each row can be shifted along the one above it, and each column along the one before it, for staggered layouts such as brickwork. Each copy can also be varied: mirrored in alternate rows and columns, flipped, turned by quarter turns, shrunk or slid within its cell, at random per copy. The variation repeats with the grid, so the result still tiles.\n\nUse it to make a pattern from a single tile, element or stamp: tiles, panels, studs, rivets, planks, fabric weaves. For a texture that should simply cover more ground without showing its repeat, Anti-Tile is the node instead.\n\n### Tips\n- An X Offset of 0.5 gives the half-brick arrangement; set Y to twice X for long bricks from a square input.\n- Combine Random Flip and Random Rotation on direction-free elements such as stones or studs to hide the repeat.\n- Random Scale leaves the cells round shrunk copies empty, which reads as grout; take its alpha as the Mask of a Blend to put a ground under it.\n- Use Sampling Repeat for a tileable input, so it stays seamless across cell edges; a border setting shows its color between the cells instead.\n\n### Watch for\n- Row and column shifts add up: each row is shifted by the offset more than the row above. With an odd number of rows, a 0.5 offset puts two unshifted rows next to each other where the image wraps.\n- Random Rotation turns copies about their middles by quarter turns, which only looks right in square cells and on content with no direction.\n- Each copy is the input shrunk to its cell, so a high count on a low resolution loses detail. The detail is averaged away rather than left to turn into moiré; set Filtering to Nearest to keep pixels whole instead.",
       "related": [
         "anti-tile",
         "uv-transform",
@@ -9290,7 +9582,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -9580,7 +9872,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -9588,6 +9880,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -9707,7 +10004,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -9803,7 +10100,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -9811,6 +10108,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -11283,7 +11585,7 @@
           "id": "shapes",
           "label": "Shapes",
           "type": "structure",
-          "description": "A structure of fields — put them together with Structure Combine, 2D SDF Shapes for instance. Each copy is one of them made smaller, picked at random, each as likely; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Read on Multi; nothing connected places nothing."
+          "description": "A structure of fields — put them together with Structure Combine, from 2D SDF Shape nodes for instance. Each copy is one of them made smaller, picked at random, each as likely; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Read on Multi; nothing connected places nothing."
         },
         {
           "id": "mask",
@@ -11827,7 +12129,7 @@
           ]
         }
       ],
-      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. On Single, each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both. On Multi, each copy is one of the fields of the structure on Shapes — 2D SDF Shapes put together with Structure Combine — picked at random, up to 16, and its color the field of the same number of the structure on Colors.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- On Single, Color From with the image under each copy and a noise wired into Color gives every copy its own tint.\n- On Multi, line Colors up with Shapes: a copy that is the third shape shows the third picture, so each shape keeps its own look. With fewer pictures than shapes they are counted round from the first; with none, the copies are white.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
+      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. On Single, each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both. On Multi, each copy is one of the fields of the structure on Shapes — the outputs of 2D SDF Shape nodes, say, put together with Structure Combine — picked at random, up to 16, and its color the field of the same number of the structure on Colors.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- On Single, Color From with the image under each copy and a noise wired into Color gives every copy its own tint.\n- On Multi, line Colors up with Shapes: a copy that is the third shape shows the third picture, so each shape keeps its own look. With fewer pictures than shapes they are counted round from the first; with none, the copies are white.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
       "related": [
         "scatter",
         "sdf2d-blend",
@@ -12173,6 +12475,11 @@
               "description": "The image is taken as tiling: distances are measured across its sides, so a shape near one edge is also near the opposite one."
             },
             {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Past the sides is the image reflected: a shape running off the image is left open there, as if it went on, and nothing is measured across the sides."
+            },
+            {
               "value": "black",
               "label": "Black",
               "description": "Past the sides counts as outside: a shape running off the image is closed off along its border, and nothing is measured across the sides."
@@ -12492,7 +12799,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -12502,6 +12809,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -12583,7 +12898,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -12591,6 +12906,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -12628,9 +12948,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Polar Transform bends a flat image round into a disc, or lays a disc out flat. Wrap reads the input's width as the angle round Centre and its height as the distance out from it, top row at the centre and bottom row at Radius. Unwrap does the reverse, laying the disc out with the angle running across the output and the distance running down it. At a Repeat of 1 the two are exact inverses.\n\nThat turns every generator into a radial one: a horizontal ramp becomes a sweep round the middle, bricks become a cobbled ring, stripes become the rings of a target or the spokes of a wheel, Tile It becomes a rosette. Unwrap is just as useful the other way: lay out a disc, work on it as an ordinary rectangle where blurs and tiling behave, and wrap it back.\n\n### Tips\n- Wrap a vertical ramp (dark top, light bottom) for a radial gradient; wrap a horizontal one for a sweep that turns round Centre.\n- Wrap horizontal stripes for rings and vertical stripes for spokes; Repeat multiplies the spokes.\n- Use a tileable input so the seam where its left and right edges meet, which runs out to the left of Centre, does not show.\n- Connect a noise to Radius's port to make a ring that wobbles rather than a perfect circle.\n\n### Watch for\n- The input is stretched near the rim and squeezed to a point at the centre, so detail near the input's top row collapses into the middle and can alias.\n- Beyond Radius, Wrap reads past the input's bottom edge, as Sampling says: repeated rings with Repeat, a border color otherwise.\n- Unwrap is only the inverse of Wrap at a Repeat of 1.",
+      "notes": "Polar Transform bends a flat image round into a disc, or lays a disc out flat. Wrap reads the input's width as the angle round Centre and its height as the distance out from it, top row at the centre and bottom row at Radius. Unwrap does the reverse, laying the disc out with the angle running across the output and the distance running down it. At a Repeat of 1 the two are exact inverses.\n\nThat turns every generator into a radial one: a horizontal ramp becomes a sweep round the middle, bricks become a cobbled ring, stripes become the rings of a target or the spokes of a wheel, Tile It becomes a rosette. Unwrap is just as useful the other way: lay out a disc, work on it as an ordinary rectangle where blurs and tiling behave, and wrap it back.\n\n### Tips\n- Wrap a vertical ramp (dark top, light bottom) for a radial gradient; wrap a horizontal one for a sweep that turns round Centre.\n- Wrap horizontal stripes for rings and vertical stripes for spokes; Repeat multiplies the spokes.\n- Use a tileable input so the seam where its left and right edges meet, which runs out to the left of Centre, does not show.\n- Connect a noise to Radius's port to make a ring that wobbles rather than a perfect circle.\n\n### Watch for\n- The input is stretched near the rim and squeezed to a point at the centre, so detail near the input's top row collapses into the middle. Each pixel averages what it covers, so the centre blurs rather than aliasing, though the last few pixels of it can still show some.\n- Beyond Radius, Wrap reads past the input's bottom edge, as Sampling says: repeated rings with Repeat, a border color otherwise.\n- Unwrap is only the inverse of Wrap at a Repeat of 1.",
       "related": [
         "mirror",
         "swirl",
@@ -12702,7 +13042,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -12753,7 +13093,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -12761,6 +13101,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -14091,7 +14436,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -14266,7 +14611,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -14274,6 +14619,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -15013,7 +15363,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -15080,7 +15430,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -15088,6 +15438,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -15183,7 +15538,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -15266,7 +15621,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -15274,6 +15629,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -16786,7 +17146,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -16885,7 +17245,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -16893,6 +17253,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -17390,7 +17755,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -17443,7 +17808,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -17451,6 +17816,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -18528,7 +18898,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -18769,7 +19139,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -18777,6 +19147,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -18891,7 +19266,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -18998,7 +19373,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19006,6 +19381,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19120,7 +19500,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -19130,6 +19510,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -19211,7 +19599,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19219,6 +19607,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19254,6 +19647,26 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -19321,7 +19734,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -19404,7 +19817,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19412,6 +19825,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19528,7 +19946,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -19615,7 +20033,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19623,6 +20041,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19694,7 +20117,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -19754,7 +20177,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19762,6 +20185,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19857,10 +20285,18 @@
           "fromInput": true
         },
         {
+          "id": "param:keepTiling",
+          "label": "Keep Tiling",
+          "type": "boolean",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable map tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it. The stored normals turn by the snapped angle. The map is read as Repeat, whatever Sampling says.",
+          "drives": "keepTiling",
+          "fromInput": true
+        },
+        {
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -19870,6 +20306,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -19935,10 +20379,17 @@
           "default": false
         },
         {
+          "id": "keepTiling",
+          "label": "Keep Tiling",
+          "kind": "bool",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable map tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it. The stored normals turn by the snapped angle. The map is read as Repeat, whatever Sampling says.",
+          "default": false
+        },
+        {
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19946,6 +20397,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -19983,9 +20439,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Normal UV Transform scales, rotates and moves a normal map the way UV Transform moves any image, and also turns the vectors stored in it by the same angle. A plain transform moves the picture but leaves the vectors pointing the old way, so the relief ends up lit from the wrong side; this keeps it lit from the direction it now faces.\n\nUse it whenever what is being turned or tiled is a normal map: laying a plank's grain another way, rotating a pattern, or tiling detail at a different scale.\n\n### Tips\n- Turn on Pixel Exact for quarter turns, whole-number scales and whole-pixel moves: pixels are moved without blending, so every normal that comes out is one that went in.\n- Wire your own coordinates into UV to warp or remap the map; the vectors turn by the Rotation setting, not by the warp.\n\n### Watch for\n- Scale and Offset do not change the vectors, only where they are read from; only Rotation turns them.\n- Scaling below 1 repeats the map, which only looks seamless if the map tiles.",
+      "notes": "Normal UV Transform scales, rotates and moves a normal map the way UV Transform moves any image, and also turns the vectors stored in it by the same angle. A plain transform moves the picture but leaves the vectors pointing the old way, so the relief ends up lit from the wrong side; this keeps it lit from the direction it now faces.\n\nUse it whenever what is being turned or tiled is a normal map: laying a plank's grain another way, rotating a pattern, or tiling detail at a different scale.\n\n### Tips\n- Turn on Pixel Exact for quarter turns, whole-number scales and whole-pixel moves: pixels are moved without blending, so every normal that comes out is one that went in.\n- Turn on Keep Tiling to turn or shrink a tileable normal map and keep it tiling; the rotation and the scale snap to the nearest pair that tiles, and the vectors turn by the snapped angle.\n- Wire your own coordinates into UV to warp or remap the map; the vectors turn by the Rotation setting, not by the warp.\n\n### Watch for\n- Scale and Offset do not change the vectors, only where they are read from; only Rotation turns them.\n- Scaling below 1 repeats the map, which only looks seamless if the map tiles.",
       "related": [
         "uv-transform",
         "normal-rotate",
@@ -20036,7 +20512,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -20100,7 +20576,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -20108,6 +20584,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -20193,7 +20674,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -20235,7 +20716,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -20243,6 +20724,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -20321,7 +20807,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -20356,7 +20842,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -20364,6 +20850,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -21061,7 +21552,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -21186,17 +21677,17 @@
             },
             {
               "value": "4",
-              "label": "Subsampling 2x2",
+              "label": "2x2 Samples",
               "description": "A 2 × 2 grid of samples a texel: smooth edges for most bakes."
             },
             {
               "value": "16",
-              "label": "Subsampling 4x4",
+              "label": "4x4 Samples",
               "description": "A 4 × 4 grid of samples a texel: smoother, about four times as slow as 2 × 2."
             },
             {
               "value": "64",
-              "label": "Subsampling 8x8",
+              "label": "8x8 Samples",
               "description": "An 8 × 8 grid of samples a texel: smoothest, about sixteen times as slow as 2 × 2."
             }
           ]
@@ -22274,7 +22765,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22282,6 +22773,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -22374,7 +22870,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -22384,6 +22880,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -22438,7 +22942,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22446,6 +22950,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -22481,6 +22990,26 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -22582,7 +23111,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -22746,7 +23275,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22754,6 +23283,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -22839,7 +23373,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -22890,7 +23424,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22898,6 +23432,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -22982,7 +23521,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23034,7 +23573,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23042,6 +23581,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23100,7 +23644,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23127,7 +23671,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23135,6 +23679,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23200,7 +23749,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23236,7 +23785,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23244,6 +23793,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23294,7 +23848,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23312,7 +23866,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23320,6 +23874,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23369,7 +23928,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23387,7 +23946,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23395,6 +23954,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23445,7 +24009,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23463,7 +24027,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23471,6 +24035,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23544,7 +24113,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23589,7 +24158,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23597,6 +24166,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23666,7 +24240,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -23702,7 +24276,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23710,6 +24284,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -23829,7 +24408,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -23941,7 +24520,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -23949,6 +24528,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -24025,7 +24609,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -24052,7 +24636,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24060,6 +24644,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -24368,7 +24957,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -24378,6 +24967,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -24478,7 +25075,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24486,6 +25083,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -24523,9 +25125,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Perspective Pin draws its input into any four-cornered shape, in perspective, so straight lines in the input stay straight. Each corner of the input is placed by its own X and Y, in image widths from the top left, either by dragging the corners in the Node View or by typing them here.\n\nUse it to fit a label to a panel seen at an angle, to fit a decal to a face that is not square to the image, to lay a plank into a parquet pattern, or to give a flat pattern a receding, foreshortened look.\n\n### Tips\n- Drag the corners in the Node View with the input visible underneath; the shape updates as you drag.\n- Set Outside to Repeat with Sampling on Repeat to tile the input across a whole plane seen in perspective, such as a floor running to the horizon.\n- Corners may be set outside the image, to let a shape run off its edges.\n\n### Watch for\n- Corners that cross each other (a bow-tie shape) fold the image over itself in a way that rarely makes sense.\n- Far parts of a strongly receding shape squeeze many input pixels into one output pixel and can shimmer or alias; blur the input a little or work at a higher resolution.\n- Past the horizon of a strong perspective nothing is drawn, even with Outside on Repeat.",
+      "notes": "Perspective Pin draws its input into any four-cornered shape, in perspective, so straight lines in the input stay straight. Each corner of the input is placed by its own X and Y, in image widths from the top left, either by dragging the corners in the Node View or by typing them here.\n\nUse it to fit a label to a panel seen at an angle, to fit a decal to a face that is not square to the image, to lay a plank into a parquet pattern, or to give a flat pattern a receding, foreshortened look.\n\n### Tips\n- Drag the corners in the Node View with the input visible underneath; the shape updates as you drag.\n- Set Outside to Repeat with Sampling on Repeat to tile the input across a whole plane seen in perspective, such as a floor running to the horizon.\n- Corners may be set outside the image, to let a shape run off its edges.\n\n### Watch for\n- Corners that cross each other (a bow-tie shape) fold the image over itself in a way that rarely makes sense.\n- Far parts of a strongly receding shape squeeze many input pixels into one output pixel. Each pixel averages what it covers, up to eight input pixels each way; squeezed further than that, detail can still shimmer, so work at a higher resolution.\n- Past the horizon of a strong perspective nothing is drawn, even with Outside on Repeat.",
       "related": [
         "uv-transform",
         "crop",
@@ -24601,6 +25223,14 @@
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
           "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -24675,9 +25305,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Anti-Tile repeats a tileable input Repeat times across and down the image without the repeat showing. The image is laid out on a lattice of points, Repeat across; every point shows its own randomly shifted copy of the input, optionally turned, and each pixel blends the copies of the three nearest points. No two neighbouring places show the same part of the input the same way round, so the eye finds no grid to latch on to.\n\nReach for it when a ground, a wall, a fabric or any other texture reads as an obvious grid once it covers a large surface. Keep Contrast stops the blending from washing the detail out, so the result stays as crisp as the input, and the result still tiles, so it can itself be repeated over a model.\n\n### Tips\n- Make the input seamless first (Make Seamless), since Anti-Tile always reads it wrapped.\n- Raise Blend Sharpness for inputs with distinct features such as pebbles or tiles, so each feature stays whole instead of ghosting into its neighbours; lower it for soft, cloudy surfaces.\n- Use Random Rotation only on inputs without a direction: grass, gravel, rust, concrete. Leave it at 0 for wood, brushed metal, brick or anything with a grain.\n- Apply the same node settings and Seed to every map of a material (color, height, roughness) so they stay aligned.\n\n### Watch for\n- Keep Contrast can push values past 0 and 1 where several bright or dark features overlap in a blend; follow it with a clamp if a map must stay in range.\n- The node takes the average color of the whole input, so it always reads the whole image.\n- Each copy is the input shrunk to one cell, so a high Repeat on a low resolution makes the copies blurry.",
+      "notes": "Anti-Tile repeats a tileable input Repeat times across and down the image without the repeat showing. The image is laid out on a lattice of points, Repeat across; every point shows its own randomly shifted copy of the input, optionally turned, and each pixel blends the copies of the three nearest points. No two neighbouring places show the same part of the input the same way round, so the eye finds no grid to latch on to.\n\nReach for it when a ground, a wall, a fabric or any other texture reads as an obvious grid once it covers a large surface. Keep Contrast stops the blending from washing the detail out, so the result stays as crisp as the input, and the result still tiles, so it can itself be repeated over a model.\n\n### Tips\n- Make the input seamless first (Make Seamless), since Anti-Tile always reads it wrapped.\n- Raise Blend Sharpness for inputs with distinct features such as pebbles or tiles, so each feature stays whole instead of ghosting into its neighbours; lower it for soft, cloudy surfaces.\n- Use Random Rotation only on inputs without a direction: grass, gravel, rust, concrete. Leave it at 0 for wood, brushed metal, brick or anything with a grain.\n- Apply the same node settings and Seed to every map of a material (color, height, roughness) so they stay aligned.\n\n### Watch for\n- Keep Contrast can push values past 0 and 1 where several bright or dark features overlap in a blend; follow it with a clamp if a map must stay in range.\n- The node takes the average color of the whole input, so it always reads the whole image.\n- Each copy is the input shrunk to one cell, so a high Repeat on a low resolution makes the copies blurry: fine detail is averaged rather than left to turn into moiré.",
       "related": [
         "tile-it",
         "make-seamless",
@@ -24731,7 +25381,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -24785,7 +25435,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24793,6 +25443,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -24885,8 +25540,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -24931,7 +25594,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24939,6 +25602,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -24954,6 +25622,26 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -27010,6 +27698,381 @@
       ]
     },
     {
+      "type": "rearrange-channels",
+      "label": "Rearrange Channels",
+      "category": "Channels",
+      "description": "Each output channel from any channel of A or B, or 0 or 1, and inverted if asked.",
+      "tags": [
+        "swizzle",
+        "reorder",
+        "pack",
+        "unpack",
+        "swap",
+        "orm",
+        "flip green",
+        "alpha"
+      ],
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "type": "rgba",
+          "description": "The first image to take channels from. A grayscale image gives its value in red, green and blue. Unconnected it reads black with full alpha."
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "type": "rgba",
+          "description": "The second image to take channels from, for packing two maps into one. Unconnected it reads black with full alpha."
+        },
+        {
+          "id": "param:red",
+          "label": "Red",
+          "type": "int",
+          "description": "Where the output’s red (X) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "drives": "red",
+          "fromInput": true
+        },
+        {
+          "id": "param:redInvert",
+          "label": "Invert Red",
+          "type": "boolean",
+          "description": "Turns the red (X) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "drives": "redInvert",
+          "fromInput": true
+        },
+        {
+          "id": "param:green",
+          "label": "Green",
+          "type": "int",
+          "description": "Where the output’s green (Y) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "drives": "green",
+          "fromInput": true
+        },
+        {
+          "id": "param:greenInvert",
+          "label": "Invert Green",
+          "type": "boolean",
+          "description": "Turns the green (Y) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "drives": "greenInvert",
+          "fromInput": true
+        },
+        {
+          "id": "param:blue",
+          "label": "Blue",
+          "type": "int",
+          "description": "Where the output’s blue (Z) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "drives": "blue",
+          "fromInput": true
+        },
+        {
+          "id": "param:blueInvert",
+          "label": "Invert Blue",
+          "type": "boolean",
+          "description": "Turns the blue (Z) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "drives": "blueInvert",
+          "fromInput": true
+        },
+        {
+          "id": "param:alpha",
+          "label": "Alpha",
+          "type": "int",
+          "description": "Where the output’s alpha (W) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "drives": "alpha",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaInvert",
+          "label": "Invert Alpha",
+          "type": "boolean",
+          "description": "Turns the alpha (W) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "drives": "alphaInvert",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgba",
+          "description": "A color with alpha, each channel taken as its setting says."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "red",
+          "label": "Red",
+          "kind": "enum",
+          "description": "Where the output’s red (X) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "default": "a-r",
+          "options": [
+            {
+              "value": "a-r",
+              "label": "A Red",
+              "description": "The red (X) channel of A."
+            },
+            {
+              "value": "a-g",
+              "label": "A Green",
+              "description": "The green (Y) channel of A."
+            },
+            {
+              "value": "a-b",
+              "label": "A Blue",
+              "description": "The blue (Z) channel of A."
+            },
+            {
+              "value": "a-a",
+              "label": "A Alpha",
+              "description": "The alpha (W) channel of A."
+            },
+            {
+              "value": "b-r",
+              "label": "B Red",
+              "description": "The red (X) channel of B."
+            },
+            {
+              "value": "b-g",
+              "label": "B Green",
+              "description": "The green (Y) channel of B."
+            },
+            {
+              "value": "b-b",
+              "label": "B Blue",
+              "description": "The blue (Z) channel of B."
+            },
+            {
+              "value": "b-a",
+              "label": "B Alpha",
+              "description": "The alpha (W) channel of B."
+            },
+            {
+              "value": "zero",
+              "label": "0",
+              "description": "0 everywhere: black in a color channel, fully clear in alpha."
+            },
+            {
+              "value": "one",
+              "label": "1",
+              "description": "1 everywhere: full in a color channel, fully opaque in alpha."
+            }
+          ]
+        },
+        {
+          "id": "redInvert",
+          "label": "Invert Red",
+          "kind": "bool",
+          "description": "Turns the red (X) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "default": false
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "kind": "enum",
+          "description": "Where the output’s green (Y) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "default": "a-g",
+          "options": [
+            {
+              "value": "a-r",
+              "label": "A Red",
+              "description": "The red (X) channel of A."
+            },
+            {
+              "value": "a-g",
+              "label": "A Green",
+              "description": "The green (Y) channel of A."
+            },
+            {
+              "value": "a-b",
+              "label": "A Blue",
+              "description": "The blue (Z) channel of A."
+            },
+            {
+              "value": "a-a",
+              "label": "A Alpha",
+              "description": "The alpha (W) channel of A."
+            },
+            {
+              "value": "b-r",
+              "label": "B Red",
+              "description": "The red (X) channel of B."
+            },
+            {
+              "value": "b-g",
+              "label": "B Green",
+              "description": "The green (Y) channel of B."
+            },
+            {
+              "value": "b-b",
+              "label": "B Blue",
+              "description": "The blue (Z) channel of B."
+            },
+            {
+              "value": "b-a",
+              "label": "B Alpha",
+              "description": "The alpha (W) channel of B."
+            },
+            {
+              "value": "zero",
+              "label": "0",
+              "description": "0 everywhere: black in a color channel, fully clear in alpha."
+            },
+            {
+              "value": "one",
+              "label": "1",
+              "description": "1 everywhere: full in a color channel, fully opaque in alpha."
+            }
+          ]
+        },
+        {
+          "id": "greenInvert",
+          "label": "Invert Green",
+          "kind": "bool",
+          "description": "Turns the green (Y) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "default": false
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "kind": "enum",
+          "description": "Where the output’s blue (Z) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "default": "a-b",
+          "options": [
+            {
+              "value": "a-r",
+              "label": "A Red",
+              "description": "The red (X) channel of A."
+            },
+            {
+              "value": "a-g",
+              "label": "A Green",
+              "description": "The green (Y) channel of A."
+            },
+            {
+              "value": "a-b",
+              "label": "A Blue",
+              "description": "The blue (Z) channel of A."
+            },
+            {
+              "value": "a-a",
+              "label": "A Alpha",
+              "description": "The alpha (W) channel of A."
+            },
+            {
+              "value": "b-r",
+              "label": "B Red",
+              "description": "The red (X) channel of B."
+            },
+            {
+              "value": "b-g",
+              "label": "B Green",
+              "description": "The green (Y) channel of B."
+            },
+            {
+              "value": "b-b",
+              "label": "B Blue",
+              "description": "The blue (Z) channel of B."
+            },
+            {
+              "value": "b-a",
+              "label": "B Alpha",
+              "description": "The alpha (W) channel of B."
+            },
+            {
+              "value": "zero",
+              "label": "0",
+              "description": "0 everywhere: black in a color channel, fully clear in alpha."
+            },
+            {
+              "value": "one",
+              "label": "1",
+              "description": "1 everywhere: full in a color channel, fully opaque in alpha."
+            }
+          ]
+        },
+        {
+          "id": "blueInvert",
+          "label": "Invert Blue",
+          "kind": "bool",
+          "description": "Turns the blue (Z) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "default": false
+        },
+        {
+          "id": "alpha",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "Where the output’s alpha (W) comes from: a channel of A or B, or a fixed 0 or 1.",
+          "default": "a-a",
+          "options": [
+            {
+              "value": "a-r",
+              "label": "A Red",
+              "description": "The red (X) channel of A."
+            },
+            {
+              "value": "a-g",
+              "label": "A Green",
+              "description": "The green (Y) channel of A."
+            },
+            {
+              "value": "a-b",
+              "label": "A Blue",
+              "description": "The blue (Z) channel of A."
+            },
+            {
+              "value": "a-a",
+              "label": "A Alpha",
+              "description": "The alpha (W) channel of A."
+            },
+            {
+              "value": "b-r",
+              "label": "B Red",
+              "description": "The red (X) channel of B."
+            },
+            {
+              "value": "b-g",
+              "label": "B Green",
+              "description": "The green (Y) channel of B."
+            },
+            {
+              "value": "b-b",
+              "label": "B Blue",
+              "description": "The blue (Z) channel of B."
+            },
+            {
+              "value": "b-a",
+              "label": "B Alpha",
+              "description": "The alpha (W) channel of B."
+            },
+            {
+              "value": "zero",
+              "label": "0",
+              "description": "0 everywhere: black in a color channel, fully clear in alpha."
+            },
+            {
+              "value": "one",
+              "label": "1",
+              "description": "1 everywhere: full in a color channel, fully opaque in alpha."
+            }
+          ]
+        },
+        {
+          "id": "alphaInvert",
+          "label": "Invert Alpha",
+          "kind": "bool",
+          "description": "Turns the alpha (W) over, 1 minus what it took: a normal map’s green flipped, a roughness made smoothness.",
+          "default": false
+        }
+      ],
+      "notes": "Rearrange Channels builds a color with alpha whose every channel is taken from any channel of A or B, or set to 0 or 1, and inverted if asked. It does in one node what would otherwise take a Separate, a Combine and a One Minus.\n\nUse it to pack maps into the channels of one image for an engine — occlusion in red, roughness in green, metalness in blue — or to take them out again; to flip a normal map's green; to move a mask into alpha, or make an image opaque with an alpha of 1.\n\n### Tips\n- Every channel starts from A as it is, so the node passes A through until a setting changes.\n- Wire a grayscale map to A or B and its value is in its red, green and blue alike.\n\n### Watch for\n- Inverting a channel of a normal map turns it over around 0.5 only for values stored 0 to 1; a signed vector should be negated with Math instead.",
+      "related": [
+        "separate-4",
+        "combine-4",
+        "extract",
+        "convert"
+      ]
+    },
+    {
       "type": "structure-split",
       "label": "Structure Split",
       "category": "Channels",
@@ -27338,12 +28401,13 @@
       "type": "if-equal",
       "label": "If Equal",
       "category": "Conditional",
-      "description": "In 1 where Value 1 = Value 2 exactly, otherwise In 2.",
+      "description": "In 1 where Value 1 = Value 2, to within Tolerance (0: exactly), otherwise In 2.",
       "tags": [
         "compare",
         "match",
         "condition",
-        "id"
+        "id",
+        "tolerance"
       ],
       "inputs": [
         {
@@ -27362,13 +28426,13 @@
           "id": "in1",
           "label": "In 1",
           "type": "rgba",
-          "description": "What comes out where Value 1 equals Value 2 exactly. Unconnected, it is white, so with neither In connected the node outputs the comparison as black and white."
+          "description": "What comes out where Value 1 equals Value 2, to within Tolerance. Unconnected, it is white, so with neither In connected the node outputs the comparison as black and white."
         },
         {
           "id": "in2",
           "label": "In 2",
           "type": "rgba",
-          "description": "What comes out where the two values differ, however slightly. Unconnected, it is black."
+          "description": "What comes out where the two values differ by more than Tolerance. Unconnected, it is black."
         },
         {
           "id": "param:value1",
@@ -27384,6 +28448,14 @@
           "type": "grayscale",
           "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
           "drives": "value2",
+          "fromInput": true
+        },
+        {
+          "id": "param:tolerance",
+          "label": "Tolerance",
+          "type": "grayscale",
+          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
+          "drives": "tolerance",
           "fromInput": true
         }
       ],
@@ -27414,9 +28486,18 @@
           "default": 0,
           "min": -4,
           "max": 4
+        },
+        {
+          "id": "tolerance",
+          "label": "Tolerance",
+          "kind": "float",
+          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
+          "default": 0,
+          "min": 0,
+          "max": 1
         }
       ],
-      "notes": "If Equal compares Value 1 with Value 2 at every pixel and passes In 1 through where they are exactly equal, In 2 everywhere else. Either value can be a map or a fixed number from its setting.\n\nIt suits values that are whole numbers or exact labels: picking out one island index, one band of a posterized map, or a state carried by an integer. What comes out is one of the two inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- Round, Floor or Posterize a map first so the values it holds are exact steps that can match.\n- With nothing connected to In 1 and In 2, the output is the comparison itself: white where the values match, black elsewhere.\n\n### Watch for\n- The comparison is exact: values worked out from smooth maps, blurs or arithmetic are rarely exactly equal, so the result may be all In 2. For a tolerance, compare the difference with If Greater instead.\n- The output takes the wider of the two inputs' types.",
+      "notes": "If Equal compares Value 1 with Value 2 at every pixel and passes In 1 through where they are equal, to within Tolerance, In 2 everywhere else. Either value can be a map or a fixed number from its setting.\n\nIt suits values that are whole numbers or exact labels: picking out one island index, one band of a posterized map, or a state carried by an integer. What comes out is one of the two inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- Round, Floor or Posterize a map first so the values it holds are exact steps that can match.\n- With nothing connected to In 1 and In 2, the output is the comparison itself: white where the values match, black elsewhere.\n\n### Watch for\n- At a Tolerance of 0 the comparison is exact: values worked out from smooth maps, blurs or arithmetic are rarely exactly equal, so the result may be all In 2. Give them a small Tolerance, such as 0.001.\n- The output takes the wider of the two inputs' types.",
       "related": [
         "if",
         "if-greater",
@@ -27558,6 +28639,573 @@
       ]
     },
     {
+      "type": "if-less",
+      "label": "If Less",
+      "category": "Conditional",
+      "description": "In 1 where Value 1 < Value 2, otherwise In 2.",
+      "tags": [
+        "compare",
+        "threshold",
+        "condition",
+        "mask",
+        "below"
+      ],
+      "inputs": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, per pixel, read as a grayscale value. Unconnected, the Value 1 setting is used."
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, per pixel, read as a grayscale value. Unconnected, the Value 2 setting is used."
+        },
+        {
+          "id": "in1",
+          "label": "In 1",
+          "type": "rgba",
+          "description": "What comes out where Value 1 is less than Value 2. Unconnected, it is white, so with neither In connected the node outputs the comparison as black and white."
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "type": "rgba",
+          "description": "What comes out where Value 1 is equal to or greater than Value 2. Unconnected, it is black."
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "drives": "value2",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "kind": "float",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "default": 1,
+          "min": -4,
+          "max": 4
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "kind": "float",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "default": 0,
+          "min": -4,
+          "max": 4
+        }
+      ],
+      "notes": "If Less compares Value 1 with Value 2 at every pixel and passes In 1 through where Value 1 is less, In 2 everywhere else. Either value can be a map or a fixed number from its setting.\n\nIt is If Greater the other way round, without swapping the inputs: keep In 1 for what lies below a level — the low ground of a height map, the dark of a mask — and In 2 for the rest. What comes out is one of the two inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the comparison as a black and white mask, ready for an If's Condition or for And and Or.\n- With Value 1 and Value 2 both set on the node, only the input it picks is worked out.\n\n### Watch for\n- Where the two values are equal, In 2 comes out; use If Less or Equal to send equal values to In 1.",
+      "related": [
+        "if-less-or-equal",
+        "if-greater",
+        "if-equal",
+        "if",
+        "and"
+      ]
+    },
+    {
+      "type": "if-less-or-equal",
+      "label": "If Less or Equal",
+      "category": "Conditional",
+      "description": "In 1 where Value 1 ≤ Value 2, otherwise In 2.",
+      "tags": [
+        "compare",
+        "threshold",
+        "condition",
+        "mask",
+        "below"
+      ],
+      "inputs": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, per pixel, read as a grayscale value. Unconnected, the Value 1 setting is used."
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, per pixel, read as a grayscale value. Unconnected, the Value 2 setting is used."
+        },
+        {
+          "id": "in1",
+          "label": "In 1",
+          "type": "rgba",
+          "description": "What comes out where Value 1 is less than or equal to Value 2. Unconnected, it is white, so with neither In connected the node outputs the comparison as black and white."
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "type": "rgba",
+          "description": "What comes out where Value 1 is greater than Value 2. Unconnected, it is black."
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "drives": "value2",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "kind": "float",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "default": 1,
+          "min": -4,
+          "max": 4
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "kind": "float",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "default": 0,
+          "min": -4,
+          "max": 4
+        }
+      ],
+      "notes": "If Less or Equal compares Value 1 with Value 2 at every pixel and passes In 1 through where Value 1 is less than or equal to Value 2, In 2 everywhere else. Either value can be a map or a fixed number from its setting.\n\nUse it where a level itself belongs below: an integer index up to and including a count, a height up to a water line. What comes out is one of the two inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the comparison as a black and white mask.\n\n### Watch for\n- Equality between values worked out from smooth maps is rare: for such maps, If Less or Equal and If Less give nearly the same result.",
+      "related": [
+        "if-less",
+        "if-greater-or-equal",
+        "if-equal",
+        "if"
+      ]
+    },
+    {
+      "type": "if-not-equal",
+      "label": "If Not Equal",
+      "category": "Conditional",
+      "description": "In 1 where Value 1 and Value 2 differ by more than Tolerance (0: at all), otherwise In 2.",
+      "tags": [
+        "compare",
+        "differ",
+        "condition",
+        "exclude",
+        "tolerance"
+      ],
+      "inputs": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, per pixel, read as a grayscale value. Unconnected, the Value 1 setting is used."
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, per pixel, read as a grayscale value. Unconnected, the Value 2 setting is used."
+        },
+        {
+          "id": "in1",
+          "label": "In 1",
+          "type": "rgba",
+          "description": "What comes out where Value 1 and Value 2 differ by more than Tolerance. Unconnected, it is white, so with neither In connected the node outputs the comparison as black and white."
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "type": "rgba",
+          "description": "What comes out where they are equal, to within Tolerance. Unconnected, it is black."
+        },
+        {
+          "id": "param:value1",
+          "label": "Value 1",
+          "type": "grayscale",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "drives": "value1",
+          "fromInput": true
+        },
+        {
+          "id": "param:value2",
+          "label": "Value 2",
+          "type": "grayscale",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "drives": "value2",
+          "fromInput": true
+        },
+        {
+          "id": "param:tolerance",
+          "label": "Tolerance",
+          "type": "grayscale",
+          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
+          "drives": "tolerance",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "value1",
+          "label": "Value 1",
+          "kind": "float",
+          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
+          "default": 1,
+          "min": -4,
+          "max": 4
+        },
+        {
+          "id": "value2",
+          "label": "Value 2",
+          "kind": "float",
+          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
+          "default": 0,
+          "min": -4,
+          "max": 4
+        },
+        {
+          "id": "tolerance",
+          "label": "Tolerance",
+          "kind": "float",
+          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "notes": "If Not Equal compares Value 1 with Value 2 at every pixel and passes In 1 through where they differ by more than Tolerance, In 2 where they match. Either value can be a map or a fixed number from its setting.\n\nUse it to keep everything but one value: every island but one index, every band of a posterized map but one, every state of an integer but the one switched off. Tolerance lets values worked out from maps count as equal despite rounding.\n\n### Tips\n- Leave Tolerance at 0 for whole numbers and labels; give values from blurs or arithmetic a small one, such as 0.001.\n- With nothing connected to In 1 and In 2, the output is the comparison as a black and white mask: If Equal's turned over.\n\n### Watch for\n- The comparison reads each value as grayscale: a color is compared by its first channel, not as a whole.",
+      "related": [
+        "if-equal",
+        "if",
+        "not",
+        "island-random-value"
+      ]
+    },
+    {
+      "type": "and",
+      "label": "And",
+      "category": "Conditional",
+      "description": "True where A and B are both true.",
+      "tags": [
+        "logic",
+        "boolean",
+        "both",
+        "intersect",
+        "mask"
+      ],
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "type": "boolean",
+          "description": "The first boolean, per pixel: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the A setting is used."
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "type": "boolean",
+          "description": "The second boolean, per pixel. Unconnected, the B setting is used."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "boolean",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "boolean",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "True (white) where A and B are both true, false (black) elsewhere."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "bool",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": false
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "bool",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": false
+        }
+      ],
+      "notes": "And is true at every pixel where both of its booleans are, and false elsewhere: two conditions met at once. Each input can be a comparison, a Constant set to Boolean or a Boolean input, or the setting of the same name.\n\nUse it to build a Condition for If or a choice for masks from more than one test — a height above one level and a slope below another, a noise past a threshold inside one island.\n\n### Tips\n- Feed the comparisons with nothing connected to their In 1 and In 2: each then gives its test as a boolean.\n\n### Watch for\n- A boolean is true above a half, so a grayscale map wired in counts as true where it is brighter than 0.5.",
+      "related": [
+        "or",
+        "xor",
+        "not",
+        "if",
+        "if-greater"
+      ]
+    },
+    {
+      "type": "or",
+      "label": "Or",
+      "category": "Conditional",
+      "description": "True where A or B, or both, are true.",
+      "tags": [
+        "logic",
+        "boolean",
+        "either",
+        "union",
+        "mask"
+      ],
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "type": "boolean",
+          "description": "The first boolean, per pixel: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the A setting is used."
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "type": "boolean",
+          "description": "The second boolean, per pixel. Unconnected, the B setting is used."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "boolean",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "boolean",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "True (white) where A or B, or both, are true, false (black) where neither is."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "bool",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": false
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "bool",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": false
+        }
+      ],
+      "notes": "Or is true at every pixel where either of its booleans is, or both, and false where neither is. Each input can be a comparison, a Constant set to Boolean or a Boolean input, or the setting of the same name.\n\nUse it to join masks made by tests: the low ground or the steep ground, one island index or another.\n\n### Watch for\n- A boolean is true above a half, so a grayscale map wired in counts as true where it is brighter than 0.5.",
+      "related": [
+        "and",
+        "xor",
+        "not",
+        "if"
+      ]
+    },
+    {
+      "type": "xor",
+      "label": "Xor",
+      "category": "Conditional",
+      "description": "True where exactly one of A and B is true.",
+      "tags": [
+        "logic",
+        "boolean",
+        "exclusive",
+        "difference",
+        "mask"
+      ],
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "type": "boolean",
+          "description": "The first boolean, per pixel: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the A setting is used."
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "type": "boolean",
+          "description": "The second boolean, per pixel. Unconnected, the B setting is used."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "boolean",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "boolean",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "True (white) where exactly one of A and B is true, false (black) where both or neither are."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "bool",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": false
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "bool",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": false
+        }
+      ],
+      "notes": "Xor is true at every pixel where exactly one of its booleans is true, and false where both or neither are.\n\nUse it where two tests should not agree: the band between two levels made by two If Greater tests, the edges where one mask meets another, checkered patterns from two sets of stripes.\n\n### Watch for\n- A boolean is true above a half, so a grayscale map wired in counts as true where it is brighter than 0.5.",
+      "related": [
+        "and",
+        "or",
+        "not",
+        "if-not-equal"
+      ]
+    },
+    {
+      "type": "not",
+      "label": "Not",
+      "category": "Conditional",
+      "description": "True where A is false, and false where it is true.",
+      "tags": [
+        "logic",
+        "boolean",
+        "invert",
+        "negate",
+        "mask"
+      ],
+      "inputs": [
+        {
+          "id": "a",
+          "label": "A",
+          "type": "boolean",
+          "description": "The boolean turned over, per pixel: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the A setting is used."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "boolean",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "boolean",
+          "description": "True (white) where A is false, false (black) where A is true."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "bool",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": false
+        }
+      ],
+      "notes": "Not turns a boolean over at every pixel: true where its input is false, false where it is true.\n\nUse it to flip a test without rewiring it — the ground below a level from an If Greater's mask — or to swap which branch of an If a condition picks.\n\n### Watch for\n- A boolean is true above a half, so a grayscale map wired in counts as true where it is brighter than 0.5.",
+      "related": [
+        "and",
+        "or",
+        "xor",
+        "if"
+      ]
+    },
+    {
       "type": "text",
       "label": "Text",
       "category": "Patterns",
@@ -27688,7 +29336,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -27848,7 +29496,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -27856,6 +29504,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
@@ -27995,7 +29648,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -28098,7 +29751,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -28106,6 +29759,11 @@
               "value": "repeat",
               "label": "Repeat",
               "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
             },
             {
               "value": "black",
