@@ -185,22 +185,26 @@ To read the files from another folder for one run only, without saving, give `--
 
 ```text
 sstmf upgrade <project> [--in-place | --out <file>] [options]
+sstmf upgrade <folder> [-r] [--in-place] [options]
 ```
 
-Saves a project in this version's file format.
+Saves a project in this version's file format. Given a folder, it upgrades every project in it in turn — in the folders inside it too with `-r` — each as if named alone: a copy beside each, or each replaced with `--in-place`. The copies an earlier run wrote, named `(upgraded)`, are left alone. A project it cannot read, or one the editor has open, is said and skipped, and the rest go on; the run ends with the worst of their exit codes (see [Exit codes](../command-line.md#exit-codes)).
 
 | Option | | Left out |
 | --- | --- | --- |
 | `--in-place` | Replace the project file itself; a backup of it is kept, as a save keeps one. | A copy beside it, named `<name> (upgraded).sstmfproj` |
-| `--out <file>` | Where to write the upgraded project. | |
+| `--out <file>` | Where to write the upgraded project; one project only. | |
+| `-r`, `--recursive` | With a folder: the projects in the folders inside it too. | Only those in the folder itself |
 
-**Output.** The file written and its format, with the format it was in, then each change the upgrade made. `sstmf info` says the same without writing anything.
+**Output.** The file written and its format, with the format it was in, then each change the upgrade made — for each project, given a folder, ending with how many were upgraded. `sstmf info` says the same without writing anything.
 
 **Examples.**
 
 ```sh
 sstmf upgrade Rocks.sstmfproj
 sstmf upgrade Rocks.sstmfproj --in-place
+sstmf upgrade Projects -r
+sstmf upgrade Projects --recursive --in-place
 ```
 
 ## pack {#pack}

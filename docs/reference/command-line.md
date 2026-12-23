@@ -28,12 +28,13 @@ Commands:
   info           What a project holds: its packages, materials, scenes, cameras and models, and its file's format.
   inputs         A project's materials' inputs: type, range, choices, default and what each is set to.
   check          Open a project and say everything the editor would warn of.
-  upgrade        Save a project in this version's file format.
+  upgrade        Save a project, or every project in a folder, in this version's file format.
   export         Write materials' maps to files, as the Export dialog writes them.
   watch          Export a project's maps, and again each time the project or a file it reads changes.
   render         Render a scene's camera to an image, as Render Image does.
   bake           Run Model Bake nodes, and with --save keep their maps in the project.
   thumbnails     Write materials' previews as square images: each material on a scene's models, seen by its camera.
+  docs           Write a page for each material — its picture, inputs and maps — as Markdown, and with --html as HTML too.
   pack           Write a copy of a project with every file it links kept inside it, ready to send.
   edit           Change a project as the editor would, and save it: defaults, settings, names, resources, slots.
   new            Make a project from a studio's template: its materials set by --set, saved as a new file.
@@ -179,6 +180,8 @@ With `--json` every line is one JSON object with a `type`, so a script reads the
 
 Each command's `data` holds what its text result says, in fields: `export` gives `folder`, `materials` (each with its `files`), `unchanged` and `manifest`; `render` gives `file` (or `files` for a turntable or several sizes); `info` the whole project's contents. The [command reference](./commands/inspect.md) lists them.
 
+`sstmf help --json` describes the commands themselves as data, for a wrapper or shell completion: its `result` holds `commands` — each with its `arguments` and `options` (each option's `kind`, `choices`, `default`, and whether it is `repeat`ed or takes a comma `list`), whether it `takesProject`, what it `writes` and its `examples` — then `commonOptions` and `exitCodes` (each `code`, `name` and `meaning`). `sstmf help export --json` describes one command.
+
 A few lines come from before the command starts and are never JSON: a run refused its licence, a GPU named that is not there, or the GPU lost and tried once more. They are on the error stream, beginning `error:` or `warning:`. The browser engine the application is built on may also write lines of its own to the error stream, beginning with `[` and a process number; scripts can pass over them.
 
 Reading a run's result in a script:
@@ -212,6 +215,7 @@ Besides `--help`, `--quiet`, `--verbose`, `--json` and `--log` (above), every co
 | Option | What it does | Left out |
 | --- | --- | --- |
 | `--gpu <gpu>` | The GPU to run on: its number from `sstmf gpus`, or a word of its name; `high` or `low` on Windows. In a job file, the whole run's. | `SSTMF_GPU`, else the fast GPU |
+| `--software` | Runs on the software GPU that comes with the application, on the CPU, for a machine with no GPU driver: the same shaders and the same results, many times slower. Not with `--gpu`. A config file's `"software": true` sets it for every run (see [No GPU](./commands/troubleshooting.md#no-gpu)). | The GPU |
 | `--gpu-memory <MB>` | GPU memory the run may hold node outputs in, 256 to 131072 megabytes, so several runs share a GPU; exports past it are cut into tiles. | The editor's Auto: a share of the GPU's memory |
 | `--timeout <seconds>` | Stops a run that has not finished: exit code 8. From 1 to 2,000,000 seconds (about 23 days); a value outside that is refused with exit code 2. | No limit |
 | `--remap <From=To>` | Reads linked files under one folder from another, for this run: `"D:/Assets=/mnt/assets"`. Repeatable. | — |
@@ -234,12 +238,13 @@ Options a farm gives every run can be set once in a config file, `sstmf.json`, i
 | `watch <project>` | Exports, then again each time the project or a file it reads changes. | [Exporting maps](./commands/export.md#watch) |
 | `render <project> --out <file>` | A scene's camera, as **Render Image** renders it; `--turntable` for the models turning. | [Rendering and reviews](./commands/render.md#render) |
 | `thumbnails <project>` | A square picture of each material on a scene's models. | [Rendering and reviews](./commands/render.md#thumbnails) |
+| `docs <project>` | A page for each material — its picture, inputs and maps — as Markdown, and with `--html` as HTML. | [Rendering and reviews](./commands/render.md#docs) |
 | `contact-sheet <project> --out <file>` | Every material in one named grid image, for reviews. | [Rendering and reviews](./commands/render.md#contact-sheet) |
 | `bake <project>` | Runs Model Bake nodes; `--save` keeps their maps in the project. | [Baking and changing projects](./commands/change-projects.md#bake) |
 | `edit <project>` | Changes defaults, node settings, names, files and slots, and saves. | [Baking and changing projects](./commands/change-projects.md#edit) |
 | `new <template> --out <file>` | A new project from a template, its inputs set. | [Baking and changing projects](./commands/change-projects.md#new) |
 | `relink <project>` | Points linked files from one folder to another. | [Baking and changing projects](./commands/change-projects.md#relink) |
-| `upgrade <project>` | Saves a project in this version's file format. | [Baking and changing projects](./commands/change-projects.md#upgrade) |
+| `upgrade <project>` | Saves a project, or every project in a folder, in this version's file format. | [Baking and changing projects](./commands/change-projects.md#upgrade) |
 | `pack <project>` | A copy with every linked file inside it, ready to send. | [Baking and changing projects](./commands/change-projects.md#pack) |
 | `library <action>` | Lists, adds to and takes out of an asset library. | [Asset library](./commands/library.md) |
 | `jobs <file>` | Runs the commands a job file lists, in one start. | [Job files](#job-files) |
@@ -267,7 +272,7 @@ Every run ends with a code a script can test: 0 when all went well, and above 0 
 | 0 | Done. | — |
 | 1 | Finished, with errors: a material that would not evaluate, a missing file, a check or comparison that failed, a GPU that refused some of the work. | Read the `error:` lines. Files that were written are complete. |
 | 2 | The command line could not be read: an unknown command or option, a value of the wrong kind, a material, scene or preset the project does not have, a broken config file or job file. | The error says what; `sstmf help <command>` says the rest. |
-| 3 | No GPU the application can use. | See [Troubleshooting](./commands/troubleshooting.md#no-gpu). |
+| 3 | No GPU the application can use. | See [Troubleshooting](./commands/troubleshooting.md#no-gpu); `--software` runs without one. |
 | 4 | The project could not be read: missing, damaged, or not a project. | Check the path; open it in the editor to see why. |
 | 5 | Refused: the editor has the project open, and the command would write over it. | Close it in the editor, or use `--out`. |
 | 6 | Not licensed to run. | See [Troubleshooting](./commands/troubleshooting.md#not-licensed). |

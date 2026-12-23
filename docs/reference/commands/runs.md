@@ -72,6 +72,7 @@ sstmf jobs nightly.json --json --log nightly.log
 
 ```text
 sstmf serve [--listen <name>] [--library <folder>] [options]
+sstmf serve --mcp [--read-root <folder>]… [--write-root <folder>]… [options]
 ```
 
 Stays running and takes commands, one at a time in the order they came, its GPU, compiled shaders and cache kept warm between them. Every other start of the application pays for the GPU and its shaders — a second or two, and longer for the ray tracer — so a script sending many commands pays once.
@@ -80,6 +81,9 @@ Stays running and takes commands, one at a time in the order they came, its GPU,
 | --- | --- | --- |
 | `--listen <name>` | Take requests on a local socket of this name — a named pipe on Windows — that any number of programs on this computer connect to. Never a network port. The name is letters, digits, `.`, `_` and `-`. | Requests on standard input, answers on standard output, for the one program that started it |
 | `--library <folder>` | The asset library the server's `library` commands use. | `SSTMF_LIBRARY`, else the editor's library |
+| `--mcp` | Be a Model Context Protocol server, for AI agents, on standard input and output: each command a tool (see [For AI agents](../studio-pipeline.md#mcp)). | The server's own protocol |
+| `--read-root <folder>` | With `--mcp`: a folder its commands may read files in. Repeatable. | |
+| `--write-root <folder>` | With `--mcp`: a folder its commands may read and write files in. Repeatable. | With no root given, the working folder |
 
 Any command given `--server <name>`, or run with `SSTMF_SERVER` set, is sent to that server instead of starting the application: its output and exit code are as if it had run where it was typed. `serve`, `watch` and `help` always run where they are typed. With no server answering, the command ends with exit code 9.
 

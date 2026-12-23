@@ -17,7 +17,7 @@ A render node is any machine that runs `sstmf` for others: a farm's, or a build 
 
 **A Linux node.** A Linux render node needs no desktop and no display server. Started with no display (DISPLAY and WAYLAND_DISPLAY unset, as on a server), the command line renders off screen by itself. What it needs:
 
-- A Vulkan driver for the card: `vulkaninfo --summary` should list it. A run that finds only a software renderer (the CPU drawing what the GPU should) warns, as it would be slow and can come out black.
+- A Vulkan driver for the card: `vulkaninfo --summary` should list it. A run that finds only the system's software renderer (the CPU drawing what the GPU should) warns, as it would be slow and can come out black. A node with no GPU at all can run with `--software`, on the software GPU that comes with the application: correct, but many times slower.
 - The AppImage unpacked once, so the node needs no FUSE: `"./SST Material Forge 2027.0.0.AppImage" --appimage-extract` writes a `squashfs-root` folder; the command is `squashfs-root/sstmf` and the Python client is in `squashfs-root/python`.
 - The libraries any desktop application needs, which a minimal server install may lack: run `sstmf gpus` once, and a missing one is named in its error, to install from your distribution's packages.
 - On a machine with several cards, `--gpu` chooses among those the open-source drivers run; with other drivers, limit the cards a process sees by the driver's own means.
@@ -173,6 +173,31 @@ The GPU and the licence are the server's, chosen when it starts; `--gpu-memory` 
 | `{"op":"shutdown"}` | Drops the queue, stops the running command and exits. |
 
 Each request's events carry its `id`: `queued` (with how many are `ahead`), `started`, then the lines `--json` writes — `progress`, `message`, `result`, `end` — and last `done` with its exit `code` (and `"cancelled": true` for one cancelled). Lines a command writes that are not JSON — a warning the server adds — come as `line` events with their `stream` and `text`. A `status` request is answered with a `status` event: `ready` (whether the GPU is up), `running` (the client's own request's id, `"another client"`, or `null`), `queued` (the client's own ids waiting) and `waiting` (how many wait in all). A `cwd` must be a full path; left out, it is the folder the server was started in. A request the server cannot take is answered with an `error` event, with its `message`. Fields and event types a client does not know should be ignored: later versions of protocol 1 may add them.
+
+## For AI agents {#mcp}
+
+`sstmf serve --mcp` is a server for AI agents and the programs that run them: it speaks the Model Context Protocol (MCP) on standard input and output, so an agent's client starts it as one of its tools' servers. Its tools are the commands — `info`, `inputs`, `check`, `export`, `render`, `bake`, `thumbnails`, `docs`, `edit`, `upgrade` and the rest — each taking the command's arguments and options by name, typed as the command takes them: a flag is `true` or `false`, a repeatable option a list, `--set` an object of inputs and values. `help`, `serve`, `watch`, `library`, `licence` and `jobs` are not tools. Each call runs as a command of the server's queue, one at a time, its GPU and shaders kept warm; it answers with what the command said, its exit code and, as structured content, the `result` its `--json` gives. Progress is told where the client asks for it, and a call the client cancels stops.
+
+An agent's commands are kept to the folders the server was given:
+
+- `--read-root <folder>` names a folder they may read files in; `--write-root <folder>` one they may read and write in. Either can be given more than once. With neither, it is the folder the server was started in.
+- Every file a command opens, reads, lists or writes is checked, whatever named it: an option, the project, a linked file or a model. Links on disk are followed first, so a link inside a root cannot lead out of it.
+- A path outside every root is refused, and the call ends with an error that says so. A linked file outside them is read as missing, so the copy the project keeps is used.
+
+The [refusal for a project open in the editor](./command-line.md#open-in-the-editor) still holds.
+
+An agent client's settings name the command and its arguments, as in this example:
+
+```json
+{
+  "mcpServers": {
+    "sstmf": {
+      "command": "sstmf",
+      "args": ["serve", "--mcp", "--read-root", "D:/Assets", "--write-root", "D:/Exports"]
+    }
+  }
+}
+```
 
 ## Python {#python}
 

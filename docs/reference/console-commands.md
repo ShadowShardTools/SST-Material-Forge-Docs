@@ -33,7 +33,7 @@ These run on the open project, as it is now — unsaved changes included — so 
 | `info`, `inputs`, `nodes` | [Looking inside projects](./commands/inspect.md) |
 | `check` | [Checking and comparing](./commands/check-and-compare.md#check) |
 | `export` | [Exporting maps](./commands/export.md#export) |
-| `render`, `thumbnails`, `contact-sheet` | [Rendering and reviews](./commands/render.md) |
+| `render`, `thumbnails`, `docs`, `contact-sheet` | [Rendering and reviews](./commands/render.md) |
 | `bake`, `edit`, `relink` | [Baking and changing projects](./commands/change-projects.md) |
 | `help` | [help](#help) below |
 | `history` | [History](#history) below — the Console's own, not in a terminal |
@@ -111,7 +111,7 @@ The lines can hold paths and names of your projects. To see them all, or forget 
 
 ## Materials held after a recovery {#materials-held}
 
-After work is restored without its materials, commands that evaluate materials — `export`, `render`, `thumbnails`, `contact-sheet`, `bake` and `check --evaluate` — are refused until you choose **Show materials** on the bar across the editor: `"export" evaluates materials, and they are held: choose Show materials first, then run it again.` The rest run as usual (see [Recovering work](../how-to/recover-work.md)).
+After work is restored without its materials, commands that evaluate materials — `export`, `render`, `thumbnails`, `docs`, `contact-sheet`, `bake` and `check --evaluate` — are refused until you choose **Show materials** on the bar across the editor: `"export" evaluates materials, and they are held: choose Show materials first, then run it again.` The rest run as usual (see [Recovering work](../how-to/recover-work.md)).
 
 ## Keys {#keys}
 

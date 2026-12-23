@@ -1,6 +1,6 @@
 ---
 title: Rendering and reviews
-description: The render, thumbnails and contact-sheet commands — a scene's camera to an image or a turntable, square previews of each material, and one named grid image for reviews.
+description: The render, thumbnails, docs and contact-sheet commands — a scene's camera to an image or a turntable, square previews of each material, a page for each material, and one named grid image for reviews.
 sidebar_position: 4
 ---
 
@@ -104,6 +104,43 @@ sstmf thumbnails Rocks.sstmfproj --material Granite --size 1024
 sstmf thumbnails Rocks.sstmfproj --size 128,512 --out previews
 sstmf thumbnails Rocks.sstmfproj --shape sphere --out previews
 sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/previews
+```
+
+## docs {#docs}
+
+```text
+sstmf docs <project> --out <folder> [--material <name>]… [--html] [--no-pictures] [--scene <name>] [--camera <name>]
+           [--size <pixels>] [--shape <shape>] [--set <input=value>]… [options]
+```
+
+A page for each material, for a studio's wiki or a library's catalogue, written as Markdown — and with `--html` as a stand-alone HTML page beside it, styled and needing nothing else. Each page has:
+
+- the material's picture, made as `thumbnails` makes one, into an `images` folder: on the scene's models, on a sphere where the scene has no model, or on `--shape`;
+- the comments in its graph, as notes;
+- a table of its inputs: each one's type, default (as `--set` takes it), range, choices and group;
+- a table of its maps: each with its kind (color or data), the part of a written file's name that says which map it is, and whether anything is wired to it;
+- its presets.
+
+`index.md` (and `index.html`) lists every material, linking its page, with its counts of inputs and maps.
+
+| Option | | Left out |
+| --- | --- | --- |
+| `--out <folder>` | The folder to write the pages into. Needed. | |
+| `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
+| `--html` | Write each page as HTML too, with an `index.html`. | Markdown only |
+| `--no-pictures` | Leave the pictures out: nothing is evaluated, so it is quick. | A picture of each |
+| `--scene`, `--camera`, `--shape`, `--yaw`, `--pitch` | What the pictures are made on, as on `thumbnails`. | The scene the project shows |
+| `--size <pixels>` | The pictures' size, 64 to 1024. | 256 |
+| `--set <input=value>` | An input's value for the pictures, as on `render`. | |
+
+**Output.** How many pages were written and where, then the index and each page. With `--json` the `result` gives each material's page, HTML page and picture.
+
+**Examples.**
+
+```sh
+sstmf docs Rocks.sstmfproj --out pages
+sstmf docs Rocks.sstmfproj --out pages --html --shape sphere
+sstmf docs Rocks.sstmfproj --out pages --no-pictures
 ```
 
 ## contact-sheet {#contact-sheet}
