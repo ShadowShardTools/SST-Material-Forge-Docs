@@ -34,8 +34,6 @@ Click a menu's name to open it; with one open, moving the pointer over another o
 | **Recover discarded work…** | | Work discarded at the restore prompt, kept for 7 days (see [Recover discarded work](./dialogs/others.md#recover-discarded-work)). Desktop only |
 | **New package** | | Adds an empty package to the project |
 | **Import package…** | | Adds a package file to the project, beside what is there |
-| **Bake current preset…** | | Bakes the open material's maps as it is set now (see [Bake](./dialogs/bake.md)) |
-| **Bake all presets…** | | Bakes its maps once for every preset |
 
 Saving and opening are described in [Saving, opening and exporting](../how-to/saving-and-exporting.md).
 

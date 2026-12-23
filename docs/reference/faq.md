@@ -88,7 +88,7 @@ The 3D View shows a material lit, through its camera's render profile — exposu
 
 ### How do I export for Unreal, Unity or Godot? {#export-for-engine}
 
-Choose **File → Bake current preset…** and pick the engine under **Engine**: the files it reads are written already packed. See [Exporting for an engine](../how-to/export-for-an-engine.md).
+Click the material in the Explorer, press **Bake current preset…** under its presets in Properties, and pick the engine under **Engine**: the files it reads are written already packed. See [Exporting for an engine](../how-to/export-for-an-engine.md).
 
 ### My normal map looks inside out in the engine. Why? {#inverted-normals}
 

@@ -57,7 +57,7 @@ Each is imported with **Import files…** — on a package, its **Custom Nodes**
 
 | What | Formats | Made with |
 | --- | --- | --- |
-| A material's maps | PNG 8 and 16-bit, TGA, TIFF 8 and 16-bit, JPEG, WebP, OpenEXR half and full float, Radiance HDR, DDS and KTX2 block compressed | **File → Bake current preset…**, **Bake all presets…**, `sstmf export` (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Exporting for an engine](../how-to/export-for-an-engine.md)) |
+| A material's maps | PNG 8 and 16-bit, TGA, TIFF 8 and 16-bit, JPEG, WebP, OpenEXR half and full float, Radiance HDR, DDS and KTX2 block compressed | **Bake current preset…** and **Bake all presets…** in a material's Properties, `sstmf export` (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Exporting for an engine](../how-to/export-for-an-engine.md)) |
 | One node's output | The same formats | **Save as** in the Node View |
 | A camera's picture | The same formats; a float file as shown or raw, before the render profile | **Render Image**, `sstmf render` |
 | Thumbnails and contact sheets | PNG, or the image format named | `sstmf thumbnails`, `sstmf contact-sheet` |

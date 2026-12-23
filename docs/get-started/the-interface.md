@@ -8,7 +8,7 @@ The editor is one window of panels. This page goes through Forge and each panel,
 
 ## Forge {#forge}
 
-Forge is the editor: it builds a material out of nodes, and uses it. Click a material in the Explorer and Properties shows its presets and settings, with its bakes — change a setting and the Node View and 3D View follow it as you do (see [Material settings and presets](../how-to/material-settings-and-presets.md)). **File → Bake current preset…** and **Bake all presets…** bake the material open. Scenes are set up in the same place: pick a scene in the Explorer and the 3D View shows it; pick one of its models and Properties sets it — its shape, where it stands, the material it wears and, for an imported model, the material on each of its parts (see [Models](../concepts/scenes/models.md#models)). An editor last left in a Viewer — of a material, or of a scene — which there were before, opens in Forge.
+Forge is the editor: it builds a material out of nodes, and uses it. Click a material in the Explorer and Properties shows its presets and settings, with its bakes — change a setting and the Node View and 3D View follow it as you do (see [Material settings and presets](../how-to/material-settings-and-presets.md)). **Bake current preset…** and **Bake all presets…**, under its presets, bake it. Scenes are set up in the same place: pick a scene in the Explorer and the 3D View shows it; pick one of its models and Properties sets it — its shape, where it stands, the material it wears and, for an imported model, the material on each of its parts (see [Models](../concepts/scenes/models.md#models)). An editor last left in a Viewer — of a material, or of a scene — which there were before, opens in Forge.
 
 ## The panels {#the-panels}
 

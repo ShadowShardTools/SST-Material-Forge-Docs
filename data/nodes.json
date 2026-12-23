@@ -20414,7 +20414,7 @@
       "type": "model-bake",
       "label": "Model Bake",
       "category": "Surface",
-      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission and Opacity are carried over from the materials on the slots of the high poly — those its import settings give them, or with Override on the node’s own — each read through the UV set it is laid by, and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it, or, with UV Tiles set to UDIM, each tile is baked as an image of its own — or those of Tiles to Bake alone — and the outputs show the one chosen; Texture Sets bakes each of the low poly’s material slots as maps of their own the same way, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
+      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission and Opacity are carried over from the materials on the slots of the high poly — those its import settings give them, or with Override on the node’s own — each read through the UV set it is laid by, and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it; Texture Sets bakes each of the low poly’s material slots as maps of their own, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
       "tags": [
         "mesh bake",
         "bake",
@@ -20562,30 +20562,6 @@
           "fromInput": true
         },
         {
-          "id": "param:uvTiles",
-          "label": "UV Tiles",
-          "type": "int",
-          "description": "What a bake makes of texture coordinates outside the 0 to 1 square.",
-          "drives": "uvTiles",
-          "fromInput": true
-        },
-        {
-          "id": "param:tile",
-          "label": "Tile",
-          "type": "int",
-          "description": "Which of the UDIM tiles the last bake made the outputs show.",
-          "drives": "tile",
-          "fromInput": true
-        },
-        {
-          "id": "param:tilesToBake",
-          "label": "Tiles to Bake",
-          "type": "text",
-          "description": "Which UDIM tiles a bake makes, as in \"1002\" or \"1001, 1003-1005\"; the other tiles keep their maps. Empty bakes every tile.",
-          "drives": "tilesToBake",
-          "fromInput": true
-        },
-        {
           "id": "param:textureSets",
           "label": "Texture Sets",
           "type": "int",
@@ -20597,7 +20573,7 @@
           "id": "param:fileName",
           "label": "File Names",
           "type": "text",
-          "description": "What the maps are called when saved as textures. {model}, {set}, {map} and {tile} are replaced by the low poly's name, the texture set, the map and the UDIM tile.",
+          "description": "What the maps are called when saved as textures. {model}, {set} and {map} are replaced by the low poly's name, the texture set and the map.",
           "drives": "fileName",
           "fromInput": true
         },
@@ -20919,14 +20895,6 @@
           "type": "int",
           "description": "How the Position map's values are kept.",
           "drives": "positionRange",
-          "fromInput": true
-        },
-        {
-          "id": "param:rangeAcross",
-          "label": "Automatic Range",
-          "type": "int",
-          "description": "Where an automatic range is measured in a bake of UDIM tiles.",
-          "drives": "rangeAcross",
           "fromInput": true
         },
         {
@@ -21432,53 +21400,6 @@
           ]
         },
         {
-          "id": "uvTiles",
-          "label": "UV Tiles",
-          "kind": "enum",
-          "description": "What a bake makes of texture coordinates outside the 0 to 1 square.",
-          "default": "wrap",
-          "options": [
-            {
-              "value": "wrap",
-              "label": "0–1",
-              "description": "Wraps coordinates outside the square into it, as a repeating texture is read: one image."
-            },
-            {
-              "value": "udim",
-              "label": "UDIM",
-              "description": "Bakes each UDIM tile the low poly lies in as an image of its own; 1001 is the 0 to 1 square."
-            }
-          ]
-        },
-        {
-          "id": "tile",
-          "label": "Tile",
-          "kind": "int",
-          "description": "Which of the UDIM tiles the last bake made the outputs show.",
-          "visibleWhen": {
-            "parameter": "uvTiles",
-            "values": [
-              "udim"
-            ]
-          },
-          "default": 0,
-          "min": 0,
-          "max": 99
-        },
-        {
-          "id": "tilesToBake",
-          "label": "Tiles to Bake",
-          "kind": "text",
-          "description": "Which UDIM tiles a bake makes, as in \"1002\" or \"1001, 1003-1005\"; the other tiles keep their maps. Empty bakes every tile.",
-          "visibleWhen": {
-            "parameter": "uvTiles",
-            "values": [
-              "udim"
-            ]
-          },
-          "default": ""
-        },
-        {
           "id": "textureSets",
           "label": "Texture Sets",
           "kind": "enum",
@@ -21501,8 +21422,8 @@
           "id": "fileName",
           "label": "File Names",
           "kind": "text",
-          "description": "What the maps are called when saved as textures. {model}, {set}, {map} and {tile} are replaced by the low poly's name, the texture set, the map and the UDIM tile.",
-          "default": "{model} {set} {map}.{tile}"
+          "description": "What the maps are called when saved as textures. {model}, {set} and {map} are replaced by the low poly's name, the texture set and the map.",
+          "default": "{model} {set} {map}"
         },
         {
           "id": "normalY",
@@ -22068,32 +21989,6 @@
           ]
         },
         {
-          "id": "rangeAcross",
-          "label": "Automatic Range",
-          "kind": "enum",
-          "description": "Where an automatic range is measured in a bake of UDIM tiles.",
-          "group": "Ranges",
-          "visibleWhen": {
-            "parameter": "uvTiles",
-            "values": [
-              "udim"
-            ]
-          },
-          "default": "tile",
-          "options": [
-            {
-              "value": "tile",
-              "label": "Each tile",
-              "description": "Each tile measures its own range."
-            },
-            {
-              "value": "all",
-              "label": "All tiles",
-              "description": "One range across all the tiles, so the tiles of one model meet without a step. Takes an extra pass."
-            }
-          ]
-        },
-        {
           "id": "occlusionSamples",
           "label": "Occlusion Samples",
           "kind": "enum",
@@ -22426,7 +22321,7 @@
           ]
         }
       ],
-      "notes": "Model Bake takes the detail of a detailed model, the high poly, and writes it into maps laid out on the texture coordinates of a simple one, the low poly: the usual way to make a light model look like a heavy one. For every texel the low poly covers, a ray is cast towards the low surface and the first thing it meets on the high poly is recorded: its direction for the Normal maps, its position, its height over the low surface, an ID color, its vertex colors, or the channels of the materials it wears. Further rays cast from there make Ambient Occlusion, Bent Normal, Thickness, Curvature, Bevel Normal and Edge Mask. Set Bake From to the low poly itself to bake the maps of a model's own shape, or to bake a model of several materials into one set of maps.\n\nIt is the one node that works from models rather than images, and the one that does nothing until told to: choose the models, switch on the maps you need under Maps in Properties, and press Bake. The maps are kept with the project and nothing bakes them again until Bake is pressed. The node gives its maps as a structure, one output for each texture set; wire it into a Structure Split for an output for each map.\n\n### Tips\n- Set Front Distance just past the farthest the high poly stands out of the low one and Back Distance just past the deepest it sinks under it. Switch on Bake Check to see where rays missed (red) or started inside the high poly (blue).\n- Where Front Distance cannot suit every place, use a cage model or press Estimate Cage in Properties to paint one, then touch it up with the Cage Brush in the Node View.\n- Turn Pairing on for models whose parts stand close together, such as bolts on a plate, and name the parts alike (bolt_low, bolt_high) so a ray never ends on the wrong part.\n- Use the ID map with Color Key to pull masks for each material of the high poly; ID Source set to Vertex colors uses masks painted on the high poly instead.\n- Wire Normal into the material Output's Normal and Ambient Occlusion into its Ambient Occlusion, and use the Output's UV Set that the maps were baked into.\n- Press Check before a long bake: it lists overlapping UVs, mismatched cages, hard edges without UV seams and other problems without baking anything.\n\n### Watch for\n- The low poly needs texture coordinates that do not overlap: where two parts share a texel, one overwrites the other.\n- Both models are read at their real size; models in different units need their import settings fixed, or no ray meets the high poly.\n- Ambient Occlusion, Bent Normal, Thickness, Curvature and the bevel maps cast many rays a texel and take the longest. Adaptive Sampling and Denoise make them quicker or smoother. At 8192 with high Antialiasing a bake can take minutes; it can be cancelled at any time.\n- After a model or setting changes, the maps last baked stay shown, out of date, until Bake is pressed again.\n- At 8 bits a smooth normal map can band; switch on Dither, or keep 16 bits.\n- A material in the 3D View reads only the UDIM tile shown; UDIM bakes are meant to be saved as textures.",
+      "notes": "Model Bake takes the detail of a detailed model, the high poly, and writes it into maps laid out on the texture coordinates of a simple one, the low poly: the usual way to make a light model look like a heavy one. For every texel the low poly covers, a ray is cast towards the low surface and the first thing it meets on the high poly is recorded: its direction for the Normal maps, its position, its height over the low surface, an ID color, its vertex colors, or the channels of the materials it wears. Further rays cast from there make Ambient Occlusion, Bent Normal, Thickness, Curvature, Bevel Normal and Edge Mask. Set Bake From to the low poly itself to bake the maps of a model's own shape, or to bake a model of several materials into one set of maps.\n\nIt is the one node that works from models rather than images, and the one that does nothing until told to: choose the models, switch on the maps you need under Maps in Properties, and press Bake. The maps are kept with the project and nothing bakes them again until Bake is pressed. The node gives its maps as a structure, one output for each texture set; wire it into a Structure Split for an output for each map.\n\n### Tips\n- Set Front Distance just past the farthest the high poly stands out of the low one and Back Distance just past the deepest it sinks under it. Switch on Bake Check to see where rays missed (red) or started inside the high poly (blue).\n- Where Front Distance cannot suit every place, use a cage model or press Estimate Cage in Properties to paint one, then touch it up with the Cage Brush in the Node View.\n- Turn Pairing on for models whose parts stand close together, such as bolts on a plate, and name the parts alike (bolt_low, bolt_high) so a ray never ends on the wrong part.\n- Use the ID map with Color Key to pull masks for each material of the high poly; ID Source set to Vertex colors uses masks painted on the high poly instead.\n- Wire Normal into the material Output's Normal and Ambient Occlusion into its Ambient Occlusion, and use the Output's UV Set that the maps were baked into.\n- Press Check before a long bake: it lists overlapping UVs, mismatched cages, hard edges without UV seams and other problems without baking anything.\n\n### Watch for\n- The low poly needs texture coordinates that do not overlap: where two parts share a texel, one overwrites the other.\n- Both models are read at their real size; models in different units need their import settings fixed, or no ray meets the high poly.\n- Ambient Occlusion, Bent Normal, Thickness, Curvature and the bevel maps cast many rays a texel and take the longest. Adaptive Sampling and Denoise make them quicker or smoother. At 8192 with high Antialiasing a bake can take minutes; it can be cancelled at any time.\n- After a model or setting changes, the maps last baked stay shown, out of date, until Bake is pressed again.\n- At 8 bits a smooth normal map can band; switch on Dither, or keep 16 bits.",
       "related": [
         "structure-split",
         "color-key",

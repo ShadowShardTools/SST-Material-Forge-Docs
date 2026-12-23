@@ -120,7 +120,7 @@ Shown while a map carried over from the materials is on, or the Normal or Object
 
 ### Output {#bake-output}
 
-The images a bake makes: **Size** and **Bit Depth** (with **Snap Flat Normals** and **Dither** at 8 bits), the padding (**Padding**, **Padding Mode**, **Fill Whole Image**, **Past the Padding**, **Background Color**), **Texture Sets**, **UV Set**, **UV Tiles** (with **Tile**, **Tiles to Bake** and **Automatic Range** for UDIM tiles) and the file names; then what the last bake made — **Tiles Baked**, **Sets Baked** — and **Size in Project**, about what the maps switched on add to the project (*≈ 48 MB*; at 8192, *a large project file*), shown once both models are set. Once something is baked, the **Textures** row's **Save as Textures** adds each baked map to the project's Textures (*Saving…* while it does). See [Saving the maps as textures](../../how-to/baking-from-models/baking-and-checks.md#saving-the-maps-as-textures).
+The images a bake makes: **Size** and **Bit Depth** (with **Snap Flat Normals** and **Dither** at 8 bits), the padding (**Padding**, **Padding Mode**, **Fill Whole Image**, **Past the Padding**, **Background Color**), **Texture Sets**, **UV Set** and the file names; then what the last bake made — **Sets Baked** — and **Size in Project**, about what the maps switched on add to the project (*≈ 48 MB*; at 8192, *a large project file*), shown once both models are set. Once something is baked, the **Textures** row's **Save as Textures** adds each baked map to the project's Textures (*Saving…* while it does). See [Saving the maps as textures](../../how-to/baking-from-models/baking-and-checks.md#saving-the-maps-as-textures).
 
 ### Folded sections {#bake-folded}
 

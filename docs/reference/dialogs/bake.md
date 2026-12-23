@@ -6,8 +6,8 @@ sidebar_position: 1
 
 The bake dialog writes the open material's maps as image files. It comes in two forms:
 
-- **Bake current preset** — **File → Bake current preset…**, or **Bake current preset…** under the presets in a material's Properties: the material as it is set now, with any changes made since its preset was chosen.
-- **Bake all presets** — **File → Bake all presets…**, or **Bake all presets (*N*)…** in its Properties: the same maps once for every preset, Default included, each set exactly as it was saved and with its name in its files. The material in the editor is left as it is.
+- **Bake current preset** — **Bake current preset…** under the presets in a material's Properties: the material as it is set now, with any changes made since its preset was chosen.
+- **Bake all presets** — **Bake all presets (*N*)…** in its Properties: the same maps once for every preset, Default included, each set exactly as it was saved and with its name in its files. The material in the editor is left as it is.
 
 It bakes the material being edited — the graph in the graph panel you worked in last. While materials are held after a recovery, baking is refused until **Show materials** is pressed. For how bakes work and which formats suit what, see [Saving, opening and exporting](../../how-to/saving-and-exporting.md).
 

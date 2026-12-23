@@ -8,7 +8,7 @@ A game engine rarely takes one map per channel: most read occlusion, roughness a
 
 ## Bake for an engine {#bake-for-an-engine}
 
-1. Open the material, then choose **File → Bake current preset…** — or click the material in the Explorer and press **Bake current preset…** under its presets. **Bake all presets…** bakes the same files once for each of the material's presets.
+1. Click the material in the Explorer and press **Bake current preset…** under its presets in Properties. **Bake all presets…** bakes the same files once for each of the material's presets.
 2. Set **Resolution** — 2048 to begin with, anything from 64 to 8192.
 3. Choose the engine in **Engine**. The note under it says what the preset writes, and each row of the table says what its file carries.
 4. If the table has a normal map, set **Normal map** to the convention the engine reads (see [Normal maps](#normal-maps) below).

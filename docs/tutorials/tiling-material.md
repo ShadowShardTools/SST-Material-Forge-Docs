@@ -123,7 +123,7 @@ A tiling material repeats with no visible seam. Every node used here tiles on it
 1. Choose **File → Save project** (<kbd>Ctrl</kbd>+<kbd>S</kbd>). A project not saved before asks where: name it `Bricks.sstmfproj`.
 
     The project keeps the material, its graph, its settings and the maps last evaluated, so it opens showing the wall at once.
-2. To write the maps out as image files, choose **File → Bake current preset…**, pick a size and a file type for each map, and bake. [Saving, opening and exporting](../how-to/saving-and-exporting.md) explains the choices, including the engine presets.
+2. To write the maps out as image files, click the material in the Explorer, press **Bake current preset…** under its presets in Properties, pick a size and a file type for each map, and bake. [Saving, opening and exporting](../how-to/saving-and-exporting.md) explains the choices, including the engine presets.
 
 ## What next {#what-next}
 

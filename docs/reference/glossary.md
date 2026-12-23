@@ -98,7 +98,7 @@ sidebar_position: 10
 - **Tiles** — Parts of a large image rendered one at a time, so a material or a bake fits in GPU memory. See [Graphs and evaluation](../concepts/graphs-and-evaluation.md#large-images-in-tiles).
 - **Tiling** — A texture repeating without a seam; also how many times a material repeats across a model's slot. See [Making a texture tile](../how-to/make-a-texture-tile.md).
 - **Tone mapping** — Bringing light brighter than a screen can show into its range, the last step of a render profile before its LUT. See [Color](../concepts/color.md#light-in-the-3d-view).
-- **UDIM** — Texture coordinates laid out over several squares, each baked as maps of its own. See [UV tiles](../how-to/baking-from-models/parts-and-uvs.md#uv-tiles).
+- **UDIM** — A way of numbering the squares of texture coordinates: 1001 the 0–1 square, 1002 the one to its right, 1011 the one above it. The Cage Brush names its pages by it and `sstmf info` lists them; a bake wraps every square into one. See [UV tiles](../how-to/baking-from-models/parts-and-uvs.md#uv-tiles).
 - **Uniform** — A node output that is one value everywhere, held as that value rather than an image. See [Graphs and evaluation](../concepts/graphs-and-evaluation.md#what-is-kept).
 - **UV set** — One of up to eight sets of texture coordinates a model carries; a material says which it is laid by. See [UV set](../how-to/baking-from-models/parts-and-uvs.md#uv-set).
 - **Wire** — A connection from an output port to an input port, colored like the ports. See [Ports and values](../concepts/ports-and-values.md#port-colors).

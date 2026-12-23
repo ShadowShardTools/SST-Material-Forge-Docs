@@ -36,7 +36,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 
 ### Baking {#baking}
 
-- **Model Bake**: maps from a high poly onto a low poly — normal, ambient occlusion, bent normal, thickness, curvature, height, position, ID, bevel and more — with painted cages, a texture set per material slot, UDIM tiles, the high poly's own materials carried over, and checks of what went wrong where (see [Baking maps from models](../how-to/baking-from-models/index.md)).
+- **Model Bake**: maps from a high poly onto a low poly — normal, ambient occlusion, bent normal, thickness, curvature, height, position, ID, bevel and more — with painted cages, a texture set per material slot, the high poly's own materials carried over, and checks of what went wrong where (see [Baking maps from models](../how-to/baking-from-models/index.md)).
 - **Exporting maps** at 64 to 8192 pixels, as PNG, TGA, TIFF, JPEG, WebP, OpenEXR, Radiance HDR, and block-compressed DDS and KTX2 with every mip map; every preset of a material in one go; bakes too large for the card cut into tiles (see [Saving, opening and exporting](../how-to/saving-and-exporting.md)).
 - **Engine presets** for Unreal Engine, Unity URP and HDRP, Godot 4 and glTF, with channels packed and the normal map convention each engine reads (see [Exporting for an engine](../how-to/export-for-an-engine.md)).
 
