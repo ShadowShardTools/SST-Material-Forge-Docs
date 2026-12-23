@@ -7637,7 +7637,7 @@
       "type": "sharpen",
       "label": "Sharpen",
       "category": "Effects",
-      "description": "Sharpens by adding back, Amount times over, the detail a blur of Radius would remove. Radius is in image widths, so a preview and a bake sharpen alike: a small one crisps fine texture, a large one lifts the local contrast of whole shapes — the broad, punchy kind of sharpening — without touching the overall levels. Threshold leaves flat areas alone, so fine noise is not amplified with the detail.",
+      "description": "Sharpens by adding back, Amount times over, the detail a blur of Radius would remove. Radius is in image widths, so a preview and a bake sharpen alike: a small one crisps fine texture, a large one lifts the local contrast of whole shapes — the broad, punchy kind of sharpening — without touching the overall levels. Threshold leaves flat areas alone, so fine noise is not amplified with the detail. Alpha is kept as it is; on Alpha Coverage the blur counts each colour only as far as it shows, so the transparent surround of a decal or text puts no halo inside its edge.",
       "tags": [
         "unsharp",
         "unsharp mask",
@@ -7682,6 +7682,14 @@
           "type": "int",
           "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -7756,9 +7764,29 @@
               "description": "Reads transparent black past the edge: nothing is there."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Sharpen is an unsharp mask: it blurs the image by Radius, takes the difference between the image and its blur — the detail — and adds that detail back Amount times over. A small Radius crisps fine texture such as a softened photograph; a large one lifts the local contrast of whole shapes without changing the overall levels.\n\nUse it to restore crispness after resizing or filtering a scanned texture, or to give an albedo or a height a little more bite.\n\n### Tips\n- Start with Amount near 1 and a very small Radius for fine detail; raise Radius for broad, punchy local contrast.\n- Raise Threshold a little on noisy photographs so flat areas are left alone and only real detail is sharpened.\n- Run Denoise first on a noisy image; sharpening amplifies noise as readily as detail.\n\n### Watch for\n- High Amount with a large Radius makes bright and dark halos along edges.\n- Values can go below 0 or above 1 near strong edges; clamp afterwards if the next node expects 0 to 1.\n- Alpha is passed through unchanged.",
+      "notes": "Sharpen is an unsharp mask: it blurs the image by Radius, takes the difference between the image and its blur — the detail — and adds that detail back Amount times over. A small Radius crisps fine texture such as a softened photograph; a large one lifts the local contrast of whole shapes without changing the overall levels.\n\nUse it to restore crispness after resizing or filtering a scanned texture, or to give an albedo or a height a little more bite.\n\n### Tips\n- Start with Amount near 1 and a very small Radius for fine detail; raise Radius for broad, punchy local contrast.\n- Raise Threshold a little on noisy photographs so flat areas are left alone and only real detail is sharpened.\n- Run Denoise first on a noisy image; sharpening amplifies noise as readily as detail.\n\n### Watch for\n- High Amount with a large Radius makes bright and dark halos along edges.\n- Values can go below 0 or above 1 near strong edges; clamp afterwards if the next node expects 0 to 1.\n- Alpha is passed through unchanged. On a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour then puts no bright or dark halo just inside the edge.",
       "related": [
         "high-pass",
         "blur",
@@ -19204,7 +19232,7 @@
       "type": "kuwahara",
       "label": "Kuwahara",
       "category": "Effects",
-      "description": "Smooths an image without crossing its edges, which leaves it looking painted. Radius is the brush, in image widths, so a preview and a bake paint alike. Every other blur asks what the neighbourhood averages to; this asks which part of it is most uniform and answers with that part’s average — so a flat area flattens further while an edge survives, because the part lying along one side of it is far more uniform than any part straddling it. Classic uses four overlapping quadrants, which is the original and the cheapest, and shows as blockiness on anything curved. Generalized cuts a disc into Sectors and weighs each by how uniform it is rather than letting one win outright, which is smooth where Classic steps; Sharpness decides how strongly uniformity is preferred. Anisotropic first asks the image which way it is changing and squashes the disc into an ellipse lying along each edge, so the sectors follow a curve the way a brush does; Anisotropy sets how far an ellipse may stretch — at 0 it is Generalized, and even turned up a flat area stays round, having no direction to stretch along. It costs a few passes more than the others. Alpha passes through. Tileable.",
+      "description": "Smooths an image without crossing its edges, which leaves it looking painted. Radius is the brush, in image widths, so a preview and a bake paint alike. Every other blur asks what the neighbourhood averages to; this asks which part of it is most uniform and answers with that part’s average — so a flat area flattens further while an edge survives, because the part lying along one side of it is far more uniform than any part straddling it. Classic uses four overlapping quadrants, which is the original and the cheapest, and shows as blockiness on anything curved. Generalized cuts a disc into Sectors and weighs each by how uniform it is rather than letting one win outright, which is smooth where Classic steps; Sharpness decides how strongly uniformity is preferred. Anisotropic first asks the image which way it is changing and squashes the disc into an ellipse lying along each edge, so the sectors follow a curve the way a brush does; Anisotropy sets how far an ellipse may stretch — at 0 it is Generalized, and even turned up a flat area stays round, having no direction to stretch along. It costs a few passes more than the others. Alpha passes through; on Alpha Coverage each colour counts only as far as it shows, so the transparent surround of a decal or text is not painted into its edge. Tileable.",
       "tags": [
         "painterly",
         "paint",
@@ -19276,6 +19304,14 @@
           "type": "int",
           "description": "How the node reads between pixels of its input.",
           "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
           "fromInput": true
         }
       ],
@@ -19423,9 +19459,29 @@
               "description": "Blends the four nearest pixels: smooth."
             }
           ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
         }
       ],
-      "notes": "Kuwahara smooths an image without crossing its edges, which leaves it looking painted. For each pixel it looks at the parts of the neighbourhood around it and answers with the average of the most uniform part, so flat areas flatten into strokes of color while edges survive. Classic uses four square quarters; Generalized cuts a disc into Sectors and blends them by how uniform each is; Anisotropic stretches the disc into an ellipse along each edge, so strokes follow curves the way a brush does.\n\nUse it for painterly, hand-painted looks, to stylise a photograph into flat areas of color, or to simplify a busy texture while keeping its shapes.\n\n### Tips\n- Anisotropic gives the most brush-like result; Classic is the cheapest when you only need a rough simplification.\n- Raise Sharpness for crisper edges and flatter fills; at 0 it behaves like an ordinary blur.\n- Follow it with a light Sharpen to bring out the stroke edges.\n\n### Watch for\n- More Sectors cost more, and Anisotropic takes a few more passes than the others.\n- Classic shows blocky steps on curved edges.\n- Alpha passes through unchanged.",
+      "notes": "Kuwahara smooths an image without crossing its edges, which leaves it looking painted. For each pixel it looks at the parts of the neighbourhood around it and answers with the average of the most uniform part, so flat areas flatten into strokes of color while edges survive. Classic uses four square quarters; Generalized cuts a disc into Sectors and blends them by how uniform each is; Anisotropic stretches the disc into an ellipse along each edge, so strokes follow curves the way a brush does.\n\nUse it for painterly, hand-painted looks, to stylise a photograph into flat areas of color, or to simplify a busy texture while keeping its shapes.\n\n### Tips\n- Anisotropic gives the most brush-like result; Classic is the cheapest when you only need a rough simplification.\n- Raise Sharpness for crisper edges and flatter fills; at 0 it behaves like an ordinary blur.\n- Follow it with a light Sharpen to bring out the stroke edges.\n\n### Watch for\n- More Sectors cost more, and Anisotropic takes a few more passes than the others.\n- Classic shows blocky steps on curved edges.\n- Alpha passes through unchanged. For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour is then not painted into the edge, which keeps its own colour.",
       "related": [
         "blur",
         "denoise",
