@@ -147,7 +147,7 @@
           "id": "param:columns",
           "label": "Columns",
           "type": "int",
-          "description": "How many squares across the image. Keep it even for the pattern to tile: an odd count puts two squares of one colour side by side at the seam.",
+          "description": "How many squares across the image. Keep it even for the pattern to tile: an odd count puts two squares of one color side by side at the seam.",
           "drives": "columns",
           "fromInput": true
         },
@@ -173,7 +173,7 @@
           "id": "columns",
           "label": "Columns",
           "kind": "int",
-          "description": "How many squares across the image. Keep it even for the pattern to tile: an odd count puts two squares of one colour side by side at the seam.",
+          "description": "How many squares across the image. Keep it even for the pattern to tile: an odd count puts two squares of one color side by side at the seam.",
           "default": 8,
           "min": 1,
           "max": 64
@@ -188,7 +188,7 @@
           "max": 64
         }
       ],
-      "notes": "Checkerboard fills the image with white and black squares in alternation, Columns across and Rows down, the bottom-left square white. Its edges are hard, with no smoothing between squares.\n\nUse it as a test pattern to check a model's UVs for stretching and seams, as a base for chequered floor tiles and flags, or as a quick two-value mask that alternates cell by cell.\n\n### Tips\n- Set Columns and Rows to the same even number for square checks on a square texture; unequal counts make oblong ones.\n- For checks with bevelled or grouted edges, start from Bricks with Row Offset 0, or draw Grid lines over the checkerboard.\n- For squares of two colours, wire it into a Gradient Map and set the gradient's two ends; for two materials in checks, use it as the mask of a Blend.\n\n### Watch for\n- An odd count puts two squares of the same shade side by side where the texture repeats, so the pattern no longer tiles as a checkerboard.\n- The hard edges alias when the texture is seen small or at a grazing angle; blur it slightly if that shows.",
+      "notes": "Checkerboard fills the image with white and black squares in alternation, Columns across and Rows down, the bottom-left square white. Its edges are hard, with no smoothing between squares.\n\nUse it as a test pattern to check a model's UVs for stretching and seams, as a base for chequered floor tiles and flags, or as a quick two-value mask that alternates cell by cell.\n\n### Tips\n- Set Columns and Rows to the same even number for square checks on a square texture; unequal counts make oblong ones.\n- For checks with bevelled or grouted edges, start from Bricks with Row Offset 0, or draw Grid lines over the checkerboard.\n- For squares of two colors, wire it into a Gradient Map and set the gradient's two ends; for two materials in checks, use it as the mask of a Blend.\n\n### Watch for\n- An odd count puts two squares of the same shade side by side where the texture repeats, so the pattern no longer tiles as a checkerboard.\n- The hard edges alias when the texture is seen small or at a grazing angle; blur it slightly if that shows.",
       "related": [
         "grid",
         "tile-it",
@@ -449,7 +449,7 @@
           "max": 9999
         }
       ],
-      "notes": "Bricks draws a running-bond brick wall as a single grayscale image: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. It works as a height map, a mask of bricks against mortar, and a per-brick variation map at once.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and colour.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick colour with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n\n### Watch for\n- With a Row Offset, keep Rows even: an odd count puts two unshifted rows together where the texture repeats top to bottom.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
+      "notes": "Bricks draws a running-bond brick wall as a single grayscale image: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. It works as a height map, a mask of bricks against mortar, and a per-brick variation map at once.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and color.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick color with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n\n### Watch for\n- With a Row Offset, keep Rows even: an odd count puts two unshifted rows together where the texture repeats top to bottom.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
       "related": [
         "grid",
         "bevel",
@@ -1577,7 +1577,7 @@
           "max": 9999
         }
       ],
-      "notes": "2D Fractal Noise is the general-purpose organic noise. It adds up several layers (octaves) of a smooth noise, each finer and fainter than the one before, so broad shapes carry smaller and smaller detail on top. The result is scaled so its contrast stays the same however many octaves you add, and it tiles across the image edges at any setting.\n\nReach for it whenever a material needs natural, unpatterned variation: clouds and smoke, dirt and grime masks, roughness breakup, colour variation on a base colour, rolling heights for terrain or plaster. One octave gives plain smooth noise; Ridged octaves give mountain ridges and veins, Billow gives puffy clouds and lumpy stone.\n\n### Tips\n- Start with Scale for the size of the biggest shapes, then add Octaves for detail. Raise Diminish for a rougher, grainier surface; lower it for a soft one.\n- Use Amplitude and Pivot instead of a separate Levels node for quick contrast and brightness: Amplitude 1 with Pivot 0.5 gives a punchy mask that clips at both ends.\n- A little Warp (0.1 to 0.3) breaks up the regular rolling look and gives marbled, flowing shapes.\n- Set Channels to RG and feed it into Warp's vector input for a smooth random displacement of another image.\n- Stretch above 1 draws the shapes out sideways, for strata, rock layers or wind-blown dust.\n\n### Watch for\n- Scale, Octaves and Seed set the whole lattice: driving them with a map that changes across the image tears the noise instead of varying it smoothly.\n- Octaves finer than the image's pixels fade out on their own, so a low-resolution preview and a large bake look alike, but extra octaves add nothing at a small resolution.\n- Lacunarity is rounded per octave to a whole number of cells so the noise keeps tiling: odd values such as 2.3 land only close to what is asked.\n- Amplitude above 0.5 clips the brightest and darkest values flat; check heights for plateaus if you raise it.",
+      "notes": "2D Fractal Noise is the general-purpose organic noise. It adds up several layers (octaves) of a smooth noise, each finer and fainter than the one before, so broad shapes carry smaller and smaller detail on top. The result is scaled so its contrast stays the same however many octaves you add, and it tiles across the image edges at any setting.\n\nReach for it whenever a material needs natural, unpatterned variation: clouds and smoke, dirt and grime masks, roughness breakup, color variation on a base color, rolling heights for terrain or plaster. One octave gives plain smooth noise; Ridged octaves give mountain ridges and veins, Billow gives puffy clouds and lumpy stone.\n\n### Tips\n- Start with Scale for the size of the biggest shapes, then add Octaves for detail. Raise Diminish for a rougher, grainier surface; lower it for a soft one.\n- Use Amplitude and Pivot instead of a separate Levels node for quick contrast and brightness: Amplitude 1 with Pivot 0.5 gives a punchy mask that clips at both ends.\n- A little Warp (0.1 to 0.3) breaks up the regular rolling look and gives marbled, flowing shapes.\n- Set Channels to RG and feed it into Warp's vector input for a smooth random displacement of another image.\n- Stretch above 1 draws the shapes out sideways, for strata, rock layers or wind-blown dust.\n\n### Watch for\n- Scale, Octaves and Seed set the whole lattice: driving them with a map that changes across the image tears the noise instead of varying it smoothly.\n- Octaves finer than the image's pixels fade out on their own, so a low-resolution preview and a large bake look alike, but extra octaves add nothing at a small resolution.\n- Lacunarity is rounded per octave to a whole number of cells so the noise keeps tiling: odd values such as 2.3 land only close to what is asked.\n- Amplitude above 0.5 clips the brightest and darkest values flat; check heights for plateaus if you raise it.",
       "related": [
         "worley-noise-2d",
         "anisotropic-noise-2d",
@@ -1920,7 +1920,7 @@
           "max": 9999
         }
       ],
-      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, or dots at the points themselves. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone colour or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks are measured in cells, not pixels, so their width grows and shrinks with Scale.",
+      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, or dots at the points themselves. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone color or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks are measured in cells, not pixels, so their width grows and shrinks with Scale.",
       "related": [
         "fractal-noise-2d",
         "height-to-normal",
@@ -2147,7 +2147,7 @@
           "max": 9999
         }
       ],
-      "notes": "2D White Noise gives every cell its own random value with no relation to its neighbours. At the largest Scale each pixel is its own cell at any resolution, which makes fine grain; at a lower Scale you get a grid of flat random squares. Gaussian distribution gathers the values about the middle, the way film and sensor grain behave, while Uniform spreads them evenly from dark to light.\n\nUse it for grain and speckle, for breaking up banding in smooth gradients, for subtle roughness noise, and at a low Scale for per-tile or per-pixel-block random values.\n\n### Tips\n- Blend a faint, Gaussian white noise over a smooth roughness or colour map to break up banding and the too-clean look of procedural textures.\n- Lower Scale to the number of tiles in a tiled pattern to get one random value per tile.\n- Blur it slightly for a soft, fine-grained texture that still has no larger structure.\n- Stretch draws the cells into thin strips, a quick way to get scratchy, streaky grain.\n\n### Watch for\n- At the largest Scale the result changes completely with the material's resolution, since every pixel is its own cell: a preview and a bake at another size do not match pixel for pixel.\n- Gaussian values beyond three standard deviations, and any value pushed past 0 or 1 by Amplitude, are clipped.\n- It has no smooth structure at all, so it rarely makes a good height on its own: it becomes harsh, noisy normals.",
+      "notes": "2D White Noise gives every cell its own random value with no relation to its neighbours. At the largest Scale each pixel is its own cell at any resolution, which makes fine grain; at a lower Scale you get a grid of flat random squares. Gaussian distribution gathers the values about the middle, the way film and sensor grain behave, while Uniform spreads them evenly from dark to light.\n\nUse it for grain and speckle, for breaking up banding in smooth gradients, for subtle roughness noise, and at a low Scale for per-tile or per-pixel-block random values.\n\n### Tips\n- Blend a faint, Gaussian white noise over a smooth roughness or color map to break up banding and the too-clean look of procedural textures.\n- Lower Scale to the number of tiles in a tiled pattern to get one random value per tile.\n- Blur it slightly for a soft, fine-grained texture that still has no larger structure.\n- Stretch draws the cells into thin strips, a quick way to get scratchy, streaky grain.\n\n### Watch for\n- At the largest Scale the result changes completely with the material's resolution, since every pixel is its own cell: a preview and a bake at another size do not match pixel for pixel.\n- Gaussian values beyond three standard deviations, and any value pushed past 0 or 1 by Amplitude, are clipped.\n- It has no smooth structure at all, so it rarely makes a good height on its own: it becomes harsh, noisy normals.",
       "related": [
         "blue-noise-2d",
         "blur",
@@ -3315,7 +3315,7 @@
           "max": 9999
         }
       ],
-      "notes": "2D Flake Noise makes metallic flakes, as in car paint, glitter and sparkling coatings. It scatters round discs of random size over the image, one chance per cell, and gives three outputs drawn from the same flakes: a value per flake (1 less a random amount up to Variation, black between flakes), a tangent-space normal map in which each flake faces its own way, and a presence map saying how near the surface each flake sits.\n\nThe Normal output is what makes the flakes glint: each one catches the light at its own angle. Blend it into the surface's normal, and use the value output to vary each flake's colour, metalness or roughness.\n\n### Tips\n- Scale sets how many flakes fit across the image, so higher means smaller flakes; car paint wants a few hundred.\n- Combine the flake normal with the base normal using Normal Blend, and lower its strength there for subtler sparkle.\n- Change Variation Seed to reshuffle the flakes' values without moving any of them, and Seed to move the flakes themselves.\n- Use Presence to decide which of two overlapping flake layers shows, or to drive a coat's thickness per flake.\n\n### Watch for\n- Flakes are small by design: at a low resolution a few hundred across fall below a pixel or two and turn to noise. Check the look at the resolution you will bake at.\n- The three outputs are drawn in a pass each, so the node costs three times a single noise.\n- Where flakes overlap, the one with the higher presence covers the other, edge and all.",
+      "notes": "2D Flake Noise makes metallic flakes, as in car paint, glitter and sparkling coatings. It scatters round discs of random size over the image, one chance per cell, and gives three outputs drawn from the same flakes: a value per flake (1 less a random amount up to Variation, black between flakes), a tangent-space normal map in which each flake faces its own way, and a presence map saying how near the surface each flake sits.\n\nThe Normal output is what makes the flakes glint: each one catches the light at its own angle. Blend it into the surface's normal, and use the value output to vary each flake's color, metalness or roughness.\n\n### Tips\n- Scale sets how many flakes fit across the image, so higher means smaller flakes; car paint wants a few hundred.\n- Combine the flake normal with the base normal using Normal Blend, and lower its strength there for subtler sparkle.\n- Change Variation Seed to reshuffle the flakes' values without moving any of them, and Seed to move the flakes themselves.\n- Use Presence to decide which of two overlapping flake layers shows, or to drive a coat's thickness per flake.\n\n### Watch for\n- Flakes are small by design: at a low resolution a few hundred across fall below a pixel or two and turn to noise. Check the look at the resolution you will bake at.\n- The three outputs are drawn in a pass each, so the node costs three times a single noise.\n- Where flakes overlap, the one with the higher presence covers the other, edge and all.",
       "related": [
         "normal-blend",
         "blend",
@@ -3516,7 +3516,7 @@
           "max": 9999
         }
       ],
-      "notes": "2D Curl Noise is a swirling flow field: at each pixel it gives a direction and strength of flow, sideways in red and vertical in green, with 0.5 standing still. The field is taken from the slopes of a fractal noise in a way that makes it divergence-free: the flow never gathers into a point or spreads out from one, it only turns. What it pushes swirls and folds around itself rather than pinching together, as smoke and liquids do.\n\nFeed it into Warp's vector input to swirl another image: smoke and ink, marble and agate, turbulent liquid, stirred paint, wispy cloud edges.\n\n### Tips\n- In Warp, keep Intensity low at first, then raise Steps so a strong warp follows the flow round its swirls instead of folding over itself.\n- Set Warp's Path to Average to streak the image along the flow, for smoke trails and stirred paint.\n- More Octaves add small eddies inside the large swirls; fewer give broad, lazy currents.\n\n### Watch for\n- It is a vector, not a height: viewed as an image it looks like a soft colour noise, and using it directly as a mask or height rarely makes sense.\n- A small part of the field, where the octaves line up, can still pass the 0 to 1 range and be clipped.\n- Two channels of 2D Fractal Noise are not a substitute: their flow gathers and spreads, so what it warps pinches and stretches.",
+      "notes": "2D Curl Noise is a swirling flow field: at each pixel it gives a direction and strength of flow, sideways in red and vertical in green, with 0.5 standing still. The field is taken from the slopes of a fractal noise in a way that makes it divergence-free: the flow never gathers into a point or spreads out from one, it only turns. What it pushes swirls and folds around itself rather than pinching together, as smoke and liquids do.\n\nFeed it into Warp's vector input to swirl another image: smoke and ink, marble and agate, turbulent liquid, stirred paint, wispy cloud edges.\n\n### Tips\n- In Warp, keep Intensity low at first, then raise Steps so a strong warp follows the flow round its swirls instead of folding over itself.\n- Set Warp's Path to Average to streak the image along the flow, for smoke trails and stirred paint.\n- More Octaves add small eddies inside the large swirls; fewer give broad, lazy currents.\n\n### Watch for\n- It is a vector, not a height: viewed as an image it looks like a soft color noise, and using it directly as a mask or height rarely makes sense.\n- A small part of the field, where the octaves line up, can still pass the 0 to 1 range and be clipped.\n- Two channels of 2D Fractal Noise are not a substitute: their flow gathers and spreads, so what it warps pinches and stretches.",
       "related": [
         "warp",
         "fractal-noise-2d",
@@ -5234,17 +5234,17 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
       ],
-      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radius under about half a pixel at the output size changes nothing.",
+      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radius under about half a pixel at the output size changes nothing.",
       "related": [
         "high-pass",
         "sharpen",
@@ -5666,12 +5666,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -5910,6 +5910,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -5924,12 +5929,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -7637,7 +7642,7 @@
       "type": "sharpen",
       "label": "Sharpen",
       "category": "Effects",
-      "description": "Sharpens by adding back, Amount times over, the detail a blur of Radius would remove. Radius is in image widths, so a preview and a bake sharpen alike: a small one crisps fine texture, a large one lifts the local contrast of whole shapes — the broad, punchy kind of sharpening — without touching the overall levels. Threshold leaves flat areas alone, so fine noise is not amplified with the detail. Alpha is kept as it is; on Alpha Coverage the blur counts each colour only as far as it shows, so the transparent surround of a decal or text puts no halo inside its edge.",
+      "description": "Sharpens by adding back, Amount times over, the detail a blur of Radius would remove. Radius is in image widths, so a preview and a bake sharpen alike: a small one crisps fine texture, a large one lifts the local contrast of whole shapes — the broad, punchy kind of sharpening — without touching the overall levels. Threshold leaves flat areas alone, so fine noise is not amplified with the detail. Alpha is kept as it is; on Alpha Coverage the blur counts each color only as far as it shows, so the transparent surround of a decal or text puts no halo inside its edge.",
       "tags": [
         "unsharp",
         "unsharp mask",
@@ -7776,17 +7781,17 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
       ],
-      "notes": "Sharpen is an unsharp mask: it blurs the image by Radius, takes the difference between the image and its blur — the detail — and adds that detail back Amount times over. A small Radius crisps fine texture such as a softened photograph; a large one lifts the local contrast of whole shapes without changing the overall levels.\n\nUse it to restore crispness after resizing or filtering a scanned texture, or to give an albedo or a height a little more bite.\n\n### Tips\n- Start with Amount near 1 and a very small Radius for fine detail; raise Radius for broad, punchy local contrast.\n- Raise Threshold a little on noisy photographs so flat areas are left alone and only real detail is sharpened.\n- Run Denoise first on a noisy image; sharpening amplifies noise as readily as detail.\n\n### Watch for\n- High Amount with a large Radius makes bright and dark halos along edges.\n- Values can go below 0 or above 1 near strong edges; clamp afterwards if the next node expects 0 to 1.\n- Alpha is passed through unchanged. On a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour then puts no bright or dark halo just inside the edge.",
+      "notes": "Sharpen is an unsharp mask: it blurs the image by Radius, takes the difference between the image and its blur — the detail — and adds that detail back Amount times over. A small Radius crisps fine texture such as a softened photograph; a large one lifts the local contrast of whole shapes without changing the overall levels.\n\nUse it to restore crispness after resizing or filtering a scanned texture, or to give an albedo or a height a little more bite.\n\n### Tips\n- Start with Amount near 1 and a very small Radius for fine detail; raise Radius for broad, punchy local contrast.\n- Raise Threshold a little on noisy photographs so flat areas are left alone and only real detail is sharpened.\n- Run Denoise first on a noisy image; sharpening amplifies noise as readily as detail.\n\n### Watch for\n- High Amount with a large Radius makes bright and dark halos along edges.\n- Values can go below 0 or above 1 near strong edges; clamp afterwards if the next node expects 0 to 1.\n- Alpha is passed through unchanged. On a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then puts no bright or dark halo just inside the edge.",
       "related": [
         "high-pass",
         "blur",
@@ -7798,7 +7803,7 @@
       "type": "high-pass",
       "label": "High Pass",
       "category": "Effects",
-      "description": "Keeps what an image has finer than Radius and takes away the rest: the image less its blur, around a middle grey. A gradient of light across a photograph, a vignette, any shading broader than Radius falls away; texture, grain and edges stay, ready to become height or detail, or to be laid over a flat colour with an Overlay blend. Radius is in image widths, so the same detail is kept at any resolution; Strength scales what is left.",
+      "description": "Keeps what an image has finer than Radius and takes away the rest: the image less its blur, around a middle grey. A gradient of light across a photograph, a vignette, any shading broader than Radius falls away; texture, grain and edges stay, ready to become height or detail, or to be laid over a flat color with an Overlay blend. Radius is in image widths, so the same detail is kept at any resolution; Strength scales what is left.",
       "tags": [
         "highpass",
         "detail",
@@ -8480,12 +8485,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -8784,6 +8789,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -8798,12 +8808,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -9427,7 +9437,7 @@
       "type": "scatter",
       "label": "Scatter",
       "category": "Patterns",
-      "description": "Places Pattern many times over the image, each copy with its own size, angle and shade. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it. Rotation turns every copy clockwise. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way by up to half that share of the way to its neighbour, and Random Value darkens it — each from its own part of the seed, so turning one up leaves the others as they were. Density thins the copies out, and a Mask thins them where it is dark, read once per copy so a copy is wholly there or wholly gone. Blend decides what overlapping copies do: Max joins them, which is what a height or a mask wants; Add accumulates; Over lets later copies cover earlier ones by their alpha. Tileable: a copy running off one edge is the same copy arriving at the other.",
+      "description": "Places Pattern many times over the image, each copy with its own size, angle and shade. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it. Rotation turns every copy clockwise. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way by up to half that share of the way to its neighbour, Random Hue turns its colors round the color wheel, Random Saturation greys them and Random Value darkens it — each from its own part of the seed, so turning one up leaves the others as they were. A Color image tints each copy by its color under the copy’s centre: a gradient or a noise gives every copy its own tint. Density thins the copies out, and a Mask thins them where it is dark. A Direction map — a vector in red and green, or an angle — turns each copy to point the way it points and moves it that way by Move Copies. The Mask, the Direction and any map on Scale, Size or Density are read once per copy, under its centre, so a copy is wholly there or wholly gone and one size throughout. ID gives the copy that shows at each pixel a value of its own, Copy UV where in that copy the pixel is, and Centre where its centre is, so each copy can be colored, shaded or masked on its own downstream. Blend decides what overlapping copies do: Max joins them, which is what a height or a mask wants; Add accumulates; Over lets later copies cover earlier ones by their alpha. Tileable: a copy running off one edge is the same copy arriving at the other.",
       "tags": [
         "splatter",
         "stamp",
@@ -9464,6 +9474,18 @@
           "label": "Mask",
           "type": "grayscale",
           "description": "Where copies may appear: each copy reads the mask’s brightness once, at its centre, as its chance of being kept, so it is wholly there or wholly gone. Nothing connected keeps them all."
+        },
+        {
+          "id": "color",
+          "label": "Color",
+          "type": "rgba",
+          "description": "Tints each copy: the copy is multiplied by this image’s color under its centre, one color for the whole copy, so a gradient or a noise gives every copy its own tint. Unconnected, the copies keep their own colors."
+        },
+        {
+          "id": "direction",
+          "label": "Direction",
+          "type": "rgba",
+          "description": "Which way each copy points and moves, read once under its centre, as Direction Mode says. Unconnected, the copies keep their angles and places."
         },
         {
           "id": "param:scale",
@@ -9583,6 +9605,22 @@
           "fromInput": true
         },
         {
+          "id": "param:hueRandom",
+          "label": "Random Hue",
+          "type": "grayscale",
+          "description": "Turns each copy’s colors round the color wheel by a random amount: at 1 a copy can take any hue, at 0.2 the hues stay near the pattern’s. Gray copies have no hue to turn.",
+          "drives": "hueRandom",
+          "fromInput": true
+        },
+        {
+          "id": "param:saturationRandom",
+          "label": "Random Saturation",
+          "type": "grayscale",
+          "description": "Greys each copy by a random amount, up to this share of its saturation, so some copies are paler than others.",
+          "drives": "saturationRandom",
+          "fromInput": true
+        },
+        {
           "id": "param:valueRandom",
           "label": "Random Value",
           "type": "grayscale",
@@ -9607,6 +9645,30 @@
           "fromInput": true
         },
         {
+          "id": "param:directionMode",
+          "label": "Direction Mode",
+          "type": "int",
+          "description": "How the Direction map is read.",
+          "drives": "directionMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:directionTurn",
+          "label": "Turn Copies",
+          "type": "boolean",
+          "description": "Turns each copy so its top points the way the Direction map points under its centre; Rotation and Random Rotation turn it further from there. Where the map is still, the copy keeps its angle.",
+          "drives": "directionTurn",
+          "fromInput": true
+        },
+        {
+          "id": "param:directionMove",
+          "label": "Move Copies",
+          "type": "grayscale",
+          "description": "Moves each copy the way the Direction map points under its centre, by up to this far, in image widths: the full distance where the map points at full strength, less where it is weaker, none where it is still.",
+          "drives": "directionMove",
+          "fromInput": true
+        },
+        {
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
@@ -9628,8 +9690,26 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "The copies, as the same kind of image as the pattern — in color on Multi: on black for Max and Add, on transparency for Over.",
+          "description": "The copies, as the same kind of image as the pattern (in color once a color image is wired to Color) — in color on Multi: on black for Max and Add, on transparency for Over.",
           "adaptive": true
+        },
+        {
+          "id": "id",
+          "label": "ID",
+          "type": "grayscale",
+          "description": "A value of its own, 0 to 1, for the copy that shows at each pixel — on Over the one on top, on Max and Add the brightest — and 0 where none does. The same Seed gives the same IDs as 2D SDF Scatter. Feed it to a Gradient Map to color each copy, or to a Threshold to pick some."
+        },
+        {
+          "id": "uv",
+          "label": "Copy UV",
+          "type": "rg",
+          "description": "Where in the copy that shows the pixel is: 0 to 1 across it in red and down it in green, turning and moving with the copy. Drive a gradient across each copy, or read another image into each one with UV Transform."
+        },
+        {
+          "id": "centre",
+          "label": "Centre",
+          "type": "rg",
+          "description": "Where the centre of the copy that shows is on the image, in red and green, 0 to 1. Read an image there to give each copy one value of it."
         }
       ],
       "parameters": [
@@ -9853,6 +9933,26 @@
           "max": 1
         },
         {
+          "id": "hueRandom",
+          "label": "Random Hue",
+          "kind": "float",
+          "description": "Turns each copy’s colors round the color wheel by a random amount: at 1 a copy can take any hue, at 0.2 the hues stay near the pattern’s. Gray copies have no hue to turn.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "saturationRandom",
+          "label": "Random Saturation",
+          "kind": "float",
+          "description": "Greys each copy by a random amount, up to this share of its saturation, so some copies are paler than others.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "valueRandom",
           "label": "Random Value",
           "kind": "float",
@@ -9895,6 +9995,44 @@
               "description": "Later copies cover earlier ones by their own alpha; the image is transparent where no copy lands."
             }
           ]
+        },
+        {
+          "id": "directionMode",
+          "label": "Direction Mode",
+          "kind": "enum",
+          "description": "How the Direction map is read.",
+          "group": "Direction",
+          "default": "vector",
+          "options": [
+            {
+              "value": "vector",
+              "label": "Vector",
+              "description": "Red and green as a direction, 0.5 being still: what 2D Spline Direction Field and Warp’s Vector mode use, and what a Curl Noise gives."
+            },
+            {
+              "value": "angle",
+              "label": "Angle",
+              "description": "Brightness as a heading: 0 points right, 0.25 down, 0.5 left and 0.75 up."
+            }
+          ]
+        },
+        {
+          "id": "directionTurn",
+          "label": "Turn Copies",
+          "kind": "bool",
+          "description": "Turns each copy so its top points the way the Direction map points under its centre; Rotation and Random Rotation turn it further from there. Where the map is still, the copy keeps its angle.",
+          "group": "Direction",
+          "default": true
+        },
+        {
+          "id": "directionMove",
+          "label": "Move Copies",
+          "kind": "float",
+          "description": "Moves each copy the way the Direction map points under its centre, by up to this far, in image widths: the full distance where the map points at full strength, less where it is weaker, none where it is still.",
+          "group": "Direction",
+          "default": 0,
+          "min": 0,
+          "max": 0.5
         },
         {
           "id": "sampling",
@@ -9952,7 +10090,7 @@
           ]
         }
       ],
-      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position and brightness, Density thins them out, and a Mask decides where they may appear.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\nShapes says what each copy is. On Single every copy is the image on Pattern. On Multi every copy can be a different shape: the Shapes input takes a structure, the shapes put together with Structure Combine, and each copy picks one of its fields at random, each as likely. Up to 16 shapes are read, each at its own size. Use Multi where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- On Multi, wire the same shape into two fields to make it twice as likely as the others, and wire a clear Constant (alpha 0) into a field to make a share of the copies not appear.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- On Multi a field left unwired is not one of the shapes: it does not leave copies empty, it is simply never picked. Past 16 fields, the rest are not read.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map.",
+      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position, hue, saturation and brightness, Density thins them out, and a Mask decides where they may appear. A Color image tints each copy with its color under the copy's centre.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\nShapes says what each copy is. On Single every copy is the image on Pattern. On Multi every copy can be a different shape: the Shapes input takes a structure, the shapes put together with Structure Combine, and each copy picks one of its fields at random, each as likely. Up to 16 shapes are read, each at its own size. Use Multi where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- For leaves, tiles or sweets in many colors, scatter a colored pattern and raise Random Hue a little; Random Saturation then makes some paler. To choose the colors yourself, wire a gradient or a noise colored by Gradient Map to Color.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- Wire a blurred noise or a 2D Spline Direction Field to Direction for leaves, scales or fur that lie along a flow; Move Copies then drifts them along it.\n- ID into a Gradient Map colors each copy on its own; Copy UV runs a gradient or another image across each copy, so pebbles can be shaded from one side.\n- On Multi, wire the same shape into two fields to make it twice as likely as the others, and wire a clear Constant (alpha 0) into a field to make a share of the copies not appear.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- On Multi a field left unwired is not one of the shapes: it does not leave copies empty, it is simply never picked. Past 16 fields, the rest are not read.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map. Those maps, the Mask and the Direction are read once per copy, under its centre, so a copy is always one size, never stretched across itself.\n- ID, Copy UV and Centre tell the copy that shows at each pixel: where copies overlap, the one on top on Over and the brightest on Max and Add.",
       "related": [
         "shape",
         "structure-combine",
@@ -12974,6 +13112,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -12988,12 +13131,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -14143,7 +14286,7 @@
       "type": "spline2d-fill",
       "label": "2D Spline Fill",
       "category": "2D Splines",
-      "description": "Fills the inside of curves as a mask: its own curve, or every curve on its Spline input. An open curve is filled as though a straight line joined its ends. Rule decides what counts as inside where curves overlap: Non-zero fills everywhere they wind round, Even-odd fills every other layer, so a curve inside another cuts a hole in it. Tile lets a shape crossing an edge fill on both sides of it. ID gives every shape a value of its own, per Seed — the same a 2D Spline Render of its curve gives it — so traced stones or tiles can each take their own colour or height; an island inside a hole is a shape of its own. Bevel rises from 0 at the edge to 1 at Bevel Width inside, ready to become a height.",
+      "description": "Fills the inside of curves as a mask: its own curve, or every curve on its Spline input. An open curve is filled as though a straight line joined its ends. Rule decides what counts as inside where curves overlap: Non-zero fills everywhere they wind round, Even-odd fills every other layer, so a curve inside another cuts a hole in it. Tile lets a shape crossing an edge fill on both sides of it. ID gives every shape a value of its own, per Seed — the same a 2D Spline Render of its curve gives it — so traced stones or tiles can each take their own color or height; an island inside a hole is a shape of its own. Bevel rises from 0 at the edge to 1 at Bevel Width inside, ready to become a height.",
       "tags": [],
       "inputs": [
         {
@@ -19232,7 +19375,7 @@
       "type": "kuwahara",
       "label": "Kuwahara",
       "category": "Effects",
-      "description": "Smooths an image without crossing its edges, which leaves it looking painted. Radius is the brush, in image widths, so a preview and a bake paint alike. Every other blur asks what the neighbourhood averages to; this asks which part of it is most uniform and answers with that part’s average — so a flat area flattens further while an edge survives, because the part lying along one side of it is far more uniform than any part straddling it. Classic uses four overlapping quadrants, which is the original and the cheapest, and shows as blockiness on anything curved. Generalized cuts a disc into Sectors and weighs each by how uniform it is rather than letting one win outright, which is smooth where Classic steps; Sharpness decides how strongly uniformity is preferred. Anisotropic first asks the image which way it is changing and squashes the disc into an ellipse lying along each edge, so the sectors follow a curve the way a brush does; Anisotropy sets how far an ellipse may stretch — at 0 it is Generalized, and even turned up a flat area stays round, having no direction to stretch along. It costs a few passes more than the others. Alpha passes through; on Alpha Coverage each colour counts only as far as it shows, so the transparent surround of a decal or text is not painted into its edge. Tileable.",
+      "description": "Smooths an image without crossing its edges, which leaves it looking painted. Radius is the brush, in image widths, so a preview and a bake paint alike. Every other blur asks what the neighbourhood averages to; this asks which part of it is most uniform and answers with that part’s average — so a flat area flattens further while an edge survives, because the part lying along one side of it is far more uniform than any part straddling it. Classic uses four overlapping quadrants, which is the original and the cheapest, and shows as blockiness on anything curved. Generalized cuts a disc into Sectors and weighs each by how uniform it is rather than letting one win outright, which is smooth where Classic steps; Sharpness decides how strongly uniformity is preferred. Anisotropic first asks the image which way it is changing and squashes the disc into an ellipse lying along each edge, so the sectors follow a curve the way a brush does; Anisotropy sets how far an ellipse may stretch — at 0 it is Generalized, and even turned up a flat area stays round, having no direction to stretch along. It costs a few passes more than the others. Alpha passes through; on Alpha Coverage each color counts only as far as it shows, so the transparent surround of a decal or text is not painted into its edge. Tileable.",
       "tags": [
         "painterly",
         "paint",
@@ -19471,17 +19614,17 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
       ],
-      "notes": "Kuwahara smooths an image without crossing its edges, which leaves it looking painted. For each pixel it looks at the parts of the neighbourhood around it and answers with the average of the most uniform part, so flat areas flatten into strokes of color while edges survive. Classic uses four square quarters; Generalized cuts a disc into Sectors and blends them by how uniform each is; Anisotropic stretches the disc into an ellipse along each edge, so strokes follow curves the way a brush does.\n\nUse it for painterly, hand-painted looks, to stylise a photograph into flat areas of color, or to simplify a busy texture while keeping its shapes.\n\n### Tips\n- Anisotropic gives the most brush-like result; Classic is the cheapest when you only need a rough simplification.\n- Raise Sharpness for crisper edges and flatter fills; at 0 it behaves like an ordinary blur.\n- Follow it with a light Sharpen to bring out the stroke edges.\n\n### Watch for\n- More Sectors cost more, and Anisotropic takes a few more passes than the others.\n- Classic shows blocky steps on curved edges.\n- Alpha passes through unchanged. For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's colour is then not painted into the edge, which keeps its own colour.",
+      "notes": "Kuwahara smooths an image without crossing its edges, which leaves it looking painted. For each pixel it looks at the parts of the neighbourhood around it and answers with the average of the most uniform part, so flat areas flatten into strokes of color while edges survive. Classic uses four square quarters; Generalized cuts a disc into Sectors and blends them by how uniform each is; Anisotropic stretches the disc into an ellipse along each edge, so strokes follow curves the way a brush does.\n\nUse it for painterly, hand-painted looks, to stylise a photograph into flat areas of color, or to simplify a busy texture while keeping its shapes.\n\n### Tips\n- Anisotropic gives the most brush-like result; Classic is the cheapest when you only need a rough simplification.\n- Raise Sharpness for crisper edges and flatter fills; at 0 it behaves like an ordinary blur.\n- Follow it with a light Sharpen to bring out the stroke edges.\n\n### Watch for\n- More Sectors cost more, and Anisotropic takes a few more passes than the others.\n- Classic shows blocky steps on curved edges.\n- Alpha passes through unchanged. For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color is then not painted into the edge, which keeps its own color.",
       "related": [
         "blur",
         "denoise",
@@ -19717,12 +19860,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -20493,6 +20636,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -20507,12 +20655,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -23060,12 +23208,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -24646,7 +24794,7 @@
         "color",
         "grayscale",
         "sample",
-        "per shape colour"
+        "per shape color"
       ],
       "inputs": [
         {
@@ -25179,6 +25327,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -25193,12 +25346,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -25359,6 +25512,11 @@
               "value": "linear",
               "label": "Linear",
               "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
             }
           ]
         },
@@ -25373,12 +25531,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -25692,12 +25850,12 @@
             {
               "value": "straight",
               "label": "Straight",
-              "description": "Blends colour and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
             },
             {
               "value": "coverage",
               "label": "Coverage",
-              "description": "Takes alpha as how much of each pixel is there, so a colour counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
             }
           ]
         }
@@ -25900,7 +26058,6 @@
       "description": "Replaces colors within Tolerance of From with To. Softness widens the edge of the selection; Match selects by the whole color, or by Hue & Saturation alone so the lit and shaded sides of one paint are caught alike. Keep Shading moves the color rather than flattening it, so highlights and shadows survive. Color Key makes the same selection as a mask.",
       "tags": [
         "recolor",
-        "recolour",
         "swap",
         "chroma",
         "key",
@@ -26052,7 +26209,7 @@
       "description": "White where the input is within Tolerance of Color, black elsewhere, fading across Softness between. Match by the whole color, or by Hue & Saturation alone, so the lit and shaded sides of one paint are picked alike. The same selection Replace Color makes, as a mask to drive anything else: a blend, a roughness change, a wear pass.",
       "tags": [
         "select color",
-        "colour select",
+        "color select",
         "chroma key",
         "id mask",
         "pick",
@@ -26184,7 +26341,6 @@
       "description": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right. Add as many stops as you need, each with its own opacity, blended linearly, smoothly, as constant bands or along a spline. Expose the gradient to wire a material’s Gradient input to it, and the material can be recolored from its Settings, without opening the graph.",
       "tags": [
         "colorize",
-        "colourise",
         "ramp",
         "lut",
         "tint"
@@ -26242,7 +26398,6 @@
         "value",
         "hsv",
         "hsv adjust",
-        "colour",
         "color",
         "tint"
       ],
@@ -26529,7 +26684,6 @@
         "cool",
         "warmth",
         "tint",
-        "colour temperature",
         "color temperature"
       ],
       "inputs": [
@@ -26824,7 +26978,6 @@
       "category": "Adjustments",
       "description": "Converts a color from one space to another: RGB (sRGB-encoded, as a picture is stored), Linear (the light it stands for) or HSV (hue, saturation and value, each 0 to 1). HSV is reached from and left through RGB. The same space on both sides changes nothing; alpha is unchanged.",
       "tags": [
-        "colour space",
         "color space",
         "hue",
         "hsv",
@@ -27162,7 +27315,6 @@
         "smart saturation",
         "muted",
         "vivid",
-        "colour",
         "color"
       ],
       "inputs": [
@@ -30416,13 +30568,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The first value: a number, a color or a vector. Unconnected, it reads 0."
+          "description": "The first value: a number, a color or a vector. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The value added to A. A grayscale value is added to every channel of A. Unconnected, it reads 0."
+          "description": "The value added to A. A grayscale value is added to every channel of A. Unconnected, the B setting is used, 0 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30434,7 +30602,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        }
+      ],
       "notes": "Adds B to A, channel by channel. A grayscale value wired to either side is added to every channel of the other, so adding a number brightens a color evenly. The result has as many channels as the wider input, and a Vector 4 takes part with its fourth number as well.\n\nUse it to offset values, to stack detail onto a height (a small noise added to a large shape), or to sum several masks.\n\n### Tips\n- To scale and offset at once, Multiply Add does both in one node.\n- Masks added together can pass 1; follow with Saturate if what comes next expects 0 to 1.\n\n### Watch for\n- Nothing is clamped: sums can go above 1 or below 0, and are kept that way downstream.",
       "related": [
         "math-subtract",
@@ -30459,13 +30642,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value subtracted from. Unconnected, it reads 0."
+          "description": "The value subtracted from. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The value taken away from A; a grayscale value is taken from every channel. Unconnected, it reads 0."
+          "description": "The value taken away from A; a grayscale value is taken from every channel. Unconnected, the B setting is used, 0 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30477,7 +30676,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        }
+      ],
       "notes": "A minus B, channel by channel. A grayscale B is taken from every channel alike. Use it to remove one mask from another, to centre a value (subtracting 0.5 from a 0 to 1 map), or to find the signed gap between two heights.\n\n### Watch for\n- The result can go negative; follow with Saturate or Maximum if the next node expects 0 or above.\n- For the gap without its sign, Difference is one node.",
       "related": [
         "math-add",
@@ -30502,13 +30716,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value scaled. Unconnected, it reads 0."
+          "description": "The value scaled. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The factor: a grayscale value scales every channel of A alike, a color tints it. Unconnected, it reads 1, which leaves A as it is."
+          "description": "The factor: a grayscale value scales every channel of A alike, a color tints it. Unconnected, the B setting is used, 1 to begin with, which leaves A as it is."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30520,7 +30750,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "Multiplies A by B, channel by channel. A grayscale B scales every channel of A alike; a color B tints it. Unconnected, B is 1, so the node passes A through until something is wired in.\n\nIt is the most common math node: masking one image by another, scaling a height, darkening by an occlusion map, or tinting a grayscale texture with a color.\n\n### Tips\n- Multiplying by a mask keeps A where the mask is white and fades it to 0 where it is black.\n- To scale and then offset, Multiply Add does both in one step.",
       "related": [
         "math-divide",
@@ -30545,13 +30790,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value divided. Unconnected, it reads 0."
+          "description": "The value divided. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The value A is divided by; a grayscale value divides every channel. Unconnected, it reads 1, which leaves A as it is."
+          "description": "The value A is divided by; a grayscale value divides every channel. Unconnected, the B setting is used, 1 to begin with, which leaves A as it is."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30563,7 +30824,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "Divides A by B, channel by channel. A grayscale B divides every channel alike. Unconnected, B is 1, so the node passes A through until something is wired in.\n\nTypical uses are normalising a value by another (a height by its maximum, a vector by its length) and undoing an earlier multiply.\n\n### Watch for\n- Where B is exactly 0 the result is 0, not an infinity: a black area in B blacks out the result there.\n- B very close to 0 gives very large values, which a half-float image holds at 65504.",
       "related": [
         "math-multiply",
@@ -30588,13 +30864,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value wrapped. Unconnected, it reads 0."
+          "description": "The value wrapped. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The period: A is wrapped into the range from 0 to B. Unconnected, it reads 1."
+          "description": "The period: A is wrapped into the range from 0 to B. Unconnected, the B setting is used, 1 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30606,7 +30898,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "The remainder of A divided by B, using floored division: the result runs from 0 up to B and takes the sign of B, so negative inputs repeat in the same rhythm as positive ones rather than mirroring. With B at 1 it is the same as Fractional Part.\n\nUse it to repeat a ramp or a coordinate every B units, as a stripe or tile index is made.\n\n### Tips\n- To repeat between two values that do not start at 0, Wrap takes a Min and a Max directly.\n\n### Watch for\n- Where B is 0 the result is 0.\n- The result jumps from just below B back to 0: anything sampled across that edge shows a seam, which is the point of a sawtooth but can surprise in a blur.",
       "related": [
         "math-wrap",
@@ -30900,13 +31207,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The base raised to the power. Unconnected, it reads 0."
+          "description": "The base raised to the power. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The exponent, per channel; a grayscale value is one exponent for every channel. Unconnected, it reads 1, which leaves A as it is."
+          "description": "The exponent, per channel; a grayscale value is one exponent for every channel. Unconnected, the B setting is used, 1 to begin with, which leaves A as it is."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30918,7 +31241,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "A raised to the power B, per channel. On values between 0 and 1 a power above 1 pushes the middle down toward 0 and a power below 1 lifts it toward 1, keeping 0 and 1 in place: it is a quick contrast or gamma curve for masks and heights. B defaults to 1, which passes A through.\n\n### Tips\n- B of 2 squares a value, 0.5 takes its square root.\n- For values that may be negative and should bend the same way on both sides, use Safe Power.\n\n### Watch for\n- A negative A has an answer only for a whole B: −2 squared is 4, −2 cubed is −8. With a fractional B a negative A gives 0.\n- 0 raised to 0 is 1; 0 raised to a negative power gives 0, not an infinity.",
       "related": [
         "math-safe-power",
@@ -30943,13 +31281,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The base: its size is raised to the power and its sign put back afterwards. Unconnected, it reads 0."
+          "description": "The base: its size is raised to the power and its sign put back afterwards. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The exponent, per channel. Unconnected, it reads 1, which leaves A as it is."
+          "description": "The exponent, per channel. Unconnected, the B setting is used, 1 to begin with, which leaves A as it is."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -30961,7 +31315,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "Raises the size of A to the power B and puts the sign of A back afterwards. Where Power gives no answer for a negative A and a fractional B, Safe Power mirrors the curve through 0, so a signed value such as a −1 to 1 noise or a normal component bends the same way on both sides.\n\n### Tips\n- A power above 1 on a signed noise pulls small values toward 0 and leaves the extremes, sharpening its peaks and troughs evenly.\n\n### Watch for\n- 0 stays 0 for every B, 0 raised to 0 included, where Power gives 1.",
       "related": [
         "math-power",
@@ -31179,13 +31548,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The Y part of the vector whose angle is found, per channel. Unconnected, it reads 0."
+          "description": "The Y part of the vector whose angle is found, per channel. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The X part of the vector. Unconnected, it reads 1, which makes the node the same as Arctangent."
+          "description": "The X part of the vector. Unconnected, the B setting is used, 1 to begin with, which makes the node the same as Arctangent."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -31197,7 +31582,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        }
+      ],
       "notes": "The angle of the vector whose Y part is A and X part is B, measured from the positive X direction toward Y, in radians from −π to π. Unlike Arctangent it uses both signs, so it tells all four quarters of the circle apart.\n\nUse it to turn a coordinate around a centre into an angle, for radial patterns, spirals and angular gradients: subtract the centre from the UV, split it, and wire V to A and U to B.\n\n### Tips\n- Divide by 2π and add 0.5 to get a 0 to 1 ramp around the circle.\n\n### Watch for\n- The angle jumps from π to −π along the negative X direction, leaving a seam there; patterns made from it should repeat a whole number of times around the circle to hide it.",
       "related": [
         "math-atan",
@@ -31511,13 +31911,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "One of the two values compared. Unconnected, it reads 0."
+          "description": "One of the two values compared. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The other value; with a constant wired here it is a ceiling A cannot go above. Unconnected, it reads 0, so positives in A become 0."
+          "description": "The other value; with a constant wired here it is a ceiling A cannot go above. Unconnected, the B setting is used, 0 to begin with, so positives in A become 0."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -31529,7 +31945,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        }
+      ],
       "notes": "The smaller of A and B in each channel. With a constant in B it is a ceiling A cannot go above; with two images it keeps the darker of each pixel, which intersects two masks or cuts one height into another.\n\n### Tips\n- Minimum of two distances is their union; Smooth Minimum fillets the join.\n\n### Watch for\n- Unconnected, B is 0, so positive values in A become 0.",
       "related": [
         "math-max",
@@ -31556,13 +31987,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "One of the two values compared. Unconnected, it reads 0."
+          "description": "One of the two values compared. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The other value; with a constant wired here it is a floor A cannot go below. Unconnected, it reads 0, so negatives in A become 0."
+          "description": "The other value; with a constant wired here it is a floor A cannot go below. Unconnected, the B setting is used, 0 to begin with, so negatives in A become 0."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -31574,7 +32021,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        }
+      ],
       "notes": "The larger of A and B in each channel. With a constant in B it is a floor A cannot go below; with two images it keeps the brighter of each pixel, which merges two masks or two heights so the higher one wins.\n\n### Tips\n- For a seamless merge of two heights, Smooth Maximum rounds off the ridge where they cross.\n\n### Watch for\n- Unconnected, B is 0, so negative values in A become 0.",
       "related": [
         "math-min",
@@ -32009,19 +32471,43 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value at T = 0. Unconnected, it reads 0."
+          "description": "The value at T = 0. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The value at T = 1. Unconnected, it reads 0."
+          "description": "The value at T = 1. Unconnected, the B setting is used, 0 to begin with."
         },
         {
           "id": "t",
           "label": "T",
           "type": "grayscale",
-          "description": "The blend factor: 0 gives A, 1 gives B, 0.5 halfway. One grayscale number for every channel; a color wired here is read as its luminance. Unconnected, it reads 0.5."
+          "description": "The blend factor: 0 gives A, 1 gives B, 0.5 halfway. One grayscale number for every channel; a color wired here is read as its luminance. Unconnected, the T setting is used, 0.5 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        },
+        {
+          "id": "param:t",
+          "label": "T",
+          "type": "grayscale",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "drives": "t",
+          "fromInput": true
         },
         {
           "id": "param:clamp",
@@ -32042,6 +32528,27 @@
         }
       ],
       "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        },
+        {
+          "id": "t",
+          "label": "T",
+          "kind": "float",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "default": 0.5
+        },
         {
           "id": "clamp",
           "label": "Clamp T",
@@ -32074,19 +32581,43 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The vector at T = 0. Unconnected, it reads 0."
+          "description": "The vector at T = 0. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The vector at T = 1. Unconnected, it reads 0."
+          "description": "The vector at T = 1. Unconnected, the B setting is used, 0 to begin with."
         },
         {
           "id": "t",
           "label": "T",
           "type": "grayscale",
-          "description": "How far along the arc from A to B: 0 gives A, 1 gives B. One grayscale number; not held between 0 and 1. Unconnected, it reads 0.5."
+          "description": "How far along the arc from A to B: 0 gives A, 1 gives B. One grayscale number; not held between 0 and 1. Unconnected, the T setting is used, 0.5 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        },
+        {
+          "id": "param:t",
+          "label": "T",
+          "type": "grayscale",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "drives": "t",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -32098,7 +32629,29 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        },
+        {
+          "id": "t",
+          "label": "T",
+          "kind": "float",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "default": 0.5
+        }
+      ],
       "notes": "Blends two vectors along the arc between them rather than the straight line, so a unit vector stays unit length all the way and turns at an even rate. T is the fraction of the way from A to B.\n\nUse it to blend directions such as normals or flow vectors, where Lerp would shorten them in the middle.\n\n### Watch for\n- Vectors pointing the same or opposite ways have no single arc between them, and neither does a zero vector: those pixels are blended in a straight line instead.\n- T is not held between 0 and 1: beyond them the vector keeps turning past A or B.\n- The inputs are not normalized first; for directions, normalize them for an exact result.",
       "related": [
         "math-lerp",
@@ -32301,13 +32854,29 @@
           "id": "a",
           "label": "In",
           "type": "rgba",
-          "description": "The value snapped onto steps, per channel. Unconnected, it reads 0."
+          "description": "The value snapped onto steps, per channel. Unconnected, the In setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "Steps",
           "type": "rgba",
-          "description": "How many steps fit between 0 and 1: 4 gives 0, 0.25, 0.5 and 0.75. It need not be whole and may differ per channel. Unconnected, it reads 4; 0 gives 0."
+          "description": "How many steps fit between 0 and 1: 4 gives 0, 0.25, 0.5 and 0.75. It need not be whole and may differ per channel. Unconnected, the Steps setting is used, 4 to begin with; 0 gives 0."
+        },
+        {
+          "id": "param:a",
+          "label": "In",
+          "type": "grayscale",
+          "description": "In for the whole image, while nothing is connected to the In input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "Steps",
+          "type": "grayscale",
+          "description": "Steps for the whole image, while nothing is connected to the Steps input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -32319,7 +32888,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "In",
+          "kind": "float",
+          "description": "In for the whole image, while nothing is connected to the In input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "Steps",
+          "kind": "float",
+          "description": "Steps for the whole image, while nothing is connected to the Steps input.",
+          "default": 4
+        }
+      ],
       "notes": "Snaps values down onto a grid of steps, 1 divided by Steps apart: with Steps at 4, everything from 0 up to 0.25 becomes 0, from 0.25 up to 0.5 becomes 0.25, and so on. Steps may be a map, differ per channel, and need not be whole. Values above 1 and below 0 keep stepping at the same spacing.\n\nUse it to terrace a height into flat layers, to quantise a gradient, or to snap a coordinate to a grid.\n\n### Tips\n- To flatten a picture into bands from black to white for a stylised look, Color Bands under Adjustments is made for it.\n\n### Watch for\n- Values are rounded down: a 0 to 1 gradient with 4 steps gives 0, 0.25, 0.5 and 0.75, and reaches 1 only where it is exactly 1.\n- Steps of 0 give 0.",
       "related": [
         "color-bands",
@@ -32348,19 +32932,43 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value that gives 0, per channel. Unconnected, it reads 0."
+          "description": "The value that gives 0, per channel. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The value that gives 1, per channel. Unconnected, it reads 1."
+          "description": "The value that gives 1, per channel. Unconnected, the B setting is used, 1 to begin with."
         },
         {
           "id": "t",
           "label": "T",
           "type": "grayscale",
-          "description": "The value located between A and B: one grayscale number for every channel, a color wired here read as its luminance. Unconnected, it reads 0.5."
+          "description": "The value located between A and B: one grayscale number for every channel, a color wired here read as its luminance. Unconnected, the T setting is used, 0.5 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        },
+        {
+          "id": "param:t",
+          "label": "T",
+          "type": "grayscale",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "drives": "t",
+          "fromInput": true
         },
         {
           "id": "param:clamp",
@@ -32381,6 +32989,27 @@
         }
       ],
       "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        },
+        {
+          "id": "t",
+          "label": "T",
+          "kind": "float",
+          "description": "T for the whole image, while nothing is connected to the T input.",
+          "default": 0.5
+        },
         {
           "id": "clamp",
           "label": "Clamp",
@@ -32897,13 +33526,13 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "One of the two values merged, such as a height or a distance. Unconnected, it reads 0."
+          "description": "One of the two values merged, such as a height or a distance. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The other value merged. Unconnected, it reads 0."
+          "description": "The other value merged. Unconnected, the B setting is used, 0 to begin with."
         },
         {
           "id": "param:smoothness",
@@ -32911,6 +33540,22 @@
           "type": "grayscale",
           "description": "How close A and B must be to be blended, in the values’ own units: raising it rounds their meeting off over a wider band and sinks it more. 0 gives plain Minimum.",
           "drives": "smoothness"
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -32923,6 +33568,20 @@
         }
       ],
       "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        },
         {
           "id": "smoothness",
           "label": "Smoothness",
@@ -32960,13 +33619,13 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "One of the two values merged, such as a height. Unconnected, it reads 0."
+          "description": "One of the two values merged, such as a height. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The other value merged. Unconnected, it reads 0."
+          "description": "The other value merged. Unconnected, the B setting is used, 0 to begin with."
         },
         {
           "id": "param:smoothness",
@@ -32974,6 +33633,22 @@
           "type": "grayscale",
           "description": "How close A and B must be to be blended, in the values’ own units: raising it rounds their meeting off over a wider band and lifts it more. 0 gives plain Maximum.",
           "drives": "smoothness"
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -32986,6 +33661,20 @@
         }
       ],
       "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        },
         {
           "id": "smoothness",
           "label": "Smoothness",
@@ -33022,19 +33711,43 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "The value scaled. Unconnected, it reads 0."
+          "description": "The value scaled. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The factor A is multiplied by. Unconnected, it reads 1."
+          "description": "The factor A is multiplied by. Unconnected, the B setting is used, 1 to begin with."
         },
         {
           "id": "t",
           "label": "C",
           "type": "rgba",
-          "description": "The offset added after the multiply, of any type. Unconnected, it reads 0."
+          "description": "The offset added after the multiply, of any type. Unconnected, the C setting is used, 0 to begin with."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
+        },
+        {
+          "id": "param:t",
+          "label": "C",
+          "type": "grayscale",
+          "description": "C for the whole image, while nothing is connected to the C input.",
+          "drives": "t",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -33046,7 +33759,29 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 1
+        },
+        {
+          "id": "t",
+          "label": "C",
+          "kind": "float",
+          "description": "C for the whole image, while nothing is connected to the C input.",
+          "default": 0
+        }
+      ],
       "notes": "A times B plus C, per channel: a scale and an offset in one node. B defaults to 1 and C to 0, so with nothing but A connected it passes A through. All three inputs may be numbers, colors or vectors, and the result is as wide as the widest of them.\n\nUse it to bring a value into a new range by hand, such as turning a 0 to 1 map into −1 to 1 with B at 2 and C at −1.\n\n### Tips\n- For a range change given by its two ends rather than a scale and an offset, Remap is easier to read.",
       "related": [
         "math-multiply",
@@ -33075,13 +33810,29 @@
           "id": "a",
           "label": "A",
           "type": "rgba",
-          "description": "One of the two values compared. Unconnected, it reads 0."
+          "description": "One of the two values compared. Unconnected, the A setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "B",
           "type": "rgba",
-          "description": "The other value. Unconnected, it reads 0, so the result is A without its sign."
+          "description": "The other value. Unconnected, the B setting is used, 0 to begin with, so the result is A without its sign."
+        },
+        {
+          "id": "param:a",
+          "label": "A",
+          "type": "grayscale",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "B",
+          "type": "grayscale",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -33093,7 +33844,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "A",
+          "kind": "float",
+          "description": "A for the whole image, while nothing is connected to the A input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "kind": "float",
+          "description": "B for the whole image, while nothing is connected to the B input.",
+          "default": 0
+        }
+      ],
       "notes": "Gives how far apart A and B are in each channel, whichever is larger: B minus A where B is larger, A minus B where A is. The result is never negative and is 0 exactly where the two match.\n\nIt is the way to compare two images or two heights, or to find where a value lies close to a target: the difference from the target, through a Step or One Minus, becomes a band mask around it.\n\n### Tips\n- Difference against a constant 0.5 turns a 0 to 1 ramp into a V shape, 0 in the middle and 0.5 at the ends.\n- Follow with Smoothstep to turn \"close to the target\" into a soft mask.",
       "related": [
         "math-subtract",
@@ -33264,13 +34030,29 @@
           "id": "a",
           "label": "In",
           "type": "rgba",
-          "description": "The value snapped to the grid, per channel. Unconnected, it reads 0."
+          "description": "The value snapped to the grid, per channel. Unconnected, the In setting is used, 0 to begin with."
         },
         {
           "id": "b",
           "label": "Increment",
           "type": "rgba",
-          "description": "The spacing of the grid, per channel. Unconnected, it reads 0.25; 0 leaves In as it is."
+          "description": "The spacing of the grid, per channel. Unconnected, the Increment setting is used, 0.25 to begin with; 0 leaves In as it is."
+        },
+        {
+          "id": "param:a",
+          "label": "In",
+          "type": "grayscale",
+          "description": "In for the whole image, while nothing is connected to the In input.",
+          "drives": "a",
+          "fromInput": true
+        },
+        {
+          "id": "param:b",
+          "label": "Increment",
+          "type": "grayscale",
+          "description": "Increment for the whole image, while nothing is connected to the Increment input.",
+          "drives": "b",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -33282,7 +34064,22 @@
           "adaptive": true
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "a",
+          "label": "In",
+          "kind": "float",
+          "description": "In for the whole image, while nothing is connected to the In input.",
+          "default": 0
+        },
+        {
+          "id": "b",
+          "label": "Increment",
+          "kind": "float",
+          "description": "Increment for the whole image, while nothing is connected to the Increment input.",
+          "default": 0.25
+        }
+      ],
       "notes": "Rounds every channel to the nearest multiple of Increment: with 0.25, a value of 0.6 becomes 0.5 and 0.7 becomes 0.75. Increment may be a map and may differ per channel.\n\nUse it to quantise a coordinate onto a grid, to snap an angle to set steps, or to make terraces that sit centred on each level rather than below it as Posterize's do.\n\n### Watch for\n- A value exactly halfway between two multiples goes to the even one.\n- Increment of 0 leaves the input as it is.",
       "related": [
         "math-round",
@@ -35244,7 +36041,7 @@
       "type": "material-blend",
       "label": "Material Blend",
       "category": "Material",
-      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. The outputs of the two materials’ profiles are blended the same way, an output of one name in both blended together, and one only one material has blended with black. Only the channels something reads are blended.",
+      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. The Channels checkboxes say which channels are blended; one unticked keeps the Background’s, so a puddle can darken and smooth a floor without flattening its height. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. The outputs of the two materials’ profiles are blended the same way, an output of one name in both blended together, and one only one material has blended with black. Only the channels something reads are blended.",
       "tags": [
         "material",
         "blend",
@@ -35297,6 +36094,358 @@
           "description": "How softly the two materials meet with Height Blend on: the difference in height over which one fades into the other. 0 gives a hard edge.",
           "drives": "transition",
           "fromInput": true
+        },
+        {
+          "id": "param:blendBaseWeight",
+          "label": "Base Weight",
+          "type": "boolean",
+          "description": "Blends Base Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendBaseWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendBaseColor",
+          "label": "Base Color",
+          "type": "boolean",
+          "description": "Blends Base Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendBaseColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendNormal",
+          "label": "Normal (Tangent Space)",
+          "type": "boolean",
+          "description": "Blends Normal (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendMetallic",
+          "label": "Metallic",
+          "type": "boolean",
+          "description": "Blends Metallic. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendMetallic",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendDiffuseRoughness",
+          "label": "Diffuse Roughness",
+          "type": "boolean",
+          "description": "Blends Diffuse Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendDiffuseRoughness",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSpecularWeight",
+          "label": "Specular Weight",
+          "type": "boolean",
+          "description": "Blends Specular Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSpecularWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSpecularColor",
+          "label": "Specular Color",
+          "type": "boolean",
+          "description": "Blends Specular Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSpecularColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendRoughness",
+          "label": "Roughness",
+          "type": "boolean",
+          "description": "Blends Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendRoughness",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSpecularAnisotropy",
+          "label": "Anisotropy",
+          "type": "boolean",
+          "description": "Blends Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSpecularAnisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSpecularRotation",
+          "label": "Anisotropy Rotation",
+          "type": "boolean",
+          "description": "Blends Anisotropy Rotation. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSpecularRotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTangent",
+          "label": "Tangent (Tangent Space)",
+          "type": "boolean",
+          "description": "Blends Tangent (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTangent",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSpecularIor",
+          "label": "Specular IOR",
+          "type": "boolean",
+          "description": "Blends Specular IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSpecularIor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendHeight",
+          "label": "Height",
+          "type": "boolean",
+          "description": "Blends Height. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendHeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendAmbientOcclusion",
+          "label": "Ambient Occlusion",
+          "type": "boolean",
+          "description": "Blends Ambient Occlusion. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendAmbientOcclusion",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatWeight",
+          "label": "Coat Weight",
+          "type": "boolean",
+          "description": "Blends Coat Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatColor",
+          "label": "Coat Color",
+          "type": "boolean",
+          "description": "Blends Coat Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatRoughness",
+          "label": "Coat Roughness",
+          "type": "boolean",
+          "description": "Blends Coat Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatRoughness",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatAnisotropy",
+          "label": "Coat Anisotropy",
+          "type": "boolean",
+          "description": "Blends Coat Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatAnisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatRotation",
+          "label": "Coat Anisotropy Rotation",
+          "type": "boolean",
+          "description": "Blends Coat Anisotropy Rotation. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatRotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatIor",
+          "label": "Coat IOR",
+          "type": "boolean",
+          "description": "Blends Coat IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatIor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatDarkening",
+          "label": "Coat Darkening",
+          "type": "boolean",
+          "description": "Blends Coat Darkening. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatDarkening",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatNormal",
+          "label": "Coat Normal (Tangent Space)",
+          "type": "boolean",
+          "description": "Blends Coat Normal (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatNormal",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendCoatTangent",
+          "label": "Coat Tangent (Tangent Space)",
+          "type": "boolean",
+          "description": "Blends Coat Tangent (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendCoatTangent",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendFuzzWeight",
+          "label": "Fuzz Weight",
+          "type": "boolean",
+          "description": "Blends Fuzz Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendFuzzWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendFuzzColor",
+          "label": "Fuzz Color",
+          "type": "boolean",
+          "description": "Blends Fuzz Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendFuzzColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendFuzzRoughness",
+          "label": "Fuzz Roughness",
+          "type": "boolean",
+          "description": "Blends Fuzz Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendFuzzRoughness",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendThinFilmWeight",
+          "label": "Thin Film Weight",
+          "type": "boolean",
+          "description": "Blends Thin Film Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendThinFilmWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendThinFilmThickness",
+          "label": "Thin Film Thickness (µm)",
+          "type": "boolean",
+          "description": "Blends Thin Film Thickness (µm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendThinFilmThickness",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendThinFilmIor",
+          "label": "Thin Film IOR",
+          "type": "boolean",
+          "description": "Blends Thin Film IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendThinFilmIor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTransmissionWeight",
+          "label": "Transmission Weight",
+          "type": "boolean",
+          "description": "Blends Transmission Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTransmissionWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTransmissionColor",
+          "label": "Transmission Color",
+          "type": "boolean",
+          "description": "Blends Transmission Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTransmissionColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTransmissionDepth",
+          "label": "Transmission Depth (cm)",
+          "type": "boolean",
+          "description": "Blends Transmission Depth (cm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTransmissionDepth",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTransmissionScatter",
+          "label": "Transmission Scatter",
+          "type": "boolean",
+          "description": "Blends Transmission Scatter. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTransmissionScatter",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendTransmissionAnisotropy",
+          "label": "Scatter Anisotropy",
+          "type": "boolean",
+          "description": "Blends Scatter Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendTransmissionAnisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendDispersionScale",
+          "label": "Dispersion",
+          "type": "boolean",
+          "description": "Blends Dispersion. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendDispersionScale",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendDispersionAbbe",
+          "label": "Abbe Number",
+          "type": "boolean",
+          "description": "Blends Abbe Number. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendDispersionAbbe",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSubsurfaceWeight",
+          "label": "Subsurface Weight",
+          "type": "boolean",
+          "description": "Blends Subsurface Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSubsurfaceWeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSubsurfaceColor",
+          "label": "Subsurface Color",
+          "type": "boolean",
+          "description": "Blends Subsurface Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSubsurfaceColor",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSubsurfaceRadius",
+          "label": "Subsurface Radius (cm)",
+          "type": "boolean",
+          "description": "Blends Subsurface Radius (cm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSubsurfaceRadius",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSubsurfaceRadiusScale",
+          "label": "Radius Scale",
+          "type": "boolean",
+          "description": "Blends Radius Scale. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSubsurfaceRadiusScale",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendSubsurfaceAnisotropy",
+          "label": "Subsurface Anisotropy",
+          "type": "boolean",
+          "description": "Blends Subsurface Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendSubsurfaceAnisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendEmission",
+          "label": "Emission",
+          "type": "boolean",
+          "description": "Blends Emission. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendEmission",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendEmissionLuminance",
+          "label": "Emission Luminance",
+          "type": "boolean",
+          "description": "Blends Emission Luminance. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendEmissionLuminance",
+          "fromInput": true
+        },
+        {
+          "id": "param:blendOpacity",
+          "label": "Opacity",
+          "type": "boolean",
+          "description": "Blends Opacity. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "drives": "blendOpacity",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -35338,15 +36487,856 @@
           "default": 0.1,
           "min": 0,
           "max": 1
+        },
+        {
+          "id": "blendBaseWeight",
+          "label": "Base Weight",
+          "kind": "bool",
+          "description": "Blends Base Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendBaseColor",
+          "label": "Base Color",
+          "kind": "bool",
+          "description": "Blends Base Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "flat-color",
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendNormal",
+          "label": "Normal (Tangent Space)",
+          "kind": "bool",
+          "description": "Blends Normal (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendMetallic",
+          "label": "Metallic",
+          "kind": "bool",
+          "description": "Blends Metallic. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendDiffuseRoughness",
+          "label": "Diffuse Roughness",
+          "kind": "bool",
+          "description": "Blends Diffuse Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSpecularWeight",
+          "label": "Specular Weight",
+          "kind": "bool",
+          "description": "Blends Specular Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSpecularColor",
+          "label": "Specular Color",
+          "kind": "bool",
+          "description": "Blends Specular Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendRoughness",
+          "label": "Roughness",
+          "kind": "bool",
+          "description": "Blends Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSpecularAnisotropy",
+          "label": "Anisotropy",
+          "kind": "bool",
+          "description": "Blends Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSpecularRotation",
+          "label": "Anisotropy Rotation",
+          "kind": "bool",
+          "description": "Blends Anisotropy Rotation. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTangent",
+          "label": "Tangent (Tangent Space)",
+          "kind": "bool",
+          "description": "Blends Tangent (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSpecularIor",
+          "label": "Specular IOR",
+          "kind": "bool",
+          "description": "Blends Specular IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendHeight",
+          "label": "Height",
+          "kind": "bool",
+          "description": "Blends Height. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendAmbientOcclusion",
+          "label": "Ambient Occlusion",
+          "kind": "bool",
+          "description": "Blends Ambient Occlusion. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatWeight",
+          "label": "Coat Weight",
+          "kind": "bool",
+          "description": "Blends Coat Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatColor",
+          "label": "Coat Color",
+          "kind": "bool",
+          "description": "Blends Coat Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatRoughness",
+          "label": "Coat Roughness",
+          "kind": "bool",
+          "description": "Blends Coat Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatAnisotropy",
+          "label": "Coat Anisotropy",
+          "kind": "bool",
+          "description": "Blends Coat Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatRotation",
+          "label": "Coat Anisotropy Rotation",
+          "kind": "bool",
+          "description": "Blends Coat Anisotropy Rotation. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatIor",
+          "label": "Coat IOR",
+          "kind": "bool",
+          "description": "Blends Coat IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatDarkening",
+          "label": "Coat Darkening",
+          "kind": "bool",
+          "description": "Blends Coat Darkening. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatNormal",
+          "label": "Coat Normal (Tangent Space)",
+          "kind": "bool",
+          "description": "Blends Coat Normal (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendCoatTangent",
+          "label": "Coat Tangent (Tangent Space)",
+          "kind": "bool",
+          "description": "Blends Coat Tangent (Tangent Space). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendFuzzWeight",
+          "label": "Fuzz Weight",
+          "kind": "bool",
+          "description": "Blends Fuzz Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendFuzzColor",
+          "label": "Fuzz Color",
+          "kind": "bool",
+          "description": "Blends Fuzz Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendFuzzRoughness",
+          "label": "Fuzz Roughness",
+          "kind": "bool",
+          "description": "Blends Fuzz Roughness. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendThinFilmWeight",
+          "label": "Thin Film Weight",
+          "kind": "bool",
+          "description": "Blends Thin Film Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendThinFilmThickness",
+          "label": "Thin Film Thickness (µm)",
+          "kind": "bool",
+          "description": "Blends Thin Film Thickness (µm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendThinFilmIor",
+          "label": "Thin Film IOR",
+          "kind": "bool",
+          "description": "Blends Thin Film IOR. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTransmissionWeight",
+          "label": "Transmission Weight",
+          "kind": "bool",
+          "description": "Blends Transmission Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTransmissionColor",
+          "label": "Transmission Color",
+          "kind": "bool",
+          "description": "Blends Transmission Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTransmissionDepth",
+          "label": "Transmission Depth (cm)",
+          "kind": "bool",
+          "description": "Blends Transmission Depth (cm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTransmissionScatter",
+          "label": "Transmission Scatter",
+          "kind": "bool",
+          "description": "Blends Transmission Scatter. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendTransmissionAnisotropy",
+          "label": "Scatter Anisotropy",
+          "kind": "bool",
+          "description": "Blends Scatter Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendDispersionScale",
+          "label": "Dispersion",
+          "kind": "bool",
+          "description": "Blends Dispersion. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendDispersionAbbe",
+          "label": "Abbe Number",
+          "kind": "bool",
+          "description": "Blends Abbe Number. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSubsurfaceWeight",
+          "label": "Subsurface Weight",
+          "kind": "bool",
+          "description": "Blends Subsurface Weight. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSubsurfaceColor",
+          "label": "Subsurface Color",
+          "kind": "bool",
+          "description": "Blends Subsurface Color. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSubsurfaceRadius",
+          "label": "Subsurface Radius (cm)",
+          "kind": "bool",
+          "description": "Blends Subsurface Radius (cm). Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSubsurfaceRadiusScale",
+          "label": "Radius Scale",
+          "kind": "bool",
+          "description": "Blends Radius Scale. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendSubsurfaceAnisotropy",
+          "label": "Subsurface Anisotropy",
+          "kind": "bool",
+          "description": "Blends Subsurface Anisotropy. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendEmission",
+          "label": "Emission",
+          "kind": "bool",
+          "description": "Blends Emission. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendEmissionLuminance",
+          "label": "Emission Luminance",
+          "kind": "bool",
+          "description": "Blends Emission Luminance. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "blendOpacity",
+          "label": "Opacity",
+          "kind": "bool",
+          "description": "Blends Opacity. Off, it is the Background’s as it is, and the Foreground’s is not evaluated.",
+          "group": "Channels",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "flat-color",
+              "simple-pbr",
+              "openpbr"
+            ]
+          },
+          "default": true
         }
       ],
-      "notes": "Material Blend lays one whole material over another, channel by channel: the Foreground over the Background where Mask is white, by Opacity. Every channel is blended by the same amount at each pixel, so color, roughness, metallic, normal and height stay in step, and a normal is blended as a direction rather than as three numbers. The profile outputs of the two materials are carried through too, an output of one name in both blended with its namesake.\n\nWith Height Blend on, the two materials’ Height channels decide first where the Foreground shows. Opacity raises the Foreground against the Background, so as it rises the Foreground settles into the Background’s low parts first — water in the gaps between cobbles, moss in the mortar of a wall, dirt in the hollows — and Transition sets how softly the two meet.\n\n### Tips\n- Drive Mask with a noise, a Facing Mask or an edge mask, and Opacity sweeps the cover in and out as a single number.\n- With Height Blend, small Transitions give crisp, natural edges against the relief; raise it for a softer fade.\n- Wire material inputs into Background and Foreground and the blend works for whichever materials are chosen in the Settings.\n- Extract the result with Material Extract to adjust one channel of the blend before it reaches the Output.\n\n### Watch for\n- The result is of the richer of the two modes: Flat Color, then Simple PBR, then OpenPBR. A channel one material has not is its default there, and a layer it has not is off, so a Simple PBR material blended over an OpenPBR one brings no coat with it.\n- Height Blend needs both materials to have a Height: one with none counts as flat at 0, so the other stands above it almost everywhere.\n- A profile output only one material has is blended with black where the other shows.\n- Only the channels something reads are blended, so the cost grows with the channels used, not with what the materials hold.",
+      "notes": "Material Blend lays one whole material over another, channel by channel: the Foreground over the Background where Mask is white, by Opacity. Every channel is blended by the same amount at each pixel, so color, roughness, metallic, normal and height stay in step, and a normal is blended as a direction rather than as three numbers. The profile outputs of the two materials are carried through too, an output of one name in both blended with its namesake.\n\nWith Height Blend on, the two materials’ Height channels decide first where the Foreground shows. Opacity raises the Foreground against the Background, so as it rises the Foreground settles into the Background’s low parts first — water in the gaps between cobbles, moss in the mortar of a wall, dirt in the hollows — and Transition sets how softly the two meet.\n\n### Tips\n- Drive Mask with a noise, a Facing Mask or an edge mask, and Opacity sweeps the cover in and out as a single number.\n- With Height Blend, small Transitions give crisp, natural edges against the relief; raise it for a softer fade.\n- Untick channels under Channels to blend only some: a wet patch darkens Base Color and smooths Roughness while the floor keeps its own Normal and Height. An unticked channel is the Background's as it is, and the Foreground's is never evaluated for it.\n- Wire material inputs into Background and Foreground and the blend works for whichever materials are chosen in the Settings.\n- Extract the result with Material Extract to adjust one channel of the blend before it reaches the Output.\n\n### Watch for\n- The result is of the richer of the two modes: Flat Color, then Simple PBR, then OpenPBR. A channel one material has not is its default there, and a layer it has not is off, so a Simple PBR material blended over an OpenPBR one brings no coat with it.\n- Height Blend needs both materials to have a Height: one with none counts as flat at 0, so the other stands above it almost everywhere.\n- A profile output only one material has is blended with black where the other shows.\n- Only the channels something reads are blended, so the cost grows with the channels used, not with what the materials hold.",
       "related": [
         "material-extract",
         "height-mix",
         "blend",
         "normal-blend",
         "facing-mask"
+      ]
+    },
+    {
+      "type": "material-adjust",
+      "label": "Material Adjust",
+      "category": "Material",
+      "description": "Changes a whole material at once, where Mask is white: Hue Shift, Saturation, Brightness and Contrast change its Base Color; Roughness Offset and Metallic Offset move those channels, held to 0–1; Normal Strength tilts its normal further or flattens it; Height Scale and Height Offset change its height. Every other channel, and the outputs of the material’s profile, pass through as they are. At their defaults the settings change nothing. Only the channels something reads are evaluated.",
+      "tags": [
+        "material",
+        "adjust",
+        "tweak",
+        "hue",
+        "saturation",
+        "brightness",
+        "contrast",
+        "roughness",
+        "metallic",
+        "normal strength",
+        "height",
+        "recolor"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Material",
+          "type": "material",
+          "description": "The material changed. Unconnected, there is nothing to change and the output gives nothing."
+        },
+        {
+          "id": "mask",
+          "label": "Mask",
+          "type": "grayscale",
+          "description": "Where the material is changed: white fully, black not at all, gray part way. Unconnected, white everywhere."
+        },
+        {
+          "id": "param:hueShift",
+          "label": "Hue Shift",
+          "type": "grayscale",
+          "description": "Turns the Base Color’s hue round the color wheel by this many degrees.",
+          "drives": "hueShift",
+          "fromInput": true
+        },
+        {
+          "id": "param:saturation",
+          "label": "Saturation",
+          "type": "grayscale",
+          "description": "Scales how colorful the Base Color is: 0 gray, 1 as it is, 2 twice as saturated (held to full).",
+          "drives": "saturation",
+          "fromInput": true
+        },
+        {
+          "id": "param:brightness",
+          "label": "Brightness",
+          "type": "grayscale",
+          "description": "Scales the Base Color’s brightness: 0 black, 1 as it is.",
+          "drives": "brightness",
+          "fromInput": true
+        },
+        {
+          "id": "param:contrast",
+          "label": "Contrast",
+          "type": "grayscale",
+          "description": "Spreads the Base Color away from mid gray (more than 1) or draws it toward it (less): 1 as it is.",
+          "drives": "contrast",
+          "fromInput": true
+        },
+        {
+          "id": "param:roughnessOffset",
+          "label": "Roughness Offset",
+          "type": "grayscale",
+          "description": "Added to Roughness, held to 0–1: positive for a duller surface, negative for a glossier one.",
+          "drives": "roughnessOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:metallicOffset",
+          "label": "Metallic Offset",
+          "type": "grayscale",
+          "description": "Added to Metallic, held to 0–1.",
+          "drives": "metallicOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:normalStrength",
+          "label": "Normal Strength",
+          "type": "grayscale",
+          "description": "How far the normal tilts: 0 flat, 1 as it is, more for stronger relief in the shading.",
+          "drives": "normalStrength",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightScale",
+          "label": "Height Scale",
+          "type": "grayscale",
+          "description": "Multiplies Height: 0 flat, 1 as it is.",
+          "drives": "heightScale",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightOffset",
+          "label": "Height Offset",
+          "type": "grayscale",
+          "description": "Added to Height after Height Scale, raising or lowering the whole material.",
+          "drives": "heightOffset",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Material",
+          "type": "material",
+          "description": "The material changed: every channel of its mode, Base Color, Roughness, Metallic, Normal and Height as the settings say and the rest as they were, with its profile’s outputs."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "hueShift",
+          "label": "Hue Shift",
+          "kind": "float",
+          "description": "Turns the Base Color’s hue round the color wheel by this many degrees.",
+          "group": "Base Color",
+          "default": 0,
+          "min": -180,
+          "max": 180
+        },
+        {
+          "id": "saturation",
+          "label": "Saturation",
+          "kind": "float",
+          "description": "Scales how colorful the Base Color is: 0 gray, 1 as it is, 2 twice as saturated (held to full).",
+          "group": "Base Color",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "brightness",
+          "label": "Brightness",
+          "kind": "float",
+          "description": "Scales the Base Color’s brightness: 0 black, 1 as it is.",
+          "group": "Base Color",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "contrast",
+          "label": "Contrast",
+          "kind": "float",
+          "description": "Spreads the Base Color away from mid gray (more than 1) or draws it toward it (less): 1 as it is.",
+          "group": "Base Color",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "roughnessOffset",
+          "label": "Roughness Offset",
+          "kind": "float",
+          "description": "Added to Roughness, held to 0–1: positive for a duller surface, negative for a glossier one.",
+          "group": "Surface",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "id": "metallicOffset",
+          "label": "Metallic Offset",
+          "kind": "float",
+          "description": "Added to Metallic, held to 0–1.",
+          "group": "Surface",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "id": "normalStrength",
+          "label": "Normal Strength",
+          "kind": "float",
+          "description": "How far the normal tilts: 0 flat, 1 as it is, more for stronger relief in the shading.",
+          "group": "Relief",
+          "default": 1,
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": "heightScale",
+          "label": "Height Scale",
+          "kind": "float",
+          "description": "Multiplies Height: 0 flat, 1 as it is.",
+          "group": "Relief",
+          "default": 1,
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": "heightOffset",
+          "label": "Height Offset",
+          "kind": "float",
+          "description": "Added to Height after Height Scale, raising or lowering the whole material.",
+          "group": "Relief",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "notes": "Material Adjust changes a whole material at once, so a material used as a node, or one coming out of a Material Blend, can be tuned without taking it apart. Hue Shift, Saturation, Brightness and Contrast change its Base Color; Roughness Offset and Metallic Offset move those channels; Normal Strength makes its relief read stronger or weaker in the shading; Height Scale and Height Offset change its height. Every other channel, and the outputs of the material's profile, pass through as they are. At their defaults the settings change nothing.\n\nA Mask limits the change to where it is white, so one material can be wetter, darker or worn in places: a dirt mask with a negative Roughness Offset and a lower Brightness gives damp patches; an edge mask with a positive Height Offset raises the rims.\n\n### Tips\n- Put it after a material used as a node to make a variant of it, a darker wood or a rougher metal, without editing the material itself.\n- Pair it with Material Blend: adjust a copy of a material and blend it back over the original by a mask for a variation that follows the same relief.\n\n### Watch for\n- Brightness and Contrast work on the Base Color as the graph holds it, in sRGB.\n- Roughness and Metallic are held to 0–1 after the offset; Height is not held, so a large offset can push it past 1.\n- Only the channels something reads are evaluated: an Extract reading Roughness alone costs one pass.",
+      "related": [
+        "material-blend",
+        "material-extract",
+        "hsl",
+        "levels",
+        "normal-blend"
       ]
     },
     {
@@ -35432,6 +37422,111 @@
         "teleportSend",
         "structure-split",
         "material-extract"
+      ]
+    },
+    {
+      "type": "repeat-start",
+      "label": "Repeat Start",
+      "category": "Routing",
+      "description": "Opens a repeat zone: the nodes from here to a Repeat End run as many times as its Count, each run starting from what the one before gave. Current is what is wired into In for the first run, then the run before’s result; Iteration is the run’s number, from 0.",
+      "tags": [
+        "loop",
+        "iterate",
+        "iteration",
+        "repeat",
+        "for",
+        "erosion",
+        "growth",
+        "feedback",
+        "zone"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "What the first run starts from. Unconnected, black."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "current",
+          "label": "Current",
+          "type": "rgba",
+          "description": "What this run starts from: In on the first run, then the result the run before gave to the Repeat End’s Next. The nodes of the zone show the first run.",
+          "adaptive": true
+        },
+        {
+          "id": "iteration",
+          "label": "Iteration",
+          "type": "grayscale",
+          "description": "The run’s number: 0 for the first, 1 for the next, up to one under the Repeat End’s Count. Use it to vary each run, for a seed or a falling strength."
+        }
+      ],
+      "parameters": [],
+      "notes": "Repeat Start opens a repeat zone: the nodes between it and a Repeat End run several times over, each run starting from what the run before gave. It is how effects built step by step are made without a subgraph — erosion that wears a height a little more each pass, growth that spreads outward, a blur or a warp applied again and again.\n\nWire what the first run starts from into In. Build one step from Current: the nodes that change it, ending in the Repeat End's Next. Set how many runs on the Repeat End.\n\n### Tips\n- Iteration is the run's number, 0 for the first. Feed it into a seed for a different pattern each run, or into a Math node for a strength that falls as the runs go on.\n- The nodes of the zone show the first run in their previews; the Repeat End shows the last.\n- Nodes the zone reads from outside it — a noise, a mask — are evaluated once, however many runs there are.\n- A zone can sit inside another, or follow one, each Repeat End closing the Repeat Start before it.\n\n### Watch for\n- Each Repeat End closes one Repeat Start: two open before the same Repeat End is an error that says so.\n- Wire Next of the type In takes, so each run reads what the first did.\n- Every run costs as much as the zone once.",
+      "related": [
+        "repeat-end",
+        "teleportSend"
+      ]
+    },
+    {
+      "type": "repeat-end",
+      "label": "Repeat End",
+      "category": "Routing",
+      "description": "Closes the repeat zone its Next comes from: the nodes back to that zone’s Repeat Start run Count times, each run starting from the one before’s result, and Out is the last run’s. Wire Next of the type the Repeat Start takes, so each run reads what the first did.",
+      "tags": [
+        "loop",
+        "iterate",
+        "iteration",
+        "repeat",
+        "for",
+        "erosion",
+        "growth",
+        "feedback",
+        "zone",
+        "count"
+      ],
+      "inputs": [
+        {
+          "id": "next",
+          "label": "Next",
+          "type": "rgba",
+          "description": "A run’s result: the last node of the zone, which reads the Repeat Start’s Current. It is what the next run starts from. Of the type the Repeat Start takes in, so each run reads what the first did."
+        },
+        {
+          "id": "param:count",
+          "label": "Count",
+          "type": "int",
+          "description": "How many times the zone runs. 1 runs it once, as the graph is; each more runs every node between the Repeat Start and Next again, so it takes as long again.",
+          "drives": "count",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgba",
+          "description": "The last run’s result.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "count",
+          "label": "Count",
+          "kind": "int",
+          "description": "How many times the zone runs. 1 runs it once, as the graph is; each more runs every node between the Repeat Start and Next again, so it takes as long again.",
+          "default": 4,
+          "min": 1,
+          "max": 256
+        }
+      ],
+      "notes": "Repeat End closes a repeat zone and says how many times it runs. The nodes from the zone's Repeat Start to Next run Count times, each run starting from the result before, and Out is the last run's.\n\n### Tips\n- Count 1 is the graph as it is, one run. Raise it a step at a time: each run adds the cost of the zone once more.\n- To repeat a whole subgraph instead, tick Repeat on the subgraph's node: its outputs go back into its inputs of the same names.\n\n### Watch for\n- Next must come from the Repeat Start's Current through the nodes to repeat. With no Repeat Start before it, or two, the node says what to wire.\n- Out is of the type wired into Next.",
+      "related": [
+        "repeat-start",
+        "teleportSend"
       ]
     }
   ]
