@@ -10358,7 +10358,8 @@
             "parameter": "mode",
             "values": [
               "random",
-              "radial"
+              "radial",
+              "spline"
             ]
           },
           "default": 24,
@@ -10374,7 +10375,8 @@
             "parameter": "mode",
             "values": [
               "random",
-              "radial"
+              "radial",
+              "spline"
             ]
           },
           "default": 0.15,
@@ -10458,7 +10460,8 @@
             "values": [
               "grid",
               "radial",
-              "even"
+              "even",
+              "spline"
             ]
           },
           "default": 0,
@@ -12065,7 +12068,7 @@
       "type": "sdf2d-transform",
       "label": "2D SDF Transform",
       "category": "2D SDF",
-      "description": "Moves and reshapes a signed distance field about the image's middle, keeping it a distance field. Offset moves it, Rotation turns it clockwise and Scale X and Y size it. Mirror X and Y fold it across the middle, so one half is reflected onto the other — the quick way to a symmetrical shape. Elongate X and Y pull the two halves of the shape apart and fill the gap with its middle, turning a circle into a capsule and keeping its ends round. Bend curves the shape, more the further along it a point is. The field is read from its input’s pixels, so scaling up enlarges them and rounds corners by a pixel or two of the input: make a shape the size it is wanted in 2D SDF Shape, and scale down rather than up, for the crispest edges.",
+      "description": "Moves and reshapes a signed distance field about the image's middle, keeping it a distance field. Offset moves it, Rotation turns it clockwise and Scale X and Y size it. Mirror X and Y fold it across the middle, so one half is reflected onto the other — the quick way to a symmetrical shape; Fold Angle turns the lines they fold across. Polar folds it round the middle into Wedges, like a kaleidoscope: Mirrored makes each wedge the reflection of the next, Turned a turned copy, so any shape becomes a rosette, a star or a hub. Elongate X and Y pull the two halves of the shape apart and fill the gap with its middle, turning a circle into a capsule and keeping its ends round. Bend curves the shape, more the further along it a point is. The field is read from its input’s pixels, so scaling up enlarges them and rounds corners by a pixel or two of the input: make a shape the size it is wanted in 2D SDF Shape, and scale down rather than up, for the crispest edges.",
       "tags": [
         "signed distance",
         "move",
@@ -12106,6 +12109,13 @@
           "drives": "rotation"
         },
         {
+          "id": "param:foldAngle",
+          "label": "Fold Angle",
+          "type": "grayscale",
+          "description": "Turns the lines Mirror X and Mirror Y fold across, and the wedge Polar keeps, clockwise about the image’s middle, in degrees.",
+          "drives": "foldAngle"
+        },
+        {
           "id": "param:bend",
           "label": "Bend",
           "type": "grayscale",
@@ -12142,6 +12152,22 @@
           "type": "boolean",
           "description": "Folds the shape across its level middle line: its top half is kept and reflected onto the bottom.",
           "drives": "mirrorY",
+          "fromInput": true
+        },
+        {
+          "id": "param:polar",
+          "label": "Polar",
+          "type": "int",
+          "description": "Folds the shape round the image’s middle into wedges, like a kaleidoscope, so the wedge pointing up is repeated all the way round.",
+          "drives": "polar",
+          "fromInput": true
+        },
+        {
+          "id": "param:wedges",
+          "label": "Wedges",
+          "type": "int",
+          "description": "How many wedges the circle is folded into: 6 gives six-fold symmetry.",
+          "drives": "wedges",
           "fromInput": true
         },
         {
@@ -12234,6 +12260,55 @@
           "default": false
         },
         {
+          "id": "polar",
+          "label": "Polar",
+          "kind": "enum",
+          "description": "Folds the shape round the image’s middle into wedges, like a kaleidoscope, so the wedge pointing up is repeated all the way round.",
+          "default": "off",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off",
+              "description": "No folding round the middle."
+            },
+            {
+              "value": "mirrored",
+              "label": "Mirrored",
+              "description": "Each wedge is the reflection of the next, so the shape is folded as a kaleidoscope folds it: petals and snowflakes."
+            },
+            {
+              "value": "turned",
+              "label": "Turned",
+              "description": "Each wedge is the one pointing up turned round the middle, so the shape keeps a handedness: pinwheels and turbines."
+            }
+          ]
+        },
+        {
+          "id": "wedges",
+          "label": "Wedges",
+          "kind": "int",
+          "description": "How many wedges the circle is folded into: 6 gives six-fold symmetry.",
+          "visibleWhen": {
+            "parameter": "polar",
+            "values": [
+              "mirrored",
+              "turned"
+            ]
+          },
+          "default": 6,
+          "min": 2,
+          "max": 32
+        },
+        {
+          "id": "foldAngle",
+          "label": "Fold Angle",
+          "kind": "float",
+          "description": "Turns the lines Mirror X and Mirror Y fold across, and the wedge Polar keeps, clockwise about the image’s middle, in degrees.",
+          "default": 0,
+          "min": -180,
+          "max": 180
+        },
+        {
           "id": "elongateX",
           "label": "Elongate X",
           "kind": "float",
@@ -12263,7 +12338,7 @@
           "max": 20
         }
       ],
-      "notes": "2D SDF Transform moves, turns, scales, mirrors, stretches and bends a signed distance field while keeping it a distance field, so a shape can be placed and reshaped after it was made and still be offset, glowed or joined correctly. Everything happens about the middle of the image.\n\nMirror is the quick way to symmetry: draw half a design and fold it. Elongate pulls a shape's halves apart and fills the gap with its middle, so a circle becomes a capsule and a rounded square a longer rounded rectangle, with the ends kept as they were. Bend curves a shape along its width, for arched bars and curved handles.\n\n### Tips\n- Use Mirror X and Mirror Y on a shape placed off centre to get four copies arranged symmetrically.\n- Elongate keeps rounded ends round, where Scale would stretch them into ovals.\n- Make a shape at the size it is wanted in 2D SDF Shape, and scale down rather than up, for the crispest edges.\n\n### Watch for\n- The input is read from its pixels, so scaling up enlarges them and rounds sharp corners by a pixel or two of the input.\n- Unequal Scale X and Scale Y, and Bend, make the field only an approximate distance: wide offsets and glows after them come out uneven.\n- The input is read within its own square and does not wrap: moving a shape across the image edge does not bring it back on the other side, so a shape crossing the edge no longer tiles.",
+      "notes": "2D SDF Transform moves, turns, scales, mirrors, stretches and bends a signed distance field while keeping it a distance field, so a shape can be placed and reshaped after it was made and still be offset, glowed or joined correctly. Everything happens about the middle of the image.\n\nMirror is the quick way to symmetry: draw half a design and fold it. Polar folds round the middle instead, into any number of wedges, like a kaleidoscope: the wedge pointing up is repeated all the way round, mirrored from wedge to wedge or turned, so one petal, spoke or tooth placed above the middle becomes a whole rosette, wheel or gear. Elongate pulls a shape's halves apart and fills the gap with its middle, so a circle becomes a capsule and a rounded square a longer rounded rectangle, with the ends kept as they were. Bend curves a shape along its width, for arched bars and curved handles.\n\n### Tips\n- Use Mirror X and Mirror Y on a shape placed off centre to get four copies arranged symmetrically.\n- For Polar, make the shape above the middle (Centre Y in 2D SDF Shape), then let the wedges repeat it. Offset, Rotation and Scale move, turn and size the whole folded result; Fold Angle turns which part of the input is kept.\n- Elongate keeps rounded ends round, where Scale would stretch them into ovals.\n- Make a shape at the size it is wanted in 2D SDF Shape, and scale down rather than up, for the crispest edges.\n\n### Watch for\n- The input is read from its pixels, so scaling up enlarges them and rounds sharp corners by a pixel or two of the input.\n- A shape reaching past the edge of its wedge is cut at the edge, and its mirror image or turned copy meets it there; with many wedges keep the shape slim near the middle.\n- Unequal Scale X and Scale Y, and Bend, make the field only an approximate distance: wide offsets and glows after them come out uneven.\n- The input is read within its own square and does not wrap: moving a shape across the image edge does not bring it back on the other side, so a shape crossing the edge no longer tiles.",
       "related": [
         "sdf2d-shape",
         "sdf2d-scatter",
@@ -12276,7 +12351,7 @@
       "type": "sdf2d-scatter",
       "label": "2D SDF Scatter",
       "category": "2D SDF",
-      "description": "Scatters copies of a signed distance field, each copy the whole input made smaller — or, with Shapes on Multi, one of the fields of the structure wired to Shapes, picked at random, up to 16 — placed as Scatter places its copies — the same Seed gives the same copies in both. Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across, so at 1 neighbours touch; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, spots, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it — petals, spokes, a clock face. Rotation turns every copy clockwise; Random Scale shrinks each by up to that share of its size, Random Rotation turns it up to that many degrees either way and Random Offset moves it either way by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. Every copy is measured where it reaches, its neighbours’ included, so the field runs on unbroken from one copy to the next and can be offset, glowed or smoothly joined across them. Join decides how copies meet: Separate keeps each its own shape; Melt runs them into one another like metaballs, Smoothness wide, as 2D SDF Blend does, with the same Falloff choices: Exponential, soft; Classic metaball, reaching furthest with the fullest necks; Polynomial, tight. Color gives each copy a color of its own and blends them as the shapes do, over Color Blend when melting: on Single, Color From takes the Color image under each copy’s centre — a gradient or a noise gives every blob its own tint — or lays the image onto each copy; on Multi, each copy has the field of the structure wired to Colors of the same number as its shape’s laid onto it, so each shape has its own picture — put the pictures together with Structure Combine. Its alpha is the shape. ID gives every copy a value of its own, for a shade or a height per tile. Scatter before combining, so the copies can be joined, cut and rounded together.",
+      "description": "Scatters copies of a signed distance field, each copy the whole input made smaller — or, with Shapes on Multi, one of the fields of the structure wired to Shapes, picked at random, up to 16 — placed as Scatter places its copies — the same Seed gives the same copies in both. Grid lays X Amount by Y Amount of them, every other row moved along by Stagger (half gives brickwork), each Scale of its cell across, so at 1 neighbours touch; Random places Count copies Size across anywhere, spread evenly enough that none is far from the next but in no grid — pebbles, rivets, spots, debris; Radial puts Count copies in a ring Radius from the middle, and Face Outward turns each to point away from it — petals, spokes, a clock face; Along Spline puts Count copies evenly along each curve on the Spline input, Size across, Follow Curve turning each along its curve and Follow Thickness sizing it by the curve’s thickness there — beads on a string, chain links, studs along a seam — and melted, they run into one smooth field, at most 1024 copies in all. Rotation turns every copy clockwise; Random Scale shrinks each by up to that share of its size, Random Rotation turns it up to that many degrees either way and Random Offset moves it either way by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. Every copy is measured where it reaches, its neighbours’ included, so the field runs on unbroken from one copy to the next and can be offset, glowed or smoothly joined across them. Join decides how copies meet: Separate keeps each its own shape; Melt runs them into one another like metaballs, Smoothness wide, as 2D SDF Blend does, with the same Falloff choices: Exponential, soft; Classic metaball, reaching furthest with the fullest necks; Polynomial, tight. Color gives each copy a color of its own and blends them as the shapes do, over Color Blend when melting: on Single, Color From takes the Color image under each copy’s centre — a gradient or a noise gives every blob its own tint — or lays the image onto each copy; on Multi, each copy has the field of the structure wired to Colors of the same number as its shape’s laid onto it, so each shape has its own picture — put the pictures together with Structure Combine. Its alpha is the shape. ID gives every copy a value of its own, for a shade or a height per tile. As on Scatter, maps on Scale, Size and Density, and a Direction map that turns each copy the way it points and moves it by Move Copies, are read once per copy under its centre; on Multi a Pick map chooses each copy’s shape by its brightness there, the first shape on black and the last on white, in place of chance. Scatter before combining, so the copies can be joined, cut and rounded together.",
       "tags": [
         "signed distance",
         "repeat",
@@ -12309,6 +12384,12 @@
           "description": "The field to copy. Each copy is the whole input image made smaller, so a shape filling most of its image gives copies as large as Size or Scale says. Read on Single; unconnected there is nothing to copy."
         },
         {
+          "id": "spline",
+          "label": "Spline",
+          "type": "spline",
+          "description": "The curves Along Spline puts its copies along. Unconnected, there are none and nothing is placed."
+        },
+        {
           "id": "shapes",
           "label": "Shapes",
           "type": "structure",
@@ -12331,6 +12412,39 @@
           "label": "Colors",
           "type": "structure",
           "description": "A structure of pictures — put them together with Structure Combine — read on Multi: each copy has the field of the same number as its shape laid onto it, counted round from the first where there are fewer pictures than shapes; up to the first 16 are read, each at its own size. A field left unwired is not one of them. Nothing connected leaves the copies white."
+        },
+        {
+          "id": "direction",
+          "label": "Direction",
+          "type": "rgba",
+          "description": "Which way each copy points and moves, read once under its centre, as Direction Mode says. Unconnected, the copies keep their angles and places."
+        },
+        {
+          "id": "pick",
+          "label": "Pick",
+          "type": "grayscale",
+          "description": "Which shape each copy is, on Multi, by this map’s brightness under its centre: black the first field of Shapes, white the last, the ones between in even steps. Unconnected, each copy’s shape is picked at random."
+        },
+        {
+          "id": "param:scale",
+          "label": "Scale",
+          "type": "grayscale",
+          "description": "How large each copy is, as a share of its cell (of its shorter side, when cells are not square). At 1 neighbours touch.",
+          "drives": "scale"
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "grayscale",
+          "description": "How large each copy is, in image widths: the whole input image is shrunk to this.",
+          "drives": "size"
+        },
+        {
+          "id": "param:density",
+          "label": "Density",
+          "type": "grayscale",
+          "description": "The chance that each copy is there at all: lower values thin the copies out at random.",
+          "drives": "density"
         },
         {
           "id": "param:shapeMode",
@@ -12373,27 +12487,11 @@
           "fromInput": true
         },
         {
-          "id": "param:scale",
-          "label": "Scale",
-          "type": "grayscale",
-          "description": "How large each copy is, as a share of its cell (of its shorter side, when cells are not square). At 1 neighbours touch.",
-          "drives": "scale",
-          "fromInput": true
-        },
-        {
           "id": "param:count",
           "label": "Count",
           "type": "int",
-          "description": "How many copies there are: in Random, how many on average; in Radial, how many round the ring.",
+          "description": "How many copies there are: in Random, how many on average; in Radial, how many round the ring; Along Spline, how many along each curve.",
           "drives": "count",
-          "fromInput": true
-        },
-        {
-          "id": "param:size",
-          "label": "Size",
-          "type": "grayscale",
-          "description": "How large each copy is, in image widths: the whole input image is shrunk to this.",
-          "drives": "size",
           "fromInput": true
         },
         {
@@ -12413,19 +12511,27 @@
           "fromInput": true
         },
         {
+          "id": "param:follow",
+          "label": "Follow Curve",
+          "type": "boolean",
+          "description": "Along Spline: turns each copy so its x runs along its curve, as beads and links follow a string. Off, every copy keeps Rotation.",
+          "drives": "follow",
+          "fromInput": true
+        },
+        {
+          "id": "param:followThickness",
+          "label": "Follow Thickness",
+          "type": "boolean",
+          "description": "Along Spline: sizes each copy by the curve’s thickness where it sits, so a tapered curve gives copies shrinking towards its tip.",
+          "drives": "followThickness",
+          "fromInput": true
+        },
+        {
           "id": "param:rotation",
           "label": "Rotation",
           "type": "grayscale",
           "description": "Turns every copy clockwise about its own centre, in degrees.",
           "drives": "rotation",
-          "fromInput": true
-        },
-        {
-          "id": "param:density",
-          "label": "Density",
-          "type": "grayscale",
-          "description": "The chance that each copy is there at all: lower values thin the copies out at random.",
-          "drives": "density",
           "fromInput": true
         },
         {
@@ -12482,6 +12588,30 @@
           "type": "int",
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:directionMode",
+          "label": "Direction Mode",
+          "type": "int",
+          "description": "How the Direction map is read.",
+          "drives": "directionMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:directionTurn",
+          "label": "Turn Copies",
+          "type": "boolean",
+          "description": "Turns each copy so its top points the way the Direction map points under its centre; Rotation and Random Rotation turn it further from there. Where the map is still, the copy keeps its angle.",
+          "drives": "directionTurn",
+          "fromInput": true
+        },
+        {
+          "id": "param:directionMove",
+          "label": "Move Copies",
+          "type": "grayscale",
+          "description": "Moves each copy the way the Direction map points under its centre, by up to this far, in image widths: the full distance where the map points at full strength, less where it is weaker, none where it is still.",
+          "drives": "directionMove",
           "fromInput": true
         },
         {
@@ -12586,6 +12716,11 @@
               "value": "radial",
               "label": "Radial",
               "description": "Count copies in a ring Radius from the middle, starting straight up and going clockwise: petals, spokes, a clock face."
+            },
+            {
+              "value": "spline",
+              "label": "Along Spline",
+              "description": "Count copies evenly along each curve on the Spline input, Size across: beads on a string, chain links, studs along a seam. Melted, they run into one smooth field along the curve. At most 1024 copies in all."
             }
           ]
         },
@@ -12653,12 +12788,13 @@
           "id": "count",
           "label": "Count",
           "kind": "int",
-          "description": "How many copies there are: in Random, how many on average; in Radial, how many round the ring.",
+          "description": "How many copies there are: in Random, how many on average; in Radial, how many round the ring; Along Spline, how many along each curve.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
               "random",
-              "radial"
+              "radial",
+              "spline"
             ]
           },
           "default": 24,
@@ -12674,7 +12810,8 @@
             "parameter": "mode",
             "values": [
               "random",
-              "radial"
+              "radial",
+              "spline"
             ]
           },
           "default": 0.15,
@@ -12708,6 +12845,32 @@
             ]
           },
           "default": true
+        },
+        {
+          "id": "follow",
+          "label": "Follow Curve",
+          "kind": "bool",
+          "description": "Along Spline: turns each copy so its x runs along its curve, as beads and links follow a string. Off, every copy keeps Rotation.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "spline"
+            ]
+          },
+          "default": true
+        },
+        {
+          "id": "followThickness",
+          "label": "Follow Thickness",
+          "kind": "bool",
+          "description": "Along Spline: sizes each copy by the curve’s thickness where it sits, so a tapered curve gives copies shrinking towards its tip.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "spline"
+            ]
+          },
+          "default": false
         },
         {
           "id": "rotation",
@@ -12758,7 +12921,8 @@
             "values": [
               "grid",
               "radial",
-              "even"
+              "even",
+              "spline"
             ]
           },
           "default": 0,
@@ -12802,6 +12966,44 @@
           "default": 0,
           "min": 0,
           "max": 1000
+        },
+        {
+          "id": "directionMode",
+          "label": "Direction Mode",
+          "kind": "enum",
+          "description": "How the Direction map is read.",
+          "group": "Direction",
+          "default": "vector",
+          "options": [
+            {
+              "value": "vector",
+              "label": "Vector",
+              "description": "Red and green as a direction, 0.5 being still: what 2D Spline Direction Field and Warp’s Vector mode use, and what a Curl Noise gives."
+            },
+            {
+              "value": "angle",
+              "label": "Angle",
+              "description": "Brightness as a heading: 0 points right, 0.25 down, 0.5 left and 0.75 up."
+            }
+          ]
+        },
+        {
+          "id": "directionTurn",
+          "label": "Turn Copies",
+          "kind": "bool",
+          "description": "Turns each copy so its top points the way the Direction map points under its centre; Rotation and Random Rotation turn it further from there. Where the map is still, the copy keeps its angle.",
+          "group": "Direction",
+          "default": true
+        },
+        {
+          "id": "directionMove",
+          "label": "Move Copies",
+          "kind": "float",
+          "description": "Moves each copy the way the Direction map points under its centre, by up to this far, in image widths: the full distance where the map points at full strength, less where it is weaker, none where it is still.",
+          "group": "Direction",
+          "default": 0,
+          "min": 0,
+          "max": 0.5
         },
         {
           "id": "join",
@@ -12908,7 +13110,7 @@
           ]
         }
       ],
-      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. On Single, each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both. On Multi, each copy is one of the fields of the structure on Shapes — the outputs of 2D SDF Shape nodes, say, put together with Structure Combine — picked at random, up to 16, and its color the field of the same number of the structure on Colors.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- On Single, Color From with the image under each copy and a noise wired into Color gives every copy its own tint.\n- On Multi, line Colors up with Shapes: a copy that is the third shape shows the third picture, so each shape keeps its own look. With fewer pictures than shapes they are counted round from the first; with none, the copies are white.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
+      "notes": "2D SDF Scatter makes many copies of a signed distance field: in a grid, spread at random, or round a ring. On Single, each copy is the whole input image made smaller, with its own random size, angle and offset if asked, and the Mask and Density decide which copies are there. It places copies exactly as the Scatter node does, so the same Seed gives the same layout in both. On Multi, each copy is one of the fields of the structure on Shapes — the outputs of 2D SDF Shape nodes, say, put together with Structure Combine — picked at random, up to 16, and its color the field of the same number of the structure on Colors.\n\nBecause every copy is measured where it reaches, its neighbours included, the result is one unbroken field: it can be offset, bevelled, glowed or combined across all the copies at once. With Join set to Melt the copies run into one another like metaballs, carrying their colors, for blobs, droplets, lichen or paint spots. Use it for rivets, tiles, pebbles, studs, perforations and petals.\n\nAlong Spline puts the copies along the curves wired to Spline instead, Count to each curve, turned along it with Follow Curve and sized by its thickness with Follow Thickness. With Melt, beads on a string, chain links or a row of droplets join into one smooth field that follows the curve.\n\n### Tips\n- Make the input shape fill most of its image (a Size near 1 in 2D SDF Shape), so each copy is as large as Scale or Size says.\n- ID gives every copy its own value: feed it to a Gradient Map or a levels adjustment for a different shade or height per copy.\n- On Single, Color From with the image under each copy and a noise wired into Color gives every copy its own tint.\n- On Multi, line Colors up with Shapes: a copy that is the third shape shows the third picture, so each shape keeps its own look. With fewer pictures than shapes they are counted round from the first; with none, the copies are white.\n- Maps on Scale, Size and Density set each copy as a whole, read under its centre: a gradient on Scale grows the copies across the image without stretching any one of them. A Direction map turns each copy the way it points, and Move Copies pushes it along.\n- On Multi, a Pick map chooses each copy’s shape by its brightness: a gradient gives small pebbles on one side and large stones on the other, a noise gives patches of one kind.\n- Scatter before combining, so the copies can be joined, cut and rounded together by 2D SDF Combine and 2D SDF Modify.\n\n### Watch for\n- The layout tiles: copies running off one edge come back at the other.\n- Along Spline places at most 1024 copies over every curve together, and every pixel asks every one of them: many copies cost more than the same number in a grid.\n- A pixel looks at a limited number of cells around it, so copies much larger than their cells, or Random Offset at its highest with large copies, can be cut off at cell edges.\n- The mask is read once at each copy's centre: copies are wholly there or wholly gone, never half faded.\n- Melt with a large Smoothness makes each pixel look further, which is slower with many copies.",
       "related": [
         "scatter",
         "sdf2d-blend",
@@ -12922,7 +13124,7 @@
       "type": "sdf2d-to-mask",
       "label": "2D SDF to Mask",
       "category": "2D SDF",
-      "description": "Draws a signed distance field as a grayscale image. Fill is the shape, white inside. Stroke is a line Width wide along its edge. Bevel is a height rising from the edge to white at Width inside, shaped by Profile: Linear is a chamfer, Round a quarter round, Smooth an S-curve flat at both ends, Concave a cove. Outer Glow fills the shape white and fades from its edge to black at Width outside; Inner Glow fades from white at the edge to black at Width inside, and is black outside the shape. Both glows fall fastest near the edge and ease out towards Width. Contours draws lines every Spacing, Width thick, like the height lines of a map. Distance shows the field itself: grey at the edge, white Width inside and black Width outside. Offset moves the edge out, or in when negative, before any of them; Softness blurs the edges of Fill, Stroke and Contours, which are never harder than a pixel, so they stay smooth at any resolution. Bevel, the glows and Distance ignore it. Invert swaps black and white. Normal is the image as a height made into a normal map, as Height to Normal would at the same Depth — but worked out from the field itself, so a bevel’s normals are as smooth as its curve at any resolution, with no stepping.",
+      "description": "Draws a signed distance field as a grayscale image. Fill is the shape, white inside. Stroke is a line Width wide along its edge. Bevel is a height rising from the edge to white at Width inside, shaped by Profile: Linear is a chamfer, Round a quarter round, Smooth an S-curve flat at both ends, Concave a cove, and Custom follows the Custom Profile gradient from the edge (its left end) to Width in (its right), white the full height — mouldings, coin rims, stepped edges. Outer Glow fills the shape white and fades from its edge to black at Width outside; Inner Glow fades from white at the edge to black at Width inside, and is black outside the shape. Both glows fall fastest near the edge and ease out towards Width. Contours draws lines every Spacing, Width thick, like the height lines of a map. Distance shows the field itself: grey at the edge, white Width inside and black Width outside. Offset moves the edge out, or in when negative, before any of them; Softness blurs the edges of Fill, Stroke and Contours, which are never harder than a pixel, so they stay smooth at any resolution. Bevel, the glows and Distance ignore it. Invert swaps black and white. Normal is the image as a height made into a normal map, as Height to Normal would at the same Depth — but worked out from the field itself, so a bevel’s normals are as smooth as its curve at any resolution, with no stepping.",
       "tags": [
         "signed distance",
         "render",
@@ -12986,6 +13188,14 @@
           "type": "int",
           "description": "The shape of the bevel’s rise from the edge to its top.",
           "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:customProfile",
+          "label": "Custom Profile",
+          "type": "gradient",
+          "description": "The Custom bevel’s rise, drawn as a gradient: its left end is the edge, its right end Width inside, and its brightness the height there. Steps make a stepped edge, a dip in the middle a moulding.",
+          "drives": "customProfile",
           "fromInput": true
         },
         {
@@ -13140,8 +13350,25 @@
               "value": "concave",
               "label": "Concave",
               "description": "A cove: flat at the edge, steepening towards the top."
+            },
+            {
+              "value": "custom",
+              "label": "Custom",
+              "description": "Follows the Custom Profile gradient, for any rise: mouldings, coin rims, stepped and double bevels."
             }
           ]
+        },
+        {
+          "id": "customProfile",
+          "label": "Custom Profile",
+          "kind": "gradient",
+          "description": "The Custom bevel’s rise, drawn as a gradient: its left end is the edge, its right end Width inside, and its brightness the height there. Steps make a stepped edge, a dip in the middle a moulding.",
+          "visibleWhen": {
+            "parameter": "profile",
+            "values": [
+              "custom"
+            ]
+          }
         },
         {
           "id": "softness",
@@ -13177,7 +13404,7 @@
           "max": 1
         }
       ],
-      "notes": "2D SDF to Mask is the way out of an SDF graph: it draws a signed distance field as a grayscale image. Fill gives the shape itself, Stroke an outline, Bevel a height that rises from the edge, Outer Glow the shape filled white with a falloff outside its edge, Inner Glow a falloff inside the edge with black outside, Contours lines at regular distances like a map's height lines, and Distance the raw field as gray. Edges are smoothed across at least a pixel, so they stay clean at any resolution.\n\nIt also gives a normal map of whatever it draws, taken as a height. That normal is worked out from the distance field itself rather than from pixels, so a bevel's normals are as smooth as its curve with no stepping, which makes it the best way to emboss or deboss SDF shapes into a material.\n\n### Tips\n- Bevel with the Round profile gives pillowed buttons and panels; Linear gives chamfered, machined edges; Concave gives coved, pressed-in shapes.\n- Use several To Mask nodes on one field: a Fill for the color mask, a Bevel for the height, and a Stroke for a grime line along the edge.\n- Offset grows or shrinks the shape before drawing, without a separate Modify node.\n- Use Invert on a Bevel for a recessed shape, then wire Normal to the material.\n\n### Watch for\n- Softness only softens Fill, Stroke and Contours; Bevel, the glows and Distance already fall off gradually and ignore it.\n- Inner Glow jumps from black outside to white just inside the edge, so that edge is not smoothed.\n- The Normal output is worked out in a pass of its own, only when something reads it.",
+      "notes": "2D SDF to Mask is the way out of an SDF graph: it draws a signed distance field as a grayscale image. Fill gives the shape itself, Stroke an outline, Bevel a height that rises from the edge, Outer Glow the shape filled white with a falloff outside its edge, Inner Glow a falloff inside the edge with black outside, Contours lines at regular distances like a map's height lines, and Distance the raw field as gray. Edges are smoothed across at least a pixel, so they stay clean at any resolution.\n\nIt also gives a normal map of whatever it draws, taken as a height. That normal is worked out from the distance field itself rather than from pixels, so a bevel's normals are as smooth as its curve with no stepping, which makes it the best way to emboss or deboss SDF shapes into a material.\n\n### Tips\n- Bevel with the Round profile gives pillowed buttons and panels; Linear gives chamfered, machined edges; Concave gives coved, pressed-in shapes.\n- The Custom profile draws any rise as a gradient, left end at the edge and right end Width in: a few hard steps give a stepped edge, a raised lip then a dip gives a coin rim, a smooth hump gives a moulding.\n- Use several To Mask nodes on one field: a Fill for the color mask, a Bevel for the height, and a Stroke for a grime line along the edge.\n- Offset grows or shrinks the shape before drawing, without a separate Modify node.\n- Use Invert on a Bevel for a recessed shape, then wire Normal to the material.\n\n### Watch for\n- Softness only softens Fill, Stroke and Contours; Bevel, the glows and Distance already fall off gradually and ignore it.\n- Inner Glow jumps from black outside to white just inside the edge, so that edge is not smoothed.\n- The Normal output is worked out in a pass of its own, only when something reads it.",
       "related": [
         "sdf2d-shape",
         "sdf2d-combine",
@@ -14553,7 +14780,7 @@
       "type": "spline2d-render",
       "label": "2D Spline Render",
       "category": "2D Splines",
-      "description": "Draws curves as strokes: its own curve, or every curve on its Spline input when one is wired. Select it to edit its own curve in the Node View. Width sets the stroke, scaled at each point by that point’s own thickness, so a line can taper; Cap rounds or squares off the ends. The Height output gives the stroke a profile — Round like a cable, Linear like a ridge, Flat like a plateau — times each point’s height, ready for Height to Normal. Weave makes strands alternate over and under wherever they cross, as in a basket or a fabric, and Weave Depth is how far a strand dips to pass under. ID gives every curve a value of its own (per Seed), Along runs from 0 to 1 along each curve, and Distance is a field 0.5 on the stroke’s edge, reaching 1 and 0 at Distance Range inside and out. Tile brings a curve that runs off one edge back in at the other.",
+      "description": "Draws curves as strokes: its own curve, or every curve on its Spline input when one is wired. Select it to edit its own curve in the Node View. Width sets the stroke, scaled at each point by that point’s own thickness, so a line can taper; Cap rounds or squares off the ends. The Height output gives the stroke a profile — Round like a cable, Linear like a ridge, Flat like a plateau, or Custom, the Custom Profile gradient from the edge (its left end) to the middle (its right) — times each point’s height, ready for Height to Normal. Weave makes strands alternate over and under wherever they cross, as in a basket or a fabric, and Weave Depth is how far a strand dips to pass under. ID gives every curve a value of its own (per Seed), Along runs from 0 to 1 along each curve, and Distance is a field 0.5 on the stroke’s edge, reaching 1 and 0 at Distance Range inside and out. Tile brings a curve that runs off one edge back in at the other.",
       "tags": [
         "curve",
         "path",
@@ -14615,6 +14842,14 @@
           "type": "int",
           "description": "The shape of the stroke across its width in the Height output.",
           "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:customProfile",
+          "label": "Custom Profile",
+          "type": "gradient",
+          "description": "The Custom profile across the stroke, drawn as a gradient: its left end is the edge, its right end the middle, and its brightness the height there. A dip in the middle gives a groove along a ridge, steps a stepped bead.",
+          "drives": "customProfile",
           "fromInput": true
         },
         {
@@ -14806,8 +15041,25 @@
               "value": "flat",
               "label": "Flat",
               "description": "Full height right across, like a plateau."
+            },
+            {
+              "value": "custom",
+              "label": "Custom",
+              "description": "Follows the Custom Profile gradient from the edge to the middle, the same on both sides: piping, grooved beads, stepped mouldings."
             }
           ]
+        },
+        {
+          "id": "customProfile",
+          "label": "Custom Profile",
+          "kind": "gradient",
+          "description": "The Custom profile across the stroke, drawn as a gradient: its left end is the edge, its right end the middle, and its brightness the height there. A dip in the middle gives a groove along a ridge, steps a stepped bead.",
+          "visibleWhen": {
+            "parameter": "profile",
+            "values": [
+              "custom"
+            ]
+          }
         },
         {
           "id": "weave",
@@ -14886,7 +15138,7 @@
           "default": true
         }
       ],
-      "notes": "2D Spline Render draws curves as strokes: its own curve, or every curve wired into its Spline input. Width sets the stroke, scaled at each point by that point’s thickness, and Cap rounds or squares off the ends. Besides the colored stroke it gives four grey outputs from the same drawing: Height, a profile across the stroke times each point’s height; ID, a value per curve; Along, how far along its curve each pixel is; and Distance, a soft field around the strokes.\n\nIt is the main way to turn curves into maps: grooves, seams, cracks, raised cables, piping, weld beads and painted lines. With Weave on, strands alternate over and under at every crossing, which makes baskets, wicker, woven fabric and knotwork from plain curves.\n\n### Tips\n- Wire Height into Height to Normal for raised lines; invert it for grooves and engraving.\n- Weave a grid of lines made with 2D Spline Array for a plain-weave fabric or a basket.\n- ID gives each curve its own value: feed it to Gradient Map or a blend to vary color or roughness strand by strand.\n- Along runs 0 to 1 down each curve: through a gradient it fades a stroke along its length, through a ramp it wears one end.\n- Distance makes a soft glow or a blurred edge around the strokes without a separate blur.\n\n### Watch for\n- Strokes cost little each, but every output is its own pass: wire only the outputs you need.\n- Very fine widths fade rather than break up, so a hairline stroke can look faint at low resolution.\n- Weave decides over and under from the order of the curves and their crossings; a single curve crossing itself alternates too.",
+      "notes": "2D Spline Render draws curves as strokes: its own curve, or every curve wired into its Spline input. Width sets the stroke, scaled at each point by that point’s thickness, and Cap rounds or squares off the ends. Besides the colored stroke it gives four grey outputs from the same drawing: Height, a profile across the stroke times each point’s height; ID, a value per curve; Along, how far along its curve each pixel is; and Distance, a soft field around the strokes.\n\nIt is the main way to turn curves into maps: grooves, seams, cracks, raised cables, piping, weld beads and painted lines. With Weave on, strands alternate over and under at every crossing, which makes baskets, wicker, woven fabric and knotwork from plain curves.\n\n### Tips\n- Wire Height into Height to Normal for raised lines; invert it for grooves and engraving.\n- Profile Custom draws any cross-section as a gradient, edge on the left and middle on the right: a dark band at the right end grooves a ridge down its middle, hard steps make a stepped bead.\n- Weave a grid of lines made with 2D Spline Array for a plain-weave fabric or a basket.\n- ID gives each curve its own value: feed it to Gradient Map or a blend to vary color or roughness strand by strand.\n- Along runs 0 to 1 down each curve: through a gradient it fades a stroke along its length, through a ramp it wears one end.\n- Distance makes a soft glow or a blurred edge around the strokes without a separate blur.\n\n### Watch for\n- Strokes cost little each, but every output is its own pass: wire only the outputs you need.\n- Very fine widths fade rather than break up, so a hairline stroke can look faint at low resolution.\n- Weave decides over and under from the order of the curves and their crossings; a single curve crossing itself alternates too.",
       "related": [
         "spline2d-path",
         "height-to-normal",
@@ -15101,7 +15353,7 @@
       "type": "spline2d-ribbon",
       "label": "2D Spline Ribbon",
       "category": "2D Splines",
-      "description": "Lays an image along curves as a ribbon: its x runs along the curve and its y across it, so a strip of bricks follows a path and a rope winds round a loop. Width is the ribbon, scaled at each point by its thickness. Stretch fits one copy of the image to the whole curve; Repeat lays copies Tile Length × Width long, so a square image stays square however long the curve. Corners: Mitre turns the image round a corner as a picture frame’s moulding does, squeezed inside and stretched outside; Round has each pixel take the nearest point of the curve, which fans the image round the outside of a corner. Connect a Start or End image for pieces of their own at the ends of an open curve, Piece Length × Width long — frayed ends on a rope, posts at the ends of a fence — and the middle repeats a whole number of times between them so it meets both cleanly. Slide moves the middle along the curve, Flip turns the image over across it. The UV output is where each pixel read its image, for UV Transform to lay something else the same way; Mask is the ribbon itself.",
+      "description": "Lays an image along curves as a ribbon: its x runs along the curve and its y across it, so a strip of bricks follows a path and a rope winds round a loop. Width is the ribbon, scaled at each point by its thickness. Stretch fits one copy of the image to the whole curve; Repeat lays copies Tile Length × Width long, so a square image stays square however long the curve. Corners: Mitre turns the image round a corner as a picture frame’s moulding does, squeezed inside and stretched outside; Round has each pixel take the nearest point of the curve, which fans the image round the outside of a corner. Connect a Start or End image for pieces of their own at the ends of an open curve, Piece Length × Width long — frayed ends on a rope, posts at the ends of a fence — and the middle repeats a whole number of times between them so it meets both cleanly. Slide moves the middle along the curve, Flip turns the image over across it. Profile shapes the ribbon across: Flat is level, Round rounds it like half a cylinder, and Cylinder wraps the image round it as round a rope, with Twist turning the wrap that many times round for each copy — rope, cable, braid. The UV output is where each pixel read its image, for UV Transform to lay something else the same way; Mask is the ribbon itself; Height is the profile times each point’s height, and times the image’s brightness with Image Height on, ready for Height to Normal; ID gives every curve a value of its own, per Seed, for a shade or a height per plank or strand.",
       "tags": [],
       "inputs": [
         {
@@ -15209,6 +15461,38 @@
           "fromInput": true
         },
         {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "description": "The shape of the ribbon across its width: in the Height output, and with Cylinder in how the image is laid.",
+          "drives": "profile",
+          "fromInput": true
+        },
+        {
+          "id": "param:twist",
+          "label": "Twist",
+          "type": "grayscale",
+          "description": "How many times the image turns round the rope for each copy along it (along the whole curve in Stretch). Negative turns it the other way.",
+          "drives": "twist",
+          "fromInput": true
+        },
+        {
+          "id": "param:imageHeight",
+          "label": "Image Height",
+          "type": "boolean",
+          "description": "Multiplies the Height output by the image’s brightness, so a height image laid along the curve raises its own relief. Off, the Height is the profile alone.",
+          "drives": "imageHeight",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Changes the value every curve gets in the ID output.",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
           "id": "param:tile",
           "label": "Tile",
           "type": "boolean",
@@ -15252,6 +15536,18 @@
           "label": "Mask",
           "type": "grayscale",
           "description": "The ribbon itself, white where it lies and black elsewhere."
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "grayscale",
+          "description": "The ribbon’s height: its Profile across, times the height of the curve’s points there, times the image’s brightness with Image Height on. Ready for Height to Normal."
+        },
+        {
+          "id": "id",
+          "label": "ID",
+          "type": "grayscale",
+          "description": "A grey value of its own for every curve, between 0.1 and 1, and black off the ribbon: a shade or a height per plank, strand or road."
         }
       ],
       "parameters": [
@@ -15385,6 +15681,59 @@
           "max": 20
         },
         {
+          "id": "profile",
+          "label": "Profile",
+          "kind": "enum",
+          "description": "The shape of the ribbon across its width: in the Height output, and with Cylinder in how the image is laid.",
+          "default": "flat",
+          "options": [
+            {
+              "value": "flat",
+              "label": "Flat",
+              "description": "Level across: the Height the same from edge to edge."
+            },
+            {
+              "value": "round",
+              "label": "Round",
+              "description": "Rounded across like half a cylinder, highest along the middle; the image still laid flat."
+            },
+            {
+              "value": "cylinder",
+              "label": "Cylinder",
+              "description": "Rounded the same, with the image wrapped round it as round a rope, squeezed towards the edges where the surface turns away. Twist turns the wrap as it goes."
+            }
+          ]
+        },
+        {
+          "id": "twist",
+          "label": "Twist",
+          "kind": "float",
+          "description": "How many times the image turns round the rope for each copy along it (along the whole curve in Stretch). Negative turns it the other way.",
+          "visibleWhen": {
+            "parameter": "profile",
+            "values": [
+              "cylinder"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "imageHeight",
+          "label": "Image Height",
+          "kind": "bool",
+          "description": "Multiplies the Height output by the image’s brightness, so a height image laid along the curve raises its own relief. Off, the Height is the profile alone.",
+          "default": true
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Changes the value every curve gets in the ID output.",
+          "default": 0,
+          "min": 0,
+          "max": 1000
+        },
+        {
           "id": "tile",
           "label": "Tile",
           "kind": "bool",
@@ -15447,7 +15796,7 @@
           ]
         }
       ],
-      "notes": "2D Spline Ribbon lays an image along curves: its x runs along the curve and its y across it, so a straight texture follows any path. Width sets the ribbon, scaled at each point by its thickness. Repeat lays copies along the curve so the image keeps its proportions; Stretch fits one copy to the whole curve. Start and End images, when connected, give an open curve end pieces of their own, and the middle repeats a whole number of times between them.\n\nReach for it for roads and paths, ropes and braids, chains, zips, stitched seams, decorative borders, tyre tracks, rivers, fences and trim: anything that is a straight strip of texture bent to a shape. The UV output lets other maps follow the same layout.\n\n### Tips\n- Make the strip as a tiling image first (bricks, a rope pattern, a tread), then lay it here with Repeat.\n- Wire the UV output into UV Transform to lay a matching height or roughness map along the same ribbon.\n- Mitre corners suit frames and mouldings; Round suits soft bends like rivers and cables.\n- Use Start and End for frayed rope ends, posts at the ends of a fence or arrowheads on a line.\n\n### Watch for\n- Past the end of an open curve there is no ribbon, so ends are cut square.\n- Very sharp bends squeeze the image on the inside of the turn; smooth the curve or narrow the ribbon there.\n- The image is read with the node’s Sampling setting, so a non-tiling image in Repeat shows a seam between copies.",
+      "notes": "2D Spline Ribbon lays an image along curves: its x runs along the curve and its y across it, so a straight texture follows any path. Width sets the ribbon, scaled at each point by its thickness. Repeat lays copies along the curve so the image keeps its proportions; Stretch fits one copy to the whole curve. Start and End images, when connected, give an open curve end pieces of their own, and the middle repeats a whole number of times between them.\n\nReach for it for roads and paths, ropes and braids, chains, zips, stitched seams, decorative borders, tyre tracks, rivers, fences and trim: anything that is a straight strip of texture bent to a shape. The UV output lets other maps follow the same layout.\n\nProfile shapes the ribbon across: Flat, Round like half a cylinder, or Cylinder, which also wraps the image round the ribbon as round a rope, with Twist turning the wrap as it goes. The Height output is that profile times each point’s height, and times the image’s brightness with Image Height on, so a height image laid along a path raises its own relief. ID gives each curve a value of its own.\n\n### Tips\n- Make the strip as a tiling image first (bricks, a rope pattern, a tread), then lay it here with Repeat.\n- Wire the UV output into UV Transform to lay a matching height or roughness map along the same ribbon.\n- Mitre corners suit frames and mouldings; Round suits soft bends like rivers and cables.\n- For a rope, lay a few diagonal stripes with Profile Cylinder and a little Twist, then feed Height to Height to Normal.\n- ID through a Gradient Map gives every plank of a boardwalk or every strand of a braid its own shade.\n- Use Start and End for frayed rope ends, posts at the ends of a fence or arrowheads on a line.\n\n### Watch for\n- Past the end of an open curve there is no ribbon, so ends are cut square.\n- Very sharp bends squeeze the image on the inside of the turn; smooth the curve or narrow the ribbon there.\n- The image is read with the node’s Sampling setting, so a non-tiling image in Repeat shows a seam between copies.",
       "related": [
         "spline2d-render",
         "uv-transform",
@@ -15460,7 +15809,7 @@
       "type": "spline2d-direction-field",
       "label": "2D Spline Direction Field",
       "category": "2D Splines",
-      "description": "Draws a flow map along curves: a direction in red and green, with 0.5 meaning still — feed it to Warp in Vector mode to stream an image along a path. Along points the way each curve is heading; Outward points away from the curve on either side, to push things off it. Intensity is the strength on the curve, fading to nothing at Width/2 away; Falloff shapes the fade, from 0 (full strength to the edge) up. Reverse turns every direction round.",
+      "description": "Draws a flow map along curves: a direction in red and green, with 0.5 meaning still — feed it to Warp in Vector mode to stream an image along a path. Along points the way each curve is heading; Outward points away from the curve on either side, to push things off it. Intensity is the strength on the curve, fading to nothing at Width/2 away; Falloff shapes the fade, from 0 (full strength to the edge) up. Fade Start and Fade End fade the push in from each open curve’s start and out towards its end, over those shares of its length, so a stream can rise from nothing and die away. Reverse turns every direction round.",
       "tags": [],
       "inputs": [
         {
@@ -15515,6 +15864,22 @@
           "type": "grayscale",
           "description": "How the push fades towards the edge of the band: 0 keeps it at full strength to the edge, 1 fades it evenly, and higher values fade it sooner.",
           "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:fadeStart",
+          "label": "Fade Start",
+          "type": "grayscale",
+          "description": "Fades the push in from each open curve’s start, over this share of its length, so the flow rises from nothing. Closed curves have no ends and flow all round.",
+          "drives": "fadeStart",
+          "fromInput": true
+        },
+        {
+          "id": "param:fadeEnd",
+          "label": "Fade End",
+          "type": "grayscale",
+          "description": "Fades the push out towards each open curve’s end, over this share of its length, so the flow dies away.",
+          "drives": "fadeEnd",
           "fromInput": true
         },
         {
@@ -15621,6 +15986,24 @@
           "max": 4
         },
         {
+          "id": "fadeStart",
+          "label": "Fade Start",
+          "kind": "float",
+          "description": "Fades the push in from each open curve’s start, over this share of its length, so the flow rises from nothing. Closed curves have no ends and flow all round.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "fadeEnd",
+          "label": "Fade End",
+          "kind": "float",
+          "description": "Fades the push out towards each open curve’s end, over this share of its length, so the flow dies away.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "mode",
           "label": "Mode",
           "kind": "enum",
@@ -15654,7 +16037,7 @@
           "default": true
         }
       ],
-      "notes": "2D Spline Direction Field draws a flow map around curves: a direction in red and green, with 0.5 meaning still. Along points the way each curve is heading; Outward points away from the curve on either side. The push is Intensity on the curve and fades to nothing half of Width away, shaped by Falloff.\n\nUse it to steer other maps along a path: warp a noise through it in Warp’s Vector mode and the noise streams along a river, wood grain bends round a knot, or brushed metal follows a curved edge. Fed to 2D Spline Flow Lines it grows lines that run alongside your curve.\n\n### Tips\n- Warp a fractal noise by it, with Vector mode, for streaks that follow a drawn path.\n- Outward with a small width pushes material away from a seam or a crack, as if it had been squeezed out.\n- Combine several fields by blending them, then warp once.\n\n### Watch for\n- Away from every curve the field is still, so a warp only moves things near the curves; widen Width for a broader influence.\n- Where two curves are close, each pixel follows the nearest one, and the direction can flip sharply between them.",
+      "notes": "2D Spline Direction Field draws a flow map around curves: a direction in red and green, with 0.5 meaning still. Along points the way each curve is heading; Outward points away from the curve on either side. The push is Intensity on the curve and fades to nothing half of Width away, shaped by Falloff.\n\nUse it to steer other maps along a path: warp a noise through it in Warp’s Vector mode and the noise streams along a river, wood grain bends round a knot, or brushed metal follows a curved edge. Fed to 2D Spline Flow Lines it grows lines that run alongside your curve.\n\n### Tips\n- Warp a fractal noise by it, with Vector mode, for streaks that follow a drawn path.\n- Outward with a small width pushes material away from a seam or a crack, as if it had been squeezed out.\n- Combine several fields by blending them, then warp once.\n- Fade Start and Fade End let the flow rise from nothing at a stream’s source and die away at its mouth, instead of stopping hard at the curve’s ends.\n\n### Watch for\n- Away from every curve the field is still, so a warp only moves things near the curves; widen Width for a broader influence.\n- Where two curves are close, each pixel follows the nearest one, and the direction can flip sharply between them.",
       "related": [
         "warp",
         "spline2d-flow-lines",
@@ -16104,7 +16487,7 @@
       "type": "spline2d-warp",
       "label": "2D Spline Warp",
       "category": "2D Splines",
-      "description": "Moves every point of the curves on its Spline input by a map read where the point is. Intensity pushes each point out along the curve’s normal by the map’s brightness — black leaves it where it is, and Two Sided makes mid-grey the still point so dark pulls one way and light the other. Vector moves it by the map’s red and green, 0.5 being still, as Warp and 2D Spline Direction Field read them. Amount is how far, as a fraction of the image.",
+      "description": "Moves every point of the curves on its Spline input by a map read where the point is. Intensity pushes each point out along the curve’s normal by the map’s brightness — black leaves it where it is, and Two Sided makes mid-grey the still point so dark pulls one way and light the other. Vector moves it by the map’s red and green, 0.5 being still, as Warp and 2D Spline Direction Field read them. Amount is how far, as a fraction of the image. Fade Start and Fade End fade the push in from each open curve’s start and out towards its end, over those shares of its length: both at a little pins the ends where they were, so a warped crack or vine still meets what it was drawn to.",
       "tags": [],
       "inputs": [
         {
@@ -16141,6 +16524,22 @@
           "type": "boolean",
           "description": "Makes mid-grey the still value: darker pulls the point to one side of the curve and lighter pushes it to the other.",
           "drives": "twoSided",
+          "fromInput": true
+        },
+        {
+          "id": "param:fadeStart",
+          "label": "Fade Start",
+          "type": "grayscale",
+          "description": "Fades the push in from each open curve’s start, over this share of its length: the start stays where it was. Closed curves have no ends and are pushed all round.",
+          "drives": "fadeStart",
+          "fromInput": true
+        },
+        {
+          "id": "param:fadeEnd",
+          "label": "Fade End",
+          "type": "grayscale",
+          "description": "Fades the push out towards each open curve’s end, over this share of its length: the end stays where it was.",
+          "drives": "fadeEnd",
           "fromInput": true
         },
         {
@@ -16211,6 +16610,24 @@
           "default": false
         },
         {
+          "id": "fadeStart",
+          "label": "Fade Start",
+          "kind": "float",
+          "description": "Fades the push in from each open curve’s start, over this share of its length: the start stays where it was. Closed curves have no ends and are pushed all round.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "fadeEnd",
+          "label": "Fade End",
+          "kind": "float",
+          "description": "Fades the push out towards each open curve’s end, over this share of its length: the end stays where it was.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
@@ -16266,7 +16683,7 @@
           ]
         }
       ],
-      "notes": "2D Spline Warp moves every point of the curves on its Spline input by a map read where the point is. Intensity pushes each point out to the side of its curve by the map’s brightness; Vector moves it by the map’s red and green, 0.5 being still. Amount is how far, in image widths.\n\nUse it to make a clean curve organic: a straight seam that wanders, a circle that becomes a pebble, a grid of lines that becomes wood grain or a ripple. Because the curve itself is moved, everything drawn from it afterwards — strokes, fills, ribbons, scatters — follows the warped shape with crisp edges.\n\n### Tips\n- Resample the curves first to a fine, even spacing: only the points move, so a straight line of two points stays straight.\n- A low-frequency noise with Two Sided on bends a line both ways evenly; a high-frequency one roughens it.\n- Use 2D Spline Direction Field or a curl noise in Vector mode for warps that flow rather than wobble.\n\n### Watch for\n- Unconnected, the map reads black: Intensity leaves points still, but with Two Sided on it pushes every point the full Amount to one side, and Vector moves them all up and to the left by Amount.\n- Large warps of points far apart can fold a curve over itself.\n- For a wobble measured along the curve rather than across the image, 2D Spline Wiggle is simpler.",
+      "notes": "2D Spline Warp moves every point of the curves on its Spline input by a map read where the point is. Intensity pushes each point out to the side of its curve by the map’s brightness; Vector moves it by the map’s red and green, 0.5 being still. Amount is how far, in image widths.\n\nUse it to make a clean curve organic: a straight seam that wanders, a circle that becomes a pebble, a grid of lines that becomes wood grain or a ripple. Because the curve itself is moved, everything drawn from it afterwards — strokes, fills, ribbons, scatters — follows the warped shape with crisp edges.\n\n### Tips\n- Resample the curves first to a fine, even spacing: only the points move, so a straight line of two points stays straight.\n- A low-frequency noise with Two Sided on bends a line both ways evenly; a high-frequency one roughens it.\n- Use 2D Spline Direction Field or a curl noise in Vector mode for warps that flow rather than wobble.\n- Fade Start and Fade End pin an open curve’s ends: a crack or a vine warped all along its length still starts and ends where it was drawn.\n\n### Watch for\n- Unconnected, the map reads black: Intensity leaves points still, but with Two Sided on it pushes every point the full Amount to one side, and Vector moves them all up and to the left by Amount.\n- Large warps of points far apart can fold a curve over itself.\n- For a wobble measured along the curve rather than across the image, 2D Spline Wiggle is simpler.",
       "related": [
         "warp",
         "spline2d-resample",
@@ -16556,7 +16973,7 @@
       "type": "spline2d-trace",
       "label": "2D Spline Trace",
       "category": "2D Splines",
-      "description": "Traces the outlines of a mask into curves: every edge where the mask crosses Threshold becomes a closed curve, holes included, running the opposite way round so 2D Spline Fill leaves them empty. Find Islands cells become stone outlines to bevel with 2D Spline Render; a painted crack becomes a curve to warp or wiggle. Detail is how finely the mask is read — finer follows smaller shapes and costs more — and Smallest leaves out outlines of fewer steps than that, the specks of a noisy mask. With Tile on, an outline that runs off one edge continues from the other. At most 1024 outlines.",
+      "description": "Traces the outlines of a mask into curves: every edge where the mask crosses Threshold becomes a closed curve, holes included, running the opposite way round so 2D Spline Fill leaves them empty. Find Islands cells become stone outlines to bevel with 2D Spline Render; a painted crack becomes a curve to warp or wiggle. Detail is how finely the mask is read — finer follows smaller shapes and costs more — and Smallest leaves out outlines of fewer steps than that, the specks of a noisy mask. With Tile on, an outline that runs off one edge continues from the other. At most 1024 outlines. Contours traces Levels thresholds at once, evenly from Minimum to Maximum, lowest first: the contour lines of a height map, for maps, wood grain and terraces.",
       "tags": [],
       "inputs": [
         {
@@ -16566,11 +16983,43 @@
           "description": "The mask to trace, read by its red channel. Unconnected, it is black and there is nothing to trace."
         },
         {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "description": "Whether one outline is traced, or the contour lines of several levels.",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
           "id": "param:threshold",
           "label": "Threshold",
           "type": "grayscale",
           "description": "The level of the mask that counts as the edge: brighter than this is inside.",
           "drives": "threshold",
+          "fromInput": true
+        },
+        {
+          "id": "param:levels",
+          "label": "Levels",
+          "type": "int",
+          "description": "How many levels Contours traces, evenly spaced from Minimum to Maximum, both included.",
+          "drives": "levels",
+          "fromInput": true
+        },
+        {
+          "id": "param:minimum",
+          "label": "Minimum",
+          "type": "grayscale",
+          "description": "The lowest level traced: the first contour line.",
+          "drives": "minimum",
+          "fromInput": true
+        },
+        {
+          "id": "param:maximum",
+          "label": "Maximum",
+          "type": "grayscale",
+          "description": "The highest level traced: the last contour line.",
+          "drives": "maximum",
           "fromInput": true
         },
         {
@@ -16608,11 +17057,81 @@
       ],
       "parameters": [
         {
+          "id": "mode",
+          "label": "Mode",
+          "kind": "enum",
+          "description": "Whether one outline is traced, or the contour lines of several levels.",
+          "default": "outline",
+          "options": [
+            {
+              "value": "outline",
+              "label": "Outline",
+              "description": "The outlines where the mask crosses Threshold."
+            },
+            {
+              "value": "contours",
+              "label": "Contours",
+              "description": "The outlines at every level from Minimum to Maximum, lowest first, as contour lines on a map: a height map gives a ring for each step up."
+            }
+          ]
+        },
+        {
           "id": "threshold",
           "label": "Threshold",
           "kind": "float",
           "description": "The level of the mask that counts as the edge: brighter than this is inside.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "outline"
+            ]
+          },
           "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "levels",
+          "label": "Levels",
+          "kind": "int",
+          "description": "How many levels Contours traces, evenly spaced from Minimum to Maximum, both included.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "contours"
+            ]
+          },
+          "default": 8,
+          "min": 2,
+          "max": 32
+        },
+        {
+          "id": "minimum",
+          "label": "Minimum",
+          "kind": "float",
+          "description": "The lowest level traced: the first contour line.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "contours"
+            ]
+          },
+          "default": 0.1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "maximum",
+          "label": "Maximum",
+          "kind": "float",
+          "description": "The highest level traced: the last contour line.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "contours"
+            ]
+          },
+          "default": 0.9,
           "min": 0,
           "max": 1
         },
@@ -16662,7 +17181,7 @@
           "default": true
         }
       ],
-      "notes": "2D Spline Trace turns the outlines of a mask into curves: every edge where the mask crosses Threshold becomes a closed curve, holes included, and holes run the opposite way round so 2D Spline Fill leaves them empty. The outline is placed where the mask passes the threshold between grid points, so soft edges trace smoothly rather than in stairs.\n\nUse it to get editable shapes out of any image: stones and cells from a cell noise or Find Islands, a painted crack as a curve to warp or wiggle, a hand-painted mask as clean vector outlines to stroke or bevel. Once traced, the shapes can be smoothed, offset, filled with their own IDs or stroked with a profile.\n\n### Tips\n- Trace, Smooth, then Fill with ID and Bevel gives clean, individually varied stones from any cell pattern.\n- Raise Smallest to drop specks of a noisy mask; lower Detail for rounder, simpler outlines.\n- Offset traced outlines inward with 2D Spline Offset for grout lines or inset borders.\n\n### Watch for\n- Detail is the grid the mask is read on, not the image resolution: small shapes between grid points are missed.\n- At most 1024 outlines are kept, and very long outlines are thinned to fit a curve.\n- With Tile off, the image border counts as outside, so shapes touching the edge are closed along it.",
+      "notes": "2D Spline Trace turns the outlines of a mask into curves: every edge where the mask crosses Threshold becomes a closed curve, holes included, and holes run the opposite way round so 2D Spline Fill leaves them empty. The outline is placed where the mask passes the threshold between grid points, so soft edges trace smoothly rather than in stairs.\n\nUse it to get editable shapes out of any image: stones and cells from a cell noise or Find Islands, a painted crack as a curve to warp or wiggle, a hand-painted mask as clean vector outlines to stroke or bevel. Once traced, the shapes can be smoothed, offset, filled with their own IDs or stroked with a profile.\n\nContours traces many levels at once, Levels of them evenly from Minimum to Maximum, lowest first. Fed a height map, it gives the contour lines of a map: rings around every hill, bands along every slope. Stroke them for a topographic look, use them for wood grain round a knot, or fill them with ID for terraces.\n\n### Tips\n- Trace, Smooth, then Fill with ID and Bevel gives clean, individually varied stones from any cell pattern.\n- Raise Smallest to drop specks of a noisy mask; lower Detail for rounder, simpler outlines.\n- For contour lines that each look different, feed Contours to 2D Spline Render with an ID output and a Gradient Map.\n- Offset traced outlines inward with 2D Spline Offset for grout lines or inset borders.\n\n### Watch for\n- Detail is the grid the mask is read on, not the image resolution: small shapes between grid points are missed.\n- Every level of Contours is a full trace: 32 levels at Detail 256 cost 32 traces.\n- At most 1024 outlines are kept, over all the levels together, and very long outlines are thinned to fit a curve.\n- With Tile off, the image border counts as outside, so shapes touching the edge are closed along it.",
       "related": [
         "spline2d-fill",
         "spline2d-smooth",
@@ -17015,7 +17534,7 @@
       "type": "spline2d-dash",
       "label": "2D Spline Dash",
       "category": "2D Splines",
-      "description": "Cuts every curve on its Spline input into dashes Dash long with Gap between, each dash a curve of its own — stitching along a seam, a dashed line, a row of perforations. Offset slides the pattern along the curve by that much of a dash and its gap, which animates a march or lines two rows up. Round a closed curve the dashes are stretched slightly to go round a whole number of times, so the seam hides; an open curve’s ends cut whatever dash they meet. Draw them with 2D Spline Render, or scatter a stitch along each with 2D Spline Scatter. At most 1024 dashes in all.",
+      "description": "Cuts every curve on its Spline input into dashes Dash long with Gap between, each dash a curve of its own — stitching along a seam, a dashed line, a row of perforations. Offset slides the pattern along the curve by that much of a dash and its gap, which animates a march or lines two rows up. Random Length shortens each dash by up to that share, Random Gap slides each on into the gap after it by up to that share of the gap, and Drop leaves dashes out by that chance, per Seed — broken scratches, cracks, worn paint lines; each dash keeps its look as Offset slides it. Round a closed curve the dashes are stretched slightly to go round a whole number of times, so the seam hides; an open curve’s ends cut whatever dash they meet. Draw them with 2D Spline Render, or scatter a stitch along each with 2D Spline Scatter. At most 1024 dashes in all.",
       "tags": [
         "dashed",
         "stitch",
@@ -17055,6 +17574,38 @@
           "description": "Slides the pattern along the curve, as a fraction of one dash and its gap: 1 brings it back to where it started. Positive values move the dashes back towards the start.",
           "drives": "offset",
           "fromInput": true
+        },
+        {
+          "id": "param:randomLength",
+          "label": "Random Length",
+          "type": "grayscale",
+          "description": "Shortens each dash by a random share of its length, up to this: 1 lets a dash shrink to nothing.",
+          "drives": "randomLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomGap",
+          "label": "Random Gap",
+          "type": "grayscale",
+          "description": "Slides each dash on into the gap after it by a random share of that gap, up to this, so the gaps come out uneven.",
+          "drives": "randomGap",
+          "fromInput": true
+        },
+        {
+          "id": "param:drop",
+          "label": "Drop",
+          "type": "grayscale",
+          "description": "The chance each dash is left out: 0.3 drops about three in ten, for broken, worn lines.",
+          "drives": "drop",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Picks another set of random lengths, gaps and dropped dashes.",
+          "drives": "seed",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -17092,9 +17643,45 @@
           "default": 0,
           "min": -1,
           "max": 1
+        },
+        {
+          "id": "randomLength",
+          "label": "Random Length",
+          "kind": "float",
+          "description": "Shortens each dash by a random share of its length, up to this: 1 lets a dash shrink to nothing.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "randomGap",
+          "label": "Random Gap",
+          "kind": "float",
+          "description": "Slides each dash on into the gap after it by a random share of that gap, up to this, so the gaps come out uneven.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "drop",
+          "label": "Drop",
+          "kind": "float",
+          "description": "The chance each dash is left out: 0.3 drops about three in ten, for broken, worn lines.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Picks another set of random lengths, gaps and dropped dashes.",
+          "default": 0,
+          "min": 0,
+          "max": 1000
         }
       ],
-      "notes": "2D Spline Dash cuts every curve on its Spline input into dashes Dash long with Gap between, each dash a curve of its own. Offset slides the pattern along the curve. Round a closed curve the dashes are stretched slightly to fit a whole number of times, so there is no odd dash at the join.\n\nUse it for stitching along a seam, dashed lines and markings, perforations, broken grooves, and dotted engraving. Because every dash is its own curve, the dashes can each be stroked with rounded or flat caps, varied with 2D Spline Randomize, or have a stitch image laid along each.\n\n### Tips\n- Stroke the dashes with 2D Spline Render and a Round profile for stitches; feed Height to Height to Normal.\n- Offset the curve first with 2D Spline Offset to run two parallel rows of stitches beside a seam.\n- Short dashes with Flat cap make perforations or tick marks.\n\n### Watch for\n- At most 1024 dashes in all; on a long curve with short dashes the rest are dropped.\n- An open curve’s ends cut whatever dash they meet, so the first and last can be shorter.",
+      "notes": "2D Spline Dash cuts every curve on its Spline input into dashes Dash long with Gap between, each dash a curve of its own. Offset slides the pattern along the curve. Round a closed curve the dashes are stretched slightly to fit a whole number of times, so there is no odd dash at the join.\n\nRandom Length, Random Gap and Drop break the pattern up: dashes of uneven length, uneven gaps between them, and dashes missing by chance, per Seed. Each dash keeps its own look as Offset slides the pattern, so a march stays steady.\n\nUse it for stitching along a seam, dashed lines and markings, perforations, broken grooves, and dotted engraving. Because every dash is its own curve, the dashes can each be stroked with rounded or flat caps, varied with 2D Spline Randomize, or have a stitch image laid along each.\n\n### Tips\n- Stroke the dashes with 2D Spline Render and a Round profile for stitches; feed Height to Height to Normal.\n- Offset the curve first with 2D Spline Offset to run two parallel rows of stitches beside a seam.\n- Short dashes with Flat cap make perforations or tick marks.\n- For a worn painted line or a broken scratch, raise Random Length and Drop together; Random Gap alone gives hand-sewn stitches.\n\n### Watch for\n- At most 1024 dashes in all; on a long curve with short dashes the rest are dropped.\n- An open curve’s ends cut whatever dash they meet, so the first and last can be shorter.",
       "related": [
         "spline2d-render",
         "spline2d-scatter",
@@ -18564,7 +19151,7 @@
       "type": "spline2d-loft",
       "label": "2D Spline Loft",
       "category": "2D Splines",
-      "description": "Runs Count strands between curves, each from the same place along every curve it joins. Between runs them from the last curve on A to the last curve on B, like the rungs between two rails; Through runs them through every curve on A in turn, first to last. Smooth curves the strands — between two curves each leaves square to them, through a list it passes smoothly through every curve — and Detail is how finely each curved stretch is walked. The strands are a spline like any other, and 2D Spline Loft Ribbon lays an image across them.",
+      "description": "Runs Count strands between curves, each from the same place along every curve it joins. Between runs them from the last curve on A to the last curve on B, like the rungs between two rails; Through runs them through every curve on A in turn, first to last. Smooth curves the strands — between two curves each leaves square to them, through a list it passes smoothly through every curve — and Detail is how finely each curved stretch is walked. Start A and End A spread the strands over only that stretch of A’s curves, Start B and End B over that stretch of B’s, so strands can fan or run aslant; Random Offset moves each strand’s ends along by up to that share of the spacing, per Seed. Between with Smooth on, Tangent Length is how far each strand leaves and arrives square before turning, and Start Angle and End Angle turn the way it leaves and arrives: the same two lean the strands, opposite ones bow them. The strands are a spline like any other, and 2D Spline Loft Ribbon lays an image across them.",
       "tags": [],
       "inputs": [
         {
@@ -18609,6 +19196,78 @@
           "type": "int",
           "description": "How many straight pieces each curved stretch of a strand, from one curve to the next, is made of, when Smooth is on.",
           "drives": "detail",
+          "fromInput": true
+        },
+        {
+          "id": "param:startA",
+          "label": "Start A",
+          "type": "grayscale",
+          "description": "Where along A’s curves the first strand starts, as a share of their length. In Through, on every curve.",
+          "drives": "startA",
+          "fromInput": true
+        },
+        {
+          "id": "param:endA",
+          "label": "End A",
+          "type": "grayscale",
+          "description": "Where along A’s curves the last strand starts, as a share of their length. Less than Start A runs the strands the other way.",
+          "drives": "endA",
+          "fromInput": true
+        },
+        {
+          "id": "param:startB",
+          "label": "Start B",
+          "type": "grayscale",
+          "description": "Where along B’s curve the first strand ends, as a share of its length.",
+          "drives": "startB",
+          "fromInput": true
+        },
+        {
+          "id": "param:endB",
+          "label": "End B",
+          "type": "grayscale",
+          "description": "Where along B’s curve the last strand ends, as a share of its length: a narrower range than A’s fans the strands in.",
+          "drives": "endB",
+          "fromInput": true
+        },
+        {
+          "id": "param:randomOffset",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "description": "Moves each end of every strand along its curve by a random share of the spacing between strands, up to this, so they lose their even spacing.",
+          "drives": "randomOffset",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Picks another set of random offsets.",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:tangentLength",
+          "label": "Tangent Length",
+          "type": "grayscale",
+          "description": "Between two curves with Smooth on: how far each strand leaves and arrives square to its curve before turning towards the other, 1 being a third of the way across.",
+          "drives": "tangentLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:startAngle",
+          "label": "Start Angle",
+          "type": "grayscale",
+          "description": "Between two curves with Smooth on: turns the way each strand leaves A, clockwise in degrees.",
+          "drives": "startAngle",
+          "fromInput": true
+        },
+        {
+          "id": "param:endAngle",
+          "label": "End Angle",
+          "type": "grayscale",
+          "description": "Between two curves with Smooth on: turns the way each strand arrives at B, clockwise in degrees. The same as Start Angle leans the strands; the opposite bows them.",
+          "drives": "endAngle",
           "fromInput": true
         }
       ],
@@ -18670,9 +19329,124 @@
           "default": 16,
           "min": 2,
           "max": 64
+        },
+        {
+          "id": "startA",
+          "label": "Start A",
+          "kind": "float",
+          "description": "Where along A’s curves the first strand starts, as a share of their length. In Through, on every curve.",
+          "group": "Range A",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "endA",
+          "label": "End A",
+          "kind": "float",
+          "description": "Where along A’s curves the last strand starts, as a share of their length. Less than Start A runs the strands the other way.",
+          "group": "Range A",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "startB",
+          "label": "Start B",
+          "kind": "float",
+          "description": "Where along B’s curve the first strand ends, as a share of its length.",
+          "group": "Range B",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "between"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "endB",
+          "label": "End B",
+          "kind": "float",
+          "description": "Where along B’s curve the last strand ends, as a share of its length: a narrower range than A’s fans the strands in.",
+          "group": "Range B",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "between"
+            ]
+          },
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "randomOffset",
+          "label": "Random Offset",
+          "kind": "float",
+          "description": "Moves each end of every strand along its curve by a random share of the spacing between strands, up to this, so they lose their even spacing.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Picks another set of random offsets.",
+          "default": 0,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "id": "tangentLength",
+          "label": "Tangent Length",
+          "kind": "float",
+          "description": "Between two curves with Smooth on: how far each strand leaves and arrives square to its curve before turning towards the other, 1 being a third of the way across.",
+          "visibleWhen": {
+            "parameter": "smooth",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 1,
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "startAngle",
+          "label": "Start Angle",
+          "kind": "float",
+          "description": "Between two curves with Smooth on: turns the way each strand leaves A, clockwise in degrees.",
+          "visibleWhen": {
+            "parameter": "smooth",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 0,
+          "min": -90,
+          "max": 90
+        },
+        {
+          "id": "endAngle",
+          "label": "End Angle",
+          "kind": "float",
+          "description": "Between two curves with Smooth on: turns the way each strand arrives at B, clockwise in degrees. The same as Start Angle leans the strands; the opposite bows them.",
+          "visibleWhen": {
+            "parameter": "smooth",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 0,
+          "min": -90,
+          "max": 90
         }
       ],
-      "notes": "2D Spline Loft runs Count strands between curves, each from the same place along every curve it joins. Between runs them from the curve on A to the curve on B, like rungs between two rails; Through runs them through every curve on A in turn. Smooth curves the strands so they leave each curve square to it, or pass smoothly through a list of curves.\n\nUse it for ladders and rails, the spokes between two rings, ribs of a leaf between its midrib and edge, hairs or grass from a root line to a tip line, and the frame of a surface to lay an image over with 2D Spline Loft Ribbon.\n\n### Tips\n- Two circles of different size in Between with Smooth make spokes or a fan; stroke them for a wheel or a grille.\n- Feed the strands to 2D Spline Loft Ribbon to stretch an image over the space between two curves.\n\n### Watch for\n- Between uses only the last curve on each input; Through needs at least two curves on A.\n- Strands are placed by the same fractions of each curve’s length, so curves of very different shape give strands that cross.",
+      "notes": "2D Spline Loft runs Count strands between curves, each from the same place along every curve it joins. Between runs them from the curve on A to the curve on B, like rungs between two rails; Through runs them through every curve on A in turn. Smooth curves the strands so they leave each curve square to it, or pass smoothly through a list of curves.\n\nUse it for ladders and rails, the spokes between two rings, ribs of a leaf between its midrib and edge, hairs or grass from a root line to a tip line, and the frame of a surface to lay an image over with 2D Spline Loft Ribbon.\n\n### Tips\n- Two circles of different size in Between with Smooth make spokes or a fan; stroke them for a wheel or a grille.\n- Narrow Start B to End B for strands that fan in from a wide rail to a short one, like the ribs of a leaf towards its tip.\n- Start Angle and End Angle with Smooth on lean or bow the strands: the same angle on both gives a combed, swept look, opposite angles a bulge.\n- Random Offset with a small value breaks the even spacing of hairs, grass or rungs that look too regular.\n- Feed the strands to 2D Spline Loft Ribbon to stretch an image over the space between two curves.\n\n### Watch for\n- Between uses only the last curve on each input; Through needs at least two curves on A.\n- Tangent Length and the angles shape only Between with Smooth on: Through passes smoothly through every curve and has no ends to turn.\n- Strands are placed by the same fractions of each curve’s length, so curves of very different shape give strands that cross.",
       "related": [
         "spline2d-loft-ribbon",
         "spline2d-render",
@@ -19130,7 +19904,8 @@
             "values": [
               "grid",
               "radial",
-              "even"
+              "even",
+              "spline"
             ]
           },
           "default": 0,
@@ -20185,7 +20960,8 @@
             "values": [
               "grid",
               "radial",
-              "even"
+              "even",
+              "spline"
             ]
           },
           "default": 0,
