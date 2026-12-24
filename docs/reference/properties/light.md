@@ -48,7 +48,7 @@ Shown for a directional light.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Environment Projection | Has the light stand for the environment map's own light — its sun, its softbox — shining from where it is in the map as the map is turned, so it is not counted twice. Its rotation is then taken from the map. | Off (on for the sun a new scene starts with) |
+| Environment Projection | Has the light stand for the environment map's own light — its sun, its softbox — shining from where it is in the map as the map is turned, so it is not counted twice. Its rotation is then taken from the map. For an environment in **Procedural** mode, its light, color and size are taken from the sky's sun too, its own set aside, and it is dark once the sun has set. | Off (on for the sun a new scene starts with) |
 
 ## Emission {#emission}
 
