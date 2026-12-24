@@ -9943,6 +9943,123 @@
       ]
     },
     {
+      "type": "color-match",
+      "label": "Color Match",
+      "category": "Adjustments",
+      "description": "Moves the image’s colors to have a reference’s, so a photo or a texture from somewhere else sits in with the rest: wire the look wanted into Reference. Mean and Spread matches each channel’s average and how far its values stray from it — a gentle match that keeps the image’s own shape of tones; Histogram matches the whole spread of values, so the result has the reference’s tones step for step. Color matches red, green and blue each on its own and takes on the reference’s tint; Luminance matches only the brightness and keeps the image’s hues. Amount mixes back towards the input. Both images are measured from up to 128 × 128 samples, the histogram in 256 levels. Unconnected, Reference leaves the image as it is.",
+      "tags": [
+        "color match",
+        "histogram match",
+        "match colors",
+        "color transfer",
+        "reference",
+        "tone match",
+        "grade to"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The image to match; alpha passes through. Unconnected it reads black."
+        },
+        {
+          "id": "reference",
+          "label": "Reference",
+          "type": "rgba",
+          "description": "The image whose colors are wanted: a photo, a texture, a swatch. Unconnected, the image is left as it is."
+        },
+        {
+          "id": "param:amount",
+          "label": "Amount",
+          "type": "grayscale",
+          "description": "How much of the matched result is used: 0 gives the input back, 1 the full match, values between a mix of the two.",
+          "drives": "amount"
+        },
+        {
+          "id": "param:mode",
+          "label": "Mode",
+          "type": "int",
+          "description": "How closely the image is made to follow the reference.",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:channels",
+          "label": "Channels",
+          "type": "int",
+          "description": "Whether each color channel is matched, or only the brightness.",
+          "drives": "channels",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgb",
+          "description": "The input with the reference’s colors, mixed back by Amount.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "mode",
+          "label": "Mode",
+          "kind": "enum",
+          "description": "How closely the image is made to follow the reference.",
+          "default": "statistics",
+          "options": [
+            {
+              "value": "statistics",
+              "label": "Mean and Spread",
+              "description": "Matches each channel’s average and how far its values stray from it: the image keeps the shape of its own tones, moved and stretched to sit where the reference’s do. Gentle, and safe on any image."
+            },
+            {
+              "value": "histogram",
+              "label": "Histogram",
+              "description": "Matches the whole spread of values, step for step: as much of the result as of the reference lies at or below every value. Closer, but it can band or posterize an image with few values."
+            }
+          ]
+        },
+        {
+          "id": "channels",
+          "label": "Channels",
+          "kind": "enum",
+          "description": "Whether each color channel is matched, or only the brightness.",
+          "default": "color",
+          "options": [
+            {
+              "value": "color",
+              "label": "Color",
+              "description": "Matches red, green and blue each on its own, so the image takes on the reference’s tint as well as its tones."
+            },
+            {
+              "value": "luminance",
+              "label": "Luminance",
+              "description": "Matches only the brightness and scales each color by how far it moved, so the image keeps its own hues."
+            }
+          ]
+        },
+        {
+          "id": "amount",
+          "label": "Amount",
+          "kind": "float",
+          "description": "How much of the matched result is used: 0 gives the input back, 1 the full match, values between a mix of the two.",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "notes": "Moves an image's colors to have a reference's, so a photo or a texture from somewhere else sits in with the rest of a material. Wire the image into In and the look you want into Reference.\n\nMean and Spread matches each channel's average and how far its values stray from it: the image keeps its own shape of tones, moved and stretched to sit where the reference's do. Histogram matches the whole spread of values, step for step, for a closer match. Color matches red, green and blue each on its own and takes on the reference's tint; Luminance matches only the brightness and keeps the image's hues.\n\n### Tips\n- Match a set of photos to one of them before blending them, so their seams do not show as changes of color.\n- Use Luminance with Histogram to give a height map or a mask the tones of another without touching its colors.\n- Lower Amount for a hint of the reference's look rather than all of it.\n\n### Watch for\n- Both images are measured from up to 128 × 128 samples, the histogram in 256 levels: detail between samples, or values closer together than one level, is not told apart.\n- The result depends on both whole images, so any change to either can move every value.\n- Mean and Spread can push values below 0 or above 1 where the reference spreads wider than the image; follow it with a Clamp if that matters.\n- Histogram on an image with few values (a flat mask, a posterized image) can band.",
+      "related": [
+        "equalize",
+        "auto-range",
+        "levels",
+        "white-balance"
+      ]
+    },
+    {
       "type": "scatter",
       "label": "Scatter",
       "category": "Patterns",
@@ -31476,7 +31593,7 @@
       "type": "switch",
       "label": "Switch",
       "category": "Conditional",
-      "description": "Outputs input floor(Which) + 1, clamped to the inputs it has. Inputs sets how many it has, from 2 to 10. Unconnected inputs are zero.",
+      "description": "Outputs input floor(Which) + 1, clamped to the inputs it has. Inputs sets how many it has, from 2 to 10. With Which Reads on 0 to 1, Which is a share of the inputs instead — 0 picks In 1, 1 the last, evenly between — so a noise or a random value per cell picks among them. Unconnected inputs are zero.",
       "tags": [
         "select",
         "choose",
@@ -31489,6 +31606,12 @@
           "label": "Which",
           "type": "int",
           "description": "Which input comes out at each pixel, counted from 0 for In 1. Takes only an integer: a Convert or Constant with Int on, an Enum or a Float input in Int mode. Values below 0 pick In 1 and values past the last input pick the last. Unconnected, the Which setting decides for the whole image."
+        },
+        {
+          "id": "whichMap",
+          "label": "Which",
+          "type": "grayscale",
+          "description": "Which input comes out at each pixel, as a share of the inputs from 0 to 1: 0 is In 1, 1 the last, the inputs evenly between. Any grayscale map. Unconnected, the Which setting decides for the whole image."
         },
         {
           "id": "in1",
@@ -31565,6 +31688,14 @@
           "description": "Which input comes out, counted from 0 for In 1, for the whole image while nothing is connected to the Which input. A number past the last input picks the last.",
           "drives": "which",
           "fromInput": true
+        },
+        {
+          "id": "param:share",
+          "label": "Which",
+          "type": "grayscale",
+          "description": "Which input comes out, as a share of the inputs from 0 to 1, for the whole image while nothing is connected to the Which input: 0 is In 1, 1 the last, the inputs evenly between.",
+          "drives": "share",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -31587,16 +31718,56 @@
           "max": 10
         },
         {
+          "id": "whichReads",
+          "label": "Which Reads",
+          "kind": "enum",
+          "description": "How Which picks an input.",
+          "default": "integer",
+          "options": [
+            {
+              "value": "integer",
+              "label": "Integer",
+              "description": "Which is a whole number counting the inputs from 0 for In 1: an integer map, a Constant with Int on, an Enum input."
+            },
+            {
+              "value": "share",
+              "label": "0 to 1",
+              "description": "Which is a value from 0 to 1, split evenly among the inputs: 0 to 1/3 picks In 1 of three, and so on. Any grayscale map picks, as a noise or a random value per cell."
+            }
+          ]
+        },
+        {
           "id": "which",
           "label": "Which",
           "kind": "int",
           "description": "Which input comes out, counted from 0 for In 1, for the whole image while nothing is connected to the Which input. A number past the last input picks the last.",
+          "visibleWhen": {
+            "parameter": "whichReads",
+            "values": [
+              "integer"
+            ]
+          },
           "default": 0,
           "min": 0,
           "max": 9
+        },
+        {
+          "id": "share",
+          "label": "Which",
+          "kind": "float",
+          "description": "Which input comes out, as a share of the inputs from 0 to 1, for the whole image while nothing is connected to the Which input: 0 is In 1, 1 the last, the inputs evenly between.",
+          "visibleWhen": {
+            "parameter": "whichReads",
+            "values": [
+              "share"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 1
         }
       ],
-      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or an integer map, choosing per pixel.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- To give each area its own input, multiply a posterized noise up and Convert it to Float with Int on, then connect it to Which: Which takes only integers.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Values below 0 pick In 1, and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.",
+      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or an integer map, choosing per pixel. With Which Reads on 0 to 1, Which is a share of the inputs instead: 0 is In 1, 1 the last, and the inputs split the range evenly between, so any grayscale map picks among them.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- To scatter a few textures by area, set Which Reads to 0 to 1 and connect a cell noise or a random value per cell to Which: no Convert or posterize is needed.\n- To give each area its own input, multiply a posterized noise up and Convert it to Float with Int on, then connect it to Which: Which takes only integers.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Values below 0 pick In 1, and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.",
       "related": [
         "if",
         "if-equal",

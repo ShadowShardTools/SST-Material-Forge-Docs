@@ -82,7 +82,7 @@ Every image kind fits every image port but a boolean, an integer or a color one;
 - One value wired into a color port is read as that value in every channel: a gray.
 - A 2D SDF and a grayscale value are both one number a pixel, and pass between each other unchanged.
 - A boolean port — an **If** node's Condition, or a switch shown as a port — takes only a boolean: a comparing If node's yes or no (In 1 and In 2 left unwired), a **Convert** set to Boolean, a **Constant** set to Boolean, or a Boolean input.
-- An integer port — a **Switch** node's Which, or a whole-number or choice setting shown as a port — takes only an integer: a **Convert** or a **Constant** set to Float with **Int** on, an Enum, or a Float input in Int mode.
+- An integer port — a **Switch** node's Which, or a whole-number or choice setting shown as a port — takes only an integer: a **Convert** or a **Constant** set to Float with **Int** on, an Enum, a Float input in Int mode, or a **Math** node working on integers alone. Add, Subtract, Multiply, Modulo, Difference, Multiply Add, Min, Max, One Minus, Negate, Absolute Value, Sign, Floor, Ceil, Round, Truncate and Clamp give an integer when every input wired to them is one and every value they read from a setting is a whole number; a fraction, a division or any other operation gives grayscale. To pick a **Switch** input by any grayscale map, set its **Which Reads** to **0 to 1**.
 - A color port — a color setting shown as a port, such as a **Text** node's Color — takes only a color: a **Constant** set to Color, or a Color input. An image, a vector or a **Convert** to Color is refused: it is not one color chosen with a picker. A node that takes a color in, such as a **Blend**, gives an RGBA image, not a color.
 - Any other value would have to be rounded to a yes or no, or a whole number, so its wire to either is refused, through a reroute or a teleport too: convert it first. Booleans, integers and colors go into any other image port, as their values. Wires a project was saved with are kept.
 
@@ -108,6 +108,8 @@ A wire runs from an output to an input, in the color of what it carries.
 - A wire the ports refuse is not made: a message, **That wire cannot be made**, says why — the kinds do not meet, or it would close a loop.
 
 Click a wire to select it — it turns the accent color and thickens; <kbd>Shift</kbd>- or <kbd>Ctrl</kbd>-click adds wires to the selection. <kbd>Delete</kbd> then removes it, and <kbd>Alt</kbd>-click removes a wire straight away. Double-click a wire to bend it through a new reroute. A wire being dragged is drawn dashed, in the accent color.
+
+Right-click a wire for its menu: which of its output's channels it reads — **All channels**, **RGB, without alpha** (from an output with alpha), or **Red**, **Green**, **Blue** or **Alpha** alone, as many as the output has — and **Delete wire**. A wire reading one channel carries it as a grayscale value, and RGB as a color without alpha, with no Separate or Extract node between: it is drawn in the color of what it now carries, with the channel's letters — **R**, **G**, **B**, **A** or **RGB** — beside the port it leaves. A channel its input would refuse is greyed: one channel is grayscale, so it does not go into an integer or a boolean port. Choosing one is a step of undo, and a copied or duplicated wire keeps the channel it reads.
 
 ### Wire styles {#wire-styles}
 

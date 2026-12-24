@@ -41,6 +41,10 @@ The node's own settings follow, in sections by the groups the node declares, in 
 
 A setting shown only for some values of another setting in the same section — **Levels** under a **Mode** that uses it — is set in a step under it, and a step further for each setting in the chain, up to three. A setting shown by a rule of the node's own (a count of inputs), by more than one setting, or under a setting in another section stands by itself. A setting that a choice turns off is not listed at all, nor one the node hides while a port is wired, nor a color's opacity, which is edited in the color's own picker.
 
+### Gradients {#gradients}
+
+A gradient setting is a bar with a marker for each stop. Click the bar to add a stop, drag a marker to move it, and edit the selected stop below it: its color, with its opacity in the color's picker, and its position. The button at the bar's right steps through how the stops blend — **Linear**, **Smooth**, **Constant** and **Spline**. The pipette beside it takes a gradient from an image: drag a line across the image in a Node View, and the colors along it become the gradient (see [Picking a gradient from the image](../panels/node-view/index.md#picking-a-gradient)).
+
 ### Hover text {#hover-text}
 
 Rest the pointer on a setting's name for what it does, what each of its choices does, and its default and range — for example *Default 0.5 · 0 to 1*. A setting with nothing written about it shows its id, as the project saves it.

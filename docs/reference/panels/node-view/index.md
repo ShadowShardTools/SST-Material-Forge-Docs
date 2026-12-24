@@ -65,7 +65,7 @@ The header holds the view's own buttons, on the tab's row. Where the panel is to
 | --- | --- |
 | **Draw** (a pen) | Shown for a node with a curve. On, the left button draws a stroke freehand over the image, which becomes the curve — or a new path, for a node that holds several. Off, the left button pans. Its tooltip: *Draw a curve freehand*. See [Drawing a curve freehand](handles.md#drawing-a-curve-freehand) |
 | **Gizmos** — left half | Shows or hides at once everything drawn over the image to work by: lit while they are shown, gray while hidden. Each gizmo keeps its own setting while they are hidden |
-| **Gizmos** — the arrow | Opens the list of gizmos, each with its checkbox: **Grid** (see [The grid](#the-grid)). While the Cage Brush paints on the model in 3D, the list is that mode's own: **Axes**, **Grid** and **Wireframe** (see [Painting on the model](structures-and-bakes.md#painting-on-the-model)). A press outside the list, or <kbd>Esc</kbd>, puts it away |
+| **Gizmos** — the arrow | Opens the list of gizmos, each with its checkbox: **Grid** (see [The grid](#the-grid)), **Pixel values** and **Histogram** (see [Pixel values and histogram](#pixel-values-and-histogram)). While the Cage Brush paints on the model in 3D, the list is that mode's own: **Axes**, **Grid** and **Wireframe** (see [Painting on the model](structures-and-bakes.md#painting-on-the-model)). A press outside the list, or <kbd>Esc</kbd>, puts it away |
 | **Reset view** (a frame) | Back to 100%, centred; on a structure's fields, the whole grid framed; painting on the model in 3D, the model framed |
 
 ![The Gizmos list open under the Node View's header, with Grid checked](/img/guide/node-view/gizmos-menu.png)
@@ -78,6 +78,7 @@ The bar along the foot of the view, from left to right:
 | --- | --- |
 | Node name | The node shown — and, after a dot, the field of a structure opened alone. **No selection** when there is none |
 | Hints | What the handles, the pen, the brush or the Structure view do with the pointer, as listed under [What the footer says](#what-the-footer-says) |
+| Pixel values | The pixel under the pointer: where it is, and its red, green, blue and alpha — or its gray — read exactly from the node (see [Pixel values and histogram](#pixel-values-and-histogram)) |
 | **Back to fields** | Shown while a field of a structure is open alone: back to every field (<kbd>Esc</kbd> does the same). Its tooltip: *Back to every field of the structure (Esc)* |
 | **Resolution** | How large the node is read back to be shown, from 64 × 64 to 8192 × 8192 (see [Resolution](#resolution)). Hidden while the Cage Brush paints |
 | **R**, **G**, **B**, **A** | The channels shown (see [Channels](#channels)). Shown while there is an image or a structure |
@@ -142,6 +143,7 @@ The hints in the footer change with what the view shows:
 | A curve | *Drag a point · click the line to add · Alt-click to remove · Shift snaps to the grid*, then *drop an end on the other to close* — or, on a node of several paths, *drop an end on an end to join or close* |
 | A curve kept by the node feeding this one | *Editing 2D Spline Path’s curve*, naming that node |
 | A curve, with **Draw** on | *Draw a stroke to replace the curve* — or *Draw a stroke to add a path* — *· Esc cancels* |
+| A gradient field waiting for a pick | *Drag a line across the image for Gradient’s colors · Esc cancels*, naming the field (see [Picking a gradient from the image](#picking-a-gradient)) |
 | A structure's fields | *Double-click a field to open it · drag to pan · wheel zooms* |
 | The Cage Brush, over the UVs | *Drag to paint · Alt paints the other way · [ ] radius · Shift+[ ] strength · Esc abandons a stroke · middle button pans* |
 | The Cage Brush, on the model in 3D | *Drag to paint · Alt paints the other way · right button turns · middle button pans · wheel zooms · F frames · [ ] radius · Shift+[ ] strength · Esc abandons a stroke* |
@@ -159,6 +161,20 @@ Every gesture is explained, with its keys, on [Handles and curves](handles.md) a
 ![The grid zoomed in to 800% on a 128 × 128 image: the image's tenths, and the edges between its pixels](/img/guide/node-view/grid-texels.png)
 
 The grid lies over the handles but never in their way: a press goes through it to the handles, the curve points and the brush. It is only drawn on the screen — never in the image, a thumbnail, a capture or what Save as writes — and it is put away while a color is picked from the screen. Hide it with its checkbox, or every gizmo at once with the left half of **Gizmos**. Each Node View keeps its own choice with the layout.
+
+## Pixel values and histogram {#pixel-values-and-histogram}
+
+**Pixel values**, in the **Gizmos** list and on to begin with, shows the pixel under the pointer in the footer: its place, counted from the top left of the node's own image — *120, 45* — and its values, three decimals each: **R**, **G**, **B** and **A** for a color, **Gray** for a grayscale node (with **A** where it has an alpha). They are read exactly from the node on the GPU, at the node's own resolution, whatever the footer's Resolution — a height of 1.25 or a normal of −0.3 reads as just that, where the picture shows white and black. They are read again as the node changes under a pointer at rest. On a structure's field opened alone they are read from the picture as shown, 8 bits a channel.
+
+**Histogram**, off to begin with, draws how the image's values spread over the view's bottom left corner: brightness filled, with red, green and blue drawn over it — or, with one channel shown alone, that channel. It follows the R, G, B and A buttons. It counts the picture as the view shows it, so values past 0 or 1 sit at its ends; past 512 a side, an even grid of its pixels. Levels and Curves have a histogram of their own in their Properties (see [Histogram](../../properties/node.md#histogram)).
+
+Both belong to each Node View, kept with the layout, and the left half of **Gizmos** hides the histogram with everything else drawn over the image.
+
+## Picking a gradient from the image {#picking-a-gradient}
+
+A gradient field in Properties — Gradient Map's, a profile's — has a pipette beside its interpolation button. Press it, then drag a line across the image in any Node View: the colors along the line become the gradient, its left end where the line starts. The view takes 128 colors along the line, each the average of the 3 × 3 pixels about its point, and gives the gradient as few stops as keep it within about 1.5 % of every one of them, sixteen at most, blended **Linear**. It is one step of undo. Press the pipette again, or <kbd>Esc</kbd>, to call it off; a press that does not drag picks nothing.
+
+The colors are the picture as the view shows it, 8 bits a channel. To pick from a photo while the gradient's node is selected, pin a second Node View to the photo's node (see [Pinning](#pinning)) and drag across that one.
 
 ## Handles {#handles}
 

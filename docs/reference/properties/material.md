@@ -41,7 +41,7 @@ Shown for the material or subgraph open in the graph: each of its inputs, as the
 | Part | What it does |
 | --- | --- |
 | Group heading | The inputs are in the groups they have in the Inputs panel, each marked by its color down the left; inputs in no group come first, under no heading, and a group with no inputs is not shown. Click a group's heading to fold it; a folded group shows how many settings it holds. A group folded in the Inputs panel is folded here too. Folding is not a step of undo. |
-| Input row | The input's name and its control. A change sets the material, never the input's default. |
+| Input row | The input's name and its control. A change sets the material, never the input's default. Rest the pointer on the name for the input's description, where its author wrote one. An input shown only while another is set a certain way — its **Shown When** (see [Graph input](./graph-input.md#settings)) — comes and goes as that input is changed, set in a step under it. |
 | Reset arrow | Shown while the material is set away from the input's default: puts the setting back to the default, as one step of undo. |
 | Button | A Button input is one button the width of the panel: press it to start what the nodes wired to it do. |
 

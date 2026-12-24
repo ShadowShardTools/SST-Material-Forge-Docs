@@ -69,7 +69,8 @@ A key bound to a command under **Settings → Shortcuts** does that command rath
 | Double-click a group's title or a comment | Edits its text |
 | A group's or comment's color dot, *Change color* | Changes its color to the next |
 | A group's or comment's bottom right corner | Resizes it |
-| Right-click, without dragging | Opens the node menu at the pointer — over a node, a wire or a group as over bare canvas |
+| Right-click a wire, without dragging | Opens its menu: which channel of its output it reads, and Delete wire (see [Wires](./nodes-and-wires.md#wires)) |
+| Right-click elsewhere, without dragging | Opens the node menu at the pointer — over a node or a group as over bare canvas |
 | Right-drag, middle-drag or <kbd>Alt</kbd>-drag | Pans the view |
 | Wheel | Zooms at the pointer |
 | Drop a file, graph, input, node or asset | Adds a node for it (see [Drag and drop](./adding-nodes.md#drag-and-drop)) |

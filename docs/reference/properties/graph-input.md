@@ -28,3 +28,16 @@ Drag the input from the Inputs panel onto the graph to read it in another place.
 | Default | The value the input holds, as its type edits it — a number for each component, a checkbox, a color, a texture, a curve, a text, a field for a material — used where nothing is connected to a subgraph's port, and what a material's **Default** preset sets it to. A Button has none, and a Structure's only says how many fields it reads from the structure wired in. Its reset puts back what a new input of its type starts with. | |
 
 Choosing Slider widens the range to take in the value already set, so the value never moves. While the material is set to another value than the default, a line under the default says so: the views show what the material is set to, and choosing **Default** in its presets shows the default.
+
+## Settings {#settings}
+
+How the input shows to whoever sets the material in its Settings (see [Material](./material.md#settings)). Neither changes what the material looks like, so neither evaluates anything again; each change is a step of undo.
+
+| Row | What it does | Default and choices |
+| --- | --- | --- |
+| Description | What the setting is for, up to 500 characters: shown when the pointer rests on its name in Settings, and on the port of every node using the subgraph. | Empty |
+| Shown When | Shows the setting in Settings only while another input of the graph — a Boolean or an Enum — is set a certain way: a wear amount only while Wear is on, a crack depth only for the looks that crack. The setting is set in a step under its input there, a step further for each input above that, and is hidden while the input that shows it is hidden. | Always · Always, each Boolean and Enum input |
+| Is | Shown for a Boolean in Shown When, set in under it. Whether the setting shows while the switch is on, or while it is off. | On · On, Off |
+| *Each choice* | Shown for an Enum in Shown When, set in under it: one checkbox a choice. The setting shows while the input is set to any choice ticked; the last one ticked stays ticked. | The first choice |
+
+A rule whose input is deleted, or changed to another type, decides nothing: the setting shows. Copied into another graph, an input shows always, as the input it followed may not be there.
