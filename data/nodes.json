@@ -314,7 +314,7 @@
       "type": "bricks",
       "label": "Bricks",
       "category": "Patterns",
-      "description": "Running-bond brick pattern with mortar, bevel and per-brick tone variation.",
+      "description": "A wall of bricks with mortar, bevel and a tone per brick. Bond lays them: Running slides every other row by Row Offset, Stack lines the joints up, English alternates rows of stretchers with rows of headers, Flemish alternates a stretcher and a header along every row, Herringbone sets bricks square to each other in a zigzag, and Basket Weave lays pairs of bricks in squares turned in turn. Uneven Length and Uneven Height move the joints and the lines between rows at random, for a hand-laid wall. Brick ID gives each brick a value of its own, and UV each brick its own coordinates, red along its length, for a texture laid into every brick.",
       "tags": [
         "tiles",
         "wall",
@@ -326,14 +326,14 @@
           "id": "param:columns",
           "label": "Columns",
           "type": "int",
-          "description": "How many bricks across the image in each row.",
+          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles.",
           "drives": "columns"
         },
         {
           "id": "param:rows",
           "label": "Rows",
           "type": "int",
-          "description": "How many rows of bricks down the image. Keep it even when Row Offset is used, or the bond breaks at the top and bottom seam.",
+          "description": "How many rows of bricks down the image. Keep it even when Row Offset is used, or on English and Flemish, or the bond breaks at the top and bottom seam.",
           "drives": "rows"
         },
         {
@@ -370,22 +370,97 @@
           "type": "int",
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "drives": "seed"
+        },
+        {
+          "id": "param:bond",
+          "label": "Bond",
+          "type": "int",
+          "description": "How the bricks are laid.",
+          "drives": "bond",
+          "fromInput": true
+        },
+        {
+          "id": "param:unevenLength",
+          "label": "Uneven Length",
+          "type": "grayscale",
+          "description": "Moves every joint along a row by a random amount, up to this share of the shorter brick beside it, so the bricks differ in length. The wall still tiles.",
+          "drives": "unevenLength",
+          "fromInput": true
+        },
+        {
+          "id": "param:unevenHeight",
+          "label": "Uneven Height",
+          "type": "grayscale",
+          "description": "Moves every line between rows up or down by a random amount, up to this share of a row, so the rows differ in height. The wall still tiles.",
+          "drives": "unevenHeight",
+          "fromInput": true
         }
       ],
       "outputs": [
         {
           "id": "out",
-          "label": "Output",
+          "label": "Height",
           "type": "grayscale",
           "description": "The bricks as a height or mask: black mortar, rising over the bevel to each brick’s own tone."
+        },
+        {
+          "id": "id",
+          "label": "Brick ID",
+          "type": "grayscale",
+          "description": "A value per brick, the same all over it and unrelated to its neighbours’ — the mortar takes its nearest brick’s. Drives a color, a roughness or a wear per brick."
+        },
+        {
+          "id": "uv",
+          "label": "UV",
+          "type": "rgb",
+          "description": "Where each pixel sits in its own brick: red runs 0 to 1 along the brick’s length, green across it, on upright bricks too. Read a texture through it to lay one copy into every brick."
         }
       ],
       "parameters": [
         {
+          "id": "bond",
+          "label": "Bond",
+          "kind": "enum",
+          "description": "How the bricks are laid.",
+          "default": "running",
+          "options": [
+            {
+              "value": "running",
+              "label": "Running",
+              "description": "Rows of bricks, every other row slid along by Row Offset: the everyday wall."
+            },
+            {
+              "value": "stack",
+              "label": "Stack",
+              "description": "Rows of bricks with the joints lined up in columns, as in modern cladding and tiles."
+            },
+            {
+              "value": "english",
+              "label": "English",
+              "description": "Rows of full bricks and rows of half bricks (headers) in turn."
+            },
+            {
+              "value": "flemish",
+              "label": "Flemish",
+              "description": "A full brick and a half brick in turn along every row, each half brick centred over the full one below."
+            },
+            {
+              "value": "herringbone",
+              "label": "Herringbone",
+              "description": "Bricks twice as long as wide, laid square to each other in a zigzag, as in paving and parquet. Uses Columns alone."
+            },
+            {
+              "value": "basket",
+              "label": "Basket Weave",
+              "description": "Pairs of bricks making squares, each square turned to the next as on a checkerboard. Uses Columns alone."
+            }
+          ]
+        },
+        {
           "id": "columns",
           "label": "Columns",
           "kind": "int",
-          "description": "How many bricks across the image in each row.",
+          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles.",
           "default": 4,
           "min": 1,
           "max": 24
@@ -394,7 +469,16 @@
           "id": "rows",
           "label": "Rows",
           "kind": "int",
-          "description": "How many rows of bricks down the image. Keep it even when Row Offset is used, or the bond breaks at the top and bottom seam.",
+          "description": "How many rows of bricks down the image. Keep it even when Row Offset is used, or on English and Flemish, or the bond breaks at the top and bottom seam.",
+          "visibleWhen": {
+            "parameter": "bond",
+            "values": [
+              "running",
+              "stack",
+              "english",
+              "flemish"
+            ]
+          },
           "default": 8,
           "min": 1,
           "max": 32
@@ -404,6 +488,12 @@
           "label": "Row Offset",
           "kind": "float",
           "description": "How far every other row slides along, as a share of a brick: 0.5 is the usual running bond, 0 stacks the bricks in columns.",
+          "visibleWhen": {
+            "parameter": "bond",
+            "values": [
+              "running"
+            ]
+          },
           "default": 0.5,
           "min": 0,
           "max": 1
@@ -439,6 +529,44 @@
           "max": 1
         },
         {
+          "id": "unevenLength",
+          "label": "Uneven Length",
+          "kind": "float",
+          "description": "Moves every joint along a row by a random amount, up to this share of the shorter brick beside it, so the bricks differ in length. The wall still tiles.",
+          "group": "Variation",
+          "visibleWhen": {
+            "parameter": "bond",
+            "values": [
+              "running",
+              "stack",
+              "english",
+              "flemish"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "unevenHeight",
+          "label": "Uneven Height",
+          "kind": "float",
+          "description": "Moves every line between rows up or down by a random amount, up to this share of a row, so the rows differ in height. The wall still tiles.",
+          "group": "Variation",
+          "visibleWhen": {
+            "parameter": "bond",
+            "values": [
+              "running",
+              "stack",
+              "english",
+              "flemish"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -449,13 +577,14 @@
           "max": 9999
         }
       ],
-      "notes": "Bricks draws a running-bond brick wall as a single grayscale image: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. It works as a height map, a mask of bricks against mortar, and a per-brick variation map at once.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and color.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick color with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n\n### Watch for\n- With a Row Offset, keep Rows even: an odd count puts two unshifted rows together where the texture repeats top to bottom.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
+      "notes": "Bricks draws a brick wall in one of six bonds — Running, Stack, English, Flemish, Herringbone and Basket Weave — as a grayscale height: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. Alongside, Brick ID gives each brick a value of its own and UV gives each brick its own coordinates, so a color, a wear or a whole texture can be laid per brick without finding the bricks again.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and color.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick color with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n- Herringbone and Basket Weave make paving and parquet; with a small Mortar and UV feeding a wood grain, Herringbone is a parquet floor with the grain along every plank.\n- A little Uneven Length and Uneven Height — 0.2 to 0.4 — gives an old, hand-laid wall; the pattern still tiles.\n- Wire Brick ID through Gradient Map for a color per brick, or through Levels into a blend mask to pick out some bricks for damage.\n\n### Watch for\n- With a Row Offset, and on English and Flemish, keep Rows even: an odd count puts two alike rows together where the texture repeats top to bottom.\n- Herringbone and Basket Weave use Columns alone, their bricks twice as long as they are wide, and an odd Columns is taken up to the next even number so they tile.\n- UV runs along each brick's length, so on upright bricks it is turned with the brick: a texture read through it follows every brick.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
       "related": [
         "grid",
         "bevel",
         "height-to-normal",
         "gradient-map",
-        "warp"
+        "warp",
+        "find-islands"
       ]
     },
     {
@@ -17576,7 +17705,7 @@
       "type": "spline2d-pick",
       "label": "2D Spline Pick",
       "category": "2D Splines",
-      "description": "Keeps some of the curves on its Spline input, by their place in the list, which starts at 0. Range keeps Count of them from Start; Every keeps every Step-th from Start; Random keeps each with a chance of Probability, a different set for each Seed. Invert keeps the rest instead.",
+      "description": "Keeps some of the curves on its Spline input, by their place in the list, which starts at 0, or by what they are. Range keeps Count of them from Start; Every keeps every Step-th from Start; Random keeps each with a chance of Probability, a different set for each Seed. Length and Size keep those from Minimum to Maximum long or across; Closed and Open those that close or do not; Outlines and Holes tell a shape’s outline from the holes in it; Mask keeps those where the Mask is lit at their middle. Invert keeps the rest instead.",
       "tags": [],
       "inputs": [
         {
@@ -17586,12 +17715,10 @@
           "description": "The curves to choose from. Unconnected, there are none and the output is empty."
         },
         {
-          "id": "param:mode",
-          "label": "Mode",
-          "type": "int",
-          "description": "How the curves to keep are chosen.",
-          "drives": "mode",
-          "fromInput": true
+          "id": "mask",
+          "label": "Mask",
+          "type": "grayscale",
+          "description": "Under Mask, what decides which curves are kept, read at the middle of each curve’s bounds. Unconnected, black: none are kept."
         },
         {
           "id": "param:start",
@@ -17634,6 +17761,30 @@
           "fromInput": true
         },
         {
+          "id": "param:minimum",
+          "label": "Minimum",
+          "type": "grayscale",
+          "description": "The least a kept curve measures, in image widths: its length under Length, the longer side of its bounds under Size.",
+          "drives": "minimum",
+          "fromInput": true
+        },
+        {
+          "id": "param:maximum",
+          "label": "Maximum",
+          "type": "grayscale",
+          "description": "The most a kept curve measures, in image widths: its length under Length, the longer side of its bounds under Size. A whole image across is 1.",
+          "drives": "maximum",
+          "fromInput": true
+        },
+        {
+          "id": "param:threshold",
+          "label": "Threshold",
+          "type": "grayscale",
+          "description": "How lit the Mask must be at the middle of a curve’s bounds for the curve to be kept.",
+          "drives": "threshold",
+          "fromInput": true
+        },
+        {
           "id": "param:invert",
           "label": "Invert",
           "type": "boolean",
@@ -17672,6 +17823,41 @@
               "value": "random",
               "label": "Random",
               "description": "Keeps each curve by chance, with a chance of Probability, a different set for each Seed."
+            },
+            {
+              "value": "length",
+              "label": "Length",
+              "description": "Keeps the curves from Minimum to Maximum long, measured along them: drops the specks and stray short strokes a trace leaves, or keeps only the long cracks."
+            },
+            {
+              "value": "size",
+              "label": "Size",
+              "description": "Keeps the curves whose bounds, on their longer side, measure from Minimum to Maximum: big stones apart from pebbles."
+            },
+            {
+              "value": "closed",
+              "label": "Closed",
+              "description": "Keeps the curves that close back on themselves: outlines and loops."
+            },
+            {
+              "value": "open",
+              "label": "Open",
+              "description": "Keeps the curves with two ends: strokes, cracks and paths."
+            },
+            {
+              "value": "outlines",
+              "label": "Outlines",
+              "description": "Keeps the closed curves that are the outside of a shape, and the open ones: each lies inside no other closed curve, or inside a hole of one, as an island in a lake."
+            },
+            {
+              "value": "holes",
+              "label": "Holes",
+              "description": "Keeps the curves inside an outline: the holes in a traced letter, a ring’s inner edge."
+            },
+            {
+              "value": "mask",
+              "label": "Mask",
+              "description": "Keeps the curves where the Mask is lit, by Threshold, at the middle of their bounds."
             }
           ]
         },
@@ -17752,6 +17938,49 @@
           "max": 9999
         },
         {
+          "id": "minimum",
+          "label": "Minimum",
+          "kind": "float",
+          "description": "The least a kept curve measures, in image widths: its length under Length, the longer side of its bounds under Size.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "length",
+              "size"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "maximum",
+          "label": "Maximum",
+          "kind": "float",
+          "description": "The most a kept curve measures, in image widths: its length under Length, the longer side of its bounds under Size. A whole image across is 1.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "length",
+              "size"
+            ]
+          },
+          "default": 0.5
+        },
+        {
+          "id": "threshold",
+          "label": "Threshold",
+          "kind": "float",
+          "description": "How lit the Mask must be at the middle of a curve’s bounds for the curve to be kept.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "mask"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "invert",
           "label": "Invert",
           "kind": "bool",
@@ -17759,7 +17988,7 @@
           "default": false
         }
       ],
-      "notes": "2D Spline Pick keeps some of the curves on its Spline input by their place in the list, which starts at 0. Range keeps a run of them; Every keeps every Step-th; Random keeps each by chance. Invert keeps the rest instead.\n\nUse it to treat parts of a set differently: every other plank from an array a different height, a random few traced stones raised, one outline from a traced mask, or a thinned-out set of strands. Pick the same set twice, once with Invert, to split one list into two branches of the graph.\n\n### Tips\n- Every with Step 2 and its inverted twin give alternating sets, as for a checkerboard of panels.\n- Random with a low Probability picks out a few accents from many curves.\n\n### Watch for\n- The list order is the order the curves were made in, which for traced outlines follows where each starts, not anything you can see at a glance.",
+      "notes": "2D Spline Pick keeps some of the curves on its Spline input by their place in the list, which starts at 0. Range keeps a run of them; Every keeps every Step-th; Random keeps each by chance. It can also pick by what each curve is: its length, its size, whether it is closed, whether it is a shape's outline or a hole in one, or whether a mask is lit at its middle. Invert keeps the rest instead.\n\nUse it to treat parts of a set differently: every other plank from an array a different height, a random few traced stones raised, one outline from a traced mask, or a thinned-out set of strands. Pick the same set twice, once with Invert, to split one list into two branches of the graph.\n\n### Tips\n- Every with Step 2 and its inverted twin give alternating sets, as for a checkerboard of panels.\n- Random with a low Probability picks out a few accents from many curves.\n- After a trace, Length with a Minimum drops the specks of noise; Size sorts stones into big and small to treat each set apart.\n- Outlines and Holes split a traced letter or ring: fill the outlines, then cut the holes back out, or bevel them differently.\n- Mask keeps the curves in one area: paint or generate a mask, and only the strokes whose middle falls on it stay.\n\n### Watch for\n- The list order is the order the curves were made in, which for traced outlines follows where each starts, not anything you can see at a glance.\n- Outlines and Holes count how many closed curves a curve's first point lies in. Curves that cross each other, or a curve wrapping past the image's edge, can be counted on the wrong side.\n- Length and Size are in image widths: 1 is the whole image across.",
       "related": [
         "spline2d-append",
         "spline2d-randomize",
@@ -18042,7 +18271,7 @@
       "type": "spline2d-instancer",
       "label": "2D Spline Instancer",
       "category": "2D Splines",
-      "description": "Places copies of the curves on Shape along the curves on Path, as 2D Spline Scatter places images. Draw the shape around the middle of the image — that is the point placed on the path. With several shape curves each copy takes one at random. Mode decides where they go: Even spaces Count copies along each path curve by distance; Random puts Count copies anywhere along it. Size is how wide the whole image the shape was drawn in becomes at each copy. Follow Curve turns each to the way the path heads, Rotation turns them all clockwise, Offset slides them off it to one side, and Scale Thickness scales each copy’s stroke with it. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, and Random Offset moves it either way along the path by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. The copies are a spline, so they can be drawn, filled, warped or scattered along in turn.",
+      "description": "Places copies of the curves on Shape along the curves on Path, as 2D Spline Scatter places images. Anchor is the point of each shape placed on the path: the middle of the image it was drawn in, the middle of the shape itself, the middle of its bottom edge — for a shape that grows from the path, as grass or a fence post — or its first point. With several shape curves each copy takes one at random. Mode decides where they go: Even spaces Count copies along each path curve by distance; Random puts Count copies anywhere along it; Spacing puts one every Spacing, so a long path takes more than a short one. Size is how wide the whole image the shape was drawn in becomes at each copy, and Follow Thickness scales it by the path’s thickness there. Follow Curve turns each to the way the path heads, Rotation turns them all clockwise, Offset slides them off it to one side, and Scale Thickness scales each copy’s stroke with it. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, and Random Offset moves it either way along the path by up to half that share of the way to its neighbour. Density thins the copies out, and a Mask thins them where it is dark. The copies are a spline, so they can be drawn, filled, warped or scattered along in turn.",
       "tags": [
         "scatter",
         "copies",
@@ -18088,11 +18317,27 @@
           "fromInput": true
         },
         {
+          "id": "param:spacing",
+          "label": "Spacing",
+          "type": "grayscale",
+          "description": "How far apart the copies are along each curve, in image widths. Random Offset moves each by up to half this either way.",
+          "drives": "spacing",
+          "fromInput": true
+        },
+        {
           "id": "param:size",
           "label": "Size",
           "type": "grayscale",
           "description": "How wide the whole image the shape was drawn in becomes at each copy, in image widths: 0.2 shrinks the shape to a fifth.",
           "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:followThickness",
+          "label": "Follow Thickness",
+          "type": "boolean",
+          "description": "Scales each copy by the curve’s thickness where it sits, so copies taper along a tapering curve and vanish where it has none. Off, every copy is Size.",
+          "drives": "followThickness",
           "fromInput": true
         },
         {
@@ -18166,6 +18411,14 @@
           "description": "Scales each copy’s thickness by its size, so smaller copies are drawn thinner. Off, every copy keeps the shape’s own thickness.",
           "drives": "scaleThickness",
           "fromInput": true
+        },
+        {
+          "id": "param:anchor",
+          "label": "Anchor",
+          "type": "int",
+          "description": "The point of each shape that is placed on the path, and that the shape turns and scales about.",
+          "drives": "anchor",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -18193,6 +18446,11 @@
               "value": "random",
               "label": "Random",
               "description": "Puts Count copies at random places along each curve, from Seed. They can bunch up or overlap."
+            },
+            {
+              "value": "spacing",
+              "label": "Spacing",
+              "description": "Puts a copy every Spacing along each curve, so a long curve takes more copies than a short one. On an open curve they start at its beginning and the last falls where the spacing runs out; round a closed one the spacing is rounded so they meet evenly at the join. Up to 1024 on a curve."
             }
           ]
         },
@@ -18201,9 +18459,31 @@
           "label": "Count",
           "kind": "int",
           "description": "How many copies to place along each path curve.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "even",
+              "random"
+            ]
+          },
           "default": 8,
           "min": 1,
           "max": 1024
+        },
+        {
+          "id": "spacing",
+          "label": "Spacing",
+          "kind": "float",
+          "description": "How far apart the copies are along each curve, in image widths. Random Offset moves each by up to half this either way.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "spacing"
+            ]
+          },
+          "default": 0.1,
+          "min": 0.002,
+          "max": 1
         },
         {
           "id": "size",
@@ -18213,6 +18493,13 @@
           "default": 0.2,
           "min": 0.005,
           "max": 2
+        },
+        {
+          "id": "followThickness",
+          "label": "Follow Thickness",
+          "kind": "bool",
+          "description": "Scales each copy by the curve’s thickness where it sits, so copies taper along a tapering curve and vanish where it has none. Off, every copy is Size.",
+          "default": false
         },
         {
           "id": "offset",
@@ -18302,9 +18589,38 @@
           "kind": "bool",
           "description": "Scales each copy’s thickness by its size, so smaller copies are drawn thinner. Off, every copy keeps the shape’s own thickness.",
           "default": false
+        },
+        {
+          "id": "anchor",
+          "label": "Anchor",
+          "kind": "enum",
+          "description": "The point of each shape that is placed on the path, and that the shape turns and scales about.",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "Image Middle",
+              "description": "The middle of the image the shape was drawn in: draw the shape around the middle to center it on the path."
+            },
+            {
+              "value": "shape",
+              "label": "Shape Middle",
+              "description": "The middle of the shape’s own box, wherever it was drawn."
+            },
+            {
+              "value": "base",
+              "label": "Shape Base",
+              "description": "The middle of the bottom edge of the shape’s box, so the shape stands on the path — grass, posts, flowers along a line."
+            },
+            {
+              "value": "first",
+              "label": "First Point",
+              "description": "The shape’s first point, for a shape drawn out from where it should attach — a leaf from its stalk."
+            }
+          ]
         }
       ],
-      "notes": "2D Spline Instancer places copies of the curves on Shape along the curves on Path, as 2D Spline Scatter places images, and gives back the copies as curves. Draw the shape around the middle of the image: that point is placed on the path. With several shape curves, each copy takes one at random.\n\nUse it when the copies should stay curves you can keep working with: leaves along a branch to fill and vary, links along a chain to stroke with a profile, studs or rivets along a seam to fill and bevel, ticks round a dial, or shapes along a path to weave, warp or loft afterwards.\n\n### Tips\n- A small circle as the shape and a closed rectangle as the path gives a border of rivets; fill it and bevel.\n- Turn on Follow Curve for links and leaves that should point along the path.\n- Run the result through 2D Spline Randomize for extra variation per copy.\n\n### Watch for\n- The shape is scaled from the whole image: Size 0.2 makes the image the shape was drawn in a fifth of an image wide, so a small drawn shape comes out smaller still.\n- At most 1024 copies in all, across every path curve.",
+      "notes": "2D Spline Instancer places copies of the curves on Shape along the curves on Path, as 2D Spline Scatter places images, and gives back the copies as curves. Draw the shape around the middle of the image: that point is placed on the path. With several shape curves, each copy takes one at random.\n\nUse it when the copies should stay curves you can keep working with: leaves along a branch to fill and vary, links along a chain to stroke with a profile, studs or rivets along a seam to fill and bevel, ticks round a dial, or shapes along a path to weave, warp or loft afterwards.\n\n### Tips\n- A small circle as the shape and a closed rectangle as the path gives a border of rivets; fill it and bevel.\n- Turn on Follow Curve for links and leaves that should point along the path.\n- Run the result through 2D Spline Randomize for extra variation per copy.\n- Set Anchor to Shape Base for things that stand on the path — grass, fence posts, flowers along a border — so each grows from the line instead of straddling it.\n- Spacing mode keeps the copies a set distance apart on every path curve, and Follow Thickness shrinks them where the path is thin.\n\n### Watch for\n- The shape is scaled from the whole image: Size 0.2 makes the image the shape was drawn in a fifth of an image wide, so a small drawn shape comes out smaller still.\n- At most 1024 copies in all, across every path curve.",
       "related": [
         "spline2d-scatter",
         "spline2d-randomize",
@@ -18895,7 +19211,7 @@
       "type": "spline2d-scatter",
       "label": "2D Spline Scatter",
       "category": "2D Splines",
-      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the Node View. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and Closed spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it. Up to 16384 over every curve together. Size is a copy’s width in image widths. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way along the curve by up to half that share of the way to its neighbour, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
+      "description": "Places copies of a shape along a curve — its own, or every curve on its Spline input. Select it to drag its own curve in the Node View. Shapes decides what is placed: Single places Pattern; Multi picks a shape for each copy at random from the fields of the structure wired to Shapes — put them together with Structure Combine — up to 16, each at its own size. Mode decides where they go: Even spaces Count copies along each curve by distance, so they stay even through a bend, and spreads them the whole way round a loop without doubling up at the join; Random puts Count copies anywhere along it; Spacing puts one every Spacing along each curve, so a long curve takes more than a short one — round a loop the spacing is rounded so they meet evenly. Up to 1024 on a curve and 16384 over every curve together. Size is a copy’s width in image widths, and Follow Thickness scales it by the curve’s thickness there, so copies taper with a tapering curve. Follow Curve turns each copy to the direction the curve is heading there, Rotation turns them all clockwise, and Offset slides them off the curve to one side or the other. Random Scale shrinks each copy by up to that share of its size, Random Rotation turns it up to that many degrees either way, Random Offset moves it either way along the curve by up to half that share of the way to its neighbour, and Random Value darkens it. Density thins the copies out, and a Mask thins them where it is dark. Blend decides what overlapping copies do, as on Scatter. Copies that run off an edge arrive at the other, so the result tiles.",
       "tags": [
         "curve",
         "path",
@@ -18999,6 +19315,22 @@
           "type": "int",
           "description": "How many copies to place along each curve. Over every curve together the copies stop at 16384.",
           "drives": "count",
+          "fromInput": true
+        },
+        {
+          "id": "param:spacing",
+          "label": "Spacing",
+          "type": "grayscale",
+          "description": "How far apart the copies are along each curve, in image widths. Random Offset moves each by up to half this either way.",
+          "drives": "spacing",
+          "fromInput": true
+        },
+        {
+          "id": "param:followThickness",
+          "label": "Follow Thickness",
+          "type": "boolean",
+          "description": "Scales each copy by the curve’s thickness where it sits, so copies taper along a tapering curve and vanish where it has none. Off, every copy is Size.",
+          "drives": "followThickness",
           "fromInput": true
         },
         {
@@ -19169,6 +19501,11 @@
               "value": "random",
               "label": "Random",
               "description": "Puts Count copies at random places along each curve, from Seed. They can bunch up or overlap."
+            },
+            {
+              "value": "spacing",
+              "label": "Spacing",
+              "description": "Puts a copy every Spacing along each curve, so a long curve takes more copies than a short one. On an open curve they start at its beginning and the last falls where the spacing runs out; round a closed one the spacing is rounded so they meet evenly at the join. Up to 1024 on a curve."
             }
           ]
         },
@@ -19177,9 +19514,31 @@
           "label": "Count",
           "kind": "int",
           "description": "How many copies to place along each curve. Over every curve together the copies stop at 16384.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "even",
+              "random"
+            ]
+          },
           "default": 12,
           "min": 1,
           "max": 1024
+        },
+        {
+          "id": "spacing",
+          "label": "Spacing",
+          "kind": "float",
+          "description": "How far apart the copies are along each curve, in image widths. Random Offset moves each by up to half this either way.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "spacing"
+            ]
+          },
+          "default": 0.1,
+          "min": 0.002,
+          "max": 1
         },
         {
           "id": "size",
@@ -19189,6 +19548,13 @@
           "default": 0.14,
           "min": 0.005,
           "max": 2
+        },
+        {
+          "id": "followThickness",
+          "label": "Follow Thickness",
+          "kind": "bool",
+          "description": "Scales each copy by the curve’s thickness where it sits, so copies taper along a tapering curve and vanish where it has none. Off, every copy is Size.",
+          "default": false
         },
         {
           "id": "offset",
@@ -19362,7 +19728,7 @@
           ]
         }
       ],
-      "notes": "2D Spline Scatter places copies of an image along a curve — its own, or every curve on its Spline input. Even spaces them by distance, so they stay even through bends, and spreads them the whole way round a closed curve; Random puts them anywhere along it. Follow Curve turns each copy to the way the curve is heading, and the usual scatter variations shrink, turn, move and darken copies at random.\n\nUse it for anything placed along a path: stones along a border, sleepers down a track, rivets along a seam, stitches, footprints, beads on a string, leaves along a stem, studs round a rim.\n\nShapes says what each copy is: on Single, the image on Pattern; on Multi, one of the fields of the structure on the Shapes input, picked at random — put the shapes together with Structure Combine; up to 16 are read, each at its own size. Use Multi when a row of things should not all be alike: mixed pebbles along a path, different leaves along a vine, assorted bolts along a seam.\n\n### Tips\n- Make the copy as its own small image — a stone, a rivet head, a stitch — on black, then scatter it with Max blend for a height map.\n- Turn on Follow Curve for things with a direction, like stitches, footprints or arrows.\n- Feed the output into Height to Normal for raised or sunken details along the path.\n- On Multi, wire the same shape into two fields to make it twice as likely; to leave gaps in the row, wire a clear Constant (alpha 0) into a field — a field left unwired is never picked.\n\n### Watch for\n- Each copy is a square of the pattern image, Size wide; anything in the image’s corners is turned with it.\n- At most 16384 copies over every curve together.\n- The result always tiles: a copy running off one edge arrives at the opposite one.",
+      "notes": "2D Spline Scatter places copies of an image along a curve — its own, or every curve on its Spline input. Even spaces them by distance, so they stay even through bends, and spreads them the whole way round a closed curve; Random puts them anywhere along it. Follow Curve turns each copy to the way the curve is heading, and the usual scatter variations shrink, turn, move and darken copies at random.\n\nUse it for anything placed along a path: stones along a border, sleepers down a track, rivets along a seam, stitches, footprints, beads on a string, leaves along a stem, studs round a rim.\n\nShapes says what each copy is: on Single, the image on Pattern; on Multi, one of the fields of the structure on the Shapes input, picked at random — put the shapes together with Structure Combine; up to 16 are read, each at its own size. Use Multi when a row of things should not all be alike: mixed pebbles along a path, different leaves along a vine, assorted bolts along a seam.\n\n### Tips\n- Make the copy as its own small image — a stone, a rivet head, a stitch — on black, then scatter it with Max blend for a height map.\n- Turn on Follow Curve for things with a direction, like stitches, footprints or arrows.\n- Use Spacing mode when copies should sit a set distance apart whatever the curve's length — stitches, studs, sleepers — so several curves of different lengths get the same rhythm.\n- Turn on Follow Thickness with a curve tapered by 2D Spline Sample or a thickness gradient, and the copies shrink along it: scales down a tail, leaves towards a tip.\n- Feed the output into Height to Normal for raised or sunken details along the path.\n- On Multi, wire the same shape into two fields to make it twice as likely; to leave gaps in the row, wire a clear Constant (alpha 0) into a field — a field left unwired is never picked.\n\n### Watch for\n- Each copy is a square of the pattern image, Size wide; anything in the image’s corners is turned with it.\n- At most 16384 copies over every curve together, and 1024 on one curve; in Spacing mode a fine spacing on many long curves reaches that sooner than it looks.\n- On an open curve in Spacing mode the last copy falls where the spacing runs out, not on the curve's end.\n- The result always tiles: a copy running off one edge arrives at the opposite one.",
       "related": [
         "scatter",
         "structure-combine",
@@ -23671,7 +24037,7 @@
       "type": "find-islands",
       "label": "Find Islands",
       "category": "Masks",
-      "description": "Finds the separate shapes in a mask — runs of lit pixels that touch — and gives each one an identity of its own. Blue is a value per shape, the same everywhere within it and unrelated to its neighbours, which is what drives a color, a roughness or a height per shape. Red and green hold the shape’s identity, equal for two pixels exactly when they are in the same shape. Alpha is 1 inside a shape. Wire Shape into any of the island readers — one wire is all each takes. Threshold sets what counts as lit, Diagonals decides whether shapes meeting only at a corner are one shape or two, Sampling decides whether a shape touching one edge continues on the other, and Quality is there for the rare mask whose shapes wind so far that the settling needs longer — if a shape comes back as two values, raise it. Where the graphics card finds the shapes exactly in one go, Quality changes nothing.",
+      "description": "Finds the separate shapes in a mask — runs of lit pixels that touch — and gives each one an identity of its own. Blue is a value per shape, the same everywhere within it and unrelated to its neighbours, which is what drives a color, a roughness or a height per shape. Red and green hold the shape’s identity, equal for two pixels exactly when they are in the same shape. Alpha is 1 inside a shape. Wire Shape into any of the island readers — one wire is all each takes. Wire Colors to split shapes by color as well: touching pixels whose colors differ by more than Tolerance are shapes of their own, and with no Mask wired every pixel is lit, so each flat region of a color map is a shape. Threshold sets what counts as lit, Diagonals decides whether shapes meeting only at a corner are one shape or two, Sampling decides whether a shape touching one edge continues on the other, and Quality is there for the rare mask whose shapes wind so far that the settling needs longer — if a shape comes back as two values, raise it. Where the graphics card finds the shapes exactly in one go, Quality changes nothing.",
       "tags": [
         "flood",
         "fill",
@@ -23687,7 +24053,13 @@
           "id": "mask",
           "label": "Mask",
           "type": "grayscale",
-          "description": "The mask whose separate shapes are found. Nothing connected has no shapes, so the output is empty."
+          "description": "The mask whose separate shapes are found. Nothing connected has no shapes, so the output is empty — unless Colors is wired, when every pixel is lit."
+        },
+        {
+          "id": "colors",
+          "label": "Colors",
+          "type": "rgba",
+          "description": "A map whose color regions split the shapes: touching pixels of colors further apart than Tolerance are shapes of their own. With no Mask wired, each flat region is a shape."
         },
         {
           "id": "param:threshold",
@@ -23703,6 +24075,14 @@
           "type": "boolean",
           "description": "Counts pixels that touch only at a corner as joined, so shapes meeting diagonally are one shape. Off, they stay two.",
           "drives": "diagonals",
+          "fromInput": true
+        },
+        {
+          "id": "param:tolerance",
+          "label": "Tolerance",
+          "type": "grayscale",
+          "description": "With Colors wired, how far apart two touching pixels’ colors may be, in every channel, and still be one shape. 0 joins only exactly equal colors. Pixels are compared in pairs, so a slow gradient stays one shape whatever the setting.",
+          "drives": "tolerance",
           "fromInput": true
         },
         {
@@ -23754,6 +24134,15 @@
           "kind": "bool",
           "description": "Counts pixels that touch only at a corner as joined, so shapes meeting diagonally are one shape. Off, they stay two.",
           "default": false
+        },
+        {
+          "id": "tolerance",
+          "label": "Tolerance",
+          "kind": "float",
+          "description": "With Colors wired, how far apart two touching pixels’ colors may be, in every channel, and still be one shape. 0 joins only exactly equal colors. Pixels are compared in pairs, so a slow gradient stays one shape whatever the setting.",
+          "default": 0.01,
+          "min": 0,
+          "max": 1
         },
         {
           "id": "seed",
@@ -23809,7 +24198,7 @@
           ]
         }
       ],
-      "notes": "Find Islands tells apart the separate shapes in a mask — runs of lit pixels that touch — and gives each one an identity. Its Shape output carries that identity in red and green, a random value per shape in blue, and 1 in alpha inside a shape. On its own the blue channel varies a color, roughness or height per shape; wired into the island readers it gives each shape its own color, ramp, size, place in order, copy of an image, and more.\n\nIt is the step that turns \"a field of blobs\" into \"these blobs\", so a graph can vary something per brick, tile, stone or plank rather than per pixel.\n\n### Tips\n- Island Random Color is the quickest way to check the result: separate shapes show as separate flat colors.\n- Turn Diagonals on when shapes that only touch at a corner should count as one.\n- Set Sampling to Repeat for a tiling pattern, so a brick cut by the edge of the image is one shape with its other half.\n- Change Seed to deal different values without changing which shapes there are.\n\n### Watch for\n- Two shapes joined by even a one-pixel bridge above Threshold are one shape. Erode the mask with Morphology, or raise Threshold, to separate them.\n- If one shape comes back with two values, raise Quality. Where the graphics card finds the shapes exactly in one go, Quality changes nothing.\n- The Shape output is an identity, not a picture: blend or blur it and the identities are lost. Use the readers on it instead.",
+      "notes": "Find Islands tells apart the separate shapes in a mask — runs of lit pixels that touch — and gives each one an identity. Its Shape output carries that identity in red and green, a random value per shape in blue, and 1 in alpha inside a shape. On its own the blue channel varies a color, roughness or height per shape; wired into the island readers it gives each shape its own color, ramp, size, place in order, copy of an image, and more.\n\nIt is the step that turns \"a field of blobs\" into \"these blobs\", so a graph can vary something per brick, tile, stone or plank rather than per pixel.\n\n### Tips\n- Island Random Color is the quickest way to check the result: separate shapes show as separate flat colors.\n- Turn Diagonals on when shapes that only touch at a corner should count as one.\n- Set Sampling to Repeat for a tiling pattern, so a brick cut by the edge of the image is one shape with its other half.\n- Change Seed to deal different values without changing which shapes there are.\n- Wire a map of flat colors into Colors, with no Mask, to get a shape per color region: an ID map, a posterized photo, a Voronoi of flat cells. With a Mask wired as well, the regions split only its lit shapes.\n\n### Watch for\n- Two shapes joined by even a one-pixel bridge above Threshold are one shape. Erode the mask with Morphology, or raise Threshold, to separate them.\n- If one shape comes back with two values, raise Quality. Where the graphics card finds the shapes exactly in one go, Quality changes nothing.\n- Colors are compared between touching pixels, so a soft edge between two regions — a blurred or resized ID map — can join them. Feed colors that are flat, or raise Tolerance just past the noise.\n- The Shape output is an identity, not a picture: blend or blur it and the identities are lost. Use the readers on it instead.",
       "related": [
         "island-random-value",
         "island-random-color",
@@ -24275,7 +24664,7 @@
       "type": "island-ramp",
       "label": "Island Ramp",
       "category": "Masks",
-      "description": "A ramp across every shape at once, running 0 to 1 over each shape’s own box towards Angle (clockwise from pointing right). Random Angle turns each shape’s ramp by its own amount, so a field of them does not read as one ramp cut into pieces.",
+      "description": "A ramp across every shape at once, running 0 to 1 over each shape’s own box towards Angle (clockwise from pointing right). Random Angle turns each shape’s ramp by its own amount, so a field of them does not read as one ramp cut into pieces. A map wired to Angle sets each shape’s angle, in degrees, from the map at the shape’s middle.",
       "tags": [
         "flood fill",
         "gradient",
@@ -24290,19 +24679,18 @@
           "description": "The Shape output of Find Islands. Nothing connected has no shapes, so the output is black."
         },
         {
+          "id": "param:angle",
+          "label": "Angle",
+          "type": "grayscale",
+          "description": "The direction the ramp rises towards, in degrees clockwise from pointing right, taken across each shape’s box as if the box were square. A wired map sets each shape’s angle, in degrees, from its value at the shape’s middle.",
+          "drives": "angle"
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "drives": "seed",
-          "fromInput": true
-        },
-        {
-          "id": "param:angle",
-          "label": "Angle",
-          "type": "grayscale",
-          "description": "The direction the ramp rises towards, in degrees clockwise from pointing right, taken across each shape’s box as if the box were square.",
-          "drives": "angle",
           "fromInput": true
         },
         {
@@ -24344,7 +24732,7 @@
           "id": "angle",
           "label": "Angle",
           "kind": "float",
-          "description": "The direction the ramp rises towards, in degrees clockwise from pointing right, taken across each shape’s box as if the box were square.",
+          "description": "The direction the ramp rises towards, in degrees clockwise from pointing right, taken across each shape’s box as if the box were square. A wired map sets each shape’s angle, in degrees, from its value at the shape’s middle.",
           "default": 0,
           "min": 0,
           "max": 360
@@ -24394,7 +24782,7 @@
           ]
         }
       ],
-      "notes": "Island Ramp draws a ramp from 0 to 1 across every shape found by Find Islands, each over its own box, rising towards Angle. Random Angle turns each shape's ramp by its own amount, so a field of shapes does not read as one ramp cut into pieces.\n\nUse it for shading that runs across each shape: planks darker at one end, tiles with a soft gradient of wear, stones lit from one side.\n\n### Tips\n- Keep Random Angle low for a gentle variety, or at 1 for ramps pointing every way.\n- Feed the ramp through a Gradient Map to make it a color, or blend it with a per-shape random value.\n\n### Watch for\n- The ramp is laid across the box as if the box were square, so on a long box an angle of 45° runs from corner to corner.\n- At angles between the axes the ramp is cut off at 0 and 1 near the box's corners.\n- Pixels outside every shape are black.",
+      "notes": "Island Ramp draws a ramp from 0 to 1 across every shape found by Find Islands, each over its own box, rising towards Angle. Random Angle turns each shape's ramp by its own amount, so a field of shapes does not read as one ramp cut into pieces.\n\nUse it for shading that runs across each shape: planks darker at one end, tiles with a soft gradient of wear, stones lit from one side.\n\n### Tips\n- Keep Random Angle low for a gentle variety, or at 1 for ramps pointing every way.\n- Wire a map into Angle's port to point each shape's ramp its own way: the map is read once, at the shape's middle, and its value is the angle in degrees — a value of 90 points the ramp down. Use Math to scale a 0 to 1 map up to degrees.\n- Feed the ramp through a Gradient Map to make it a color, or blend it with a per-shape random value.\n\n### Watch for\n- The ramp is laid across the box as if the box were square, so on a long box an angle of 45° runs from corner to corner.\n- At angles between the axes the ramp is cut off at 0 and 1 near the box's corners.\n- Pixels outside every shape are black.",
       "related": [
         "find-islands",
         "island-uv",
@@ -24406,7 +24794,7 @@
       "type": "island-random-pick",
       "label": "Island Random Pick",
       "category": "Masks",
-      "description": "Picks a random share of the shapes found by Find Islands: white for the ones kept, black for the rest, each shape whole. Probability is the share kept — the missing bricks of a wall, the cracked tiles of a floor, the few rusted plates of a hull. Seed picks a different set without changing how many; the same Seed and a higher Probability keeps every shape it kept before, and more.",
+      "description": "Picks a random share of the shapes found by Find Islands: white for the ones kept, black for the rest, each shape whole. Probability is the share kept — the missing bricks of a wall, the cracked tiles of a floor, the few rusted plates of a hull. Seed picks a different set without changing how many; the same Seed and a higher Probability keeps every shape it kept before, and more. A map wired to Probability sets each shape’s chance from the map at its middle, so more shapes are kept where the map is bright.",
       "tags": [
         "flood fill",
         "random mask",
@@ -24425,19 +24813,18 @@
           "description": "The Shape output of Find Islands. Nothing connected has no shapes, so the output is black."
         },
         {
+          "id": "param:probability",
+          "label": "Probability",
+          "type": "grayscale",
+          "description": "The share of shapes kept, from none at 0 to all at 1. Raising it keeps every shape kept before and adds more. A wired map sets each shape’s chance from its value at the shape’s middle.",
+          "drives": "probability"
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "drives": "seed",
-          "fromInput": true
-        },
-        {
-          "id": "param:probability",
-          "label": "Probability",
-          "type": "grayscale",
-          "description": "The share of shapes kept, from none at 0 to all at 1. Raising it keeps every shape kept before and adds more.",
-          "drives": "probability",
           "fromInput": true
         },
         {
@@ -24471,7 +24858,7 @@
           "id": "probability",
           "label": "Probability",
           "kind": "float",
-          "description": "The share of shapes kept, from none at 0 to all at 1. Raising it keeps every shape kept before and adds more.",
+          "description": "The share of shapes kept, from none at 0 to all at 1. Raising it keeps every shape kept before and adds more. A wired map sets each shape’s chance from its value at the shape’s middle.",
           "default": 0.3,
           "min": 0,
           "max": 1
@@ -24512,7 +24899,7 @@
           ]
         }
       ],
-      "notes": "Island Random Pick picks a random share of the shapes found by Find Islands: white for the ones kept, black for the rest, each shape whole. Probability is the share kept. Use it for the missing bricks of a wall, the cracked tiles of a floor, or the few rusted plates of a hull.\n\n### Tips\n- Use the mask to blend a second look — a damaged version, a different color — into only the picked shapes.\n- Raising Probability keeps every shape picked before and adds more, so it can be tuned without the picked set jumping about.\n- Change Seed for a different set of the same size.\n\n### Watch for\n- The share is random, so with few shapes the number kept can differ noticeably from Probability.",
+      "notes": "Island Random Pick picks a random share of the shapes found by Find Islands: white for the ones kept, black for the rest, each shape whole. Probability is the share kept. Use it for the missing bricks of a wall, the cracked tiles of a floor, or the few rusted plates of a hull.\n\n### Tips\n- Use the mask to blend a second look — a damaged version, a different color — into only the picked shapes.\n- Raising Probability keeps every shape picked before and adds more, so it can be tuned without the picked set jumping about.\n- Change Seed for a different set of the same size.\n- Wire a mask into Probability's port to pick more shapes in some places than others — more cracked tiles near a doorway, more missing bricks at the bottom of a wall. The map is read once per shape, at its middle.\n\n### Watch for\n- The share is random, so with few shapes the number kept can differ noticeably from Probability.",
       "related": [
         "find-islands",
         "island-random-value",
@@ -24524,7 +24911,7 @@
       "type": "island-stamp",
       "label": "Island Stamp",
       "category": "Masks",
-      "description": "Puts a copy of Image into every shape found by Find Islands, fitted to that shape’s own box — so one authored detail fills a field of shapes of different sizes. Fit stretches each copy to its box, or keeps the image square, as large as fits. Scale grows or shrinks each copy from the middle of its shape and Rotation turns them all clockwise. Then each copy is varied by its own shape: Random Rotation turns it by up to that share of a full turn — in quarter turns with Quarter Turns on, which keeps a pixel image crisp — Random Scale shrinks it by up to that share, and Random Offset moves it by up to half that share of its box either way. So a field does not read as the same picture stamped over and over. Anything outside a copy is left empty rather than smeared, and the image’s alpha comes through.",
+      "description": "Puts a copy of Image into every shape found by Find Islands, fitted to that shape’s own box — so one authored detail fills a field of shapes of different sizes. Fit stretches each copy to its box, or keeps the image square, as large as fits. Scale grows or shrinks each copy from the middle of its shape and Rotation turns them all clockwise. Then each copy is varied by its own shape: Random Rotation turns it by up to that share of a full turn — in quarter turns with Quarter Turns on, which keeps a pixel image crisp — Random Scale shrinks it by up to that share, and Random Offset moves it by up to half that share of its box either way. So a field does not read as the same picture stamped over and over. Anything outside a copy is left empty rather than smeared, and the image’s alpha comes through. Maps wired to Scale, Rotation or Random Offset set each copy’s own, read once at its shape’s middle, so a copy is never bent by a map changing across it.",
       "tags": [
         "flood fill",
         "mapper",
@@ -24553,19 +24940,25 @@
           "drives": "scale"
         },
         {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "description": "Turns every copy about the middle of its box, in degrees; a positive angle turns it clockwise. A wired map sets each copy’s turn, in degrees, from its value at the shape’s middle.",
+          "drives": "rotation"
+        },
+        {
+          "id": "param:randomOffset",
+          "label": "Random Offset",
+          "type": "grayscale",
+          "description": "Moves each copy by a random amount within its box, up to half this share of the box either way. A wired map sets each copy’s share from its value at the shape’s middle.",
+          "drives": "randomOffset"
+        },
+        {
           "id": "param:fit",
           "label": "Fit",
           "type": "int",
           "description": "How each copy is fitted to its shape’s box.",
           "drives": "fit",
-          "fromInput": true
-        },
-        {
-          "id": "param:rotation",
-          "label": "Rotation",
-          "type": "grayscale",
-          "description": "Turns every copy about the middle of its box, in degrees; a positive angle turns it clockwise.",
-          "drives": "rotation",
           "fromInput": true
         },
         {
@@ -24590,14 +24983,6 @@
           "type": "grayscale",
           "description": "Shrinks each copy by a random share of Scale, up to this much: 0.5 lets a copy come out anywhere from full size to half.",
           "drives": "randomScale",
-          "fromInput": true
-        },
-        {
-          "id": "param:randomOffset",
-          "label": "Random Offset",
-          "type": "grayscale",
-          "description": "Moves each copy by a random amount within its box, up to half this share of the box either way.",
-          "drives": "randomOffset",
           "fromInput": true
         },
         {
@@ -24667,7 +25052,7 @@
           "id": "rotation",
           "label": "Rotation",
           "kind": "float",
-          "description": "Turns every copy about the middle of its box, in degrees; a positive angle turns it clockwise.",
+          "description": "Turns every copy about the middle of its box, in degrees; a positive angle turns it clockwise. A wired map sets each copy’s turn, in degrees, from its value at the shape’s middle.",
           "default": 0,
           "min": -180,
           "max": 180
@@ -24704,7 +25089,7 @@
           "id": "randomOffset",
           "label": "Random Offset",
           "kind": "float",
-          "description": "Moves each copy by a random amount within its box, up to half this share of the box either way.",
+          "description": "Moves each copy by a random amount within its box, up to half this share of the box either way. A wired map sets each copy’s share from its value at the shape’s middle.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -24776,7 +25161,7 @@
           ]
         }
       ],
-      "notes": "Island Stamp puts a copy of Image into every shape found by Find Islands, fitted to that shape's own box, so one authored detail — a crack, a logo, a wood grain, a stone texture — fills a whole field of shapes of different sizes. Each copy can then be turned, scaled and moved by its own random amount, so the field does not read as the same picture stamped over and over.\n\n### Tips\n- Use Keep Square for images that must not be squashed, such as a logo; Stretch for textures meant to fill each shape.\n- Turn on Quarter Turns with a full Random Rotation to rotate a tiling texture in right angles only, so each copy stays crisp and its grain stays aligned to the grid.\n- Wire a mask into Scale's port to size copies differently across the surface.\n- With Keep Square, raise Scale above 1 so each copy covers the whole length of a long shape.\n\n### Watch for\n- Rotation turns copies clockwise for a positive angle.\n- Copies are cut off at the edge of their shape, and outside a copy the output is empty rather than smeared, so a Scale below 1 leaves empty space in each shape.\n- Each copy fills the shape's bounding box, so round or irregular shapes show only the part of the copy inside them.",
+      "notes": "Island Stamp puts a copy of Image into every shape found by Find Islands, fitted to that shape's own box, so one authored detail — a crack, a logo, a wood grain, a stone texture — fills a whole field of shapes of different sizes. Each copy can then be turned, scaled and moved by its own random amount, so the field does not read as the same picture stamped over and over.\n\n### Tips\n- Use Keep Square for images that must not be squashed, such as a logo; Stretch for textures meant to fill each shape.\n- Turn on Quarter Turns with a full Random Rotation to rotate a tiling texture in right angles only, so each copy stays crisp and its grain stays aligned to the grid.\n- Wire a mask into Scale's port to size copies differently across the surface. Maps on Scale, Rotation and Random Offset are read once per shape, at its middle, so each copy is set whole and never bent by a map changing across it.\n- A map on Rotation is in degrees: use Math to scale a 0 to 1 map up, or wire an Island Random Value through it for a turn per shape of your own choosing.\n- With Keep Square, raise Scale above 1 so each copy covers the whole length of a long shape.\n\n### Watch for\n- Rotation turns copies clockwise for a positive angle.\n- Copies are cut off at the edge of their shape, and outside a copy the output is empty rather than smeared, so a Scale below 1 leaves empty space in each shape.\n- Each copy fills the shape's bounding box, so round or irregular shapes show only the part of the copy inside them.",
       "related": [
         "find-islands",
         "island-uv",
@@ -24788,7 +25173,7 @@
       "type": "island-sample-color",
       "label": "Island Sample Color",
       "category": "Masks",
-      "description": "Fills every shape found by Find Islands with the single color or value that Image holds at the middle of that shape. One reading per shape rather than per pixel, so each shape comes out flat and the pattern across them is the image’s — which is how a field of shapes takes its colors from a gradient, a photograph or a noise. A shape whose middle lies outside it — a ring, an L, a crescent — is read at a point of its own instead, so it never takes a neighbour’s color.",
+      "description": "Fills every shape found by Find Islands with a single color or value read from Image. One reading per shape rather than per pixel, so each shape comes out flat and the pattern across them is the image’s — which is how a field of shapes takes its colors from a gradient, a photograph or a noise. Reading decides which: the color at the middle of the shape, or the average, minimum or maximum (per channel) of Image over the shape itself, read at up to 32 by 32 points across its box. A shape whose middle lies outside it — a ring, an L, a crescent — is read at a point of its own instead, so it never takes a neighbour’s color.",
       "tags": [
         "flood fill",
         "color",
@@ -24807,7 +25192,15 @@
           "id": "image",
           "label": "Image",
           "type": "rgba",
-          "description": "The image each shape takes its color from, read once at the shape’s middle. Black when nothing is connected."
+          "description": "The image each shape takes its color from, read once per shape as Reading says. Black when nothing is connected."
+        },
+        {
+          "id": "param:reading",
+          "label": "Reading",
+          "type": "int",
+          "description": "Which one color each shape takes from Image.",
+          "drives": "reading",
+          "fromInput": true
         },
         {
           "id": "param:sampling",
@@ -24831,11 +25224,40 @@
           "id": "out",
           "label": "Output",
           "type": "rgb",
-          "description": "Every shape filled flat with the one value Image holds at its middle, of the same type as Image. Transparent outside the shapes.",
+          "description": "Every shape filled flat with the one value read from Image, of the same type as Image. Transparent outside the shapes.",
           "adaptive": true
         }
       ],
       "parameters": [
+        {
+          "id": "reading",
+          "label": "Reading",
+          "kind": "enum",
+          "description": "Which one color each shape takes from Image.",
+          "default": "middle",
+          "options": [
+            {
+              "value": "middle",
+              "label": "Middle",
+              "description": "The color at the middle of the shape’s box, or at a point of the shape’s own when the middle lies outside it."
+            },
+            {
+              "value": "average",
+              "label": "Average",
+              "description": "The average of Image over the shape, read at up to 32 by 32 points across its box; points outside the shape are left out."
+            },
+            {
+              "value": "minimum",
+              "label": "Minimum",
+              "description": "The darkest value of each channel over the shape, read at the same points as Average. Each channel on its own, so the result may be a color no single pixel holds."
+            },
+            {
+              "value": "maximum",
+              "label": "Maximum",
+              "description": "The brightest value of each channel over the shape, read at the same points as Average."
+            }
+          ]
+        },
         {
           "id": "sampling",
           "label": "Sampling",
@@ -24892,7 +25314,7 @@
           ]
         }
       ],
-      "notes": "Island Sample Color fills every shape found by Find Islands with the single color or value that Image holds at the middle of that shape. Each shape comes out flat, and the pattern across the shapes is the image's: a field of stones takes its colors from a gradient, a photograph or a noise, one reading per stone.\n\n### Tips\n- Wire a broad noise or a gradient as Image so neighbouring shapes vary gently rather than at random.\n- Sample a photograph to give each tile of a mosaic the photograph's color at its place.\n\n### Watch for\n- A shape whose middle lies outside it — a ring, an L, a crescent — is read at a point of its own instead, so it never takes a neighbour's color.\n- Pixels outside every shape are transparent.",
+      "notes": "Island Sample Color fills every shape found by Find Islands with a single color or value read from Image: by default the one at the middle of the shape, or with Reading the average, minimum or maximum of Image over the shape itself. Each shape comes out flat, and the pattern across the shapes is the image's: a field of stones takes its colors from a gradient, a photograph or a noise, one reading per stone.\n\n### Tips\n- Wire a broad noise or a gradient as Image so neighbouring shapes vary gently rather than at random.\n- Sample a photograph to give each tile of a mosaic the photograph's color at its place. Reading Average gives each tile the photograph's average over it, which reads truer than a single point when a tile covers detail.\n- Minimum and Maximum of a height map find each shape's lowest and highest point — a way to level a field of stones, or pick out the ones that stand tallest.\n\n### Watch for\n- A shape whose middle lies outside it — a ring, an L, a crescent — is read at a point of its own instead, so it never takes a neighbour's color.\n- Average, Minimum and Maximum read up to 32 by 32 points over each shape's box: a shape up to 32 pixels across is read at every pixel, a larger one at evenly spread points, so a fine speck in a big shape can be missed.\n- Minimum and Maximum are taken per channel, so the color that comes out may be one no single pixel holds.\n- Pixels outside every shape are transparent.",
       "related": [
         "find-islands",
         "island-random-color",
@@ -25872,7 +26294,7 @@
       "type": "levels",
       "label": "Levels",
       "category": "Adjustments",
-      "description": "Remaps a range of values to another, with a gamma bend between. Input Low and Input High are the values taken as black and white; Gamma above 1 brightens the mid tones and below 1 darkens them, the ends staying put; Output Low and Output High are what black and white become, so swapping them inverts. With Clamp on, values past the input range stop at the output range, as a picture’s levels do; off, they carry on along the same line, so values of any size — heights, HDR light — remap without being cut off. Each channel is remapped alike; alpha passes through.",
+      "description": "Remaps a range of values to another, with a gamma bend between. Input Low and Input High are the values taken as black and white; Gamma above 1 brightens the mid tones and below 1 darkens them, the ends staying put; Output Low and Output High are what black and white become, so swapping them inverts. Channel picks which levels are shown: RGB’s apply to red, green and blue alike, and Red, Green, Blue and Alpha each have levels of their own, applied first — so a color can be balanced, or a mask packed in alpha remapped, in the one node. With Clamp on, values past the input range stop at the output range, as a picture’s levels do; off, they carry on along the same line, so values of any size — heights, HDR light — remap without being cut off. The Histogram above the settings shows the input’s values and the output’s.",
       "tags": [
         "range",
         "contrast",
@@ -25889,7 +26311,7 @@
           "id": "in",
           "label": "In",
           "type": "rgba",
-          "description": "The image to remap, each channel alike; alpha passes through. Unconnected it reads black."
+          "description": "The image to remap: red, green and blue through their own levels and then RGB’s, alpha through its own. Unconnected it reads black."
         },
         {
           "id": "param:inLow",
@@ -25932,6 +26354,174 @@
           "type": "boolean",
           "description": "Stops values outside the input range at the output range. Off, they carry on along the same line, so heights and HDR values remap without being cut off.",
           "drives": "clamp"
+        },
+        {
+          "id": "param:channel",
+          "label": "Channel",
+          "type": "int",
+          "description": "Which levels the settings below show. Every set applies at once: each channel through its own first, then red, green and blue through RGB’s.",
+          "drives": "channel",
+          "fromInput": true
+        },
+        {
+          "id": "param:inLowR",
+          "label": "Input Low",
+          "type": "grayscale",
+          "description": "The red value taken as black, before the RGB levels. Raise it to cut off the lowest red.",
+          "drives": "inLowR",
+          "fromInput": true
+        },
+        {
+          "id": "param:inHighR",
+          "label": "Input High",
+          "type": "grayscale",
+          "description": "The red value taken as white, before the RGB levels. Lower it to push the highest red to full.",
+          "drives": "inHighR",
+          "fromInput": true
+        },
+        {
+          "id": "param:gammaR",
+          "label": "Gamma",
+          "type": "grayscale",
+          "description": "Bends red’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "drives": "gammaR",
+          "fromInput": true
+        },
+        {
+          "id": "param:outLowR",
+          "label": "Output Low",
+          "type": "grayscale",
+          "description": "What red’s black becomes; set above Output High to invert red.",
+          "drives": "outLowR",
+          "fromInput": true
+        },
+        {
+          "id": "param:outHighR",
+          "label": "Output High",
+          "type": "grayscale",
+          "description": "What red’s white becomes; set below Output Low to invert red.",
+          "drives": "outHighR",
+          "fromInput": true
+        },
+        {
+          "id": "param:inLowG",
+          "label": "Input Low",
+          "type": "grayscale",
+          "description": "The green value taken as black, before the RGB levels. Raise it to cut off the lowest green.",
+          "drives": "inLowG",
+          "fromInput": true
+        },
+        {
+          "id": "param:inHighG",
+          "label": "Input High",
+          "type": "grayscale",
+          "description": "The green value taken as white, before the RGB levels. Lower it to push the highest green to full.",
+          "drives": "inHighG",
+          "fromInput": true
+        },
+        {
+          "id": "param:gammaG",
+          "label": "Gamma",
+          "type": "grayscale",
+          "description": "Bends green’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "drives": "gammaG",
+          "fromInput": true
+        },
+        {
+          "id": "param:outLowG",
+          "label": "Output Low",
+          "type": "grayscale",
+          "description": "What green’s black becomes; set above Output High to invert green.",
+          "drives": "outLowG",
+          "fromInput": true
+        },
+        {
+          "id": "param:outHighG",
+          "label": "Output High",
+          "type": "grayscale",
+          "description": "What green’s white becomes; set below Output Low to invert green.",
+          "drives": "outHighG",
+          "fromInput": true
+        },
+        {
+          "id": "param:inLowB",
+          "label": "Input Low",
+          "type": "grayscale",
+          "description": "The blue value taken as black, before the RGB levels. Raise it to cut off the lowest blue.",
+          "drives": "inLowB",
+          "fromInput": true
+        },
+        {
+          "id": "param:inHighB",
+          "label": "Input High",
+          "type": "grayscale",
+          "description": "The blue value taken as white, before the RGB levels. Lower it to push the highest blue to full.",
+          "drives": "inHighB",
+          "fromInput": true
+        },
+        {
+          "id": "param:gammaB",
+          "label": "Gamma",
+          "type": "grayscale",
+          "description": "Bends blue’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "drives": "gammaB",
+          "fromInput": true
+        },
+        {
+          "id": "param:outLowB",
+          "label": "Output Low",
+          "type": "grayscale",
+          "description": "What blue’s black becomes; set above Output High to invert blue.",
+          "drives": "outLowB",
+          "fromInput": true
+        },
+        {
+          "id": "param:outHighB",
+          "label": "Output High",
+          "type": "grayscale",
+          "description": "What blue’s white becomes; set below Output Low to invert blue.",
+          "drives": "outHighB",
+          "fromInput": true
+        },
+        {
+          "id": "param:inLowA",
+          "label": "Input Low",
+          "type": "grayscale",
+          "description": "The alpha value taken as black, before the RGB levels. Raise it to cut off the lowest alpha.",
+          "drives": "inLowA",
+          "fromInput": true
+        },
+        {
+          "id": "param:inHighA",
+          "label": "Input High",
+          "type": "grayscale",
+          "description": "The alpha value taken as white, before the RGB levels. Lower it to push the highest alpha to full.",
+          "drives": "inHighA",
+          "fromInput": true
+        },
+        {
+          "id": "param:gammaA",
+          "label": "Gamma",
+          "type": "grayscale",
+          "description": "Bends alpha’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "drives": "gammaA",
+          "fromInput": true
+        },
+        {
+          "id": "param:outLowA",
+          "label": "Output Low",
+          "type": "grayscale",
+          "description": "What alpha’s black becomes; set above Output High to invert alpha.",
+          "drives": "outLowA",
+          "fromInput": true
+        },
+        {
+          "id": "param:outHighA",
+          "label": "Output High",
+          "type": "grayscale",
+          "description": "What alpha’s white becomes; set below Output Low to invert alpha.",
+          "drives": "outHighA",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -25945,11 +26535,51 @@
       ],
       "parameters": [
         {
+          "id": "channel",
+          "label": "Channel",
+          "kind": "enum",
+          "description": "Which levels the settings below show. Every set applies at once: each channel through its own first, then red, green and blue through RGB’s.",
+          "default": "rgb",
+          "options": [
+            {
+              "value": "rgb",
+              "label": "RGB",
+              "description": "The levels red, green and blue share, applied after each one’s own."
+            },
+            {
+              "value": "r",
+              "label": "Red",
+              "description": "Red’s own levels."
+            },
+            {
+              "value": "g",
+              "label": "Green",
+              "description": "Green’s own levels."
+            },
+            {
+              "value": "b",
+              "label": "Blue",
+              "description": "Blue’s own levels."
+            },
+            {
+              "value": "a",
+              "label": "Alpha",
+              "description": "Alpha’s own levels: the only ones alpha goes through."
+            }
+          ]
+        },
+        {
           "id": "inLow",
           "label": "Input Low",
           "kind": "float",
           "description": "The input value taken as black. Raise it to darken the shadows and cut off everything below it.",
           "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "rgb"
+            ]
+          },
           "default": 0
         },
         {
@@ -25958,6 +26588,12 @@
           "kind": "float",
           "description": "The input value taken as white. Lower it to brighten the highlights and push everything above it to white.",
           "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "rgb"
+            ]
+          },
           "default": 1
         },
         {
@@ -25966,6 +26602,12 @@
           "kind": "float",
           "description": "Bends the mid tones between the ends, which stay put: above 1 brightens them, below 1 darkens them.",
           "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "rgb"
+            ]
+          },
           "default": 1,
           "min": 0.01,
           "max": 10
@@ -25976,6 +26618,12 @@
           "kind": "float",
           "description": "What black becomes. Raise it to lift the darkest value; set above Output High to invert.",
           "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "rgb"
+            ]
+          },
           "default": 0
         },
         {
@@ -25984,6 +26632,300 @@
           "kind": "float",
           "description": "What white becomes. Lower it to dim the brightest value; set below Output Low to invert.",
           "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "rgb"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "inLowR",
+          "label": "Input Low",
+          "kind": "float",
+          "description": "The red value taken as black, before the RGB levels. Raise it to cut off the lowest red.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "r"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "inHighR",
+          "label": "Input High",
+          "kind": "float",
+          "description": "The red value taken as white, before the RGB levels. Lower it to push the highest red to full.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "r"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "gammaR",
+          "label": "Gamma",
+          "kind": "float",
+          "description": "Bends red’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "r"
+            ]
+          },
+          "default": 1,
+          "min": 0.01,
+          "max": 10
+        },
+        {
+          "id": "outLowR",
+          "label": "Output Low",
+          "kind": "float",
+          "description": "What red’s black becomes; set above Output High to invert red.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "r"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "outHighR",
+          "label": "Output High",
+          "kind": "float",
+          "description": "What red’s white becomes; set below Output Low to invert red.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "r"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "inLowG",
+          "label": "Input Low",
+          "kind": "float",
+          "description": "The green value taken as black, before the RGB levels. Raise it to cut off the lowest green.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "g"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "inHighG",
+          "label": "Input High",
+          "kind": "float",
+          "description": "The green value taken as white, before the RGB levels. Lower it to push the highest green to full.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "g"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "gammaG",
+          "label": "Gamma",
+          "kind": "float",
+          "description": "Bends green’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "g"
+            ]
+          },
+          "default": 1,
+          "min": 0.01,
+          "max": 10
+        },
+        {
+          "id": "outLowG",
+          "label": "Output Low",
+          "kind": "float",
+          "description": "What green’s black becomes; set above Output High to invert green.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "g"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "outHighG",
+          "label": "Output High",
+          "kind": "float",
+          "description": "What green’s white becomes; set below Output Low to invert green.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "g"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "inLowB",
+          "label": "Input Low",
+          "kind": "float",
+          "description": "The blue value taken as black, before the RGB levels. Raise it to cut off the lowest blue.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "b"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "inHighB",
+          "label": "Input High",
+          "kind": "float",
+          "description": "The blue value taken as white, before the RGB levels. Lower it to push the highest blue to full.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "b"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "gammaB",
+          "label": "Gamma",
+          "kind": "float",
+          "description": "Bends blue’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "b"
+            ]
+          },
+          "default": 1,
+          "min": 0.01,
+          "max": 10
+        },
+        {
+          "id": "outLowB",
+          "label": "Output Low",
+          "kind": "float",
+          "description": "What blue’s black becomes; set above Output High to invert blue.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "b"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "outHighB",
+          "label": "Output High",
+          "kind": "float",
+          "description": "What blue’s white becomes; set below Output Low to invert blue.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "b"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "inLowA",
+          "label": "Input Low",
+          "kind": "float",
+          "description": "The alpha value taken as black, before the RGB levels. Raise it to cut off the lowest alpha.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "a"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "inHighA",
+          "label": "Input High",
+          "kind": "float",
+          "description": "The alpha value taken as white, before the RGB levels. Lower it to push the highest alpha to full.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "a"
+            ]
+          },
+          "default": 1
+        },
+        {
+          "id": "gammaA",
+          "label": "Gamma",
+          "kind": "float",
+          "description": "Bends alpha’s mid values between its ends, which stay put: above 1 raises them, below 1 lowers them.",
+          "group": "Input",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "a"
+            ]
+          },
+          "default": 1,
+          "min": 0.01,
+          "max": 10
+        },
+        {
+          "id": "outLowA",
+          "label": "Output Low",
+          "kind": "float",
+          "description": "What alpha’s black becomes; set above Output High to invert alpha.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "a"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "outHighA",
+          "label": "Output High",
+          "kind": "float",
+          "description": "What alpha’s white becomes; set below Output Low to invert alpha.",
+          "group": "Output",
+          "visibleWhen": {
+            "parameter": "channel",
+            "values": [
+              "a"
+            ]
+          },
           "default": 1
         },
         {
@@ -25995,7 +26937,7 @@
           "default": true
         }
       ],
-      "notes": "Remaps one range of values to another with a gamma bend between: Input Low and Input High are taken as black and white, Gamma bends the mid tones, and Output Low and Output High are what black and white become. Every channel is remapped alike.\n\nIt is the everyday tool for tightening a mask, darkening or brightening a map, inverting by swapping the output ends, or rescaling a height to the range a material needs.\n\n### Tips\n- Raise Input Low and lower Input High by the same amount to add contrast to a soft mask without moving its midpoint.\n- Swap Output Low and Output High to invert while remapping.\n- Turn Clamp off to remap heights or HDR values that run outside 0 to 1 without cutting them off.\n\n### Watch for\n- When Input Low equals Input High, every value becomes Output Low.",
+      "notes": "Remaps one range of values to another with a gamma bend between: Input Low and Input High are taken as black and white, Gamma bends the mid tones, and Output Low and Output High are what black and white become. Every channel is remapped alike.\n\nIt is the everyday tool for tightening a mask, darkening or brightening a map, inverting by swapping the output ends, or rescaling a height to the range a material needs.\n\n### Tips\n- Raise Input Low and lower Input High by the same amount to add contrast to a soft mask without moving its midpoint.\n- Swap Output Low and Output High to invert while remapping.\n- Turn Clamp off to remap heights or HDR values that run outside 0 to 1 without cutting them off.\n- Set Channel to Red, Green, Blue or Alpha to give that channel levels of its own: warm a color by lifting red's Output Low, or remap a mask packed in alpha without touching the color. Every channel's levels apply at once, whichever Channel shows.\n- Read the Histogram above the settings to place Input Low and Input High where the image's values start and end: the marks on the input show where they and the middle Gamma makes fall. Switch it to Output to see the result spread across the range.\n\n### Watch for\n- When Input Low equals Input High, every value becomes Output Low.\n- Each channel's own levels apply before the RGB ones, so RGB's Input Low reads a red already remapped by red's own.\n- The Histogram counts the image at 128 by 128 and in 128 steps from 0 to 1: values past 1 or below 0 are counted at the ends.",
       "related": [
         "curves",
         "auto-range",
@@ -26043,7 +26985,7 @@
           "description": "The tone curves, input across and output up: one for RGB and one each for red, green and blue. Click to add a point and drag it; each channel goes through its own curve first and then through the RGB one."
         }
       ],
-      "notes": "Reshapes tones through curves, input across and output up. The RGB curve bends all three channels alike; the red, green and blue curves bend each on its own, before the RGB one. The curve passes smoothly through every point without overshooting any.\n\nUse it for a contrast S-curve, to crush or lift a particular range of a mask, to tint the shadows and highlights differently through the channel curves, or to reshape a height profile.\n\n### Tips\n- An S shape on the RGB curve adds contrast; an inverted S flattens it.\n- Raise the low end of the blue curve and lower the low end of the red one to cool the shadows only.\n\n### Watch for\n- Values past black or white carry on along the curve’s end slope, so a steep end can push HDR values or heights a long way.",
+      "notes": "Reshapes tones through curves, input across and output up. The RGB curve bends all three channels alike; the red, green and blue curves bend each on its own, before the RGB one. The curve passes smoothly through every point without overshooting any.\n\nUse it for a contrast S-curve, to crush or lift a particular range of a mask, to tint the shadows and highlights differently through the channel curves, or to reshape a height profile.\n\n### Tips\n- An S shape on the RGB curve adds contrast; an inverted S flattens it.\n- Raise the low end of the blue curve and lower the low end of the red one to cool the shadows only.\n- The Histogram above the curves shows where the image's values sit, so the points go where there is something to bend; switch it to Output to see what the curves made of them.\n\n### Watch for\n- Values past black or white carry on along the curve’s end slope, so a steep end can push HDR values or heights a long way.\n- The Histogram counts values from 0 to 1: values past either end are counted at that end.",
       "related": [
         "levels",
         "contrast",
@@ -26338,7 +27280,7 @@
       "type": "gradient-map",
       "label": "Gradient Map",
       "category": "Adjustments",
-      "description": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right. Add as many stops as you need, each with its own opacity, blended linearly, smoothly, as constant bands or along a spline. Expose the gradient to wire a material’s Gradient input to it, and the material can be recolored from its Settings, without opening the graph.",
+      "description": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right. Add as many stops as you need, each with its own opacity, blended linearly, smoothly, as constant bands or along a spline. Expose the gradient to wire a material’s Gradient input to it, and the material can be recolored from its Settings, without opening the graph. With Colors From set to Image, the colors are those along a row or a column of the Image input instead — a palette from a photo — at a Position a map can vary per pixel.",
       "tags": [
         "colorize",
         "ramp",
@@ -26350,7 +27292,19 @@
           "id": "in",
           "label": "In",
           "type": "grayscale",
-          "description": "The grayscale values to colorize, taken between 0 and 1; a color wired here is read as its luminance. Unconnected it reads black, which gives the left end’s color."
+          "description": "The grayscale values to colorize, taken between 0 and 1; a color wired here is read as its luminance. Unconnected it reads black, which gives the first color."
+        },
+        {
+          "id": "image",
+          "label": "Image",
+          "type": "rgba",
+          "description": "The image whose row or column gives the colors, with Colors From set to Image. Its size need not match. Unconnected it reads black."
+        },
+        {
+          "id": "position",
+          "label": "Position",
+          "type": "grayscale",
+          "description": "Which row or column of the Image each pixel reads, 0 to 1, in place of the Position setting."
         },
         {
           "id": "param:gradient",
@@ -26359,6 +27313,30 @@
           "description": "The colors the input is mapped through, black taking the left end and white the right. Each stop has a color and an opacity; the gradient’s blending sets how stops meet.",
           "drives": "gradient",
           "fromInput": true
+        },
+        {
+          "id": "param:axis",
+          "label": "Read Along",
+          "type": "int",
+          "description": "Which way the colors run through the Image: along a row, left to right, or down a column, top to bottom. Black takes the first color, white the last.",
+          "drives": "axis",
+          "fromInput": true
+        },
+        {
+          "id": "param:position",
+          "label": "Position",
+          "type": "grayscale",
+          "description": "Which row or column of the Image is read: 0 the top row or left column, 1 the bottom or right, blended between the two nearest. Wire the Position input to read a different one at each pixel, such as one per island.",
+          "drives": "position",
+          "fromInput": true
+        },
+        {
+          "id": "param:repeat",
+          "label": "Repeat",
+          "type": "boolean",
+          "description": "Wraps an input below 0 or above 1 round to the other end, so 1.25 takes the color at 0.25, for colors that cycle. Off, everything past an end takes that end’s color. On, white takes the first color, as 0 does.",
+          "drives": "repeat",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -26366,18 +27344,90 @@
           "id": "out",
           "label": "Output",
           "type": "rgba",
-          "description": "The gradient’s color at each value, with the stops’ opacity as alpha. The input’s alpha is not kept."
+          "description": "The color at each value, with the stops’ opacity, or the image’s alpha, as alpha. The input’s alpha is not kept."
         }
       ],
       "parameters": [
         {
+          "id": "source",
+          "label": "Colors From",
+          "kind": "enum",
+          "description": "Where the colors come from: the gradient set here, or a row or column of the Image input.",
+          "default": "gradient",
+          "options": [
+            {
+              "value": "gradient",
+              "label": "Gradient",
+              "description": "The gradient’s stops, set in Properties or wired from a material’s Gradient input."
+            },
+            {
+              "value": "image",
+              "label": "Image",
+              "description": "The colors along a row or column of the Image input, with its alpha: a palette taken from a photo, a strip painted elsewhere or another node’s output."
+            }
+          ]
+        },
+        {
+          "id": "axis",
+          "label": "Read Along",
+          "kind": "enum",
+          "description": "Which way the colors run through the Image: along a row, left to right, or down a column, top to bottom. Black takes the first color, white the last.",
+          "visibleWhen": {
+            "parameter": "source",
+            "values": [
+              "image"
+            ]
+          },
+          "default": "row",
+          "options": [
+            {
+              "value": "row",
+              "label": "A Row",
+              "description": "Along a row, left to right, at Position down the image."
+            },
+            {
+              "value": "column",
+              "label": "A Column",
+              "description": "Down a column, top to bottom, at Position across the image."
+            }
+          ]
+        },
+        {
+          "id": "position",
+          "label": "Position",
+          "kind": "float",
+          "description": "Which row or column of the Image is read: 0 the top row or left column, 1 the bottom or right, blended between the two nearest. Wire the Position input to read a different one at each pixel, such as one per island.",
+          "visibleWhen": {
+            "parameter": "source",
+            "values": [
+              "image"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "repeat",
+          "label": "Repeat",
+          "kind": "bool",
+          "description": "Wraps an input below 0 or above 1 round to the other end, so 1.25 takes the color at 0.25, for colors that cycle. Off, everything past an end takes that end’s color. On, white takes the first color, as 0 does.",
+          "default": false
+        },
+        {
           "id": "gradient",
           "label": "Gradient",
           "kind": "gradient",
-          "description": "The colors the input is mapped through, black taking the left end and white the right. Each stop has a color and an opacity; the gradient’s blending sets how stops meet."
+          "description": "The colors the input is mapped through, black taking the left end and white the right. Each stop has a color and an opacity; the gradient’s blending sets how stops meet.",
+          "visibleWhen": {
+            "parameter": "source",
+            "values": [
+              "gradient"
+            ]
+          }
         }
       ],
-      "notes": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right, with as many stops between as needed, each with its own opacity. Stops can blend linearly, smoothly, as constant bands or along a spline.\n\nIt is the main way to turn a noise or height map into a believable color: rock strata, rust, wood, skin tones. The gradient can be exposed to a material's Gradient input, so the material can be recolored from its settings without opening the graph.\n\n### Tips\n- Feed it a height or ambient occlusion map so the colors follow the shape of the surface.\n- Use constant blending with a few stops for a stylised, banded look.\n- Place two stops at the same position for a hard color change.\n\n### Watch for\n- The input is taken between 0 and 1: everything above 1 gets the right end, everything below 0 the left.\n- The output alpha is the stops’ opacity; the input’s alpha is dropped.",
+      "notes": "Colorizes a grayscale input through a gradient: black takes the color at the left end, white the right, with as many stops between as needed, each with its own opacity. Stops can blend linearly, smoothly, as constant bands or along a spline.\n\nIt is the main way to turn a noise or height map into a believable color: rock strata, rust, wood, skin tones. The gradient can be exposed to a material's Gradient input, so the material can be recolored from its settings without opening the graph.\n\n### Tips\n- Feed it a height or ambient occlusion map so the colors follow the shape of the surface.\n- Use constant blending with a few stops for a stylised, banded look.\n- Place two stops at the same position for a hard color change.\n- Set Colors From to Image to take the colors from a photo: wire in a strip of colors, or any image, and the node reads along one row of it, blended between pixels. Wire a Random value per island into Position for a different row, and so a different palette, on each stone or plank.\n- Repeat makes colors cycle: an input running past 1 starts the colors over, for bands or rings from a ramp scaled up.\n\n### Watch for\n- Repeat off, the input is taken between 0 and 1: everything above 1 gets the last color, everything below 0 the first. Repeat on, white wraps round to the first color too.\n- The output alpha is the stops’ opacity, or the image’s alpha; the input’s alpha is dropped.\n- Read from an image, the node is rendered whole in a tiled export, since a pixel may read anywhere along the row.",
       "related": [
         "fractal-noise-2d",
         "luminance",

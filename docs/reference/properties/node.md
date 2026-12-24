@@ -95,6 +95,16 @@ On a Teleport Receive:
 | Send | The Send it gives the input of, as if a wire ran from there: type to search the graph's Sends by name; **None** unlinks it. A link the graph refuses — one that would make a loop — is not made, and a notice says *Could not link the teleport*. | None |
 | **Go to Send** | Selects its Send and brings it into view. Greyed while it has none. | |
 
+## Histogram {#histogram}
+
+A **Levels** or **Curves** node shows the values of its image as a histogram, right after the Node section: brightness filled, with red, green and blue drawn over it. On Levels it shows the channel the node's Channel setting shows, and marks Input Low, the middle Gamma makes, and Input High on the input.
+
+| Row | What it does | Default |
+| --- | --- | --- |
+| Show | Whose values are counted: **Input**, the image wired into In, or **Output**, what the node makes of it. | Input |
+
+The image is counted at 128 by 128, in 128 steps from 0 to 1; values past either end count at that end. It is read again each time the image changes, from what the material already shows — nothing is evaluated for it alone. With nothing wired into In it says so.
+
 ## Fields {#combinefields}
 
 A **Structure Combine** node's fields, right after the Node section: each a name, up to 32 characters, wired on the node. **Add field** adds one, *Field N*, up to 256; the bin removes one and the wire into it. Each is a step of undo. With none, it says to add a field to wire an image into the structure. See [Structures](../../how-to/subgraphs-and-structures.md#structures).
