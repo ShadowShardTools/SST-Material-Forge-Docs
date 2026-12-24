@@ -314,7 +314,7 @@
       "type": "bricks",
       "label": "Bricks",
       "category": "Patterns",
-      "description": "A wall of bricks with mortar, bevel and a tone per brick. Bond lays them: Running slides every other row by Row Offset, Stack lines the joints up, English alternates rows of stretchers with rows of headers, Flemish alternates a stretcher and a header along every row, Herringbone sets bricks square to each other in a zigzag, and Basket Weave lays pairs of bricks in squares turned in turn. Uneven Length and Uneven Height move the joints and the lines between rows at random, for a hand-laid wall. Brick ID gives each brick a value of its own, and UV each brick its own coordinates, red along its length, for a texture laid into every brick.",
+      "description": "A wall of bricks with mortar, bevel and a tone per brick. Bond lays them: Running slides every other row by Row Offset, Stack lines the joints up, English alternates rows of stretchers with rows of headers, Flemish alternates a stretcher and a header along every row, Herringbone sets bricks square to each other in a zigzag, Basket Weave lays pairs of bricks in squares turned in turn, and Pinwheel lays four bricks round a half-brick square. Uneven Length and Uneven Height move the joints and the lines between rows at random, for a hand-laid wall, and Tilt leans every brick’s top a random way. Brick ID gives each brick a value of its own, and UV each brick its own coordinates, red along its length, for a texture laid into every brick.",
       "tags": [
         "tiles",
         "wall",
@@ -326,7 +326,7 @@
           "id": "param:columns",
           "label": "Columns",
           "type": "int",
-          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles.",
+          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles; on Pinwheel, about how many bricks’ lengths, taken to the nearest whole number of squares.",
           "drives": "columns"
         },
         {
@@ -394,6 +394,14 @@
           "description": "Moves every line between rows up or down by a random amount, up to this share of a row, so the rows differ in height. The wall still tiles.",
           "drives": "unevenHeight",
           "fromInput": true
+        },
+        {
+          "id": "param:tilt",
+          "label": "Tilt",
+          "type": "grayscale",
+          "description": "Leans every brick’s top a random way, by a random amount up to this: the brick keeps its tone at its high side and falls toward the other, for bricks set unevenly in their bed. 0 leaves every top flat.",
+          "drives": "tilt",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -453,6 +461,11 @@
               "value": "basket",
               "label": "Basket Weave",
               "description": "Pairs of bricks making squares, each square turned to the next as on a checkerboard. Uses Columns alone."
+            },
+            {
+              "value": "pinwheel",
+              "label": "Pinwheel",
+              "description": "Four bricks laid round a small square, each turned a quarter from the last, as in garden paving. Uses Columns alone: about that many bricks across."
             }
           ]
         },
@@ -460,7 +473,7 @@
           "id": "columns",
           "label": "Columns",
           "kind": "int",
-          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles.",
+          "description": "How many bricks across the image in each row — on Flemish, how many stretcher-and-header pairs; on Herringbone and Basket Weave, how many bricks’ lengths, taken up to an even number so the pattern tiles; on Pinwheel, about how many bricks’ lengths, taken to the nearest whole number of squares.",
           "default": 4,
           "min": 1,
           "max": 24
@@ -567,6 +580,16 @@
           "max": 1
         },
         {
+          "id": "tilt",
+          "label": "Tilt",
+          "kind": "float",
+          "description": "Leans every brick’s top a random way, by a random amount up to this: the brick keeps its tone at its high side and falls toward the other, for bricks set unevenly in their bed. 0 leaves every top flat.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -574,10 +597,10 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
-      "notes": "Bricks draws a brick wall in one of six bonds — Running, Stack, English, Flemish, Herringbone and Basket Weave — as a grayscale height: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. Alongside, Brick ID gives each brick a value of its own and UV gives each brick its own coordinates, so a color, a wear or a whole texture can be laid per brick without finding the bricks again.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and color.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick color with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n- Herringbone and Basket Weave make paving and parquet; with a small Mortar and UV feeding a wood grain, Herringbone is a parquet floor with the grain along every plank.\n- A little Uneven Length and Uneven Height — 0.2 to 0.4 — gives an old, hand-laid wall; the pattern still tiles.\n- Wire Brick ID through Gradient Map for a color per brick, or through Levels into a blend mask to pick out some bricks for damage.\n\n### Watch for\n- With a Row Offset, and on English and Flemish, keep Rows even: an odd count puts two alike rows together where the texture repeats top to bottom.\n- Herringbone and Basket Weave use Columns alone, their bricks twice as long as they are wide, and an odd Columns is taken up to the next even number so they tile.\n- UV runs along each brick's length, so on upright bricks it is turned with the brick: a texture read through it follows every brick.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
+      "notes": "Bricks draws a brick wall in one of seven bonds — Running, Stack, English, Flemish, Herringbone, Basket Weave and Pinwheel — as a grayscale height: black mortar joints, each brick rising over a sloped bevel to a flat top, and every brick its own tone. Alongside, Brick ID gives each brick a value of its own and UV gives each brick its own coordinates, so a color, a wear or a whole texture can be laid per brick without finding the bricks again.\n\nUse it as the base of brick walls, pavers, stone blocks, wall tiles and wooden floor planks (with many columns and few rows), then add noise for wear and color.\n\n### Tips\n- Columns 4 and Rows 8 on a square texture give the usual two-to-one brick; for planks, use fewer columns and more rows.\n- Feed it into Height to Normal for the relief, and through Gradient Map for a brick color with per-brick variation from the tone.\n- Multiply it with a noise, or warp it slightly, so the bricks are no longer perfectly straight and clean.\n- Bevel near 1 gives rounded, pillowy cobbles; a small Bevel gives crisp, sharp-edged blocks.\n- Herringbone and Basket Weave make paving and parquet; with a small Mortar and UV feeding a wood grain, Herringbone is a parquet floor with the grain along every plank.\n- A little Uneven Length and Uneven Height — 0.2 to 0.4 — gives an old, hand-laid wall; the pattern still tiles.\n- Pinwheel lays four bricks round a small square: garden paths and patios. Wire Brick ID through Levels to pick out the squares, a tone of their own.\n- A little Tilt, 0.2 to 0.5, sets the bricks unevenly in their bed: through Height to Normal every brick catches the light its own way.\n- Wire Brick ID through Gradient Map for a color per brick, or through Levels into a blend mask to pick out some bricks for damage.\n\n### Watch for\n- With a Row Offset, and on English and Flemish, keep Rows even: an odd count puts two alike rows together where the texture repeats top to bottom.\n- Herringbone, Basket Weave and Pinwheel use Columns alone, their bricks twice as long as they are wide. Herringbone and Basket Weave take an odd Columns up to the next even number, and Pinwheel to the nearest whole number of its squares, so they tile.\n- UV runs along each brick's length, so on upright bricks it is turned with the brick: a texture read through it follows every brick.\n- Mortar and Bevel are shares of the brick's shorter side, so they grow and shrink as you change Columns and Rows.\n- Columns, Rows and Seed set the layout: driving them with a map that changes across the image tears the wall.",
       "related": [
         "grid",
         "bevel",
@@ -1703,7 +1726,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Fractal Noise is the general-purpose organic noise. It adds up several layers (octaves) of a smooth noise, each finer and fainter than the one before, so broad shapes carry smaller and smaller detail on top. The result is scaled so its contrast stays the same however many octaves you add, and it tiles across the image edges at any setting.\n\nReach for it whenever a material needs natural, unpatterned variation: clouds and smoke, dirt and grime masks, roughness breakup, color variation on a base color, rolling heights for terrain or plaster. One octave gives plain smooth noise; Ridged octaves give mountain ridges and veins, Billow gives puffy clouds and lumpy stone.\n\n### Tips\n- Start with Scale for the size of the biggest shapes, then add Octaves for detail. Raise Diminish for a rougher, grainier surface; lower it for a soft one.\n- Use Amplitude and Pivot instead of a separate Levels node for quick contrast and brightness: Amplitude 1 with Pivot 0.5 gives a punchy mask that clips at both ends.\n- A little Warp (0.1 to 0.3) breaks up the regular rolling look and gives marbled, flowing shapes.\n- Set Channels to RG and feed it into Warp's vector input for a smooth random displacement of another image.\n- Stretch above 1 draws the shapes out sideways, for strata, rock layers or wind-blown dust.\n\n### Watch for\n- Scale, Octaves and Seed set the whole lattice: driving them with a map that changes across the image tears the noise instead of varying it smoothly.\n- Octaves finer than the image's pixels fade out on their own, so a low-resolution preview and a large bake look alike, but extra octaves add nothing at a small resolution.\n- Lacunarity is rounded per octave to a whole number of cells so the noise keeps tiling: odd values such as 2.3 land only close to what is asked.\n- Amplitude above 0.5 clips the brightest and darkest values flat; check heights for plateaus if you raise it.",
@@ -1719,7 +1742,7 @@
       "type": "worley-noise-2d",
       "label": "2D Worley Noise",
       "category": "2D Noise",
-      "description": "Cellular noise: a jittered point in every cell, and for each pixel the nearest of them, by the Metric — Euclidean round cells, Manhattan diamonds, Chebyshev squares. Channels hold the nearest one to four: their distance, or what Style picks instead — the cell value, the cracks between cells, the next one out, or dots at the points. Octaves layer finer cells over coarser ones, for stone and crystal. Cell Value at Jitter 0 is a grid of flat random squares.",
+      "description": "Cellular noise: a jittered point in every cell, and for each pixel the nearest of them, by the Metric — Euclidean round cells, Manhattan diamonds, Chebyshev squares. Channels hold the nearest one to four: their distance, or what Style picks instead — the cell value, the cracks between cells, the next one out, dots at the points, the nearest two distances multiplied or divided, lines of Edge Width along the borders, or a random color per cell. Octaves layer finer cells over coarser ones, for stone and crystal. Cell Value at Jitter 0 is a grid of flat random squares.",
       "tags": [
         "voronoi",
         "worley",
@@ -1745,6 +1768,13 @@
           "type": "grayscale",
           "description": "How far each point may wander from the middle of its cell: 0 puts every point on a regular grid, 1 anywhere in its cell, for irregular cells.",
           "drives": "jitter"
+        },
+        {
+          "id": "param:edgeWidth",
+          "label": "Edge Width",
+          "type": "grayscale",
+          "description": "How wide the lines along the cell borders are, in cells: 0.1 is a tenth of a cell across.",
+          "drives": "edgeWidth"
         },
         {
           "id": "param:octaves",
@@ -1893,8 +1923,43 @@
               "value": "centers",
               "label": "Centers",
               "description": "A small soft dot at each point, black elsewhere."
+            },
+            {
+              "value": "product",
+              "label": "Product (F1 × F2)",
+              "description": "The distance to the nearest point times the distance to the next: dark round each point and darker along the borders, for pebbles with rounded, sunken edges."
+            },
+            {
+              "value": "ratio",
+              "label": "Ratio (F1 ÷ F2)",
+              "description": "The distance to the nearest point divided by the distance to the next: 0 at each point, rising to 1 at every border, so every cell runs the full range whatever its size."
+            },
+            {
+              "value": "edge",
+              "label": "Edge",
+              "description": "White lines of Edge Width along the cell borders, black inside: a mask of the borders, for grout, veins and leaded glass."
+            },
+            {
+              "value": "color",
+              "label": "Cell Color",
+              "description": "A flat random color over each point’s whole cell, red, green and blue drawn apart: a mosaic, or an ID map for later nodes to pick cells by. Every channel shows the nearest point."
             }
           ]
+        },
+        {
+          "id": "edgeWidth",
+          "label": "Edge Width",
+          "kind": "float",
+          "description": "How wide the lines along the cell borders are, in cells: 0.1 is a tenth of a cell across.",
+          "visibleWhen": {
+            "parameter": "style",
+            "values": [
+              "edge"
+            ]
+          },
+          "default": 0.1,
+          "min": 0.005,
+          "max": 1
         },
         {
           "id": "metric",
@@ -2046,10 +2111,10 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
-      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, or dots at the points themselves. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone color or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks are measured in cells, not pixels, so their width grows and shrinks with Scale.",
+      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, dots at the points themselves, the nearest two distances multiplied or divided, lines of a set width along the borders, or a random color for each cell. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone color or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n- Edge gives a ready mask of the borders, as wide as Edge Width, for grout, leading or veins, with no threshold to tune.\n- Ratio runs from 0 at every point to 1 at every border whatever the cell's size, so a gradient map over it shades small and large cells alike.\n- Cell Color gives each cell its own color: an ID map that later nodes can pick cells from, or a quick stained-glass mosaic.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks and Edge Width are measured in cells, not pixels, so their width grows and shrinks with Scale.\n- Edge measures how much nearer the nearest point is than the next, which is about twice the distance to the border, and slightly wider where cells are long and thin.",
       "related": [
         "fractal-noise-2d",
         "height-to-normal",
@@ -2273,7 +2338,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D White Noise gives every cell its own random value with no relation to its neighbours. At the largest Scale each pixel is its own cell at any resolution, which makes fine grain; at a lower Scale you get a grid of flat random squares. Gaussian distribution gathers the values about the middle, the way film and sensor grain behave, while Uniform spreads them evenly from dark to light.\n\nUse it for grain and speckle, for breaking up banding in smooth gradients, for subtle roughness noise, and at a low Scale for per-tile or per-pixel-block random values.\n\n### Tips\n- Blend a faint, Gaussian white noise over a smooth roughness or color map to break up banding and the too-clean look of procedural textures.\n- Lower Scale to the number of tiles in a tiled pattern to get one random value per tile.\n- Blur it slightly for a soft, fine-grained texture that still has no larger structure.\n- Stretch draws the cells into thin strips, a quick way to get scratchy, streaky grain.\n\n### Watch for\n- At the largest Scale the result changes completely with the material's resolution, since every pixel is its own cell: a preview and a bake at another size do not match pixel for pixel.\n- Gaussian values beyond three standard deviations, and any value pushed past 0 or 1 by Amplitude, are clipped.\n- It has no smooth structure at all, so it rarely makes a good height on its own: it becomes harsh, noisy normals.",
@@ -2401,7 +2466,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Blue Noise is random noise without clumps or gaps. Its values are ranked so that whatever threshold you take, the cells above it are spread as evenly as they can be, while still showing no grid or repeating order. That makes it the right noise for dithering, stippling and even dot patterns, where white noise would leave crowded patches and empty holes.\n\nUse it to dither a gradient into dots, to scatter fine speckles evenly over a surface, or as a random mask that thins things out without bunching them up.\n\n### Tips\n- Threshold it to get evenly spaced dots: the threshold sets how many cells turn on.\n- Compare a value against it to dither: a smooth mask becomes dots whose density follows the mask.\n- Each channel is a different pattern, so RGB gives three independent even masks for three dot layers that do not line up.\n\n### Watch for\n- Up to a Scale of 64 the pattern is one even tile; above it Scale is rounded to a multiple of 64 and the same 64-cell tile is laid side by side, so at large Scales the repetition can show.\n- It has no Stretch or Warp: its evenness would not survive them.\n- Like white noise it has no larger structure, so blurring it leaves a nearly flat grey.",
@@ -2721,7 +2786,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Anisotropic Noise is fractal noise drawn out into long streaks, Anisotropy times longer than they are wide, running left to right or up and down. Each streak is a soft run of light or dark, with finer streaks layered over the broad ones by Octaves.\n\nUse it for brushed and sanded metal, fibres, hair, wood grain, streaked rust and rain stains, and as an anisotropic roughness breakup where a material has a direction.\n\n### Tips\n- For brushed metal, use a high Anisotropy (64 or more), a few octaves and a low Amplitude, then feed it into roughness.\n- Value basis gives crisper, more fibrous streaks; Perlin gives smoother, wavier ones.\n- A little Warp bends the streaks, as wood grain bends round a knot.\n- For another direction, turn the result with UV Transform; quarter turns keep it tiling.\n\n### Watch for\n- The noise is Scale × Anisotropy cells across the streaks. When that comes near the image's resolution the finer octaves fade out, and past it the noise fades to a flat grey: lower Scale or Anisotropy, or raise the resolution.\n- Because of that, the same settings can show fine streaks in a large bake and fewer in a small preview.\n- Turning the result by an angle that is not a quarter turn stops it tiling.",
@@ -3000,7 +3065,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Gabor Noise scatters short wave packets over the image: little patches of stripes, each running roughly along Angle, give or take Spread. Unlike waves that run across the whole image, the packets are local and overlap at random, so the result has a clear direction and stripe size but no repeating order.\n\nUse it for oriented grain: sanded and brushed surfaces, fine scratches, fabric weave and knit texture, wood fibres and ripples in sand. With Spread at 180 the stripes point every way, which gives a busy, maze-like texture of a set stripe size.\n\n### Tips\n- The stripe size is set by Scale and Frequency together: Scale sets how big the cells are, Frequency how many stripes a packet holds across one.\n- Raise Bandwidth for a grainy, short-stroke look; lower it for long, flowing stripes.\n- The noise sits close to the middle grey by default; raise Amplitude to around 1 to 1.5 for full contrast.\n- Layer two Gabor noises at different Angles for a woven or cross-hatched look.\n\n### Watch for\n- Cost grows with Impulses: every pixel adds up the packets of nine cells, so 16 impulses is twice the work of 8.\n- Angle is measured to the direction the stripes run across, so the stripes themselves stand at right angles to it: Angle 0 gives upright stripes.",
@@ -3246,7 +3311,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Wave Noise adds up a number of sine waves that run across the whole image, their directions spread around Angle. One wave is a plain set of bands; several interfere, making ripple, moiré and wood-grain patterns that are regular in scale but never quite repeat within the image.\n\nUse it for ripples on water and sand, wood grain and growth rings, moiré and interference effects, and as a banded base that a warp bends into flowing, marbled lines.\n\n### Tips\n- Waves 1 with Spread 0 makes clean stripes; add a Warp to bend them into wood grain or marble.\n- A few waves with a small Spread give gently beating bands; many waves with a wide Spread give a busy ripple field.\n- For waves in short local packets rather than across the whole image, use 2D Gabor Noise.\n\n### Watch for\n- Every wave has to come round a whole number of times to tile, so at a low Scale only a few directions are possible: Angle and Spread move in visible steps. Raise Scale for finer control.\n- Waves run across the whole image, so the pattern's regularity can show on a large surface; warp it or mix it with another noise to hide that.",
@@ -3392,7 +3457,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "warp",
@@ -3441,7 +3506,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Flake Noise makes metallic flakes, as in car paint, glitter and sparkling coatings. It scatters round discs of random size over the image, one chance per cell, and gives three outputs drawn from the same flakes: a value per flake (1 less a random amount up to Variation, black between flakes), a tangent-space normal map in which each flake faces its own way, and a presence map saying how near the surface each flake sits.\n\nThe Normal output is what makes the flakes glint: each one catches the light at its own angle. Blend it into the surface's normal, and use the value output to vary each flake's color, metalness or roughness.\n\n### Tips\n- Scale sets how many flakes fit across the image, so higher means smaller flakes; car paint wants a few hundred.\n- Combine the flake normal with the base normal using Normal Blend, and lower its strength there for subtler sparkle.\n- Change Variation Seed to reshuffle the flakes' values without moving any of them, and Seed to move the flakes themselves.\n- Use Presence to decide which of two overlapping flake layers shows, or to drive a coat's thickness per flake.\n\n### Watch for\n- Flakes are small by design: at a low resolution a few hundred across fall below a pixel or two and turn to noise. Check the look at the resolution you will bake at.\n- The three outputs are drawn in a pass each, so the node costs three times a single noise.\n- Where flakes overlap, the one with the higher presence covers the other, edge and all.",
@@ -3642,7 +3707,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Curl Noise is a swirling flow field: at each pixel it gives a direction and strength of flow, sideways in red and vertical in green, with 0.5 standing still. The field is taken from the slopes of a fractal noise in a way that makes it divergence-free: the flow never gathers into a point or spreads out from one, it only turns. What it pushes swirls and folds around itself rather than pinching together, as smoke and liquids do.\n\nFeed it into Warp's vector input to swirl another image: smoke and ink, marble and agate, turbulent liquid, stirred paint, wispy cloud edges.\n\n### Tips\n- In Warp, keep Intensity low at first, then raise Steps so a strong warp follows the flow round its swirls instead of folding over itself.\n- Set Warp's Path to Average to streak the image along the flow, for smoke trails and stirred paint.\n- More Octaves add small eddies inside the large swirls; fewer give broad, lazy currents.\n\n### Watch for\n- It is a vector, not a height: viewed as an image it looks like a soft color noise, and using it directly as a mask or height rarely makes sense.\n- A small part of the field, where the octaves line up, can still pass the 0 to 1 range and be clipped.\n- Two channels of 2D Fractal Noise are not a substitute: their flow gathers and spreads, so what it warps pinches and stretches.",
@@ -4443,7 +4508,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "Random Float gives every distinct value in its input a random number of its own, between Min and Max. Feed it an image of IDs — Worley noise’s Cell Value, the ID output of a 2D Spline Fill or a 2D SDF Scatter — and each cell, shape or flake gets one value, the same all over it. The same ID always draws the same number, so the result is stable from one evaluation to the next and across a tiling image.\n\nUse it to vary something per piece rather than per pixel: a height for each tile, a roughness for each flake of a metallic paint, a darkening for each stone.\n\n### Tips\n- Change Seed to deal the values out again without touching anything else.\n- Set Min and Max to the range the setting it drives really wants, and the result can be wired straight in without a Remap.\n- For random colors per piece, use Random Color with the same IDs; for shapes found in a mask, Find Islands and Island Random Value do the same per island.\n\n### Watch for\n- The input is read value by value, exactly: two IDs that differ by the smallest amount get unrelated numbers. Anything that blends IDs — a blur, linear filtering when the IDs were scaled or rotated — turns the edges between pieces into noise.\n- Unconnected, the input is 0 everywhere, so the whole image is one value.",
@@ -4599,7 +4664,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "Random Color gives every distinct value in its input a random, opaque color of its own. The hue, saturation and brightness are each drawn from their own range, so the colors can be anything at all or kept to a narrow family. Feed it an image of IDs — Worley noise’s Cell Value, the ID output of a 2D Spline Fill or a 2D SDF Scatter — and each piece gets one color, the same all over it and the same every time.\n\nUse it for mosaic tiles, a terrazzo of colored chips, confetti, or to check by eye that a pattern’s pieces are separate before driving something else with them.\n\n### Tips\n- Keep Hue Low and Hue High close together for variations of one color, such as a range of terracotta tiles, and let saturation and brightness do the rest.\n- Brightness Low at 0.6 or more keeps every piece from dropping to near black.\n- Change Seed to deal the colors out again.\n- For a palette of your own rather than the color wheel, use Random Float into a Gradient Map.\n\n### Watch for\n- The input is read value by value, exactly: anything that blends IDs, such as a blur or filtering after a scale or turn, turns the edges between pieces into noise.\n- The hue range runs between Low and High through the middle of the wheel, never across 1 back to 0: Low 0.9 and High 0.1 gives every hue but red. For reds on both sides of 0, draw from one side and turn the hue afterwards with an HSL node.",
@@ -5373,7 +5438,7 @@
           ]
         }
       ],
-      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radius under about half a pixel at the output size changes nothing.",
+      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radial streak longer than 256 pixels, as at a large size with a high Amount, reads a softened copy of the image along its far parts, so it stays smooth rather than breaking into copies: those parts are a little soft across the streak too.\n- A Radius under about half a pixel at the output size changes nothing.",
       "related": [
         "high-pass",
         "sharpen",
@@ -8206,6 +8271,321 @@
       ]
     },
     {
+      "type": "pixelate",
+      "label": "Pixelate",
+      "category": "Effects",
+      "description": "Cuts the image into cells, Cells Across by Cells Down, and fills each with one color: the color at its middle, or the average of the whole cell. Square Cells makes as many down as across. Posterize then cuts each channel to Levels steps, and Dither mixes neighbouring cells between the two nearest steps — at random, or in an even ordered pattern — so a smooth ramp does not band. The cells meet the image’s edges, so a tiling image still tiles. Alpha is pixelated with the color.",
+      "tags": [],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The image to pixelate. Mid grey when nothing is connected."
+        },
+        {
+          "id": "param:levels",
+          "label": "Levels",
+          "type": "int",
+          "description": "How many steps each channel is cut to, black and white included.",
+          "drives": "levels"
+        },
+        {
+          "id": "param:cellsX",
+          "label": "Cells Across",
+          "type": "int",
+          "description": "How many cells across the image. Fewer makes bigger blocks.",
+          "drives": "cellsX",
+          "fromInput": true
+        },
+        {
+          "id": "param:square",
+          "label": "Square Cells",
+          "type": "boolean",
+          "description": "Makes the cells square: as many down as across. Off, Cells Down sets them apart.",
+          "drives": "square",
+          "fromInput": true
+        },
+        {
+          "id": "param:cellsY",
+          "label": "Cells Down",
+          "type": "int",
+          "description": "How many cells down the image.",
+          "drives": "cellsY",
+          "fromInput": true
+        },
+        {
+          "id": "param:read",
+          "label": "Cell Color",
+          "type": "int",
+          "description": "Which color fills each cell.",
+          "drives": "read",
+          "fromInput": true
+        },
+        {
+          "id": "param:posterize",
+          "label": "Posterize",
+          "type": "boolean",
+          "description": "Cuts each channel to a few steps after the cells are filled.",
+          "drives": "posterize",
+          "fromInput": true
+        },
+        {
+          "id": "param:dither",
+          "label": "Dither",
+          "type": "int",
+          "description": "How neighbouring cells mix between the two nearest steps, so a smooth ramp does not band.",
+          "drives": "dither",
+          "fromInput": true
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Picks another random mix of cells.",
+          "drives": "seed",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "description": "How the node reads between pixels of its input.",
+          "drives": "filtering",
+          "fromInput": true
+        },
+        {
+          "id": "param:alphaMode",
+          "label": "Alpha",
+          "type": "int",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "drives": "alphaMode",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgb",
+          "description": "The image in cells of one color, of the same type as In.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "cellsX",
+          "label": "Cells Across",
+          "kind": "int",
+          "description": "How many cells across the image. Fewer makes bigger blocks.",
+          "default": 32,
+          "min": 1,
+          "max": 1024
+        },
+        {
+          "id": "square",
+          "label": "Square Cells",
+          "kind": "bool",
+          "description": "Makes the cells square: as many down as across. Off, Cells Down sets them apart.",
+          "default": true
+        },
+        {
+          "id": "cellsY",
+          "label": "Cells Down",
+          "kind": "int",
+          "description": "How many cells down the image.",
+          "visibleWhen": {
+            "parameter": "square",
+            "values": [
+              "false"
+            ]
+          },
+          "default": 32,
+          "min": 1,
+          "max": 1024
+        },
+        {
+          "id": "read",
+          "label": "Cell Color",
+          "kind": "enum",
+          "description": "Which color fills each cell.",
+          "default": "middle",
+          "options": [
+            {
+              "value": "middle",
+              "label": "Middle",
+              "description": "The color at the middle of the cell: crisp, and keeps thin bright detail as it falls."
+            },
+            {
+              "value": "average",
+              "label": "Average",
+              "description": "The average of everything the cell covers: steadier, and what a smaller image would show."
+            }
+          ]
+        },
+        {
+          "id": "posterize",
+          "label": "Posterize",
+          "kind": "bool",
+          "description": "Cuts each channel to a few steps after the cells are filled.",
+          "group": "Levels",
+          "default": false
+        },
+        {
+          "id": "levels",
+          "label": "Levels",
+          "kind": "int",
+          "description": "How many steps each channel is cut to, black and white included.",
+          "group": "Levels",
+          "visibleWhen": {
+            "parameter": "posterize",
+            "values": [
+              "true"
+            ]
+          },
+          "default": 4,
+          "min": 2,
+          "max": 64
+        },
+        {
+          "id": "dither",
+          "label": "Dither",
+          "kind": "enum",
+          "description": "How neighbouring cells mix between the two nearest steps, so a smooth ramp does not band.",
+          "group": "Levels",
+          "visibleWhen": {
+            "parameter": "posterize",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None",
+              "description": "Each cell takes its nearest step: flat bands."
+            },
+            {
+              "value": "random",
+              "label": "Random",
+              "description": "Each cell is nudged up or down by a random share of a step: a fine, even grain."
+            },
+            {
+              "value": "ordered",
+              "label": "Ordered",
+              "description": "Cells are nudged in a regular 8 by 8 pattern: the even cross-hatch of old screens."
+            }
+          ]
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Picks another random mix of cells.",
+          "group": "Levels",
+          "visibleWhen": {
+            "parameter": "dither",
+            "values": [
+              "random"
+            ]
+          },
+          "default": 0,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the edge, as if the image ended there."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the edge."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "filtering",
+          "label": "Filtering",
+          "kind": "enum",
+          "description": "How the node reads between pixels of its input.",
+          "group": "Sampling",
+          "default": "linear",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest",
+              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        },
+        {
+          "id": "alphaMode",
+          "label": "Alpha",
+          "kind": "enum",
+          "description": "What the node makes of its input’s alpha where it blends pixels together.",
+          "group": "Sampling",
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "Blends color and alpha separately, each as it is. For alpha that holds data, such as a map packed into it."
+            },
+            {
+              "value": "coverage",
+              "label": "Coverage",
+              "description": "Takes alpha as how much of each pixel is there, so a color counts only as far as it shows. A decal, text or drawing then blurs or turns with no dark fringe from its transparent surround."
+            }
+          ]
+        }
+      ],
+      "notes": "Pixelate cuts its input into cells and fills each one with a single color, for a pixel-art look, a mosaic, a low-resolution screen or a blocky mask. It can cut each channel to a few steps as well, with dither to mix neighbouring cells between them.\n\nUse it on a photo or a rendered material to make a retro texture, on a gradient to make stepped tiles, or on a mask to give it hard, square edges.\n\n### Tips\n- Cell Color Average gives what the image would look like made that small; Middle keeps the cells crisper and thin bright lines stronger.\n- Posterize with Levels 2 to 8 and Dither Ordered gives the cross-hatched look of an old screen; Random gives a softer grain.\n- Turn Square Cells off and set Cells Down apart for tall or wide blocks.\n\n### Watch for\n- Cells always meet the image's edges, so Cells Across and Cells Down that do not divide the resolution give cells a pixel apart in size.\n- Dither works between the steps Levels makes: with Posterize off it does nothing.",
+      "related": [
+        "blur",
+        "levels",
+        "tile-it"
+      ]
+    },
+    {
       "type": "edge-detect",
       "label": "Edge Detect",
       "category": "Effects",
@@ -8864,7 +9244,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "sampling",
@@ -9090,7 +9470,7 @@
           },
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "filtering",
@@ -9758,6 +10138,30 @@
           "fromInput": true
         },
         {
+          "id": "param:quarterTurns",
+          "label": "Random Quarter Turns",
+          "type": "boolean",
+          "description": "Turns each copy a random quarter — 0, 90, 180 or 270 degrees — on top of its Rotation, as tiles and stones are laid any way round.",
+          "drives": "quarterTurns",
+          "fromInput": true
+        },
+        {
+          "id": "param:flipRandomX",
+          "label": "Random Flip X",
+          "type": "grayscale",
+          "description": "The chance that each copy is mirrored left to right: 0.5 mirrors about half of them, 1 every one.",
+          "drives": "flipRandomX",
+          "fromInput": true
+        },
+        {
+          "id": "param:flipRandomY",
+          "label": "Random Flip Y",
+          "type": "grayscale",
+          "description": "The chance that each copy is mirrored top to bottom: 0.5 mirrors about half of them, 1 every one.",
+          "drives": "flipRandomY",
+          "fromInput": true
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
@@ -10092,6 +10496,34 @@
           "max": 1
         },
         {
+          "id": "quarterTurns",
+          "label": "Random Quarter Turns",
+          "kind": "bool",
+          "description": "Turns each copy a random quarter — 0, 90, 180 or 270 degrees — on top of its Rotation, as tiles and stones are laid any way round.",
+          "group": "Variation",
+          "default": false
+        },
+        {
+          "id": "flipRandomX",
+          "label": "Random Flip X",
+          "kind": "float",
+          "description": "The chance that each copy is mirrored left to right: 0.5 mirrors about half of them, 1 every one.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "flipRandomY",
+          "label": "Random Flip Y",
+          "kind": "float",
+          "description": "The chance that each copy is mirrored top to bottom: 0.5 mirrors about half of them, 1 every one.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -10099,7 +10531,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "blend",
@@ -10219,7 +10651,7 @@
           ]
         }
       ],
-      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position, hue, saturation and brightness, Density thins them out, and a Mask decides where they may appear. A Color image tints each copy with its color under the copy's centre.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\nShapes says what each copy is. On Single every copy is the image on Pattern. On Multi every copy can be a different shape: the Shapes input takes a structure, the shapes put together with Structure Combine, and each copy picks one of its fields at random, each as likely. Up to 16 shapes are read, each at its own size. Use Multi where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- For leaves, tiles or sweets in many colors, scatter a colored pattern and raise Random Hue a little; Random Saturation then makes some paler. To choose the colors yourself, wire a gradient or a noise colored by Gradient Map to Color.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- Wire a blurred noise or a 2D Spline Direction Field to Direction for leaves, scales or fur that lie along a flow; Move Copies then drifts them along it.\n- ID into a Gradient Map colors each copy on its own; Copy UV runs a gradient or another image across each copy, so pebbles can be shaded from one side.\n- On Multi, wire the same shape into two fields to make it twice as likely as the others, and wire a clear Constant (alpha 0) into a field to make a share of the copies not appear.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- On Multi a field left unwired is not one of the shapes: it does not leave copies empty, it is simply never picked. Past 16 fields, the rest are not read.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map. Those maps, the Mask and the Direction are read once per copy, under its centre, so a copy is always one size, never stretched across itself.\n- ID, Copy UV and Centre tell the copy that shows at each pixel: where copies overlap, the one on top on Over and the brightest on Max and Add.",
+      "notes": "Scatter places its Pattern many times over the image, each copy with its own size, angle and shade. Grid lays the copies out one to a cell, with every other row slid along by Stagger; Random spreads Count copies over the image, evenly enough that none is far from the next but in no grid; Radial puts Count copies round a ring. The random settings then vary each copy's size, rotation, position, hue, saturation and brightness, Density thins them out, and a Mask decides where they may appear. A Color image tints each copy with its color under the copy's centre.\n\nUse it for anything made of many of one thing: rivets and bolts, studs and perforations, pebbles and gravel, leaves, scales, tiles and dots. Feed it a Shape for simple pieces, or any image, such as a small heightmap of a stone.\n\nShapes says what each copy is. On Single every copy is the image on Pattern. On Multi every copy can be a different shape: the Shapes input takes a structure, the shapes put together with Structure Combine, and each copy picks one of its fields at random, each as likely. Up to 16 shapes are read, each at its own size. Use Multi where identical copies would look artificial: a field of differently shaped pebbles, mixed leaves, varied rivets and scratches, assorted debris.\n\n### Tips\n- Use Max blend for heights and masks, so overlapping pebbles join instead of adding up to white; Add suits glows and accumulating stains.\n- Random Value with a heightmap pattern gives each copy its own height, so pieces sit at different depths.\n- For leaves, tiles or sweets in many colors, scatter a colored pattern and raise Random Hue a little; Random Saturation then makes some paler. To choose the colors yourself, wire a gradient or a noise colored by Gradient Map to Color.\n- Random Quarter Turns with Random Flip X and Y at 0.5 lays square tiles, stones or planks any way round, so one pattern no longer repeats the same way.\n- Drive Density with a mask (or connect Mask) to clear copies from an area, such as a path through gravel.\n- Wire a blurred noise or a 2D Spline Direction Field to Direction for leaves, scales or fur that lie along a flow; Move Copies then drifts them along it.\n- ID into a Gradient Map colors each copy on its own; Copy UV runs a gradient or another image across each copy, so pebbles can be shaded from one side.\n- On Multi, wire the same shape into two fields to make it twice as likely as the others, and wire a clear Constant (alpha 0) into a field to make a share of the copies not appear.\n\n### Watch for\n- With Stagger, keep Y Amount even, or the rows do not line up where the texture repeats top to bottom.\n- The mask is read once per copy, at its centre, so a copy is wholly there or wholly gone; a soft mask does not fade copies, it thins them.\n- Very many large copies are costly: every pixel asks each copy that can reach it, so big copies at high Count make the node slow.\n- On Multi a field left unwired is not one of the shapes: it does not leave copies empty, it is simply never picked. Past 16 fields, the rest are not read.\n- Layout, counts and Seed decide which copies exist, so only Scale, Size and Density can be driven by a map. Those maps, the Mask and the Direction are read once per copy, under its centre, so a copy is always one size, never stretched across itself.\n- ID, Copy UV and Centre tell the copy that shows at each pixel: where copies overlap, the one on top on Over and the brightest on Max and Add.",
       "related": [
         "shape",
         "structure-combine",
@@ -12021,6 +12453,30 @@
           "fromInput": true
         },
         {
+          "id": "param:quarterTurns",
+          "label": "Random Quarter Turns",
+          "type": "boolean",
+          "description": "Turns each copy a random quarter — 0, 90, 180 or 270 degrees — on top of its Rotation.",
+          "drives": "quarterTurns",
+          "fromInput": true
+        },
+        {
+          "id": "param:flipRandomX",
+          "label": "Random Flip X",
+          "type": "grayscale",
+          "description": "The chance that each copy is mirrored left to right: 0.5 mirrors about half of them, 1 every one.",
+          "drives": "flipRandomX",
+          "fromInput": true
+        },
+        {
+          "id": "param:flipRandomY",
+          "label": "Random Flip Y",
+          "type": "grayscale",
+          "description": "The chance that each copy is mirrored top to bottom: 0.5 mirrors about half of them, 1 every one.",
+          "drives": "flipRandomY",
+          "fromInput": true
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
@@ -12310,6 +12766,34 @@
           "max": 1
         },
         {
+          "id": "quarterTurns",
+          "label": "Random Quarter Turns",
+          "kind": "bool",
+          "description": "Turns each copy a random quarter — 0, 90, 180 or 270 degrees — on top of its Rotation.",
+          "group": "Variation",
+          "default": false
+        },
+        {
+          "id": "flipRandomX",
+          "label": "Random Flip X",
+          "kind": "float",
+          "description": "The chance that each copy is mirrored left to right: 0.5 mirrors about half of them, 1 every one.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "flipRandomY",
+          "label": "Random Flip Y",
+          "kind": "float",
+          "description": "The chance that each copy is mirrored top to bottom: 0.5 mirrors about half of them, 1 every one.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -12317,7 +12801,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "join",
@@ -14354,7 +14838,7 @@
           "description": "Changes the value every curve gets in the ID output.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "range",
@@ -14594,7 +15078,7 @@
           "description": "Changes the value every shape gets in the ID output.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "tile",
@@ -15605,7 +16089,7 @@
           "description": "Picks another set of random amounts for every curve. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Spline Randomize varies every curve on its Spline input on its own, each by random amounts of its own from Seed. Thickness and height are lowered by up to a share of themselves, the same all along each curve; scale and rotation are varied about the middle of each curve’s bounds, and an offset moves each one a little across and down.\n\nUse it to break up repeats: planks from an array that should differ in wear, cracks of differing depth, strands of differing weight, tiles or panels that should not sit perfectly in line. Copies from 2D Spline Array or 2D Spline Instancer stop looking like copies.\n\n### Tips\n- Random Height into 2D Spline Render’s Height output gives each groove or crack its own depth.\n- A small Random Rotation and Random Offset on a grid of shapes makes hand-laid tiles.\n- Change the Seed for another variation with the same character.\n\n### Watch for\n- Each curve is changed as a whole: thickness and height vary from curve to curve, not along a curve. Use 2D Spline Sample or 2D Spline Profile for variation along one.\n- Rotation and scale are about each curve’s bounding box middle, which for an L-shaped or curled curve is not where its points cluster.",
@@ -16813,7 +17297,7 @@
           "description": "Picks another wobble for every curve. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Spline Wiggle gives every curve on its Spline input a hand-drawn wobble. The curve is laid out again finely and pushed to either side by a smooth noise of how far along it is, so the wobble keeps the same pace on long and short curves, and on a closed curve it comes back to where it started without a step. Octaves add finer wobble on top.\n\nUse it to make clean lines look hand-made: sketched outlines, uneven grout lines, wobbly hand-cut grooves, natural-looking cracks and roots, or crayon and pencil strokes. Each curve wobbles its own way, so copies stop looking identical.\n\n### Tips\n- A small Amount with a short Wavelength and 3 or 4 octaves reads as a shaky hand; a large Amount with a long Wavelength as a meandering river.\n- Wiggle traced shapes slightly to make machine-perfect tiles look hand-laid.\n\n### Watch for\n- The curve is laid out again with eight points to a wavelength, which softens sharp corners; on a very long curve with a short wavelength the points are capped and the wobble coarsens.\n- For a warp driven by an image across the whole picture, use 2D Spline Warp instead.",
@@ -17362,7 +17846,7 @@
           "description": "Picks another growth: other start places, headings, turns and branch places.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         }
       ],
       "notes": "2D Spline Growth grows branching curves from seeds. Trunks start at scattered places or all from one point, heading in a set direction give or take Spread, and wander as they go by Jitter. Every curve sprouts branches from along its middle, alternating sides, down to a number of generations, each shorter than its parent. Taper thins every curve towards its tip, and a branch starts as thick as its parent was there.\n\nUse it for cracks, roots, veins, coral, frost, lightning, river networks and tree-like patterns. The thickness is also the height, so a rendered crack is deepest at its trunk and fades towards the tips.\n\n### Tips\n- Stroke with 2D Spline Render and a Linear profile, invert the Height, for cracks; Height to Normal for depth.\n- From one Point near an edge with a narrow Spread, it grows a single root or vein system across the surface.\n- Low Jitter and a wide Branch Angle give stiff coral; high Jitter gives lightning.\n\n### Watch for\n- The number of curves multiplies with Branches and Depth and stops at 1024.\n- Curves are not kept inside the image; they can grow off the edge, where only Tile on a renderer brings them back.",
@@ -17539,7 +18023,7 @@
           "description": "Picks other start places for the lines.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "sampling",
@@ -17699,6 +18183,86 @@
         "spline2d-reverse",
         "spline2d-fill",
         "spline2d-loft"
+      ]
+    },
+    {
+      "type": "spline2d-connect",
+      "label": "2D Spline Connect",
+      "category": "2D Splines",
+      "description": "Tidies curves that should be one: where the end of one curve lies within Tolerance of the end of another, the two are joined into one curve, and chains of them into one; where a curve’s own two ends meet, it is closed. Ends pair off nearest first, so three ends meeting at a point join the closest two. Join Ends and Close Loops turn either off. Curves already closed are passed through. Use it after tracing, drawing pieces by hand, or anything that leaves an outline in several pieces, so it fills, offsets and samples as one.",
+      "tags": [],
+      "inputs": [
+        {
+          "id": "spline",
+          "label": "Spline",
+          "type": "spline",
+          "description": "The curves to tidy. Unconnected, there are none and the output is empty."
+        },
+        {
+          "id": "param:tolerance",
+          "label": "Tolerance",
+          "type": "grayscale",
+          "description": "How close two ends must be to count as meeting, in image widths. Ends further apart are left as they are.",
+          "drives": "tolerance",
+          "fromInput": true
+        },
+        {
+          "id": "param:joinEnds",
+          "label": "Join Ends",
+          "type": "boolean",
+          "description": "Joins two curves into one where the end of one meets the end of the other, and chains of them into one curve.",
+          "drives": "joinEnds",
+          "fromInput": true
+        },
+        {
+          "id": "param:closeLoops",
+          "label": "Close Loops",
+          "type": "boolean",
+          "description": "Closes a curve whose own two ends meet, and a chain of curves that comes back to where it began.",
+          "drives": "closeLoops",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "spline",
+          "label": "Spline",
+          "type": "spline",
+          "description": "The curves joined where their ends meet and closed where they come back on themselves; curves meeting nothing are passed through as they are."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "tolerance",
+          "label": "Tolerance",
+          "kind": "float",
+          "description": "How close two ends must be to count as meeting, in image widths. Ends further apart are left as they are.",
+          "default": 0.01,
+          "min": 0,
+          "max": 0.1
+        },
+        {
+          "id": "joinEnds",
+          "label": "Join Ends",
+          "kind": "bool",
+          "description": "Joins two curves into one where the end of one meets the end of the other, and chains of them into one curve.",
+          "default": true
+        },
+        {
+          "id": "closeLoops",
+          "label": "Close Loops",
+          "kind": "bool",
+          "description": "Closes a curve whose own two ends meet, and a chain of curves that comes back to where it began.",
+          "default": true
+        }
+      ],
+      "notes": "2D Spline Connect tidies curves that should be one. Where the end of one curve lies within Tolerance of the end of another, the two become one curve — and a chain of them one long curve — running through each in turn, the second turned round where it needs to be. Where a curve's own two ends meet, it is closed, and so is a chain that comes back to where it began. Curves that meet nothing, and curves already closed, pass through as they are.\n\nUnlike 2D Spline Join, which runs every curve into the next in list order and bridges each gap with a straight line, Connect joins only curves whose ends already touch, in whatever order they are listed, and adds no lines of its own.\n\n### Tips\n- After tracing an image or importing a vector image, Connect turns an outline that arrived in pieces into one closed curve that fills, offsets and samples as a whole.\n- Raise Tolerance a little when ends almost meet but miss by a pixel or two; keep it below the gap between curves that should stay apart.\n- Turn Close Loops off to join pieces end to end while leaving every result open; turn Join Ends off to only close curves that come back on themselves.\n\n### Watch for\n- Ends pair off nearest first: where three ends meet at one point, the closest two join and the third is left free.\n- Where two ends meet, the first's last point is kept and the second's first is dropped, so the joined curve has no doubled point.\n- A curve holds only so many points; a very long chain is thinned evenly along its length.",
+      "related": [
+        "spline2d-join",
+        "spline2d-append",
+        "spline2d-trace",
+        "spline2d-fill",
+        "spline2d-simplify"
       ]
     },
     {
@@ -17935,7 +18499,7 @@
           },
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "minimum",
@@ -18581,7 +19145,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "scaleThickness",
@@ -19646,7 +20210,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "blend",
@@ -24151,7 +24715,7 @@
           "description": "Deals a different value per shape in blue, without changing which shapes there are.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "quality",
@@ -24258,7 +24822,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "sampling",
@@ -24363,7 +24927,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "saturation",
@@ -24726,7 +25290,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "angle",
@@ -24852,7 +25416,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "probability",
@@ -25103,7 +25667,7 @@
           "group": "Variation",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "sampling",
@@ -25915,7 +26479,7 @@
           "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "filtering",
@@ -28658,13 +29222,29 @@
           "id": "in1",
           "label": "In 1",
           "type": "rgba",
-          "description": "The first part: X, or the first channels of the result. Unconnected it reads 0."
+          "description": "The first part: X, or the first channels of the result. Unconnected it reads its setting in Float + Float, 0 otherwise."
         },
         {
           "id": "in2",
           "label": "In 2",
           "type": "rgba",
-          "description": "The second part: Y, alpha, or the last two channels, depending on Mode. Unconnected it reads 0."
+          "description": "The second part: Y, alpha, or the last two channels, depending on Mode. Unconnected it reads its setting, or 0 as a vector 2."
+        },
+        {
+          "id": "param:in1",
+          "label": "In 1",
+          "type": "grayscale",
+          "description": "What In 1 reads while nothing is connected to it, in Float + Float.",
+          "drives": "in1",
+          "fromInput": true
+        },
+        {
+          "id": "param:in2",
+          "label": "In 2",
+          "type": "grayscale",
+          "description": "What In 2 reads while nothing is connected to it, unless Mode makes it a vector 2 (which then reads 0).",
+          "drives": "in2",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -28700,6 +29280,33 @@
               "description": "The first two channels of each input, In 1 as X and Y and In 2 as Z and W of a vector 4."
             }
           ]
+        },
+        {
+          "id": "in1",
+          "label": "In 1",
+          "kind": "float",
+          "description": "What In 1 reads while nothing is connected to it, in Float + Float.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "float-float"
+            ]
+          },
+          "default": 0
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "kind": "float",
+          "description": "What In 2 reads while nothing is connected to it, unless Mode makes it a vector 2 (which then reads 0).",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "float-float",
+              "vector3-float"
+            ]
+          },
+          "default": 0
         }
       ],
       "notes": "Joins two inputs into one: two floats into a vector 2, a color or vector 3 plus a float into a vector 4, or two vector 2s into a vector 4. Mode sets which.\n\nUse it to build a UV offset or a flow direction from two maps, or to add an alpha channel to a color.\n\n### Tips\n- To add an alpha mask to a color, use Vector 3 + Float with the color on In 1 and the mask on In 2.\n\n### Watch for\n- Each input takes only the channels its part needs: in Float + Float mode a color wired in gives its red channel, not its brightness.\n- With Vector 3 + Float and nothing on In 2, alpha is 0: the result is fully transparent.",
@@ -28726,19 +29333,43 @@
           "id": "in1",
           "label": "In 1",
           "type": "grayscale",
-          "description": "The red (X) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The red (X) channel. A color wired here is read as its luminance; unconnected it reads its setting."
         },
         {
           "id": "in2",
           "label": "In 2",
           "type": "grayscale",
-          "description": "The green (Y) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The green (Y) channel. A color wired here is read as its luminance; unconnected it reads its setting."
         },
         {
           "id": "in3",
           "label": "In 3",
           "type": "grayscale",
-          "description": "The blue (Z) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The blue (Z) channel. A color wired here is read as its luminance; unconnected it reads its setting."
+        },
+        {
+          "id": "param:in1",
+          "label": "In 1",
+          "type": "grayscale",
+          "description": "What In 1, the red (X) channel, reads while nothing is connected to it.",
+          "drives": "in1",
+          "fromInput": true
+        },
+        {
+          "id": "param:in2",
+          "label": "In 2",
+          "type": "grayscale",
+          "description": "What In 2, the green (Y) channel, reads while nothing is connected to it.",
+          "drives": "in2",
+          "fromInput": true
+        },
+        {
+          "id": "param:in3",
+          "label": "In 3",
+          "type": "grayscale",
+          "description": "What In 3, the blue (Z) channel, reads while nothing is connected to it.",
+          "drives": "in3",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -28749,7 +29380,29 @@
           "description": "The three values as one color or vector 3."
         }
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "id": "in1",
+          "label": "In 1",
+          "kind": "float",
+          "description": "What In 1, the red (X) channel, reads while nothing is connected to it.",
+          "default": 0
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "kind": "float",
+          "description": "What In 2, the green (Y) channel, reads while nothing is connected to it.",
+          "default": 0
+        },
+        {
+          "id": "in3",
+          "label": "In 3",
+          "kind": "float",
+          "description": "What In 3, the blue (Z) channel, reads while nothing is connected to it.",
+          "default": 0
+        }
+      ],
       "notes": "Puts three single values together as the channels of a color or vector 3. Use it to build a color from three masks, pack three grayscale maps into one texture, or rebuild a color after working on its channels separately.\n\n### Tips\n- Pair it with Separate 3 to work on one channel of a color and put it back.\n\n### Watch for\n- A color wired into one of the inputs is read as its brightness, not its red channel.",
       "related": [
         "separate-3",
@@ -28775,25 +29428,57 @@
           "id": "in1",
           "label": "In 1",
           "type": "grayscale",
-          "description": "The red (X) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The red (X) channel. A color wired here is read as its luminance; unconnected it reads its setting."
         },
         {
           "id": "in2",
           "label": "In 2",
           "type": "grayscale",
-          "description": "The green (Y) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The green (Y) channel. A color wired here is read as its luminance; unconnected it reads its setting."
         },
         {
           "id": "in3",
           "label": "In 3",
           "type": "grayscale",
-          "description": "The blue (Z) channel. A color wired here is read as its luminance; unconnected it reads 0."
+          "description": "The blue (Z) channel. A color wired here is read as its luminance; unconnected it reads its setting."
         },
         {
           "id": "in4",
           "label": "In 4",
           "type": "grayscale",
-          "description": "The alpha (W) channel. A color wired here is read as its luminance; unconnected it reads 0, which is fully transparent."
+          "description": "The alpha (W) channel. A color wired here is read as its luminance; unconnected it reads its setting."
+        },
+        {
+          "id": "param:in1",
+          "label": "In 1",
+          "type": "grayscale",
+          "description": "What In 1, the red (X) channel, reads while nothing is connected to it.",
+          "drives": "in1",
+          "fromInput": true
+        },
+        {
+          "id": "param:in2",
+          "label": "In 2",
+          "type": "grayscale",
+          "description": "What In 2, the green (Y) channel, reads while nothing is connected to it.",
+          "drives": "in2",
+          "fromInput": true
+        },
+        {
+          "id": "param:in3",
+          "label": "In 3",
+          "type": "grayscale",
+          "description": "What In 3, the blue (Z) channel, reads while nothing is connected to it.",
+          "drives": "in3",
+          "fromInput": true
+        },
+        {
+          "id": "param:in4",
+          "label": "In 4",
+          "type": "grayscale",
+          "description": "What In 4, the alpha (W) channel, reads while nothing is connected to it. At 0 the result is fully transparent.",
+          "drives": "in4",
+          "fromInput": true
         }
       ],
       "outputs": [
@@ -28804,8 +29489,37 @@
           "description": "The four values as one color with alpha or vector 4."
         }
       ],
-      "parameters": [],
-      "notes": "Puts four single values together as the channels of a color with alpha or a vector 4. Use it to pack four grayscale maps into one texture, or to build a color with its own alpha mask.\n\n### Tips\n- Pack roughness, metalness, occlusion and height into one texture for an engine that reads packed maps.\n\n### Watch for\n- In 4 unconnected reads 0, which makes the result fully transparent; wire a white value there for an opaque color.\n- A color wired into one of the inputs is read as its brightness.",
+      "parameters": [
+        {
+          "id": "in1",
+          "label": "In 1",
+          "kind": "float",
+          "description": "What In 1, the red (X) channel, reads while nothing is connected to it.",
+          "default": 0
+        },
+        {
+          "id": "in2",
+          "label": "In 2",
+          "kind": "float",
+          "description": "What In 2, the green (Y) channel, reads while nothing is connected to it.",
+          "default": 0
+        },
+        {
+          "id": "in3",
+          "label": "In 3",
+          "kind": "float",
+          "description": "What In 3, the blue (Z) channel, reads while nothing is connected to it.",
+          "default": 0
+        },
+        {
+          "id": "in4",
+          "label": "In 4",
+          "kind": "float",
+          "description": "What In 4, the alpha (W) channel, reads while nothing is connected to it. At 0 the result is fully transparent.",
+          "default": 0
+        }
+      ],
+      "notes": "Puts four single values together as the channels of a color with alpha or a vector 4. Use it to pack four grayscale maps into one texture, or to build a color with its own alpha mask.\n\n### Tips\n- Pack roughness, metalness, occlusion and height into one texture for an engine that reads packed maps.\n\n### Watch for\n- An unconnected input reads its own setting. In 4's starts at 0, which makes the result fully transparent: set it to 1 for an opaque color.\n- A color wired into one of the inputs is read as its brightness.",
       "related": [
         "separate-4",
         "combine-3",
@@ -29328,6 +30042,224 @@
         "combine-4",
         "extract",
         "convert"
+      ]
+    },
+    {
+      "type": "premultiply-alpha",
+      "label": "Premultiply Alpha",
+      "category": "Channels",
+      "description": "Multiplies color by alpha, from straight color — as every node here keeps it — to premultiplied, as some engines and files want it; or divides it back, from premultiplied to straight, for an image made that way. Where alpha is 0 dividing gives black. Alpha itself is kept.",
+      "tags": [],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The image whose color is converted. Black and opaque when nothing is connected."
+        },
+        {
+          "id": "param:direction",
+          "label": "Direction",
+          "type": "int",
+          "description": "Which way the color is converted.",
+          "drives": "direction",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgba",
+          "description": "The color converted, with the same alpha."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "direction",
+          "label": "Direction",
+          "kind": "enum",
+          "description": "Which way the color is converted.",
+          "default": "multiply",
+          "options": [
+            {
+              "value": "multiply",
+              "label": "Straight to Premultiplied",
+              "description": "Multiplies color by alpha: for an engine or a file that wants premultiplied color."
+            },
+            {
+              "value": "divide",
+              "label": "Premultiplied to Straight",
+              "description": "Divides color by alpha: for an image made premultiplied, before other nodes work on it."
+            }
+          ]
+        }
+      ],
+      "notes": "Premultiply Alpha converts color between the two ways an image can keep it under alpha. Straight color, as every node here keeps it, is the color itself whatever the alpha. Premultiplied color has been multiplied by alpha already, so a half-transparent red is stored half as bright.\n\nUse Straight to Premultiplied at the end of a graph for an engine or an image file that wants premultiplied color. Use Premultiplied to Straight on an image that was saved premultiplied, so other nodes read its colors as they are.\n\n### Tips\n- A premultiplied image read as straight looks dark round its soft edges; Premultiplied to Straight fixes that.\n- Filters and transforms have an Alpha setting of their own for blending decals without dark fringes; you don't need this node for that.\n\n### Watch for\n- Dividing where alpha is 0 has no color to give back, so those pixels come out black.\n- Converting twice the same way darkens or brightens the color again.",
+      "related": [
+        "rearrange-channels",
+        "blend",
+        "separate-4"
+      ]
+    },
+    {
+      "type": "image-statistics",
+      "label": "Image Statistics",
+      "category": "Values",
+      "description": "Measures the whole image and gives what it found as single values, the same everywhere: the smallest value of each channel, the largest, the average, and the value at Point X, Point Y. Wire one into a setting’s port to set it from the image — Levels’ Input Low from a height’s lowest point, a tint from a photo’s average color. It reads every pixel, so it costs a few passes, and only the outputs something reads are worked out.",
+      "tags": [],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The image to measure. Black when nothing is connected."
+        },
+        {
+          "id": "param:pointX",
+          "label": "Point X",
+          "type": "grayscale",
+          "description": "Where Value at Point reads across the image: 0 the left edge, 1 the right.",
+          "drives": "pointX",
+          "fromInput": true
+        },
+        {
+          "id": "param:pointY",
+          "label": "Point Y",
+          "type": "grayscale",
+          "description": "Where Value at Point reads down the image: 0 the top edge, 1 the bottom.",
+          "drives": "pointY",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "description": "How the node reads between pixels of its input.",
+          "drives": "filtering",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "min",
+          "label": "Minimum",
+          "type": "rgba",
+          "description": "The smallest value of each channel anywhere in the image, the same everywhere.",
+          "adaptive": true
+        },
+        {
+          "id": "max",
+          "label": "Maximum",
+          "type": "rgba",
+          "description": "The largest value of each channel anywhere in the image, the same everywhere.",
+          "adaptive": true
+        },
+        {
+          "id": "mean",
+          "label": "Average",
+          "type": "rgba",
+          "description": "The average of each channel over the whole image, the same everywhere.",
+          "adaptive": true
+        },
+        {
+          "id": "sample",
+          "label": "Value at Point",
+          "type": "rgba",
+          "description": "The image’s value at Point X, Point Y, the same everywhere.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "pointX",
+          "label": "Point X",
+          "kind": "float",
+          "description": "Where Value at Point reads across the image: 0 the left edge, 1 the right.",
+          "group": "Value at Point",
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "pointY",
+          "label": "Point Y",
+          "kind": "float",
+          "description": "Where Value at Point reads down the image: 0 the top edge, 1 the bottom.",
+          "group": "Value at Point",
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the edge, as if the image ended there."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the edge."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "filtering",
+          "label": "Filtering",
+          "kind": "enum",
+          "description": "How the node reads between pixels of its input.",
+          "group": "Sampling",
+          "default": "linear",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest",
+              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "Blends the four nearest pixels: smooth."
+            }
+          ]
+        }
+      ],
+      "notes": "Image Statistics measures a whole image and gives what it finds as single values: the smallest and largest value of each channel, the average, and the value at one point. Each output is the same everywhere, so it can be wired into a setting's port to set that setting from the image.\n\nUse it to set Levels' Input Low and Input High from a height's real lowest and highest points, to tint something with a photo's average color, to pick a color from a spot of a texture, or to compare two images by their averages.\n\n### Tips\n- Minimum and Maximum into Levels' Input Low and Input High do what Auto Range does, per channel, and let you see and adjust the numbers on the way.\n- Average into a Blend's Opacity or a Gradient Map's Position drives a setting by how bright an image is overall.\n- Value at Point reads the image as its Sampling and Filtering say: Nearest gives exactly one pixel's value.\n\n### Watch for\n- It reads every pixel, so it costs a few passes more than a plain node; only the outputs something reads are worked out.\n- A value is per channel: the minimum of red and the minimum of green may come from different pixels.",
+      "related": [
+        "auto-range",
+        "levels",
+        "constant"
       ]
     },
     {
@@ -31479,7 +32411,7 @@
           "description": "Turns UV Islands, Material Slot ID and Mesh ID to another set of colors.",
           "default": 0,
           "min": 0,
-          "max": 9999
+          "max": 1000
         },
         {
           "id": "lineWidth",
@@ -37091,7 +38023,7 @@
       "type": "material-blend",
       "label": "Material Blend",
       "category": "Material",
-      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. The Channels checkboxes say which channels are blended; one unticked keeps the Background’s, so a puddle can darken and smooth a floor without flattening its height. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. The outputs of the two materials’ profiles are blended the same way, an output of one name in both blended together, and one only one material has blended with black. Only the channels something reads are blended.",
+      "description": "Blends two materials into one, channel by channel: the Foreground over the Background where Mask is white, by Opacity. The Channels checkboxes say which channels are blended; one unticked keeps the Background’s, so a puddle can darken and smooth a floor without flattening its height. With Height Blend on, the two materials’ heights decide first where the Foreground shows — Opacity lifts it, so it settles into the low parts of the Background as it rises — and Transition is how softly the two meet. Every channel is blended by the same amount, so color, roughness, normal and height stay in step; a normal is blended as a direction. Height Mode adds the Foreground’s height onto the Background’s or keeps the higher of the two instead of mixing them, and Normal Mode Directional lays the Foreground’s relief over the Background’s slopes. Mask gives how much of the Foreground shows at each pixel, and Intersection the band where the two materials meet. The result is of the richer of the two materials’ modes; a channel one of them has not is its default value there, and a layer it does not have is off. The outputs of the two materials’ profiles are blended the same way, an output of one name in both blended together, and one only one material has blended with black. Only the channels something reads are blended.",
       "tags": [
         "material",
         "blend",
@@ -37143,6 +38075,22 @@
           "type": "grayscale",
           "description": "How softly the two materials meet with Height Blend on: the difference in height over which one fades into the other. 0 gives a hard edge.",
           "drives": "transition",
+          "fromInput": true
+        },
+        {
+          "id": "param:heightMode",
+          "label": "Height Mode",
+          "type": "int",
+          "description": "How the two Heights are put together where the Foreground shows.",
+          "drives": "heightMode",
+          "fromInput": true
+        },
+        {
+          "id": "param:normalMode",
+          "label": "Normal Mode",
+          "type": "int",
+          "description": "How the two Normals are put together where the Foreground shows.",
+          "drives": "normalMode",
           "fromInput": true
         },
         {
@@ -37504,6 +38452,18 @@
           "label": "Material",
           "type": "material",
           "description": "The blended material: every channel of the richer of the two materials’ modes, all blended by the same amount, and their profiles’ outputs blended by name."
+        },
+        {
+          "id": "blendMask",
+          "label": "Mask",
+          "type": "grayscale",
+          "description": "How much of the Foreground shows at each pixel, the share every channel is blended by: Mask by Opacity, decided by the heights with Height Blend on."
+        },
+        {
+          "id": "intersection",
+          "label": "Intersection",
+          "type": "grayscale",
+          "description": "Where the two materials meet: white where each shows by half, falling to black where either shows alone. A wet edge, a dirt line or a seam of grout along the border."
         }
       ],
       "parameters": [
@@ -37537,6 +38497,61 @@
           "default": 0.1,
           "min": 0,
           "max": 1
+        },
+        {
+          "id": "heightMode",
+          "label": "Height Mode",
+          "kind": "enum",
+          "description": "How the two Heights are put together where the Foreground shows.",
+          "visibleWhen": {
+            "parameter": "blendHeight",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "mix",
+          "options": [
+            {
+              "value": "mix",
+              "label": "Mix",
+              "description": "From the Background’s height to the Foreground’s by how much the Foreground shows."
+            },
+            {
+              "value": "add",
+              "label": "Add",
+              "description": "The Foreground’s height added onto the Background’s, by how much it shows: moss or snow lying on top of the relief."
+            },
+            {
+              "value": "max",
+              "label": "Max",
+              "description": "The higher of the two, by how much the Foreground shows: the Foreground fills the hollows but never lowers the Background’s peaks."
+            }
+          ]
+        },
+        {
+          "id": "normalMode",
+          "label": "Normal Mode",
+          "kind": "enum",
+          "description": "How the two Normals are put together where the Foreground shows.",
+          "visibleWhen": {
+            "parameter": "blendNormal",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "straight",
+          "options": [
+            {
+              "value": "straight",
+              "label": "Straight",
+              "description": "From the Background’s normal to the Foreground’s, mixed as directions: where the Foreground shows wholly, its normal alone."
+            },
+            {
+              "value": "directional",
+              "label": "Directional",
+              "description": "The Foreground’s normal turned onto the Background’s before they are mixed: its small relief follows the Background’s slopes rather than replacing them."
+            }
+          ]
         },
         {
           "id": "blendBaseWeight",
@@ -38166,7 +39181,7 @@
           "default": true
         }
       ],
-      "notes": "Material Blend lays one whole material over another, channel by channel: the Foreground over the Background where Mask is white, by Opacity. Every channel is blended by the same amount at each pixel, so color, roughness, metallic, normal and height stay in step, and a normal is blended as a direction rather than as three numbers. The profile outputs of the two materials are carried through too, an output of one name in both blended with its namesake.\n\nWith Height Blend on, the two materials’ Height channels decide first where the Foreground shows. Opacity raises the Foreground against the Background, so as it rises the Foreground settles into the Background’s low parts first — water in the gaps between cobbles, moss in the mortar of a wall, dirt in the hollows — and Transition sets how softly the two meet.\n\n### Tips\n- Drive Mask with a noise, a Facing Mask or an edge mask, and Opacity sweeps the cover in and out as a single number.\n- With Height Blend, small Transitions give crisp, natural edges against the relief; raise it for a softer fade.\n- Untick channels under Channels to blend only some: a wet patch darkens Base Color and smooths Roughness while the floor keeps its own Normal and Height. An unticked channel is the Background's as it is, and the Foreground's is never evaluated for it.\n- Wire material inputs into Background and Foreground and the blend works for whichever materials are chosen in the Settings.\n- Extract the result with Material Extract to adjust one channel of the blend before it reaches the Output.\n\n### Watch for\n- The result is of the richer of the two modes: Flat Color, then Simple PBR, then OpenPBR. A channel one material has not is its default there, and a layer it has not is off, so a Simple PBR material blended over an OpenPBR one brings no coat with it.\n- Height Blend needs both materials to have a Height: one with none counts as flat at 0, so the other stands above it almost everywhere.\n- A profile output only one material has is blended with black where the other shows.\n- Only the channels something reads are blended, so the cost grows with the channels used, not with what the materials hold.",
+      "notes": "Material Blend lays one whole material over another, channel by channel: the Foreground over the Background where Mask is white, by Opacity. Every channel is blended by the same amount at each pixel, so color, roughness, metallic, normal and height stay in step, and a normal is blended as a direction rather than as three numbers. The profile outputs of the two materials are carried through too, an output of one name in both blended with its namesake.\n\nWith Height Blend on, the two materials’ Height channels decide first where the Foreground shows. Opacity raises the Foreground against the Background, so as it rises the Foreground settles into the Background’s low parts first — water in the gaps between cobbles, moss in the mortar of a wall, dirt in the hollows — and Transition sets how softly the two meet.\n\n### Tips\n- Drive Mask with a noise, a Facing Mask or an edge mask, and Opacity sweeps the cover in and out as a single number.\n- With Height Blend, small Transitions give crisp, natural edges against the relief; raise it for a softer fade.\n- Untick channels under Channels to blend only some: a wet patch darkens Base Color and smooths Roughness while the floor keeps its own Normal and Height. An unticked channel is the Background's as it is, and the Foreground's is never evaluated for it.\n- Wire material inputs into Background and Foreground and the blend works for whichever materials are chosen in the Settings.\n- Height Mode Add lays the Foreground on top of the relief — snow or moss that thickens it — and Max lets it fill the hollows without lowering the peaks.\n- Normal Mode Directional keeps the Background's large shapes and lays the Foreground's fine relief over them: moss that follows the stones it grows on.\n- Intersection is the band where the two meet: through Levels into another blend for a wet rim around puddles or a dark line where dirt meets the floor. Mask is the share itself, for anything else that should follow the cover.\n- Extract the result with Material Extract to adjust one channel of the blend before it reaches the Output.\n\n### Watch for\n- The result is of the richer of the two modes: Flat Color, then Simple PBR, then OpenPBR. A channel one material has not is its default there, and a layer it has not is off, so a Simple PBR material blended over an OpenPBR one brings no coat with it.\n- Height Blend needs both materials to have a Height: one with none counts as flat at 0, so the other stands above it almost everywhere.\n- A profile output only one material has is blended with black where the other shows.\n- Only the channels something reads are blended, so the cost grows with the channels used, not with what the materials hold.",
       "related": [
         "material-extract",
         "height-mix",
