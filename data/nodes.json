@@ -4070,6 +4070,52 @@
           ]
         },
         {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "visibleWhen": {
+            "parameter": "type",
+            "values": [
+              "texture"
+            ]
+          },
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
+            }
+          ]
+        },
+        {
           "id": "filtering",
           "label": "Filtering",
           "kind": "enum",
@@ -4924,7 +4970,7 @@
       "type": "blur",
       "label": "Blur",
       "category": "Effects",
-      "description": "Softens the input over Radius, in image widths, so a preview and a bake blur alike. Box averages evenly out to Radius; Gaussian falls off smoothly, reaching nearly nothing at Radius; Kawase is a fast, soft stand-in for a large gaussian. Bilateral keeps edges sharp, blurring only across values closer than Edge Threshold. Anisotropic stretches a gaussian along Angle (clockwise from pointing right), narrowing it across by Anisotropy — at 1 a straight streak. Slope smears up the slope of the Slope input, Radius far. Flow smears along the directions of the Flow input, curving with them, Radius each way — brushed metal, hair, wood grain: Angle reads it as grayscale, 0 to 1 for a full turn clockwise from pointing right; Vector as red right and green down, 0.5 meaning still, as 2D Spline Direction Field draws, where a shorter vector smears less. Radial zooms towards Centre or spins about it, by Amount of the distance or of half a turn. Median takes the middle value, removing specks and keeping edges. Map Driven blurs each pixel by Radius × Amount.",
+      "description": "Softens the input over Radius, in image widths, so a preview and a bake blur alike. Box averages evenly out to Radius; Gaussian falls off smoothly, reaching nearly nothing at Radius; Kawase is a fast, soft stand-in for a large gaussian. Bilateral keeps edges sharp, blurring only across values closer than Edge Threshold. Anisotropic stretches a gaussian along Angle (clockwise from pointing right), narrowing it across by Anisotropy — at 1 a straight streak. Streak smears one way only, Radius long towards Angle, so bright parts trail off that way — motion, rain, light streaks — thinning to the end by Fade. Slope smears up the slope of the Slope input, Radius far. Flow smears along the directions of the Flow input, curving with them, Radius each way — brushed metal, hair, wood grain: Angle reads it as grayscale, 0 to 1 for a full turn clockwise from pointing right; Vector as red right and green down, 0.5 meaning still, as 2D Spline Direction Field draws, where a shorter vector smears less. Radial zooms towards Centre or spins about it, by Amount of the distance or of half a turn. Median takes the middle value, removing specks and keeping edges. Map Driven blurs each pixel by Radius × Amount.",
       "tags": [
         "soften",
         "smooth",
@@ -4975,7 +5021,7 @@
           "id": "param:radius",
           "label": "Radius",
           "type": "grayscale",
-          "description": "How far the blur reaches, in image widths, so a preview and a bake blur alike. Slope walks this far up the slope, Flow this far each way along it, and Map Driven scales it by Amount.",
+          "description": "How far the blur reaches, in image widths, so a preview and a bake blur alike. Slope walks this far up the slope, Flow this far each way along it, Streak this far one way, and Map Driven scales it by Amount.",
           "drives": "radius",
           "fromInput": true
         },
@@ -4991,7 +5037,7 @@
           "id": "param:angle",
           "label": "Angle",
           "type": "grayscale",
-          "description": "The direction of the streak, in degrees clockwise from pointing right. It runs both ways, so 0 and 180 give the same streak.",
+          "description": "The direction of the streak, in degrees clockwise from pointing right. Anisotropic runs both ways, so 0 and 180 give the same streak; Streak runs one way, its trail pointing at Angle.",
           "drives": "angle",
           "fromInput": true
         },
@@ -5001,6 +5047,14 @@
           "type": "grayscale",
           "description": "How much narrower the blur is across Angle than along it. 0 is a round gaussian; 1 a straight streak along Angle.",
           "drives": "anisotropy",
+          "fromInput": true
+        },
+        {
+          "id": "param:fade",
+          "label": "Fade",
+          "type": "grayscale",
+          "description": "How the streak thins along its length: 0 is even to its end, 1 fades it to nothing there.",
+          "drives": "fade",
           "fromInput": true
         },
         {
@@ -5063,8 +5117,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -5127,6 +5189,11 @@
               "description": "A gaussian stretched along Angle and narrowed across it by Anisotropy: streaks, brushing, motion."
             },
             {
+              "value": "streak",
+              "label": "Streak",
+              "description": "A smear one way only, Radius long: each pixel takes in what lies behind it, so bright parts trail off towards Angle — motion, rain, light streaks."
+            },
+            {
               "value": "slope",
               "label": "Slope",
               "description": "Smears the image down the slopes of the Slope input, walking Radius up the slope from each pixel. Flat parts stay put."
@@ -5157,7 +5224,7 @@
           "id": "radius",
           "label": "Radius",
           "kind": "float",
-          "description": "How far the blur reaches, in image widths, so a preview and a bake blur alike. Slope walks this far up the slope, Flow this far each way along it, and Map Driven scales it by Amount.",
+          "description": "How far the blur reaches, in image widths, so a preview and a bake blur alike. Slope walks this far up the slope, Flow this far each way along it, Streak this far one way, and Map Driven scales it by Amount.",
           "visibleWhen": {
             "parameter": "filterType",
             "values": [
@@ -5166,6 +5233,7 @@
               "kawase",
               "bilateral",
               "anisotropic",
+              "streak",
               "slope",
               "flow",
               "median",
@@ -5195,11 +5263,12 @@
           "id": "angle",
           "label": "Angle",
           "kind": "float",
-          "description": "The direction of the streak, in degrees clockwise from pointing right. It runs both ways, so 0 and 180 give the same streak.",
+          "description": "The direction of the streak, in degrees clockwise from pointing right. Anisotropic runs both ways, so 0 and 180 give the same streak; Streak runs one way, its trail pointing at Angle.",
           "visibleWhen": {
             "parameter": "filterType",
             "values": [
-              "anisotropic"
+              "anisotropic",
+              "streak"
             ]
           },
           "default": 0,
@@ -5218,6 +5287,21 @@
             ]
           },
           "default": 0.9,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "fade",
+          "label": "Fade",
+          "kind": "float",
+          "description": "How the streak thins along its length: 0 is even to its end, 1 fades it to nothing there.",
+          "visibleWhen": {
+            "parameter": "filterType",
+            "values": [
+              "streak"
+            ]
+          },
+          "default": 0.5,
           "min": 0,
           "max": 1
         },
@@ -5366,7 +5450,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5394,6 +5478,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -5438,7 +5562,7 @@
           ]
         }
       ],
-      "notes": "Blur softens its input in one of ten ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radial streak longer than 256 pixels, as at a large size with a high Amount, reads a softened copy of the image along its far parts, so it stays smooth rather than breaking into copies: those parts are a little soft across the streak too.\n- A Radius under about half a pixel at the output size changes nothing.",
+      "notes": "Blur softens its input in one of eleven ways, all sized in image widths so a small preview and a large bake blur the same. Box and Gaussian are the everyday blurs; Kawase is a quick, soft stand-in when Radius is large. Bilateral and Median smooth while keeping edges, which suits cleaning up a photograph or a noisy mask. Anisotropic, Slope and Flow smear the image in a direction — along an angle, down the slopes of a height, or along a field of directions — for streaks, drips, brushed metal and grain. Streak smears one way only, each pixel trailing behind it towards Angle, fading over its length as Fade says: motion trails, rain streaks and light smeared by speed. Radial zooms or spins about a point, and Map Driven lets a grayscale map decide how soft each pixel is.\n\nReach for it to soften a mask before using it as a blend, to widen a height into a gentle swell, to make the soft parts of grime and dust, or to break up anything that looks too crisp.\n\n### Tips\n- Blur a mask a little before blending with it: a hard mask gives hard, aliased transitions, a slightly blurred one reads as a natural edge.\n- For dripping streaks, use Slope with Min or Max and a noise or gradient as Slope: dark or light values run down its slopes.\n- Streak a light shape on a dark ground with Fade near 1 for a comet's or a moving light's trail; Fade 0 smears it evenly, like a long exposure.\n- Flow with Vector input follows a 2D Spline Direction Field, so a smear can curve round shapes for wood grain or hair.\n- Map Driven with a gradient as Amount gives a soft depth-of-field look: sharp at one end, soft at the other.\n- Set Sampling to Repeat for a tiling texture, so the blur wraps across the seam instead of darkening the edges.\n- For a decal, text or anything with a transparent surround, set Alpha to Coverage: the surround's color then adds nothing, and the edge fades without a dark fringe.\n\n### Watch for\n- Edge Threshold, Angle, Anisotropy and the other mode settings only show for the filter type that uses them; Radial ignores Radius and uses Amount instead.\n- Bilateral costs more as Radius grows, and Slope and Flow as Samples rises; Box, Gaussian, Kawase and Median stay cheap at any size.\n- Radial streaks lengthen with distance from Centre, so the corners of the image blur most.\n- A Radial streak longer than 256 pixels, as at a large size with a high Amount, reads a softened copy of the image along its far parts, so it stays smooth rather than breaking into copies: those parts are a little soft across the streak too.\n- A Radius under about half a pixel at the output size changes nothing.\n- Streak is one way: it does not blur back over where the shape came from. For both ways, use Anisotropic.",
       "related": [
         "high-pass",
         "sharpen",
@@ -5558,8 +5682,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -5798,7 +5930,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -5826,6 +5958,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -5962,8 +6134,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -6056,7 +6236,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6084,6 +6264,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -6180,8 +6400,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -6234,7 +6462,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6262,6 +6490,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -6343,8 +6611,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -6411,7 +6687,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6439,6 +6715,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -6602,7 +6918,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -6671,7 +6987,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6829,8 +7145,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -6897,7 +7221,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -6925,6 +7249,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -7003,7 +7367,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7063,7 +7427,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7280,7 +7644,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7369,7 +7733,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7468,7 +7832,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7544,7 +7908,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7589,7 +7953,7 @@
       "type": "glow-and-shadow",
       "label": "Glow & Shadow",
       "category": "Effects",
-      "description": "A glow or a shadow around a shape, for decals, labels, stickers and raised lettering. Outer Glow spreads out from the shape and Inner Glow in from its edge; Drop Shadow falls Distance away towards Angle (clockwise from pointing right) beneath it, and Inner Shadow falls inside it, as if it were cut into the surface. Radius is how far the effect reaches, in image widths; Spread makes the first part of that solid before it fades, for a harder edge. Out is the effect as a layer — Color, with the effect as its alpha — ready to blend under or over the shape; Mask is the effect alone. Each is kept off the shape (outer effects) or within it (inner ones), so the shape can be laid over or under it without a fringe.",
+      "description": "A glow or a shadow around a shape, for decals, labels, stickers and raised lettering. Outer Glow spreads out from the shape and Inner Glow in from its edge; Drop Shadow falls Distance away towards Angle (clockwise from pointing right) beneath it, and Inner Shadow falls inside it, as if it were cut into the surface. Outline is a line Radius wide along the shape’s edge, half outside it and half in, for stickers and lettering; Spread hardens its sides. Radius is how far the effect reaches, in image widths; Spread makes the first part of that solid before it fades, for a harder edge. Out is the effect as a layer — Color, with the effect as its alpha — ready to blend under or over the shape; Mask is the effect alone. Each is kept off the shape (outer effects) or within it (inner ones), so the shape can be laid over or under it without a fringe.",
       "tags": [
         "glow",
         "outer glow",
@@ -7621,7 +7985,7 @@
           "id": "param:mode",
           "label": "Mode",
           "type": "int",
-          "description": "Which effect to make: a glow out from the shape or in from its edge, a shadow beneath it, or one cut into it.",
+          "description": "Which effect to make: a glow out from the shape or in from its edge, a shadow beneath it, one cut into it, or a line along its edge.",
           "drives": "mode",
           "fromInput": true
         },
@@ -7669,7 +8033,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -7693,7 +8057,7 @@
           "id": "mode",
           "label": "Mode",
           "kind": "enum",
-          "description": "Which effect to make: a glow out from the shape or in from its edge, a shadow beneath it, or one cut into it.",
+          "description": "Which effect to make: a glow out from the shape or in from its edge, a shadow beneath it, one cut into it, or a line along its edge.",
           "default": "drop-shadow",
           "options": [
             {
@@ -7715,6 +8079,11 @@
               "value": "inner-shadow",
               "label": "Inner Shadow",
               "description": "A shadow inside the shape along the edges facing away from Angle, as if the shape were cut into the surface."
+            },
+            {
+              "value": "outline",
+              "label": "Outline",
+              "description": "A line Radius wide along the shape’s edge, half of it outside the shape and half inside, kept on both sides: a sticker’s border, outlined lettering. Spread hardens its sides; at 0 they fade the whole way."
             }
           ]
         },
@@ -7792,7 +8161,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -7824,7 +8193,7 @@
           ]
         }
       ],
-      "notes": "Glow & Shadow makes a glow or a shadow from a shape, the way a decal, a sticker, a label or raised lettering throws one. Outer Glow spreads out from the shape and Inner Glow in from its edge; Drop Shadow falls beside the shape as if it stood above the surface; Inner Shadow falls inside it as if it were cut in.\n\nOut is a ready-made layer — Color with the effect as its alpha — to blend under or over the shape; Mask is the effect alone, to use as a blend mask, a darkening in a height, or ambient grime round a decal.\n\n### Tips\n- Blend Out under the shape's color layer for a drop shadow, then the shape itself on top: the effect is kept off the shape, so there is no fringe.\n- Raise Spread for a harder, more graphic edge; keep it at 0 for a soft, natural shadow.\n- Inner Shadow on an engraved logo, with a light Opacity, sells the depth before any height is made.\n- Use Mask to darken roughness or occlusion round a sticker, not just its color.\n\n### Watch for\n- Angle and Distance only show for the shadow modes.\n- Opacity is applied to both outputs; set it to 1 if you want the raw mask.\n- Large Radius and Distance values reach far across the image, and with Repeat sampling a shadow near one edge falls in from the opposite one.",
+      "notes": "Glow & Shadow makes a glow or a shadow from a shape, the way a decal, a sticker, a label or raised lettering throws one. Outer Glow spreads out from the shape and Inner Glow in from its edge; Drop Shadow falls beside the shape as if it stood above the surface; Inner Shadow falls inside it as if it were cut in. Outline draws a soft band along the shape's edge, both inside and out, Radius wide.\n\nOut is a ready-made layer — Color with the effect as its alpha — to blend under or over the shape; Mask is the effect alone, to use as a blend mask, a darkening in a height, or ambient grime round a decal.\n\n### Tips\n- Blend Out under the shape's color layer for a drop shadow, then the shape itself on top: the effect is kept off the shape, so there is no fringe.\n- Raise Spread for a harder, more graphic edge; keep it at 0 for a soft, natural shadow.\n- Inner Shadow on an engraved logo, with a light Opacity, sells the depth before any height is made.\n- Use Mask to darken roughness or occlusion round a sticker, not just its color.\n- Outline with Spread near 1 gives a crisp stroke round lettering; at 0 it is a soft halo straddling the edge, for neon tubes and worn painted rims.\n\n### Watch for\n- Angle and Distance only show for the shadow modes.\n- Opacity is applied to both outputs; set it to 1 if you want the raw mask.\n- Large Radius and Distance values reach far across the image, and with Repeat sampling a shadow near one edge falls in from the opposite one.",
       "related": [
         "blend",
         "bevel",
@@ -7879,7 +8248,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -7933,7 +8302,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8033,7 +8402,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -8070,7 +8439,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8157,8 +8526,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -8210,7 +8587,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8238,6 +8615,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -8350,8 +8767,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -8506,7 +8931,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8534,6 +8959,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -8646,8 +9111,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -8730,7 +9203,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8758,6 +9231,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -8795,7 +9308,7 @@
       "type": "swirl",
       "label": "Swirl",
       "category": "Transform",
-      "description": "Twists the input about Centre. The turn is Angle at the centre — clockwise for a positive angle, as every rotation in the app turns — and nothing at Radius, so the swirl blends into what surrounds it; Falloff shapes how quickly it lets go.",
+      "description": "Twists the input about Centre. The turn is Angle at the centre — clockwise for a positive angle, as every rotation in the app turns — and nothing at Radius, so the swirl blends into what surrounds it; Falloff shapes how quickly it lets go. Tile Safe twists every repeat of the image about its own copy of Centre, so a swirl over an edge carries on at the other side and the result still tiles.",
       "tags": [
         "twirl",
         "twist",
@@ -8849,11 +9362,27 @@
           "fromInput": true
         },
         {
+          "id": "param:tileSafe",
+          "label": "Tile Safe",
+          "type": "boolean",
+          "description": "Twists every repeat of the image about its own copy of Centre, so a swirl over one edge carries on at the other and the result tiles. Radius is held to 0.5 so neighbouring swirls never overlap. Keep Sampling on Repeat, so what the swirl reads past an edge is the image’s other side.",
+          "drives": "tileSafe",
+          "fromInput": true
+        },
+        {
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -8929,10 +9458,17 @@
           "max": 2
         },
         {
+          "id": "tileSafe",
+          "label": "Tile Safe",
+          "kind": "bool",
+          "description": "Twists every repeat of the image about its own copy of Centre, so a swirl over one edge carries on at the other and the result tiles. Radius is held to 0.5 so neighbouring swirls never overlap. Keep Sampling on Repeat, so what the swirl reads past an edge is the image’s other side.",
+          "default": false
+        },
+        {
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -8960,6 +9496,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -9004,7 +9580,7 @@
           ]
         }
       ],
-      "notes": "Swirl twists an image about Centre. The turn is Angle at the centre and fades to nothing at Radius, so the swirl blends into the untouched image round it; Falloff shapes how quickly it lets go. Positive angles turn clockwise.\n\nUse it for whirlpools, eddies in liquid or smoke, marbled stone, twisted wood knots, or a single swirl that breaks up the regularity of a pattern.\n\n### Tips\n- Swirl a stripe or a noise with a large Angle (360 or more) for marbling and eddies.\n- Low Falloff keeps the twist strong almost out to Radius for a tight whirl with a sharp boundary; high Falloff concentrates it in the middle for a soft vortex.\n- Chain a few swirls with different centres, angles and signs for turbulent, liquid patterns.\n- Connect a map to Angle's port to vary the twist across the image.\n\n### Watch for\n- The swirl does not wrap round the image's edges: a swirl near an edge is cut there, so keep it inside the image, or Radius small, if the result must tile.\n- Very large angles stretch the input into thin threads near the centre, which can alias at low resolution.",
+      "notes": "Swirl twists an image about Centre. The turn is Angle at the centre and fades to nothing at Radius, so the swirl blends into the untouched image round it; Falloff shapes how quickly it lets go. Positive angles turn clockwise.\n\nUse it for whirlpools, eddies in liquid or smoke, marbled stone, twisted wood knots, or a single swirl that breaks up the regularity of a pattern.\n\n### Tips\n- Swirl a stripe or a noise with a large Angle (360 or more) for marbling and eddies.\n- Low Falloff keeps the twist strong almost out to Radius for a tight whirl with a sharp boundary; high Falloff concentrates it in the middle for a soft vortex.\n- Chain a few swirls with different centres, angles and signs for turbulent, liquid patterns.\n- Connect a map to Angle's port to vary the twist across the image.\n- With Tile Safe on, put Centre on an edge or a corner: the swirl is split across the edges and meets itself again when the image tiles.\n\n### Watch for\n- Without Tile Safe the swirl does not wrap round the image's edges: a swirl near an edge is cut there. Turn Tile Safe on, with Sampling on Repeat, when the result must tile; Radius is then held to 0.5.\n- Very large angles stretch the input into thin threads near the centre, which can alias at low resolution.",
       "related": [
         "warp",
         "polar-transform",
@@ -9121,8 +9697,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -9250,7 +9834,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -9278,6 +9862,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -10322,8 +10946,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -10719,7 +11351,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -10747,6 +11379,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -10851,7 +11523,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -10947,7 +11619,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -13922,8 +14594,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -14021,7 +14701,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -14049,6 +14729,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -14170,8 +14890,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -14221,7 +14949,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -14249,6 +14977,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -15621,8 +16389,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -15861,7 +16637,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -15889,6 +16665,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -16663,8 +17479,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -16748,7 +17572,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -16776,6 +17600,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -16856,8 +17720,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -16939,7 +17811,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -16967,6 +17839,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -18634,8 +19546,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -18733,7 +19653,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -18761,6 +19681,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -19610,8 +20570,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -19663,7 +20631,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -19691,6 +20659,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -20857,8 +21865,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -21133,7 +22149,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -21161,6 +22177,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -21260,8 +22316,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -21375,7 +22439,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -21403,6 +22467,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -21522,8 +22626,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -21621,7 +22733,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -21649,6 +22761,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -21756,8 +22908,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -21839,7 +22999,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -21867,6 +23027,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -21968,7 +23168,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -22055,7 +23255,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22139,7 +23339,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -22199,7 +23399,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22318,8 +23518,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -22411,7 +23619,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22439,6 +23647,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -22539,8 +23787,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -22603,7 +23859,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22631,6 +23887,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -22701,8 +23997,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -22743,7 +24047,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22771,6 +24075,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -22834,8 +24178,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -22869,7 +24221,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -22897,6 +24249,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -23579,8 +24971,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -24792,7 +26192,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24820,6 +26220,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -24897,8 +26337,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -24969,7 +26417,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -24997,6 +26445,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -25053,7 +26541,7 @@
       "type": "mirror",
       "label": "Mirror",
       "category": "Transform",
-      "description": "Folds the image about a line, replacing everything past it with its reflection. Position sets where the fold is, and Flip chooses which side is kept. Both folds along each axis in turn, giving four of the same quarter. Folding makes the two edges of an axis meet whatever was there before, so this is also the blunt way to make an image tile — at the cost of showing half of it twice, and of a crease down the fold. Kaleidoscope folds round Centre instead: one wedge of the image, reflected and repeated Segments times round, for rosettes, medallions, rims and wheels; Rotation turns which wedge is kept, clockwise.",
+      "description": "Folds the image about a line, replacing everything past it with its reflection. Position sets where the fold is, and Flip chooses which side is kept. Both folds along each axis in turn, giving four of the same quarter; Angle folds about a line through Centre at any angle, clockwise from pointing right, for a diagonal or slanted fold. Folding makes the two edges of an axis meet whatever was there before, so this is also the blunt way to make an image tile — at the cost of showing half of it twice, and of a crease down the fold. Kaleidoscope folds round Centre instead: one wedge of the image, reflected and repeated Segments times round, for rosettes, medallions, rims and wheels; Rotation turns which wedge is kept, clockwise.",
       "tags": [
         "fold",
         "reflect",
@@ -25095,10 +26583,18 @@
           "fromInput": true
         },
         {
+          "id": "param:foldAngle",
+          "label": "Fold Angle",
+          "type": "grayscale",
+          "description": "Which way the fold line runs through Centre, in degrees clockwise from pointing right: 0 is level, 90 points straight down, 45 is a diagonal from the top left to the bottom right. The side kept is the one on the left as you face along the line, which at 0 is the top.",
+          "drives": "foldAngle",
+          "fromInput": true
+        },
+        {
           "id": "param:flip",
           "label": "Flip",
           "type": "boolean",
-          "description": "Keeps the right (or bottom) side of the fold and reflects it over the other, instead of the left (or top).",
+          "description": "Keeps the right (or bottom) side of the fold and reflects it over the other, instead of the left (or top). At an angle, keeps the side on the right as you face along the line instead of the one on the left.",
           "drives": "flip",
           "fromInput": true
         },
@@ -25114,7 +26610,7 @@
           "id": "param:centreX",
           "label": "Centre X",
           "type": "grayscale",
-          "description": "Where the kaleidoscope’s centre is across the image, as a fraction of its width.",
+          "description": "Where the kaleidoscope’s centre, or a point the fold line at an angle passes through, is across the image, as a fraction of its width.",
           "drives": "centreX",
           "fromInput": true
         },
@@ -25122,7 +26618,7 @@
           "id": "param:centreY",
           "label": "Centre Y",
           "type": "grayscale",
-          "description": "Where the kaleidoscope’s centre is down the image, as a fraction of its height from the top.",
+          "description": "Where the kaleidoscope’s centre, or a point the fold line at an angle passes through, is down the image, as a fraction of its height from the top.",
           "drives": "centreY",
           "fromInput": true
         },
@@ -25130,7 +26626,7 @@
           "id": "param:rotation",
           "label": "Rotation",
           "type": "grayscale",
-          "description": "Turns the kept wedge, and with it the whole pattern, clockwise about Centre, in degrees. At 0 the wedge starts pointing right from Centre.",
+          "description": "Turns the kept wedge, and with it the whole pattern, clockwise about Centre, in degrees. At 0 the wedge starts pointing right from Centre. Kaleidoscope only: a fold at an angle is turned by Fold Angle.",
           "drives": "rotation",
           "fromInput": true
         },
@@ -25138,8 +26634,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -25207,6 +26711,11 @@
               "value": "both",
               "label": "Both",
               "description": "Folds about both lines, giving four mirrored copies of one quarter."
+            },
+            {
+              "value": "angle",
+              "label": "Angle",
+              "description": "Folds about a line through Centre at Fold Angle, for a diagonal or slanted fold."
             }
           ]
         },
@@ -25216,9 +26725,11 @@
           "kind": "float",
           "description": "Where the fold line is, as a fraction of the image width from the left (or of its height from the top). Away from the middle, the reflection reaches past the image’s edge and reads what Sampling gives there.",
           "visibleWhen": {
-            "parameter": "mode",
+            "parameter": "axis",
             "values": [
-              "fold"
+              "horizontal",
+              "vertical",
+              "both"
             ]
           },
           "default": 0.5,
@@ -25226,10 +26737,25 @@
           "max": 1
         },
         {
+          "id": "foldAngle",
+          "label": "Fold Angle",
+          "kind": "float",
+          "description": "Which way the fold line runs through Centre, in degrees clockwise from pointing right: 0 is level, 90 points straight down, 45 is a diagonal from the top left to the bottom right. The side kept is the one on the left as you face along the line, which at 0 is the top.",
+          "visibleWhen": {
+            "parameter": "axis",
+            "values": [
+              "angle"
+            ]
+          },
+          "default": 45,
+          "min": -180,
+          "max": 180
+        },
+        {
           "id": "flip",
           "label": "Flip",
           "kind": "bool",
-          "description": "Keeps the right (or bottom) side of the fold and reflects it over the other, instead of the left (or top).",
+          "description": "Keeps the right (or bottom) side of the fold and reflects it over the other, instead of the left (or top). At an angle, keeps the side on the right as you face along the line instead of the one on the left.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
@@ -25257,13 +26783,21 @@
           "id": "centreX",
           "label": "Centre X",
           "kind": "float",
-          "description": "Where the kaleidoscope’s centre is across the image, as a fraction of its width.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "kaleidoscope"
-            ]
-          },
+          "description": "Where the kaleidoscope’s centre, or a point the fold line at an angle passes through, is across the image, as a fraction of its width.",
+          "visibleWhen": [
+            {
+              "parameter": "mode",
+              "values": [
+                "kaleidoscope"
+              ]
+            },
+            {
+              "parameter": "axis",
+              "values": [
+                "angle"
+              ]
+            }
+          ],
           "default": 0.5,
           "min": 0,
           "max": 1
@@ -25272,13 +26806,21 @@
           "id": "centreY",
           "label": "Centre Y",
           "kind": "float",
-          "description": "Where the kaleidoscope’s centre is down the image, as a fraction of its height from the top.",
-          "visibleWhen": {
-            "parameter": "mode",
-            "values": [
-              "kaleidoscope"
-            ]
-          },
+          "description": "Where the kaleidoscope’s centre, or a point the fold line at an angle passes through, is down the image, as a fraction of its height from the top.",
+          "visibleWhen": [
+            {
+              "parameter": "mode",
+              "values": [
+                "kaleidoscope"
+              ]
+            },
+            {
+              "parameter": "axis",
+              "values": [
+                "angle"
+              ]
+            }
+          ],
           "default": 0.5,
           "min": 0,
           "max": 1
@@ -25287,7 +26829,7 @@
           "id": "rotation",
           "label": "Rotation",
           "kind": "float",
-          "description": "Turns the kept wedge, and with it the whole pattern, clockwise about Centre, in degrees. At 0 the wedge starts pointing right from Centre.",
+          "description": "Turns the kept wedge, and with it the whole pattern, clockwise about Centre, in degrees. At 0 the wedge starts pointing right from Centre. Kaleidoscope only: a fold at an angle is turned by Fold Angle.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
@@ -25302,7 +26844,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25334,6 +26876,46 @@
           ]
         },
         {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
+            }
+          ]
+        },
+        {
           "id": "filtering",
           "label": "Filtering",
           "kind": "enum",
@@ -25354,7 +26936,7 @@
           ]
         }
       ],
-      "notes": "Mirror reflects one part of an image onto the rest. In Fold mode it folds about a vertical line, a horizontal line or both, at Position, replacing what lies past the line with the reflection of the other side; Flip chooses which side is kept. In Kaleidoscope mode it keeps one narrow wedge round Centre and reflects it all the way round, Segments times, for rosettes, medallions, wheels and rims.\n\nUse Fold to make a shape symmetrical, to build a symmetrical ornament from half of one, or as a blunt way to make a pattern tile. Use Kaleidoscope to turn any noise or pattern into a radial ornament.\n\n### Tips\n- Fold Both at 0.5 makes any input tile and gives four mirrored quarters: quick for symmetrical tiles and panels.\n- Feed a noise into Kaleidoscope with 6 to 12 Segments for snowflake and rosette shapes; change Rotation to see other wedges of the input.\n- Combine Kaleidoscope with a radial gradient mask to fade the ornament out towards its rim.\n\n### Watch for\n- Folding shows a crease down the fold line where the reflection meets itself, which shows on smooth gradients.\n- With Position away from 0.5, the reflection reaches past the image's edge and reads what Sampling gives there: a wrapped part of the image with Repeat, a border color otherwise.\n- Pixels far from Centre, such as the corners, read along the kept wedge out past the image's edge, so Sampling decides what shows there.",
+      "notes": "Mirror reflects one part of an image onto the rest. In Fold mode it folds about a vertical line, a horizontal line or both, at Position, replacing what lies past the line with the reflection of the other side; Flip chooses which side is kept. With Axis on Angle the fold line runs through Centre at Fold Angle instead, for diagonal and slanted folds. In Kaleidoscope mode it keeps one narrow wedge round Centre and reflects it all the way round, Segments times, for rosettes, medallions, wheels and rims.\n\nUse Fold to make a shape symmetrical, to build a symmetrical ornament from half of one, or as a blunt way to make a pattern tile. Use Kaleidoscope to turn any noise or pattern into a radial ornament.\n\n### Tips\n- Fold Both at 0.5 makes any input tile and gives four mirrored quarters: quick for symmetrical tiles and panels.\n- A fold at 45 degrees through the middle mirrors an image across its diagonal, for chevrons and corner pieces.\n- Feed a noise into Kaleidoscope with 6 to 12 Segments for snowflake and rosette shapes; change Rotation to see other wedges of the input.\n- Combine Kaleidoscope with a radial gradient mask to fade the ornament out towards its rim.\n\n### Watch for\n- Folding shows a crease down the fold line where the reflection meets itself, which shows on smooth gradients.\n- With Position away from 0.5, the reflection reaches past the image's edge and reads what Sampling gives there: a wrapped part of the image with Repeat, a border color otherwise.\n- A fold at an angle other than a multiple of 90 reads past the image's corners for some pixels, and does not make the image tile.\n- Pixels far from Centre, such as the corners, read along the kept wedge out past the image's edge, so Sampling decides what shows there.",
       "related": [
         "make-seamless",
         "polar-transform",
@@ -25400,7 +26982,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25451,7 +27033,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25562,7 +27144,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25623,7 +27205,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25694,7 +27276,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25721,7 +27303,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25799,7 +27381,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25835,7 +27417,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25898,7 +27480,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25916,7 +27498,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -25978,7 +27560,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -25996,7 +27578,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26059,7 +27641,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -26077,7 +27659,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26162,7 +27744,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -26207,7 +27789,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26288,7 +27870,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         }
@@ -26324,7 +27906,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26454,7 +28036,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -26566,7 +28148,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26663,7 +28245,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -26719,7 +28301,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -26946,7 +28528,7 @@
       "type": "perspective-pin",
       "label": "Perspective Pin",
       "category": "Transform",
-      "description": "Pins the input into any four-cornered shape, in perspective, so straight lines stay straight: a label on a panel seen at an angle, a decal fitted to a face that is not square to the image, a plank laid into a parquet pattern. Drag the corners in the Node View, or set them here, from the top left clockwise, in image widths. Outside leaves nothing beyond the quad — its edge antialiased however far it leans — or repeats the input there, as Sampling says.",
+      "description": "Pins the input into any four-cornered shape, in perspective, so straight lines stay straight: a label on a panel seen at an angle, a decal fitted to a face that is not square to the image, a plank laid into a parquet pattern. Drag the corners in the Node View, or set them here, from the top left clockwise, in image widths. Outside leaves nothing beyond the quad — its edge antialiased however far it leans — or repeats the input there, as Sampling says. Direction Straighten works the other way: the corners mark a four-cornered shape on the input — a sign, a painting or a tile photographed at an angle — and that shape is stretched to fill the whole output, square on.",
       "tags": [
         "corner pin",
         "four corners",
@@ -26965,10 +28547,18 @@
           "description": "The image to pin. Unconnected, it is black."
         },
         {
+          "id": "param:direction",
+          "label": "Direction",
+          "type": "int",
+          "description": "Whether the input is drawn into the four corners, or the shape the corners mark on the input is stretched square to fill the output.",
+          "drives": "direction",
+          "fromInput": true
+        },
+        {
           "id": "param:topLeftX",
           "label": "Top Left X",
           "type": "grayscale",
-          "description": "Where the input’s top left corner lands across the output, in image widths from the left. Values outside 0 to 1 put the corner beyond the image.",
+          "description": "Where the input’s top left corner lands across the output, in image widths from the left — or, straightening, where on the input the output’s top left corner is read from. Values outside 0 to 1 put the corner beyond the image.",
           "drives": "topLeftX",
           "fromInput": true
         },
@@ -27040,8 +28630,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -27072,10 +28670,29 @@
       ],
       "parameters": [
         {
+          "id": "direction",
+          "label": "Direction",
+          "kind": "enum",
+          "description": "Whether the input is drawn into the four corners, or the shape the corners mark on the input is stretched square to fill the output.",
+          "default": "pin",
+          "options": [
+            {
+              "value": "pin",
+              "label": "Pin",
+              "description": "Draws the whole input into the four corners, in perspective: a label laid onto a panel seen at an angle."
+            },
+            {
+              "value": "straighten",
+              "label": "Straighten",
+              "description": "The other way round: the corners mark a shape on the input, such as a sign, a painting or a floor tile photographed at an angle, and that shape fills the output square on. The Node View shows the input to set them over."
+            }
+          ]
+        },
+        {
           "id": "topLeftX",
           "label": "Top Left X",
           "kind": "float",
-          "description": "Where the input’s top left corner lands across the output, in image widths from the left. Values outside 0 to 1 put the corner beyond the image.",
+          "description": "Where the input’s top left corner lands across the output, in image widths from the left — or, straightening, where on the input the output’s top left corner is read from. Values outside 0 to 1 put the corner beyond the image.",
           "group": "Corners",
           "default": 0
         },
@@ -27140,6 +28757,12 @@
           "label": "Outside",
           "kind": "enum",
           "description": "What fills the output beyond the four corners.",
+          "visibleWhen": {
+            "parameter": "direction",
+            "values": [
+              "pin"
+            ]
+          },
           "default": "clear",
           "options": [
             {
@@ -27158,7 +28781,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -27186,6 +28809,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -27235,7 +28898,7 @@
           ]
         }
       ],
-      "notes": "Perspective Pin draws its input into any four-cornered shape, in perspective, so straight lines in the input stay straight. Each corner of the input is placed by its own X and Y, in image widths from the top left, either by dragging the corners in the Node View or by typing them here.\n\nUse it to fit a label to a panel seen at an angle, to fit a decal to a face that is not square to the image, to lay a plank into a parquet pattern, or to give a flat pattern a receding, foreshortened look.\n\n### Tips\n- Drag the corners in the Node View with the input visible underneath; the shape updates as you drag.\n- Set Outside to Repeat with Sampling on Repeat to tile the input across a whole plane seen in perspective, such as a floor running to the horizon.\n- Corners may be set outside the image, to let a shape run off its edges.\n\n### Watch for\n- Corners that cross each other (a bow-tie shape) fold the image over itself in a way that rarely makes sense.\n- Far parts of a strongly receding shape squeeze many input pixels into one output pixel. Each pixel averages what it covers, however far the shape recedes: past eight input pixels it reads from smaller copies of the input, made only when the corners squeeze that far.\n- Past the horizon of a strong perspective nothing is drawn, even with Outside on Repeat.",
+      "notes": "Perspective Pin draws its input into any four-cornered shape, in perspective, so straight lines in the input stay straight. Each corner of the input is placed by its own X and Y, in image widths from the top left, either by dragging the corners in the Node View or by typing them here.\n\nDirection Straighten works the other way round: the corners mark a four-cornered shape on the input, and that shape is stretched to fill the whole output, square on. The Node View then shows the input, so the corners can be dragged onto the shape's own corners.\n\nUse it to fit a label to a panel seen at an angle, to fit a decal to a face that is not square to the image, to lay a plank into a parquet pattern, or to give a flat pattern a receding, foreshortened look.\n\n### Tips\n- Drag the corners in the Node View with the input visible underneath; the shape updates as you drag.\n- Set Outside to Repeat with Sampling on Repeat to tile the input across a whole plane seen in perspective, such as a floor running to the horizon.\n- Corners may be set outside the image, to let a shape run off its edges.\n- Straighten a photo of a sign, a painting, a tile or a plank shot at an angle to get a flat, square-on texture of it; set Sampling to what should show where a corner lies past the photo's edge.\n\n### Watch for\n- Corners that cross each other (a bow-tie shape) fold the image over itself in a way that rarely makes sense.\n- Far parts of a strongly receding shape squeeze many input pixels into one output pixel. Each pixel averages what it covers, however far the shape recedes: past eight input pixels it reads from smaller copies of the input, made only when the corners squeeze that far.\n- Past the horizon of a strong perspective nothing is drawn, even with Outside on Repeat.",
       "related": [
         "uv-transform",
         "crop",
@@ -27474,8 +29137,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -27528,7 +29199,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -27556,6 +29227,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -27633,7 +29344,7 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
           "fromInput": true
         },
@@ -27687,7 +29398,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -31028,8 +32739,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -31096,7 +32815,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -31124,6 +32843,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -32473,8 +34232,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -32633,7 +34400,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -32661,6 +34428,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },
@@ -32785,8 +34592,16 @@
           "id": "param:sampling",
           "label": "Sampling",
           "type": "int",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
           "fromInput": true
         },
         {
@@ -32888,7 +34703,7 @@
           "id": "sampling",
           "label": "Sampling",
           "kind": "enum",
-          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border.",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
           "group": "Sampling",
           "default": "repeat",
           "options": [
@@ -32916,6 +34731,46 @@
               "value": "transparent",
               "label": "Transparent",
               "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
             }
           ]
         },

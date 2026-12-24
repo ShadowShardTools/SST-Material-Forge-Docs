@@ -146,15 +146,19 @@ function rangeOf(parameter) {
   return '';
 }
 
-/** "Shown when Mode is Signed" — the condition in the labels the inspector uses. */
+/** "Shown when Mode is Signed" — the condition in the labels the inspector uses; several are joined by "or". */
 function conditionOf(parameter, siblings) {
   const condition = parameter.visibleWhen;
   if (!condition) return '';
-  const owner = siblings.find((p) => p.id === condition.parameter);
-  if (!owner) return '';
-  const labels = condition.values.map((v) => owner.options?.find((o) => o.value === v)?.label ?? v);
-  const list = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} or ${labels.at(-1)}` : labels[0];
-  return `Shown when ${owner.label} is ${list}.`;
+  const parts = (Array.isArray(condition) ? condition : [condition]).map((one) => {
+    const owner = siblings.find((p) => p.id === one.parameter);
+    if (!owner) return '';
+    const labels = one.values.map((v) => owner.options?.find((o) => o.value === v)?.label ?? v);
+    const list = labels.length > 1 ? `${labels.slice(0, -1).join(', ')} or ${labels.at(-1)}` : labels[0];
+    return `${owner.label} is ${list}`;
+  });
+  if (parts.length === 0 || parts.some((part) => !part)) return '';
+  return `Shown when ${parts.join(', or when ')}.`;
 }
 
 

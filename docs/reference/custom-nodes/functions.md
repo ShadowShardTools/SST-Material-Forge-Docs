@@ -270,7 +270,7 @@ float4 reads(float2 uv) {
 }
 ```
 
-`uv` runs from 0 to 1 across the image, and a pixel's centre is at `(x + 0.5) / size`. Where a read lands past the edge, the node's **Sampling** setting decides what it finds: **Repeat**, the default, wraps round to the other side, so an image that tiles stays tiling; **Mirror** reflects at the edge, so the image goes on as its own mirror image; **Black**, **White** and **Transparent** give that color outside the image. Both settings appear on a node as soon as its code reads an image.
+`uv` runs from 0 to 1 across the image, and a pixel's centre is at `(x + 0.5) / size`. Where a read lands past the edge, the node's **Sampling** setting decides what it finds: **Repeat**, the default, wraps round to the other side, so an image that tiles stays tiling; **Mirror** reflects at the edge, so the image goes on as its own mirror image; **Black**, **White** and **Transparent** give that color outside the image. **Sampling Down** gives the top and bottom edges a choice of their own, for an image that tiles one way only; on **Same**, the default, they follow Sampling. These settings appear on a node as soon as its code reads an image.
 
 An input with nothing connected reads its `Default` everywhere (see [Inputs](syntax.md#inputs)). A pass reads only images drawn before it, and a repeating pass its own last round (see [Passes and outputs](syntax.md#passes-and-outputs)). Each read costs 32 units of the [work limit](limits.md#work).
 

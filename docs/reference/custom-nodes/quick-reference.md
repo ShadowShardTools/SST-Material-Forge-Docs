@@ -94,7 +94,7 @@ See [How a node runs](how-a-node-runs.md).
 | `T.Load(int2(x, y))` | The pixel in column `x`, row `y`, from 0 |
 | `T.SampleLevel(uv, level)` | `Sample`, the level ignored |
 
-Reads past the edge follow the node's **Sampling**: Repeat, Mirror, Black, White or Transparent. See [Reading images](functions.md#reading-images).
+Reads past the edge follow the node's **Sampling**: Repeat, Mirror, Black, White or Transparent (past the top and bottom, **Sampling Down** where it is not Same). See [Reading images](functions.md#reading-images).
 
 ## Statements {#statements}
 
