@@ -49,10 +49,10 @@ What changed on the way:
 
 | In HLSL | In a node |
 | --- | --- |
-| The shader draws into a render target of any size | A node draws images that are square, at the size the graph asks for. `Resolution` is that size in pixels and `TexelSize` one pixel, in `uv` units (see [Resolution](how-a-node-runs.md#resolution)). |
-| Coordinates come from the vertex shader | `uv` runs from 0 to 1 across and down, from the top-left corner, at pixel centres: `(x + 0.5) / Resolution` (see [Coordinates](how-a-node-runs.md#coordinates)). |
+| The shader draws into a render target of any size | A node draws images at the size the graph asks for: square, or wider or taller in a material that is not. `ImageSize` is that size in pixels and `TexelStep` one pixel along each side, in `uv` units; `Resolution` and `TexelSize` are the longer side's (see [Resolution](how-a-node-runs.md#resolution)). |
+| Coordinates come from the vertex shader | `uv` runs from 0 to 1 across and down, from the top-left corner, at pixel centres: `(x + 0.5) / ImageSize` (see [Coordinates](how-a-node-runs.md#coordinates)). |
 | A sampler decides wrapping and filtering | The node's **Sampling** and **Filtering** settings do, for every read of its inputs. |
-| `.GetDimensions(w, h)` | `Resolution`, for the image being drawn. Inputs are read in `uv`, so their size does not matter; `.Load` counts the pixels of the image read. |
+| `.GetDimensions(w, h)` | `ImageSize`, for the image being drawn. Inputs are read in `uv`, so their size does not matter; `.Load` counts the pixels of the image read. |
 | Several render targets, several draws | Several `[Output]` functions, and `[Pass]` functions drawn first and read by name like inputs (see [Passes](../custom-node-language.md#passes)). |
 | A ping-pong between two targets | A repeating pass, `[Pass(Repeat = …)]`, which reads its own last round (see [Passes](../custom-node-language.md#passes)). |
 | `static` before a local variable keeps its value between calls | `static` changes nothing on a local: it is set where it is declared on each call. |

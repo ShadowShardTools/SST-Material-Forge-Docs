@@ -33,7 +33,7 @@ A name starts with a letter or `_` and goes on with letters, digits and `_` — 
 
 These words are the language's own, and a name spelt like one is read as the word where it can be — so leave them to the language: `if`, `else`, `for`, `while`, `do`, `switch`, `case`, `default`, `break`, `continue`, `return`, `discard`, `struct`, `static`, `const`, `uniform`, `in`, `out`, `inout`, `true`, `false`, and every type name (`float`, `int3`, `float4x4`, `Texture2D`, … — see [Types](types.md)).
 
-Three names are given to every node: `Resolution`, `TexelSize` and `Iteration` (see [Built-in values](functions.md#built-in-values)). A global of one of those names is an error; a local variable may hide one inside its block.
+Five names are given to every node: `Resolution`, `TexelSize`, `ImageSize`, `TexelStep` and `Iteration` (see [Built-in values](functions.md#built-in-values)). A global of one of those names is an error; a local variable may hide one inside its block.
 
 ### Numbers {#numbers}
 

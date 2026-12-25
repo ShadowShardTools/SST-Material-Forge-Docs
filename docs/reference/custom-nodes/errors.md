@@ -230,7 +230,7 @@ The fix: `float grid[6];`, and `grid[1 * 3 + 2] = uv.x;`.
 | Message | What it means and what to do |
 | --- | --- |
 | `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle] or [Option], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
-| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `Iteration`). |
+| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`). |
 | `An [Input] is a Texture2D of float, float2, float3 or float4: Texture2D<float4> Source;` | `[Input]` goes on a texture (or a structure). |
 | `A Texture2D holds float, float2, float3 or float4` | `Texture2D<int>` and the like: images hold floats. |
 | `There is no type called ‹name›` | A misspelt type, a type the language does not have (`SamplerState`, `Texture3D`), or a `struct` used above its declaration — at the top of the file or inside a function. The variable is still declared, so its uses say nothing more. |

@@ -88,18 +88,18 @@ The bar along the foot of the view, from left to right:
 
 ### Resolution {#resolution}
 
-**Resolution** is how large the Node View reads the node back from the GPU to show it — the side of the picture, in pixels. Its tooltip: *The resolution the Node View shows the node at, at most the material's. Larger shows more detail and takes longer to read from the GPU*. Click it for the list, type to narrow it, and choose with the arrow keys and <kbd>Enter</kbd> or a click; <kbd>Esc</kbd> or a press outside puts the list away. Each choice's tooltip says *Show the node at 1024 × 1024*, or that it is larger than the material.
+**Resolution** is how large the Node View reads the node back from the GPU to show it — the longer side of the picture, in pixels, so a material that is not square is read in its own shape. Its tooltip: *The resolution the Node View shows the node at, at most the material's. Larger shows more detail and takes longer to read from the GPU*. Click it for the list, type to narrow it, and choose with the arrow keys and <kbd>Enter</kbd> or a click; <kbd>Esc</kbd> or a press outside puts the list away. Each choice is shown as **Max: 1024** and so on; its tooltip says *Show the node at up to 1024 pixels along its longer side*, or that it is larger than the material.
 
 | Choice | Note |
 | --- | --- |
-| 64 × 64, 128 × 128, 256 × 256 | Quick to read; enough to judge shapes and values. Zoomed in, each pixel is large, and the grid shows the edges between them |
-| 512 × 512 | Where every Node View starts |
-| 1024 × 1024, 2048 × 2048 | Fine detail; at 800% a 2048 image is about a pixel per screen point |
-| 4096 × 4096, 8192 × 8192 | For a high-density display, or to check that detail is there at all. Each read holds 64 MB (4096) or 256 MB (8192) on the computer's side, and stalls the GPU while it is copied — every time the node changes |
+| Max: 64, Max: 128, Max: 256 | Quick to read; enough to judge shapes and values. Zoomed in, each pixel is large, and the grid shows the edges between them |
+| Max: 512 | Where every Node View starts |
+| Max: 1024, Max: 2048 | Fine detail; at 800% a 2048 image is about a pixel per screen point |
+| Max: 4096, Max: 8192 | For a high-density display, or to check that detail is there at all. Each read holds 64 MB (4096) or 256 MB (8192) on the computer's side, and stalls the GPU while it is copied — every time the node changes |
 
-![The Resolution list open above the footer, 64 × 64 to 8192 × 8192, 512 × 512 chosen](/img/guide/node-view/resolution-list.png)
+![The Resolution list open above the footer, Max: 64 to Max: 8192, Max: 512 chosen](/img/guide/node-view/resolution-list.png)
 
-The view never shows a node larger than its material: a choice past the material's own resolution shows the material's, and says so in its tooltip — *Larger than the material: shown at its 2048 × 2048*. Raise the material's resolution in its Properties to see more (see [Resolution and GPU memory](../../../concepts/resolution-and-gpu-memory.md)). The choice only changes what this view reads: the material is evaluated, exported and baked at its own resolution whatever the Node View shows. A field of a structure opened alone is read at its own resolution, up to the one chosen here.
+The view never shows a node larger than its material: a choice past the material's own resolution shows the material's, and says so in its tooltip — *Larger than the material: shown at its own 2048*. Raise the material's resolution in its Properties to see more (see [Resolution and GPU memory](../../../concepts/resolution-and-gpu-memory.md)). The choice only changes what this view reads: the material is evaluated, exported and baked at its own resolution whatever the Node View shows. A field of a structure opened alone is read at its own resolution, up to the one chosen here.
 
 Each Node View has its own Resolution, kept with the layout: keep a quick one on the material's output and a detailed one pinned on the node you are tuning.
 

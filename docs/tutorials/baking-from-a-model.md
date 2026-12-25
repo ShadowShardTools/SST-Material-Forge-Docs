@@ -45,7 +45,7 @@ glTF (`.glb`, `.gltf`), FBX, OBJ and STL files are read.
    | **Curvature** | Mid gray on flat ground, lighter on edges, darker in grooves | Worn edges |
 
 2. Switch **Bake Check** on too, further down the list. It is a diagnostic map that colors whatever went wrong where; you use it once below and can switch it off afterwards.
-3. Under **Output**, set **Size** to **2048 × 2048** and leave **Bit Depth** at **16-bit**. Set **Texture Sets** to **One for the model**, so the node gives all its maps on one output, **Maps**.
+3. Under **Output**, set **Width** to **2048**, leave **Height** at **Same as width** and **Bit Depth** at **16-bit**. Set **Texture Sets** to **One for the model**, so the node gives all its maps on one output, **Maps**.
 
    [The baked maps](../how-to/baking-from-models/maps.md#what-is-baked) lists every map the node can bake.
 

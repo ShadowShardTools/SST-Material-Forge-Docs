@@ -278,16 +278,18 @@ An input with nothing connected reads its `Default` everywhere (see [Inputs](syn
 
 | Name | Type | Is |
 | --- | --- | --- |
-| `Resolution` | `float` | The size, in pixels, of the image being drawn — its width and its height. |
-| `TexelSize` | `float` | `1 / Resolution`: one pixel, as a distance in `uv`. `uv + float2(TexelSize, 0)` is the next pixel along. |
+| `Resolution` | `float` | The size, in pixels, of the image being drawn along its longer side — its width and its height when it is square. |
+| `TexelSize` | `float` | `1 / Resolution`: one pixel of the longer side, as a distance in `uv`. `uv + float2(TexelSize, 0)` is the next pixel along in a square image. |
+| `ImageSize` | `float2` | The width and height, in pixels, of the image being drawn: `ImageSize.x` across, `ImageSize.y` down. |
+| `TexelStep` | `float2` | `1 / ImageSize`: one pixel along each side, as a distance in `uv`. `uv + float2(TexelStep.x, 0)` is the next pixel to the right, `uv + float2(0, TexelStep.y)` the next one down, in an image of any shape. |
 | `Iteration` | `int` | The round of a repeating pass being drawn, from 0; 0 in any other pass. |
 
-The three are names every node has: a global of one of their names is an error, `Resolution is declared twice`.
+The five are names every node has: a global of one of their names is an error, `Resolution is declared twice`.
 
 ```hlsl body
-float2 pixel = floor(uv * Resolution);             // the pixel's column and row
-float2 centre = (pixel + 0.5) * TexelSize;         // its centre again: uv itself
-float sizeInPixels = 0.25 * Resolution;            // a quarter of the image, in pixels
+float2 pixel = floor(uv * ImageSize);              // the pixel's column and row
+float2 centre = (pixel + 0.5) * TexelStep;         // its centre again: uv itself
+float sizeInPixels = 0.25 * Resolution;            // a quarter of the longer side, in pixels
 int round = Iteration;
 ```
 
@@ -302,7 +304,7 @@ A type's name called as a function builds a value of it: `float3(uv, 1)`, `int2(
 | `ddx`, `ddy`, `fwidth` | A node's pixels are not drawn in neighbouring groups that could compare: read the image one pixel away, `T.Sample(uv + float2(TexelSize, 0))`. |
 | `clip`, `discard` | Every pixel of a node is written: return the value it should have. |
 | `tex2D` | `T.Sample(uv)`. |
-| `GetDimensions`, `Gather` and other methods | `Resolution` and `TexelSize` give the size of the image being drawn; read pixels one by one with `Load` or `SamplePoint`. |
+| `GetDimensions`, `Gather` and other methods | `ImageSize` and `TexelStep` give the size of the image being drawn; read pixels one by one with `Load` or `SamplePoint`. |
 
 Other HLSL functions — `sincos`, `modf`, `frexp`, `ldexp`, `fma`, `isinf`, `isfinite`, `faceforward`, `firstbithigh`, `firstbitlow` and the rest not listed above — are not built in, and a call to one is an error unless you write it yourself:
 

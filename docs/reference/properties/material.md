@@ -1,19 +1,20 @@
 ---
 title: Material
-description: A material's or subgraph's Properties, its resolution and precision, presets and settings.
+description: A material's or subgraph's Properties, its width, height and precision, presets and settings.
 sidebar_position: 4
 ---
 
 Click a material or subgraph in the Explorer — even the one open — and Properties shows it; it shows the one open in the graph too while no node is picked. Pick a node and Properties shows the node again. A subgraph's Properties are a material's, with **Subgraph** in place of **Material**. How a material's inputs become its settings, and what presets are for, is explained in [Material settings and presets](../../how-to/material-settings-and-presets.md).
 
-![Properties showing a material: its name and Material at the head, then Nodes, Resolution and Precision, the Presets and the Settings](/img/guide/properties/material.png)
+![Properties showing a material: its name and Material at the head, then Nodes, Width, Height and Precision, the Presets and the Settings](/img/guide/properties/material.png)
 
 The first section, **Material** (**Subgraph** for a subgraph), says how the material is worked on:
 
 | Row | What it does | Default and choices |
 | --- | --- | --- |
 | Nodes | How many nodes its graph has. Only shows a value. | |
-| Resolution | The size the material is evaluated at while it is edited and shown, its own: each material keeps one. Exports and bakes choose a size of their own. Sizes larger than your graphics card makes images of are not offered. Its reset goes back to 256 × 256. | 256 × 256 · 64 × 64 to 8192 × 8192 |
+| Width | How many texels across the material is evaluated at while it is edited and shown, its own: each material keeps one. Exports and bakes choose a size of their own. Sizes larger than your graphics card makes images of are not offered. Its reset goes back to 256. | 256 · 64 to 8192 |
+| Height | How many texels down, beside its Width. The two may differ, each a power of two, in any ratio: see [Materials that are not square](../../concepts/resolution-and-gpu-memory.md#not-square). Its reset goes back to 256. | 256 · 64 to 8192 |
 | Precision | The format the material's node outputs are held in while it is edited and shown, its own. 32-bit matches what 16-bit and float exports bake at, for twice the GPU memory; 8-bit holds half, handing on 256 steps of 0–1. Its reset goes back to 16-bit float. | 16-bit float · 8-bit, 16-bit float, 32-bit float |
 
 Each is a step of undo. What they cost, and what the editor does when a material needs more GPU memory than it has, is in [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md).

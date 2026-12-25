@@ -13,7 +13,7 @@ A function marked `[Output]` or `[Pass]` is called once for every pixel of the i
 - `uv`, where its pixel is;
 - the node's settings, the same for every pixel;
 - the images it may read — its inputs, and the passes drawn before it — anywhere it likes;
-- the built-in values `Resolution`, `TexelSize` and `Iteration`.
+- the built-in values `Resolution`, `TexelSize`, `ImageSize`, `TexelStep` and `Iteration`.
 
 It cannot see what another pixel's call is working out, nor leave anything for it. So:
 
@@ -26,7 +26,7 @@ It cannot see what another pixel's call is working out, nor leave anything for i
 
 `uv` runs from 0 to 1 across the image: `u` (`uv.x`) from the left edge to the right, `v` (`uv.y`) from the **top** edge to the bottom. It is always the whole image's position, whatever size the image is drawn at, so a node written in `uv` draws the same picture at every resolution.
 
-A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an image `Resolution` pixels wide, `uv` is `(x + 0.5, y + 0.5) / Resolution` — exactly. The first pixel of a 256-pixel image is at `uv.x` 0.001953125, not 0; the last at 0.998046875, not 1.
+A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an image `ImageSize` pixels wide and high, `uv` is `(x + 0.5, y + 0.5) / ImageSize` — exactly. The first pixel of a 256-pixel image is at `uv.x` 0.001953125, not 0; the last at 0.998046875, not 1.
 
 ```hlsl shot=how-pixels
 [Node("Pixel Checker", Category = "Examples", Description = "Each pixel's column and row, alternating, in cells of 32 pixels.")]
@@ -34,7 +34,7 @@ A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an 
 [Param("Cell", 1, 64)] int Cell = 32;
 
 [Output("Out")] float Main(float2 uv) {
-    int2 pixel = int2(floor(uv * Resolution));   // the pixel's column and row, from 0
+    int2 pixel = int2(floor(uv * ImageSize));    // the pixel's column and row, from 0
     int2 cell = pixel / Cell;
     return (cell.x + cell.y) % 2 == 0 ? 0.9 : 0.1;
 }
@@ -42,17 +42,19 @@ A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an 
 
 ![Pixel Checker: a checkerboard of light and dark squares](/img/guide/custom-nodes/how-pixels.png)
 
-- `floor(uv * Resolution)` is the pixel's column and row; `(pixel + 0.5) / Resolution` turns them back into `uv`.
-- `TexelSize` is `1 / Resolution`: one pixel as a distance in `uv`. `uv + float2(TexelSize, 0)` is the centre of the next pixel to the right.
+- `floor(uv * ImageSize)` is the pixel's column and row; `(pixel + 0.5) / ImageSize` turns them back into `uv`.
+- `TexelStep` is `1 / ImageSize`: one pixel along each side as a distance in `uv`. `uv + float2(TexelStep.x, 0)` is the centre of the next pixel to the right.
 - A pattern drawn in pixels, as this one is, changes with the resolution: at 512 × 512 it has twice the squares of 256 × 256. A pattern drawn in `uv` does not.
 
 ## Resolution {#resolution}
 
-`Resolution` is the width of the image being drawn, in pixels — and its height, as every image a node draws is square. It is the node's working resolution: the material's, or the node's own if it has one (see [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md)). Every pass and output of a node is drawn at that size.
+`Resolution` is the longer side of the image being drawn, in pixels — its width and its height when the image is square, as most are. It is the node's working resolution: the material's, or the node's own if it has one (see [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md)). Every pass and output of a node is drawn at that size.
+
+A material may be wider than it is tall, or taller (see [Materials that are not square](../../concepts/resolution-and-gpu-memory.md#not-square)). Its images are drawn in its shape: `ImageSize` is their width and height, and `TexelStep` one pixel along each side, while `Resolution` and `TexelSize` stay the longer side's. `uv` still runs from 0 to 1 along each side, so a node written in `uv` stretches with the image; one that counts pixels counts them with `ImageSize` and steps them with `TexelStep`.
 
 An image wired in may be another size. `.Sample` and `.SamplePoint` read it by `uv`, so they need not care; `.Load` counts its pixels, so `Load(int2(x, y))` reads pixel `x`, `y` of the image being read, not of the one being drawn.
 
-Write distances in `uv` (a fraction of the image) when the look should stay the same at every resolution — a ring's width, a warp's strength. Write them in `TexelSize` steps when they are about pixels — a one-pixel outline, a blur of 4 pixels — remembering that 4 pixels is half as far across the image at twice the resolution.
+Write distances in `uv` (a fraction of the image) when the look should stay the same at every resolution — a ring's width, a warp's strength. Write them in `TexelStep` (or `TexelSize`) steps when they are about pixels — a one-pixel outline, a blur of 4 pixels — remembering that 4 pixels is half as far across the image at twice the resolution.
 
 ## Edges and tiling {#edges}
 

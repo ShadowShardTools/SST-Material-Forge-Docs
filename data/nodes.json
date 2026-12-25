@@ -24369,10 +24369,18 @@
         },
         {
           "id": "param:size",
-          "label": "Size",
+          "label": "Width",
           "type": "int",
-          "description": "How many texels the maps are on a side. This is the bake's own size: the node resamples the maps to whatever size it is drawn at.",
+          "description": "How many texels wide the maps are. This is the bake's own size: the node resamples the maps to whatever size it is drawn at.",
           "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:height",
+          "label": "Height",
+          "type": "int",
+          "description": "How many texels tall the maps are: the width, or a size of its own for maps that are not square. The UVs are stretched over the width and the height alike.",
+          "drives": "height",
           "fromInput": true
         },
         {
@@ -25053,40 +25061,84 @@
         },
         {
           "id": "size",
-          "label": "Size",
+          "label": "Width",
           "kind": "enum",
-          "description": "How many texels the maps are on a side. This is the bake's own size: the node resamples the maps to whatever size it is drawn at.",
+          "description": "How many texels wide the maps are. This is the bake's own size: the node resamples the maps to whatever size it is drawn at.",
           "default": "2048",
           "options": [
             {
               "value": "256",
-              "label": "256 × 256",
-              "description": "Maps 256 texels on a side: quick, for small props and tests."
+              "label": "256",
+              "description": "256 texels: quick, for small props and tests."
             },
             {
               "value": "512",
-              "label": "512 × 512",
-              "description": "Maps 512 texels on a side."
+              "label": "512",
+              "description": "512 texels."
             },
             {
               "value": "1024",
-              "label": "1024 × 1024",
-              "description": "Maps 1024 texels on a side."
+              "label": "1024",
+              "description": "1024 texels."
             },
             {
               "value": "2048",
-              "label": "2048 × 2048",
-              "description": "Maps 2048 texels on a side: a common size for a game asset."
+              "label": "2048",
+              "description": "2048 texels: a common size for a game asset."
             },
             {
               "value": "4096",
-              "label": "4096 × 4096",
-              "description": "Maps 4096 texels on a side: for hero assets, slower to bake and larger to keep."
+              "label": "4096",
+              "description": "4096 texels: for hero assets, slower to bake and larger to keep."
             },
             {
               "value": "8192",
-              "label": "8192 × 8192",
-              "description": "Maps 8192 texels on a side: the finest, much slower to bake and very large in the project."
+              "label": "8192",
+              "description": "8192 texels: the finest, much slower to bake and very large in the project."
+            }
+          ]
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "kind": "enum",
+          "description": "How many texels tall the maps are: the width, or a size of its own for maps that are not square. The UVs are stretched over the width and the height alike.",
+          "default": "width",
+          "options": [
+            {
+              "value": "width",
+              "label": "Same as width",
+              "description": "As tall as the maps are wide: square maps."
+            },
+            {
+              "value": "256",
+              "label": "256",
+              "description": "256 texels: quick, for small props and tests."
+            },
+            {
+              "value": "512",
+              "label": "512",
+              "description": "512 texels."
+            },
+            {
+              "value": "1024",
+              "label": "1024",
+              "description": "1024 texels."
+            },
+            {
+              "value": "2048",
+              "label": "2048",
+              "description": "2048 texels: a common size for a game asset."
+            },
+            {
+              "value": "4096",
+              "label": "4096",
+              "description": "4096 texels: for hero assets, slower to bake and larger to keep."
+            },
+            {
+              "value": "8192",
+              "label": "8192",
+              "description": "8192 texels: the finest, much slower to bake and very large in the project."
             }
           ]
         },
@@ -33037,7 +33089,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33050,7 +33102,7 @@
           "default": true
         }
       ],
-      "notes": "If picks between two inputs pixel by pixel: In 1 where Condition is true, In 2 where it is false. The Condition input takes a boolean map — the result of a comparison, a Constant set to Boolean or a Boolean input — and nothing else. Left unconnected, the Condition setting switches the whole image at once, which makes the node a simple on/off switch for a branch of a graph.\n\nWhat comes out is one of the two inputs exactly as it arrived, so If works on colors, grayscale maps, integers and booleans alike. Use it to swap whole looks in and out while building a material, or to choose between two maps by a mask without the soft mixing a blend would give.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the condition itself in black and white: a quick way to see what a boolean map holds.\n- To choose by a grayscale map, compare it first: If Greater with its In inputs left empty gives a boolean to wire into Condition.\n- For a soft transition between two maps by a mask, use Blend with Mask instead: If makes a hard choice at every pixel.\n\n### Watch for\n- A comparison cuts its map at a hard edge, so the choice comes out jagged rather than smooth.\n- The output takes the wider of the two inputs' types: a color and a grayscale input give a color.",
+      "notes": "If picks between two inputs pixel by pixel: In 1 where Condition is true, In 2 where it is false. The Condition input takes a boolean map — the result of a comparison, a Constant set to Boolean or a Boolean input — and nothing else. Left unconnected, the Condition setting switches the whole image at once, which makes the node a simple on/off switch for a branch of a graph.\n\nWhat comes out is one of the two inputs exactly as it arrived, so If works on colors, grayscale maps, integers and booleans alike, and on whole structures and materials, picked by its setting. Use it to swap whole looks in and out while building a material, or to choose between two maps by a mask without the soft mixing a blend would give.\n\n### Tips\n- With nothing connected to In 1 and In 2, the output is the condition itself in black and white: a quick way to see what a boolean map holds.\n- To choose by a grayscale map, compare it first: If Greater with its In inputs left empty gives a boolean to wire into Condition.\n- For a soft transition between two maps by a mask, use Blend with Mask instead: If makes a hard choice at every pixel.\n\n### Watch for\n- A comparison cuts its map at a hard edge, so the choice comes out jagged rather than smooth.\n- The output takes the wider of the two inputs' types: a color and a grayscale input give a color.\n- Two structures or two materials are picked whole by the Condition setting alone: nothing can be wired to Condition while it carries them.",
       "related": [
         "if-greater",
         "if-equal",
@@ -33116,7 +33168,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33207,7 +33259,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33306,7 +33358,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33462,7 +33514,7 @@
           "id": "out",
           "label": "Output",
           "type": "grayscale",
-          "description": "The chosen input, pixel by pixel, passed through unchanged and of the widest of the inputs’ types.",
+          "description": "The chosen input, pixel by pixel, passed through unchanged and of the widest of the inputs’ types. Structures or materials are picked whole, by Which set on the node: nothing can be wired to Which then.",
           "adaptive": true
         }
       ],
@@ -33526,7 +33578,7 @@
           "max": 1
         }
       ],
-      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or an integer map, choosing per pixel. With Which Reads on 0 to 1, Which is a share of the inputs instead: 0 is In 1, 1 the last, and the inputs split the range evenly between, so any grayscale map picks among them.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike.\n\n### Tips\n- To scatter a few textures by area, set Which Reads to 0 to 1 and connect a cell noise or a random value per cell to Which: no Convert or posterize is needed.\n- To give each area its own input, multiply a posterized noise up and Convert it to Float with Int on, then connect it to Which: Which takes only integers.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Values below 0 pick In 1, and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.",
+      "notes": "Switch passes one of its inputs through, chosen by Which: 0 is In 1, 1 is In 2 and so on. Inputs sets how many there are, from 2 to 10. Which can be a fixed number from its setting, choosing one input for the whole image, or an integer map, choosing per pixel. With Which Reads on 0 to 1, Which is a share of the inputs instead: 0 is In 1, 1 the last, and the inputs split the range evenly between, so any grayscale map picks among them.\n\nUse it to keep several versions of a part of a graph side by side and flip between them while building, or to lay different maps into different areas by an index map. What comes out is one of the inputs unchanged, so it works on colors, grayscale maps, integers and booleans alike — and on whole structures and materials, picked by the setting: a Switch of materials keeps several looks of a part on hand, one of them read on.\n\n### Tips\n- To scatter a few textures by area, set Which Reads to 0 to 1 and connect a cell noise or a random value per cell to Which: no Convert or posterize is needed.\n- To give each area its own input, multiply a posterized noise up and Convert it to Float with Int on, then connect it to Which: Which takes only integers.\n- Keep a few variants of a texture on the inputs and step Which through them to compare looks without rewiring.\n\n### Watch for\n- Values below 0 pick In 1, and values past the last input pick the last one.\n- Lowering Inputs removes the inputs past the new count along with their wires.\n- Unconnected inputs are black.\n- Structures and materials are picked whole by the Which setting, never by a map: while it carries them, nothing can be wired to Which, and a structure or a material can't go in while something is. The one not picked isn't evaluated.",
       "related": [
         "if",
         "if-equal",
@@ -33593,7 +33645,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33685,7 +33737,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -33784,7 +33836,7 @@
           "id": "out",
           "label": "Output",
           "type": "boolean",
-          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types.",
+          "description": "In 1 or In 2, pixel by pixel, passed through unchanged and of the wider of their two types. Two structures or two materials are picked whole, by the settings alone: nothing can be wired to decide then.",
           "adaptive": true
         }
       ],
@@ -42204,6 +42256,290 @@
         "hsl",
         "levels",
         "normal-blend"
+      ]
+    },
+    {
+      "type": "material-transform",
+      "label": "Material Transform",
+      "category": "Material",
+      "description": "Scales, turns and moves a whole material at once, every channel the same way, as UV Transform moves an image: Scale X and Scale Y are its size — 2 is twice as big — Rotation turns it clockwise and Offset moves it, in image widths. Its normals and tangents turn with it, so the relief stays lit from the side it now faces. Pixel Exact moves whole texels without blending any; Keep Tiling snaps the rotation and scale to ones that keep a tileable material tiling. Connect UV to read it along coordinates of your own. Only the channels something reads are evaluated.",
+      "tags": [
+        "material",
+        "transform",
+        "move",
+        "offset",
+        "rotate",
+        "turn",
+        "scale",
+        "tile",
+        "uv"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Material",
+          "type": "material",
+          "description": "The material moved. Unconnected, there is nothing to move and the output gives nothing."
+        },
+        {
+          "id": "uv",
+          "label": "UV",
+          "type": "rg",
+          "description": "Coordinates to read the material at in place of the image’s own, red across and green up, for a mapping of your own. Unconnected, the image’s own coordinates are used."
+        },
+        {
+          "id": "param:scaleX",
+          "label": "Scale X",
+          "type": "grayscale",
+          "description": "How wide the material is drawn, along the image’s own width: 2 is twice as wide, 0.5 half. Set apart from Scale Y to stretch it.",
+          "drives": "scaleX"
+        },
+        {
+          "id": "param:scaleY",
+          "label": "Scale Y",
+          "type": "grayscale",
+          "description": "How tall the material is drawn, along the image’s own height: 2 is twice as tall, 0.5 half.",
+          "drives": "scaleY"
+        },
+        {
+          "id": "param:offsetX",
+          "label": "Offset X",
+          "type": "grayscale",
+          "description": "Moves the material right, in image widths; negative values move it left.",
+          "drives": "offsetX"
+        },
+        {
+          "id": "param:offsetY",
+          "label": "Offset Y",
+          "type": "grayscale",
+          "description": "Moves the material down, in image widths; negative values move it up.",
+          "drives": "offsetY"
+        },
+        {
+          "id": "param:rotation",
+          "label": "Rotation",
+          "type": "grayscale",
+          "description": "Turns the material clockwise about the middle of the image, in degrees. Its normals and tangents turn by the same angle, so the relief stays lit from the side it now faces.",
+          "drives": "rotation",
+          "fromInput": true
+        },
+        {
+          "id": "param:pixelExact",
+          "label": "Pixel Exact",
+          "type": "boolean",
+          "description": "Snaps the transform to one that moves whole texels without blending any: the rotation to a quarter turn, each scale to a whole ratio and the offset to whole pixels. Every normal that comes out is one that went in, turned a quarter.",
+          "drives": "pixelExact",
+          "fromInput": true
+        },
+        {
+          "id": "param:keepTiling",
+          "label": "Keep Tiling",
+          "type": "boolean",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable material tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it. The channels are read as Repeat, whatever Sampling says.",
+          "drives": "keepTiling",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
+          "drives": "sampling",
+          "fromInput": true
+        },
+        {
+          "id": "param:samplingDown",
+          "label": "Sampling Down",
+          "type": "int",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "drives": "samplingDown",
+          "fromInput": true
+        },
+        {
+          "id": "param:filtering",
+          "label": "Filtering",
+          "type": "int",
+          "description": "How the node reads between pixels of its input.",
+          "drives": "filtering",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Material",
+          "type": "material",
+          "description": "The material scaled, turned and moved: every channel of its mode by the same mapping, its normals and tangents turned with it, with its profile’s outputs."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "scaleX",
+          "label": "Scale X",
+          "kind": "float",
+          "description": "How wide the material is drawn, along the image’s own width: 2 is twice as wide, 0.5 half. Set apart from Scale Y to stretch it.",
+          "default": 1,
+          "min": 0.125,
+          "max": 10
+        },
+        {
+          "id": "scaleY",
+          "label": "Scale Y",
+          "kind": "float",
+          "description": "How tall the material is drawn, along the image’s own height: 2 is twice as tall, 0.5 half.",
+          "default": 1,
+          "min": 0.125,
+          "max": 10
+        },
+        {
+          "id": "rotation",
+          "label": "Rotation",
+          "kind": "float",
+          "description": "Turns the material clockwise about the middle of the image, in degrees. Its normals and tangents turn by the same angle, so the relief stays lit from the side it now faces.",
+          "default": 0,
+          "min": -180,
+          "max": 180
+        },
+        {
+          "id": "offsetX",
+          "label": "Offset X",
+          "kind": "float",
+          "description": "Moves the material right, in image widths; negative values move it left.",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "id": "offsetY",
+          "label": "Offset Y",
+          "kind": "float",
+          "description": "Moves the material down, in image widths; negative values move it up.",
+          "default": 0,
+          "min": -1,
+          "max": 1
+        },
+        {
+          "id": "pixelExact",
+          "label": "Pixel Exact",
+          "kind": "bool",
+          "description": "Snaps the transform to one that moves whole texels without blending any: the rotation to a quarter turn, each scale to a whole ratio and the offset to whole pixels. Every normal that comes out is one that went in, turned a quarter.",
+          "default": false
+        },
+        {
+          "id": "keepTiling",
+          "label": "Keep Tiling",
+          "kind": "bool",
+          "description": "Snaps the rotation and the scale to the nearest ones that keep a tileable material tiling: a turn that lands on a whole step across the image, such as a quarter turn or 45°, and a size that fits a whole number of copies along it. The channels are read as Repeat, whatever Sampling says.",
+          "default": false
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the edge, as if the image ended there."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the edge."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "samplingDown",
+          "label": "Sampling Down",
+          "kind": "enum",
+          "description": "What the node reads past the top and bottom edges of its input, where that differs from past the left and right: a trim or strip texture that repeats across and ends at its top and bottom.",
+          "group": "Sampling",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same",
+              "description": "As Sampling says, past every edge."
+            },
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around from the bottom to the top, so the image tiles down."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the top and bottom, the image going on as its own mirror image."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the top and bottom."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the top and bottom."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the top and bottom: nothing is there."
+            }
+          ]
+        },
+        {
+          "id": "filtering",
+          "label": "Filtering",
+          "kind": "enum",
+          "description": "How the node reads between pixels of its input.",
+          "group": "Sampling",
+          "default": "linear",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest",
+              "description": "Takes the nearest pixel: hard, blocky steps, nothing blended."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "Blends the four nearest pixels: smooth."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, and once the image is drawn smaller at all, each pixel averages at least two of its pixels: fine detail never shimmers or beats, at the cost of softening an image shrunk only slightly. Linear stays sharp near full size."
+            }
+          ]
+        }
+      ],
+      "notes": "Material Transform scales, turns and moves a whole material at once, every channel by the same mapping UV Transform moves an image by, so a material used as a node, or one coming out of a Material Blend, can be laid at another size or angle without taking it apart. Scale X and Scale Y are its size — 2 is twice as big, 0.5 half — Rotation turns it clockwise, and Offset moves it, in image widths. Copies smaller than the image repeat as Sampling says.\n\nIts normals and tangents are directions in the surface's frame, so they turn with the picture as Normal UV Transform turns a normal map: the relief stays lit from the side it now faces, and a brushed metal's anisotropy runs along its grain as it now lies. An anisotropy's own Rotation is counted from the tangent, which has turned, so it is left as it is.\n\n### Tips\n- Turn a plank or brick material a quarter turn with Pixel Exact on: whole texels move and every normal that comes out is one that went in.\n- With Keep Tiling on, a tileable material stays tileable whatever angle and size you choose: they snap to the nearest that do.\n- Pair it with Material Blend: blend a material over a turned or shifted copy of itself to break up a repeat.\n- In the Node View it has UV Transform's handles: drag the box to place the material.\n\n### Watch for\n- A channel the material leaves unfilled comes out as its default — a Tangent along U, turned with the rest.\n- Scale and Offset move no directions, only where they are read from; only Rotation turns them.\n- Only the channels something reads are evaluated: an Extract reading Base Color alone costs one pass.",
+      "related": [
+        "uv-transform",
+        "normal-uv-transform",
+        "material-adjust",
+        "material-blend",
+        "material-extract"
       ]
     },
     {

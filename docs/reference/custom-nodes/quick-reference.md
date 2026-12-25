@@ -79,8 +79,10 @@ See [Types](types.md), and [Conversions](types.md#conversions) for how one becom
 | Value | Is |
 | --- | --- |
 | `uv` | The pixel's place, 0 to 1 across and down from the top-left, at pixel centres |
-| `Resolution` | The image's size in pixels, a `float` (images are square) |
-| `TexelSize` | One pixel in `uv` units, `1 / Resolution` |
+| `Resolution` | The image's longer side in pixels, a `float` |
+| `TexelSize` | One pixel of the longer side in `uv` units, `1 / Resolution` |
+| `ImageSize` | The image's width and height in pixels, a `float2` |
+| `TexelStep` | One pixel along each side in `uv` units, `1 / ImageSize` |
 | `Iteration` | In a repeating pass, the round being drawn, from 0 |
 
 See [How a node runs](how-a-node-runs.md).

@@ -16,7 +16,7 @@ Every material of the project, each map packed the way that engine reads it. `--
 
 ## Several engines or sizes at once {#several-engines-or-sizes}
 
-Several sizes of one export are one run: `--resolution` takes them with commas between, and each file's name ends in its size.
+Several sizes of one export are one run: `--resolution` takes them with commas between, and each file's name ends in its size. One number is the longer side of a material that is not square, in its own shape; a width and height, as `2048x1024`, write the maps in that shape whatever the material's.
 
 ```sh
 sstmf export Rocks.sstmfproj --engine unreal --resolution 1024,2048,4096 --out maps

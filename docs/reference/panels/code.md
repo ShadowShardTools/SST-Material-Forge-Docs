@@ -93,7 +93,7 @@ The list is as tall as it needs, up to about a third of the panel, and scrolls p
 
 ### Completion {#completion}
 
-As you type a word, a list of the language's words that match it opens under the cursor: keywords, types, the attributes (marked *attribute*), the values every pass can read (`Resolution`, `TexelSize`, `Iteration`), the image reads (`Sample`, `SampleLevel`, `SamplePoint`, `Load`) and every built-in function. Words that begin with what you typed come first, then words that hold its letters in the same order. <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens the list where you are without typing.
+As you type a word, a list of the language's words that match it opens under the cursor: keywords, types, the attributes (marked *attribute*), the values every pass can read (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`), the image reads (`Sample`, `SampleLevel`, `SamplePoint`, `Load`) and every built-in function. Words that begin with what you typed come first, then words that hold its letters in the same order. <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens the list where you are without typing.
 
 ![The completion list open under a half-typed word, offering smoothstep](/img/guide/code-panel/completion.png)
 
