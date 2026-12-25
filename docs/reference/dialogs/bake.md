@@ -22,7 +22,7 @@ The line at the top says what is baked: the preset and whether it has changed, o
 | **All maps** | File type and depth for every row at once. A row changed afterwards keeps its own choice | The last one used; PNG 8-bit at first |
 | **Normal map** | Which way the green channel of a written normal map points: +Y, as the graph has it, or −Y, flipped as it is written. Only the normal map is flipped, never a packed image. Shown when there is a normal map; a studio preset may set it | The last one used; +Y at first |
 | **Color space** | The space color maps are written in: sRGB, Linear Rec. 709, ACEScg, ACES2065-1 or Display P3, over a preset's own. Data maps — normal, roughness, height and the rest, and packed files — stay as computed. A linear space in an 8-bit file bands, and says so (see [Color in exported files](../../concepts/color.md#color-in-exported-files)) | **sRGB (linear in float files)** |
-| **Quality** | How finely JPEG and WebP keep the picture, 50% to 100%. Shown while a row is JPEG or WebP | 92% |
+| **Quality** | How finely JPEG, WebP and JPEG XL lossy keep the picture, 50% to 100%. Shown while a row is one of them | 92% |
 
 Choosing another **Engine** puts every row back to that preset's own types and ticks. A studio preset file that cannot be read says why under the list (see [Preset files](../studio-pipeline.md#preset-files)).
 
@@ -34,7 +34,7 @@ Every file the bake can write is a row.
 | --- | --- |
 | Tick | Whether the file is written. The tick in the header turns every row on — or, with all on, every row off. A map with nothing connected cannot be ticked |
 | **Map** | The map, and under it, for a packed image, what each channel carries |
-| **Format** | The file type: PNG, TGA, TIFF, JPEG, WebP, OpenEXR, Radiance HDR, DDS or KTX2 |
+| **Format** | The file type: PNG, TGA, TIFF, JPEG, WebP, OpenEXR, Radiance HDR, JPEG XL, JPEG XL lossy, DDS or KTX2 |
 | **Encoding** | The bits a channel the type allows (8, 16 or 32), or for DDS and KTX2 the block format: **Auto**, **BC1**, **BC3**, **BC4**, **BC5**, **BC6H** or **BC7** |
 | **File** | The name the file will have, or *nothing connected* |
 

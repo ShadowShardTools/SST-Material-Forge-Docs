@@ -20,7 +20,7 @@ When no node does what you need, write one. A custom node is a short piece of co
 }
 ```
 
-![The Ripple node's output: a brick wall pushed into rings spreading from the centre](/img/guide/custom-nodes/hub-ripple.png)
+![The Ripple node's output: a brick wall pushed into rings spreading from the center](/img/guide/custom-nodes/hub-ripple.png)
 
 ## Making a node {#making-a-node}
 
@@ -61,7 +61,7 @@ Everything outside a function declares the node. A declaration is marked with an
 [Input("In")] Texture2D<float4> Source;
 [Input("Mask", Default = 1)] Texture2D<float> Mask;
 [Param("Frequency", 1, 64)] float Frequency = 12;
-[Param("Centre")] float2 Centre = float2(0.5, 0.5);
+[Param("Center")] float2 Center = float2(0.5, 0.5);
 [Color("Tint")] float3 Tint = float3(1, 0.9, 0.8);
 [Toggle("Invert")] bool Invert = false;
 [Option("Mode", "Add", "Multiply")] int Mode = 0;

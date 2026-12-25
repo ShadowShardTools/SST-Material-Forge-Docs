@@ -81,7 +81,7 @@ Scenes:
 | Light a model from a chosen side and keep it lit as it moves | Pick the light, switch **Anchored** on under **Anchor**, drop the model on **Model**, and pick a preset or drag **Orbit** and **Elevation** (see [Anchor](./light.md#anchor)). |
 | Make a fill light that gives no highlight | Set the light's **Specular** to 0% under [Emission](./light.md#emission). |
 | Light only some models | Name the scene's light layers in a [light group](./light-group.md#light-layers), put each mesh on its layers ([Mesh](./mesh.md)), and tick the layers in the light's **Light Layers**. |
-| Render with a see-through background | Set the camera's **Background** to **Color** and lower the color's opacity; save as PNG, TGA, TIFF, WebP or OpenEXR (see [Light and background](./camera.md#light-and-background)). |
+| Render with a see-through background | Set the camera's **Background** to **Color** and lower the color's opacity; save as PNG, TGA, TIFF, WebP, JPEG XL or OpenEXR (see [Light and background](./camera.md#light-and-background)). |
 | Ray trace a camera's picture | Set its **Renderer** to **Ray Traced** under [Rendering](./camera.md#rendering), and its **Render Samples** for Render image. |
 | Focus on one point of the model | In the camera's render profile, switch [Depth of field](./render-profile.md#depth-of-field) on with **Focus** set to **Focus Point**, then place the camera's [focus point](./focus-point.md). |
 | Tile a material more on one mesh | Pick the mesh and raise its **Tiling** under [Material slots](./mesh.md#material). |

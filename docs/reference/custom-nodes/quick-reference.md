@@ -78,7 +78,7 @@ See [Types](types.md), and [Conversions](types.md#conversions) for how one becom
 
 | Value | Is |
 | --- | --- |
-| `uv` | The pixel's place, 0 to 1 across and down from the top-left, at pixel centres |
+| `uv` | The pixel's place, 0 to 1 across and down from the top-left, at pixel centers |
 | `Resolution` | The image's longer side in pixels, a `float` |
 | `TexelSize` | One pixel of the longer side in `uv` units, `1 / Resolution` |
 | `ImageSize` | The image's width and height in pixels, a `float2` |

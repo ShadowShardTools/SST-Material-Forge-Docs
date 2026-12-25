@@ -61,7 +61,7 @@ These act on the selected nodes, groups and comments of the graph, each as one s
 
 | Item | What it does |
 | --- | --- |
-| **Align left**, **Align center**, **Align right** | Lines up their left edges, centres or right edges. Two or more selected |
+| **Align left**, **Align center**, **Align right** | Lines up their left edges, centers or right edges. Two or more selected |
 | **Align top**, **Align middle**, **Align bottom** | Lines up their top edges, middles or bottom edges. Two or more selected |
 | **Distribute horizontally**, **Distribute vertically** | Spaces them evenly across or down. Three or more selected |
 | **Snap to grid** | A tick: dragged and nudged nodes, groups and comments land on the grid |

@@ -34,7 +34,7 @@ The **Arrange** menu lines up the selected nodes, groups and comments, each as o
 
 | Item | What it does |
 | --- | --- |
-| **Align left**, **Align center**, **Align right** | Lines up their left edges, centres or right edges, within the selection's own bounds. Two or more selected |
+| **Align left**, **Align center**, **Align right** | Lines up their left edges, centers or right edges, within the selection's own bounds. Two or more selected |
 | **Align top**, **Align middle**, **Align bottom** | Lines up their top edges, middles or bottom edges. Two or more selected |
 | **Distribute horizontally**, **Distribute vertically** | Spaces them evenly across or down, the first and last staying put. Three or more selected |
 | **Snap to grid** | A tick: dragged and nudged items land on the grid |

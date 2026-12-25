@@ -67,7 +67,7 @@ This is the quickest way to build a chain: drag from the last node's output, typ
 | A node from the [Nodes](../nodes.md) panel | That node |
 | An asset from the [Asset Library](../asset-library.md) | Copied into the project first, then a texture (an EXR or HDR too) as a **Constant** of type **Texture**, a drawing as an **SVG** node, a font in a **Text** node, a custom node as itself, a model as above. A package, a color LUT or an IES profile is only added to the project |
 
-A node dropped is placed centred across the pointer, its top just above it; a node picked from the node menu has its top left corner where the menu opened.
+A node dropped is placed centered across the pointer, its top just above it; a node picked from the node menu has its top left corner where the menu opened.
 
 ## Nodes the editor adds for you {#nodes-added-for-you}
 

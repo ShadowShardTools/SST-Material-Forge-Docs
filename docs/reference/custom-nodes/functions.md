@@ -44,7 +44,7 @@ Angles are in radians.
 ```hlsl body
 float2 p = uv - 0.5;
 float angle = atan2(p.y, p.x);                 // from -π to π: y first
-float spokes = 0.5 + 0.5 * cos(angle * 6);     // six spokes around the centre
+float spokes = 0.5 + 0.5 * cos(angle * 6);     // six spokes around the center
 float2 heading = float2(cos(radians(45)), sin(radians(45)));
 float tilt = degrees(asin(0.5));               // 30
 ```
@@ -114,13 +114,13 @@ float3 light = normalize(float3(-1, -1, 2));
 float lit = saturate(dot(n, light));                     // how much n faces the light
 float3 bounced = reflect(-light, n);
 float3 side = cross(n, float3(0, 0, 1));
-float fromCentre = distance(uv, 0.5);                   // the scalar spreads to float2(0.5, 0.5)
+float fromCenter = distance(uv, 0.5);                   // the scalar spreads to float2(0.5, 0.5)
 ```
 
 | Function | Gives | Notes |
 | --- | --- | --- |
 | `length(v)` | `float` | |
-| `distance(a, b)` | `float` | `length(a - b)`. A scalar argument spreads: `distance(uv, 0.5)` is the distance from the centre. |
+| `distance(a, b)` | `float` | `length(a - b)`. A scalar argument spreads: `distance(uv, 0.5)` is the distance from the center. |
 | `dot(a, b)` | `float` | For vectors; two single numbers are an error — multiply them. |
 | `cross(a, b)` | `float3` | For `float3`s; a `float4` is cut with a warning, a `float2` is an error. |
 | `normalize(v)` | `floatN` | `v` at length 1, for a vector; a single number is an error. Not defined for a zero vector: add a tiny offset, or test the length first. |
@@ -270,7 +270,7 @@ float4 reads(float2 uv) {
 }
 ```
 
-`uv` runs from 0 to 1 across the image, and a pixel's centre is at `(x + 0.5) / size`. Where a read lands past the edge, the node's **Sampling** setting decides what it finds: **Repeat**, the default, wraps round to the other side, so an image that tiles stays tiling; **Mirror** reflects at the edge, so the image goes on as its own mirror image; **Black**, **White** and **Transparent** give that color outside the image. **Sampling Down** gives the top and bottom edges a choice of their own, for an image that tiles one way only; on **Same**, the default, they follow Sampling. These settings appear on a node as soon as its code reads an image.
+`uv` runs from 0 to 1 across the image, and a pixel's center is at `(x + 0.5) / size`. Where a read lands past the edge, the node's **Sampling** setting decides what it finds: **Repeat**, the default, wraps round to the other side, so an image that tiles stays tiling; **Mirror** reflects at the edge, so the image goes on as its own mirror image; **Black**, **White** and **Transparent** give that color outside the image. **Sampling Down** gives the top and bottom edges a choice of their own, for an image that tiles one way only; on **Same**, the default, they follow Sampling. These settings appear on a node as soon as its code reads an image.
 
 An input with nothing connected reads its `Default` everywhere (see [Inputs](syntax.md#inputs)). A pass reads only images drawn before it, and a repeating pass its own last round (see [Passes and outputs](syntax.md#passes-and-outputs)). Each read costs 32 units of the [work limit](limits.md#work).
 
@@ -288,7 +288,7 @@ The five are names every node has: a global of one of their names is an error, `
 
 ```hlsl body
 float2 pixel = floor(uv * ImageSize);              // the pixel's column and row
-float2 centre = (pixel + 0.5) * TexelStep;         // its centre again: uv itself
+float2 center = (pixel + 0.5) * TexelStep;         // its center again: uv itself
 float sizeInPixels = 0.25 * Resolution;            // a quarter of the longer side, in pixels
 int round = Iteration;
 ```

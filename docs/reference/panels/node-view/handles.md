@@ -32,14 +32,14 @@ A node shows its handles only where it can be placed:
 | Gesture | UV Transform | Text, SVG | Crop |
 | --- | --- | --- | --- |
 | Drag inside | Moves it, its **Offset** kept within a whole image either way | Moves it | Slides it without resizing, stopping at the image's edges |
-| Drag a corner | Resizes both ways about the centre: the corner follows the pointer | Sizes the text (**Size**) or drawing (**Scale**) about the centre | Moves that corner; the opposite corner stays where it is |
+| Drag a corner | Resizes both ways about the center: the corner follows the pointer | Sizes the text (**Size**) or drawing (**Scale**) about the center | Moves that corner; the opposite corner stays where it is |
 | Drag an edge handle | Stretches the one axis it faces | — | Moves that side; the opposite side stays |
-| Drag the knob | Turns it about its centre | Turns it | Turns the crop about its own centre |
+| Drag the knob | Turns it about its center | Turns it | Turns the crop about its own center |
 | Double-click inside | Puts back the node's own starting placement: no scale, turn or offset | Puts back its starting size, place and turn | Puts back the starting crop, a tenth in from each side |
 | <kbd>Shift</kbd> while dragging | Moves by eighths of the image, sizes by quarters, turns by 15° | Moves by eighths, sizes in steps of 0.05, turns by 15° | Moves and sets sides by eighths, turns by 15° |
 | <kbd>Esc</kbd> while dragging | Puts it back where the drag began | | |
 
-The knob sits inside the frame's top edge, on the line from the centre, so it stays in reach however large the frame grows. The handles keep their size on the screen at any zoom, and the frame reaches past the image's edges: an enlarged frame's corners can be grabbed outside the picture. Drag anywhere outside the frame to pan.
+The knob sits inside the frame's top edge, on the line from the center, so it stays in reach however large the frame grows. The handles keep their size on the screen at any zoom, and the frame reaches past the image's edges: an enlarged frame's corners can be grabbed outside the picture. Drag anywhere outside the frame to pan.
 
 A **Crop** is drawn over the image arriving at its input, not over its own output — a stretched crop fills its frame however it is set, so a frame over its result would always look the same. The footer starts *Showing its input*. Its edges are its **Left**, **Right**, **Top** and **Bottom**, so a corner or edge moves the side it is on, the way a crop tool does.
 
@@ -108,7 +108,7 @@ Every handle, curve point and Bézier handle can be reached and moved from the k
 
 A run of nudges on one handle is one step of undo, however slowly it is pressed; moving the handle any other way — a drag, a value typed, <kbd>Ctrl</kbd>+<kbd>Z</kbd> — begins a new run from where it then stands. A key a handle takes goes no further, so the graph's own shortcuts do not take it too; <kbd>Ctrl</kbd>+<kbd>Z</kbd> and the other editor shortcuts go on working.
 
-Each handle is named for screen readers, and each nudge is said — where the frame's centre is, how large it is and how far it is turned, or where a point stands:
+Each handle is named for screen readers, and each nudge is said — where the frame's center is, how large it is and how far it is turned, or where a point stands:
 
 | Handle | Its name |
 | --- | --- |

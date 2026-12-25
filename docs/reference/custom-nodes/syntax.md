@@ -171,7 +171,7 @@ A function is a return type, a name, parameters in parentheses and a body in bra
 [Output("Out")] float4 Main(float2 uv) { return Blurred.Sample(uv) * 2; }
 ```
 
-A function marked `[Pass]` or `[Output]` is drawn once for every pixel of the node's image. It takes `uv`, the pixel's centre from 0 to 1 across the image, and returns a `float`, `float2`, `float3` or `float4`. The parameter may have another name, or be left out when the pass does not need it.
+A function marked `[Pass]` or `[Output]` is drawn once for every pixel of the node's image. It takes `uv`, the pixel's center from 0 to 1 across the image, and returns a `float`, `float2`, `float3` or `float4`. The parameter may have another name, or be left out when the pass does not need it.
 
 - `[Output("Label")]` makes the function an output port, its kind set by what it returns (see [Ports and settings](types.md#ports-and-settings)). Without a label, the port shows the function's name. A node needs at least one output.
 - `[Pass]` makes it a step between, which later functions read by its name: `Blurred.Sample(uv)`.

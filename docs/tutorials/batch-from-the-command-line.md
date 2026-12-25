@@ -61,7 +61,7 @@ The command is `sstmf`: `sstmf.cmd` on Windows, `sstmf` on Linux, in the applica
    sstmf export Bricks.sstmfproj --material "Brick Wall" --resolution 4096 --format png16 --out maps/4k
    ```
 
-   `--resolution` takes 64, 128, 256 and so on up to 8192; `--format` takes `png8`, `png16`, `tga`, `tiff8`, `tiff16`, `jpeg`, `webp`, `exr16`, `exr32`, `hdr`, `dds` and `ktx2`. A map larger than the GPU holds at once is drawn in tiles, as in the editor.
+   `--resolution` takes 64, 128, 256 and so on up to 8192; `--format` takes `png8`, `png16`, `tga`, `tiff8`, `tiff16`, `jpeg`, `webp`, `exr16`, `exr32`, `hdr`, `jxl8`, `jxl16`, `jxl32`, `dds` and `ktx2`. A map larger than the GPU holds at once is drawn in tiles, as in the editor.
 3. Write the files a game engine reads, packed the way it reads them:
 
    ```sh

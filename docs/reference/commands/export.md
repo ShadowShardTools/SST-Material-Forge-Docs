@@ -30,7 +30,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 | `--normals <convention>` | The normal map's green: up (`opengl`) or down (`directx`). | The preset file's, or `opengl` |
 | `--colorspace <space>` | The space color maps are written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](#color-spaces)). Data maps stay as computed. | The preset file's, or sRGB — linear in a float format |
 | `--resolution <pixels>` | The maps' size: 64, 128, 256, 512, 1024, 2048, 4096 or 8192. Several with commas between (`512,1024,2048`) write the maps at each size in turn, into the one folder: each file's name ends in its size. | The material's own |
-| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--quality <percent>` | JPEG, WebP and lossy JPEG XL quality, 1 to 100. | 92 |
 | `--out <folder>` | The folder to write into, made if need be. | The working folder |
 | `--name <template>` | Name each file from a template (below). | `material_preset_map_size` |
 | `--layers` | Write each material's maps as the layers of one OpenEXR file (below). | A file a map |
@@ -138,7 +138,7 @@ A material whose mode is not lit has no channels an engine packs: its maps are w
 
 ### Formats {#formats}
 
-`--format` takes a format's id, or a file extension, which picks the first format written with it: `png` is `png8`, `exr` is `exr16`, `tif` is `tiff8`, `dds` and `ktx2` choose block compression for each map.
+`--format` takes a format's id, or a file extension, which picks the first format written with it: `png` is `png8`, `exr` is `exr16`, `tif` is `tiff8`, `jxl` is `jxl8`, `dds` and `ktx2` choose block compression for each map.
 
 | `--format` | Format | Notes |
 | --- | --- | --- |
@@ -150,6 +150,8 @@ A material whose mode is not lit has no channels an engine packs: its maps are w
 | `webp` | WebP | Smaller than JPEG at the same quality; `--quality` too. |
 | `exr16`, `exr32` | OpenEXR half float, full float | HDR, ZIP-compressed; keeps values outside 0 to 1. |
 | `hdr` | Radiance HDR | HDR in RGBE; lower precision than OpenEXR, no negatives. |
+| `jxl8`, `jxl16`, `jxl32` | JPEG XL 8-bit, 16-bit, full float | Lossless, in smaller files than PNG or OpenEXR; `jxl32` keeps values outside 0 to 1. |
+| `jxl8-lossy`, `jxl16-lossy`, `jxl32-lossy` | JPEG XL lossy 8-bit, 16-bit, float | The smallest files; `--quality` sets how much is lost. |
 | `dds`, `ktx2` | DDS or KTX2, block compressed | Compressed as GPUs read it, with mip maps; each map in the compression that suits it (below). |
 | `dds-bc1` … `dds-bc7`, `ktx2-bc1` … `ktx2-bc7` | DDS or KTX2 in one named compression | Every map in that one. |
 

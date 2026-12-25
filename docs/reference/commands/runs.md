@@ -45,7 +45,7 @@ Options:
   --turntable <frames>   Render the scene's models turning once about their middle in this many
                          frames, the lights and camera still: --out names each, its #### the frame's
                          number (turn_####.png), or _0000 added.
-  --quality <percent>    JPEG and WebP quality, 1 to 100. Left out: 92.
+  --quality <percent>    JPEG, WebP and lossy JPEG XL quality, 1 to 100. Left out: 92.
 ...
 ```
 

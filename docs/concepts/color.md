@@ -10,7 +10,7 @@ Color passes through several hands on its way from a graph to a screen or a file
 
 A graph holds a color as an ordinary image stores it: **sRGB**, the encoding of a photo, a PNG you painted and every color picker. The hex, RGB and HSL fields of the color picker, a Constant's color, a gradient's stops and an imported 8-bit or 16-bit image are all these values, so a color you type is the color you see. Blends and adjustments work on the values as they are.
 
-**Linear** values stand for the light itself: twice the value is twice the light. The 3D View lights a surface in linear light, and float files (EXR, Radiance HDR, float TIFF) store linear light. The **Colorspace Conversion** node (Adjustments) turns a color from one to the other — or to HSV — when you want to work in light on purpose, for example to add two lights together (see [Color and tone](./node-families/color-and-tone.md)).
+**Linear** values stand for the light itself: twice the value is twice the light. The 3D View lights a surface in linear light, and float files (EXR, Radiance HDR, float TIFF and JPEG XL) store linear light. The **Colorspace Conversion** node (Adjustments) turns a color from one to the other — or to HSV — when you want to work in light on purpose, for example to add two lights together (see [Color and tone](./node-families/color-and-tone.md)).
 
 ## Color data and non-color data {#color-and-non-color-data}
 
@@ -24,7 +24,7 @@ The 3D View decodes the color channels from sRGB into linear light before it sha
 
 ## Images coming in {#images-coming-in}
 
-An 8-bit or 16-bit image — PNG, JPEG, TIFF and the rest — is used exactly as stored, whether it holds a photo or a roughness map. A float image (EXR, HDR, 32-bit float TIFF) holds linear light, so the image's own **Color Space**, one of its import settings in its Properties, decides what happens to it — wherever it is read:
+An 8-bit or 16-bit image — PNG, JPEG, TIFF and the rest — is used exactly as stored, whether it holds a photo or a roughness map. A float image (EXR, HDR, 32-bit float TIFF) holds linear light, as does a JPEG XL file that says so, so the image's own **Color Space**, one of its import settings in its Properties, decides what happens to it — wherever it is read:
 
 | Color Space | Use it for |
 | --- | --- |
@@ -63,8 +63,8 @@ A color LUT is a color table from a grading tool, a `.cube` file holding a 3D ta
 
 | Written as | Color channels | Data channels |
 | --- | --- | --- |
-| PNG, TGA, TIFF, JPEG, WebP (8 and 16-bit) | sRGB | Exactly as computed |
-| OpenEXR, Radiance HDR | Linear light | Exactly as computed |
+| PNG, TGA, TIFF, JPEG, WebP, JPEG XL (8 and 16-bit) | sRGB | Exactly as computed |
+| OpenEXR, Radiance HDR, JPEG XL (32-bit) | Linear light | Exactly as computed |
 | DDS, KTX2 | sRGB in BC7, BC1 and BC3; linear light in BC6H | Exactly as computed |
 
 **Color space**, in the Bake dialog and in Render Image, writes color in another space: **sRGB**, **Linear Rec. 709**, **ACEScg** and **ACES2065-1** (the ACES spaces, in linear light) or **Display P3** (wide-gamut screens, with the sRGB curve). On export only the color channels are converted; data channels stay as computed. A linear space wants a 16-bit or float file: in 8 bits its dark tones band. The command line's `--colorspace` does the same (see [Color spaces](../reference/commands/export.md#color-spaces)).

@@ -17,7 +17,7 @@ This page is the panel's reference. The pages under it go further:
 ## Quick start {#quick-start}
 
 1. **Click a node** in the graph. The Node View shows its output; its name is at the left of the footer.
-2. **Turn the wheel** over the image to zoom, and **drag** with the left or middle button to move it. **Reset view** (the frame button in the header) puts it back at 100%, centred.
+2. **Turn the wheel** over the image to zoom, and **drag** with the left or middle button to move it. **Reset view** (the frame button in the header) puts it back at 100%, centered.
 3. **Press Tile 3×3** in the footer to see the image repeated three by three: a seam shows as a line or a jump between copies.
 4. **Alt-click R, G, B or A** to see one channel alone, in gray; Alt-click it again for all four.
 5. **Select a UV Transform, Crop, Text, SVG or Perspective Pin** and drag the handles over the image to place it; select a curve node and drag its points (see [Handles and curves](handles.md)).
@@ -29,7 +29,7 @@ This page is the panel's reference. The pages under it go further:
 | --- | --- |
 | Move the image | Drag with the left or the middle button anywhere a handle is not. The middle button pans even where the left one places, draws or paints |
 | Zoom | Turn the wheel over the view: from 10% to 800%, about the middle of the image |
-| Go back to 100%, centred | **Reset view** in the header. On a structure's fields, it frames the whole grid instead; while the Cage Brush paints on the model in 3D, it frames the model, as <kbd>F</kbd> does |
+| Go back to 100%, centered | **Reset view** in the header. On a structure's fields, it frames the whole grid instead; while the Cage Brush paints on the model in 3D, it frames the model, as <kbd>F</kbd> does |
 | See the zoom | The number at the right end of the footer; none while the Cage Brush paints on the model in 3D, whose camera goes nearer and farther instead |
 
 At 100% the image is drawn 220 screen points across, whatever its resolution, and its pixels are drawn as sharp squares when zoomed in rather than blurred. The zoom, the pan, the channels shown and Tile 3×3 belong to the view and stay as they are while you select other nodes; they start afresh when the view is opened again.
@@ -66,7 +66,7 @@ The header holds the view's own buttons, on the tab's row. Where the panel is to
 | **Draw** (a pen) | Shown for a node with a curve. On, the left button draws a stroke freehand over the image, which becomes the curve — or a new path, for a node that holds several. Off, the left button pans. Its tooltip: *Draw a curve freehand*. See [Drawing a curve freehand](handles.md#drawing-a-curve-freehand) |
 | **Gizmos** — left half | Shows or hides at once everything drawn over the image to work by: lit while they are shown, gray while hidden. Each gizmo keeps its own setting while they are hidden |
 | **Gizmos** — the arrow | Opens the list of gizmos, each with its checkbox: **Grid** (see [The grid](#the-grid)), **Pixel values** and **Histogram** (see [Pixel values and histogram](#pixel-values-and-histogram)). While the Cage Brush paints on the model in 3D, the list is that mode's own: **Axes**, **Grid** and **Wireframe** (see [Painting on the model](structures-and-bakes.md#painting-on-the-model)). A press outside the list, or <kbd>Esc</kbd>, puts it away |
-| **Reset view** (a frame) | Back to 100%, centred; on a structure's fields, the whole grid framed; painting on the model in 3D, the model framed |
+| **Reset view** (a frame) | Back to 100%, centered; on a structure's fields, the whole grid framed; painting on the model in 3D, the model framed |
 
 ![The Gizmos list open under the Node View's header, with Grid checked](/img/guide/node-view/gizmos-menu.png)
 

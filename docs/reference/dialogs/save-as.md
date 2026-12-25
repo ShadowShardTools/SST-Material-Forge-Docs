@@ -15,7 +15,7 @@ The node is rendered with every channel, whatever the view shows, and with the g
 | **Name** | The file's name, without its extension, which is shown after it. Until you type one it follows the resolution: *material*\_*node*\_*size*, lower case with spaces as hyphens | `wall_blur_2048` |
 | **Resolution** | 64, 128, 256, 512, 1024, 2048, 4096 or 8192 pixels square | 2048 × 2048 |
 | **Format** | File type and depth (or block format for DDS and KTX2), as in the bake's table (see [Bake](./bake.md#the-map-table)) | PNG 8-bit |
-| **Quality** | For JPEG and WebP: how finely the picture is kept, 50% to 100% | 92% |
+| **Quality** | For JPEG, WebP and JPEG XL lossy: how finely the picture is kept, 50% to 100% | 92% |
 | **Save to** | **A file…** — you choose where when you press **Save…** (a download in a browser). **Asset Library** — kept in your asset library, in the folder chosen beside it (**Library** for its top). **Package** — added to that package's Textures, in Resources, for its materials to use; an EXR or HDR too, as a texture at full precision | A file… |
 
 Resolution, format and where it is saved are remembered on this computer for the next time; the package offered first is the one the graph is in.

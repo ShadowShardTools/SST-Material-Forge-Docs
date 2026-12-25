@@ -20,21 +20,21 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 
 | Option | | Left out |
 | --- | --- | --- |
-| `--out <file>` | The image file to write. *Required.* Its extension says the format: `.png`, `.exr`, `.tif`, `.jpg`, `.webp`, `.tga`, `.hdr` (TIFF is `.tif`, not `.tiff`). | |
+| `--out <file>` | The image file to write. *Required.* Its extension says the format: `.png`, `.exr`, `.tif`, `.jpg`, `.webp`, `.jxl`, `.tga`, `.hdr` (TIFF is `.tif`, not `.tiff`). | |
 | `--scene <name>` | The scene, by name. | The scene the project shows |
 | `--camera <name>` | The camera, by name. | The scene's camera |
 | `--renderer <renderer>` | `raster` or `raytraced`, in place of the camera's own. | The camera's |
 | `--profile <name>` | A render profile to use instead of the camera's own. | The camera's |
 | `--size <WxH>` | The image's size, 16 to 8192 a side: `3840x2160`, or `2048` for a square. Several with commas between (`1920x1080,3840x2160`) render each in turn, the size added to the file's name: `shot_1920x1080.png`. | The camera's own |
 | `--samples <count>` | Samples a pixel, 1 to 65536, for a Ray Traced render. | The camera's render samples |
-| `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit |
+| `--format <format>` | The format, where the extension has more than one: `png16`, `tiff16`, `exr32`, `jxl8-lossy`. It must match the extension. | The extension's first: PNG 8-bit, OpenEXR half float, TIFF 8-bit, JPEG XL 8-bit lossless |
 | `--raw` | In a float format (`exr16`, `exr32`, `hdr`), the light as rendered, before the render profile, for grading elsewhere. | The picture as the profile shows it |
 | `--colorspace <space>` | The space the picture is written in: `srgb`, `linear`, `acescg`, `aces2065-1` or `display-p3` (see [Color spaces](./export.md#color-spaces)). | sRGB; linear in a float format |
 | `--shape <shape>` | Render on a built-in shape — `sphere`, `cube`, `cylinder`, `plane` or `torus-knot` — instead of the scene (below). | The scene |
 | `--material <name>` | With `--shape`: the material on it, by name, Explorer path or id. | The project's one material |
 | `--yaw <degrees>`, `--pitch <degrees>` | With `--shape`: how far round the shape the camera stands, and how far above it, −89 to 89. | 30 and 20 |
 | `--turntable <frames>` | Render the scene's models turning once about their middle, in 2 to 3600 frames; the lights, the environment and the camera stay still. | One still |
-| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--quality <percent>` | JPEG, WebP and lossy JPEG XL quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
 | `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
@@ -158,7 +158,7 @@ Every material, or those named, pictured on a scene's models in one grid image, 
 
 | Option | | Left out |
 | --- | --- | --- |
-| `--out <file>` | The image to write: `.png`, `.jpg`, `.webp`, `.tga` or `.tif`. *Required.* | |
+| `--out <file>` | The image to write: `.png`, `.jpg`, `.webp`, `.jxl`, `.tga` or `.tif`. *Required.* | |
 | `--material <name>` | A material, by name, Explorer path or id. Repeatable. | Every material |
 | `--scene <name>`, `--camera <name>` | Where they are pictured. | The shown scene, its camera |
 | `--shape <shape>`, `--yaw`, `--pitch` | Picture each on a built-in shape instead, as `render` does (see [On a built-in shape](#on-a-built-in-shape)). | The scene's models |
@@ -166,7 +166,7 @@ Every material, or those named, pictured on a scene's models in one grid image, 
 | `--columns <count>` | Pictures across. | As near a square as they make |
 | `--plain` | No names under the pictures. | Named |
 | `--format <format>` | The format, where the extension has more than one. | The extension's first |
-| `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
+| `--quality <percent>` | JPEG, WebP and lossy JPEG XL quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
 

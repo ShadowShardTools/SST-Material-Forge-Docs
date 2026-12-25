@@ -29,7 +29,7 @@ Each setting applies to files imported from then on. **Reset page…** at the to
 
 ### Color space {#color-space}
 
-How an image's values are taken. **Choices:** **Auto**, as its file says — EXR, HDR and float TIFF hold linear light, the rest sRGB; **sRGB**, its values used as they are stored; **Linear**, its values are linear light. **Default:** Auto. A normal or grayscale map takes its values as they are whatever this says.
+How an image's values are taken. **Choices:** **Auto**, as its file says — EXR, HDR, float TIFF and a JPEG XL that says so hold linear light, the rest sRGB; **sRGB**, its values used as they are stored; **Linear**, its values are linear light. **Default:** Auto. A normal or grayscale map takes its values as they are whatever this says.
 
 ### Max size {#max-size}
 

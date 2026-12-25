@@ -30,17 +30,17 @@ That is a whole node. `[Output("Out")]` makes the function an output port called
 [Node("Rings", Category = "Tour", Description = "Rings around a point.")]
 
 [Param("Rings", 1, 32)] float Count = 8;
-[Param("Centre")] float2 Centre = float2(0.5, 0.5);
+[Param("Center")] float2 Center = float2(0.5, 0.5);
 [Param("Sharpness", 1, 16)] float Sharpness = 1;
 
 [Output("Out")] float Main(float2 uv) {
-    float d = distance(uv, Centre);
+    float d = distance(uv, Center);
     float wave = 0.5 + 0.5 * cos(d * Count * 6.2831853);
     return pow(wave, Sharpness);
 }
 ```
 
-![Rings: soft concentric rings around the centre of the image](/img/guide/custom-nodes/tour-rings.png)
+![Rings: soft concentric rings around the center of the image](/img/guide/custom-nodes/tour-rings.png)
 
 - `[Node(…)]` names the node and the heading it is listed under in the node menu's **Custom** category.
 - `[Param("Rings", 1, 32)]` turns the global after it into a slider from 1 to 32 in the node's Properties, labelled **Rings**; `= 8` is where it starts. The code reads it by its own name, `Count`, and cannot change it.

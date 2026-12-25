@@ -39,7 +39,7 @@ For a value you look at again and again, keep a setting that picks what the node
 
 [Output("Out")] float4 Main(float2 uv)
 {
-    float d = length(uv - 0.5) * 2;           // 0 at the centre, 1 at the edges' middles
+    float d = length(uv - 0.5) * 2;           // 0 at the center, 1 at the edges' middles
     float bands = frac(d * Rings);
     float ring = smoothstep(0.4, 0.5, bands) - smoothstep(0.5, 0.6, bands);
 

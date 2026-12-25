@@ -16,7 +16,7 @@ Each recipe is a whole node, with a picture of what it draws and notes on how it
 | [Noise in layers](#layered-noise) | Add layers of noise that tile; loop to a setting. |
 | [Cells](#cells) | Find the nearest of scattered points. |
 | [A warp](#warp) | Move where an image is read from. |
-| [A kaleidoscope](#kaleidoscope) | Work in angles and distances around the centre. |
+| [A kaleidoscope](#kaleidoscope) | Work in angles and distances around the center. |
 | [A blur in two passes](#blur) | Split a square of reads into two passes. |
 | [A smooth blur](#gaussian-blur) | Weigh reads with a constant array; hand a pass to a function. |
 | [Distance from a mask](#distance) | Spread results across the image in repeating rounds. |
@@ -179,9 +179,9 @@ float shapeDistance(float2 d) {
         for (int x = -1; x <= 1; x++) {
             int2 c = cell + int2(x, y);
             int2 w = (c % Cells + Cells) % Cells;   // the same cell on the far side, so the pattern tiles
-            float2 centre = float2(c) + 0.25 + 0.5 * float2(hash(w.x, w.y, Seed), hash(w.x, w.y, Seed + 1));
+            float2 center = float2(c) + 0.25 + 0.5 * float2(hash(w.x, w.y, Seed), hash(w.x, w.y, Seed + 1));
             float radius = 0.5 * Size * (1 + Variation * noise(float2(w) + 0.5, Cells, Seed));
-            float d = shapeDistance(p - centre) / max(radius, 1e-4);
+            float d = shapeDistance(p - center) / max(radius, 1e-4);
             best = max(best, 1 - smoothstep(1 - SOFTNESS, 1, d));
         }
     }
@@ -310,10 +310,10 @@ float2 pushAt(float2 uv) {
 
 ## A kaleidoscope {#kaleidoscope}
 
-The image folded into mirrored slices around the centre, by working in an angle and a distance in place of `x` and `y`.
+The image folded into mirrored slices around the center, by working in an angle and a distance in place of `x` and `y`.
 
 ```hlsl shot=cookbook-kaleidoscope feed="Source=bricks"
-[Node("Kaleidoscope", Category = "Examples", Description = "Folds the image into mirrored slices around the centre.")]
+[Node("Kaleidoscope", Category = "Examples", Description = "Folds the image into mirrored slices around the center.")]
 
 [Input("In")] Texture2D<float4> Source;
 [Param("Slices", 2, 16)] int Slices = 6;

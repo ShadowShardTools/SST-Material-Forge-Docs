@@ -45,6 +45,8 @@ Both are containers: the document and the files it uses, packed together. Import
 | TGA 8-bit, TIFF 8-bit | Tools that expect them |
 | JPEG, WebP | Small, lossy files for the web (quality setting) |
 | OpenEXR half / full float, Radiance HDR | HDR and VFX pipelines; values outside 0–1 survive |
+| JPEG XL 8-bit, 16-bit, 32-bit | Every value kept, in smaller files than PNG or OpenEXR; at 32 bits, values outside 0–1 survive. Engines mostly do not read it yet |
+| JPEG XL lossy 8-bit, 16-bit, 32-bit | The smallest files (quality setting), with alpha, and without banding at 16 bits |
 | DDS, KTX2 | Textures as graphics cards read them, block compressed with every mip map, for engines that load them as they are |
 
 DDS and KTX2 files are compressed on your graphics card. Left at **Auto**, each map is written in the block format it is read in: BC7 for color and packed maps (sRGB for color), BC5 for a normal map — its red and green, from which the engine makes blue again — and BC4 for a gray map. In place of the depth, a row can name one instead:

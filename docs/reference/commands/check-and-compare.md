@@ -66,7 +66,7 @@ Holds two images, or two folders of them, against tolerances: the maps a project
 
 **How the difference is measured.** A pixel's difference is the largest of its channels', from 0 to 1 for 8- and 16-bit files: one step of an 8-bit file is 0.0039. With no tolerance given at all, the images must be the same. Two images of different sizes fail.
 
-**Folders** are compared file by file, by their paths inside them; only image files are looked at (PNG, JPEG, WebP, AVIF, BMP, GIF, TGA, TIFF, OpenEXR and Radiance HDR). A file in one folder only fails.
+**Folders** are compared file by file, by their paths inside them; only image files are looked at (PNG, JPEG, WebP, AVIF, BMP, GIF, TGA, TIFF, JPEG XL, OpenEXR and Radiance HDR). A file in one folder only fails.
 
 **Output.** A line a pair — `ok` or `FAIL`, its name, its mean, largest and percentile difference, and the difference image written — then how many of them were within tolerance. Each pair past its tolerances is also said on the error stream.
 

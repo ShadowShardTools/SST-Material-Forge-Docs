@@ -45,7 +45,7 @@ A **teleport** carries a wire across a large graph without drawing it. Add a **T
 
 ## Lining things up {#lining-up}
 
-- The **Arrange** menu aligns the selection's edges or centres (two or more items) and distributes three or more evenly, the outermost two staying put. See [Aligning and distributing](../reference/panels/graph/editing.md#aligning).
+- The **Arrange** menu aligns the selection's edges or centers (two or more items) and distributes three or more evenly, the outermost two staying put. See [Aligning and distributing](../reference/panels/graph/editing.md#aligning).
 - **Arrange → Snap to grid** makes dragged and nudged items land on the grid.
 - The arrow keys nudge the selection one grid step, five with <kbd>Shift</kbd>.
 

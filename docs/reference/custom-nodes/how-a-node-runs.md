@@ -1,6 +1,6 @@
 ---
 title: How a node runs
-description: What a custom node is to the GPU — every pixel at once, the uv coordinates, pixel centres, resolution, edges, precision, which passes are drawn, and how the code becomes ports and settings.
+description: What a custom node is to the GPU — every pixel at once, the uv coordinates, pixel centers, resolution, edges, precision, which passes are drawn, and how the code becomes ports and settings.
 sidebar_position: 2
 ---
 
@@ -26,7 +26,7 @@ It cannot see what another pixel's call is working out, nor leave anything for i
 
 `uv` runs from 0 to 1 across the image: `u` (`uv.x`) from the left edge to the right, `v` (`uv.y`) from the **top** edge to the bottom. It is always the whole image's position, whatever size the image is drawn at, so a node written in `uv` draws the same picture at every resolution.
 
-A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an image `ImageSize` pixels wide and high, `uv` is `(x + 0.5, y + 0.5) / ImageSize` — exactly. The first pixel of a 256-pixel image is at `uv.x` 0.001953125, not 0; the last at 0.998046875, not 1.
+A pixel's `uv` is its **center**: for the pixel in column `x` and row `y` of an image `ImageSize` pixels wide and high, `uv` is `(x + 0.5, y + 0.5) / ImageSize` — exactly. The first pixel of a 256-pixel image is at `uv.x` 0.001953125, not 0; the last at 0.998046875, not 1.
 
 ```hlsl shot=how-pixels
 [Node("Pixel Checker", Category = "Examples", Description = "Each pixel's column and row, alternating, in cells of 32 pixels.")]
@@ -43,7 +43,7 @@ A pixel's `uv` is its **centre**: for the pixel in column `x` and row `y` of an 
 ![Pixel Checker: a checkerboard of light and dark squares](/img/guide/custom-nodes/how-pixels.png)
 
 - `floor(uv * ImageSize)` is the pixel's column and row; `(pixel + 0.5) / ImageSize` turns them back into `uv`.
-- `TexelStep` is `1 / ImageSize`: one pixel along each side as a distance in `uv`. `uv + float2(TexelStep.x, 0)` is the centre of the next pixel to the right.
+- `TexelStep` is `1 / ImageSize`: one pixel along each side as a distance in `uv`. `uv + float2(TexelStep.x, 0)` is the center of the next pixel to the right.
 - A pattern drawn in pixels, as this one is, changes with the resolution: at 512 × 512 it has twice the squares of 256 × 256. A pattern drawn in `uv` does not.
 
 ## Resolution {#resolution}

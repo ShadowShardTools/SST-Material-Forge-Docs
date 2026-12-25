@@ -43,7 +43,7 @@ Each year of the app is an application of its own, installed beside the one befo
 
 | Kind | Formats | Imported with |
 | --- | --- | --- |
-| Textures, environment maps and cookies | PNG, JPEG, WebP, AVIF, BMP, GIF and TGA at 8 bits; 16-bit PNG, 8 and 16-bit and 32-bit float TIFF, OpenEXR and Radiance HDR at full precision. An environment map or a light cookie is a texture whose **Texture Type** is **Environment** or **Cookie** | **Import files…** |
+| Textures, environment maps and cookies | PNG, JPEG, WebP, AVIF, BMP, GIF and TGA at 8 bits; 16-bit PNG, 8 and 16-bit and 32-bit float TIFF, JPEG XL, OpenEXR and Radiance HDR at full precision. An environment map or a light cookie is a texture whose **Texture Type** is **Environment** or **Cookie** | **Import files…** |
 | Models | `.glb`, `.gltf` (with its data inside it), `.obj`, `.fbx`, `.stl` | **Import files…** |
 | Vector images | `.svg` | **Import files…** |
 | Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` | **Import files…** |
@@ -57,7 +57,7 @@ Each is imported with **Import files…** — on a package, its **Custom Nodes**
 
 | What | Formats | Made with |
 | --- | --- | --- |
-| A material's maps | PNG 8 and 16-bit, TGA, TIFF 8 and 16-bit, JPEG, WebP, OpenEXR half and full float, Radiance HDR, DDS and KTX2 block compressed | **Bake current preset…** and **Bake all presets…** in a material's Properties, `sstmf export` (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Exporting for an engine](../how-to/export-for-an-engine.md)) |
+| A material's maps | PNG 8 and 16-bit, TGA, TIFF 8 and 16-bit, JPEG, WebP, OpenEXR half and full float, Radiance HDR, JPEG XL lossless and lossy, DDS and KTX2 block compressed | **Bake current preset…** and **Bake all presets…** in a material's Properties, `sstmf export` (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Exporting for an engine](../how-to/export-for-an-engine.md)) |
 | One node's output | The same formats | **Save as** in the Node View |
 | A camera's picture | The same formats; a float file as shown or raw, before the render profile | **Render Image**, `sstmf render` |
 | Thumbnails and contact sheets | PNG, or the image format named | `sstmf thumbnails`, `sstmf contact-sheet` |

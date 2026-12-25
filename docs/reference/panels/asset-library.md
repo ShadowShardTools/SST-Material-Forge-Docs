@@ -92,7 +92,7 @@ What a file is follows from its extension. A file whose extension is not one of 
 | Kind | Files | Double-click, or **Add to project** | Dropped on the graph |
 | --- | --- | --- | --- |
 | **Packages** | `.sstmfpkg` | Added to the project as a package of its own, beside its packages, with everything it holds | Added to the project, as on a double-click; no node is made |
-| **Textures** | `.png` `.jpg` `.jpeg` `.webp` `.gif` `.bmp` `.tga` `.tif` `.tiff` `.exr` `.hdr` | Copied into **Resources › Textures** | A **Constant** of type **Texture** reading it |
+| **Textures** | `.png` `.jpg` `.jpeg` `.webp` `.gif` `.bmp` `.tga` `.tif` `.tiff` `.exr` `.hdr` `.jxl` | Copied into **Resources › Textures** | A **Constant** of type **Texture** reading it |
 | **Vector Images** | `.svg` | Copied into **Resources › Vector Images** | An **SVG** node drawing it |
 | **Fonts** | `.ttf` `.otf` `.woff` `.woff2` | Copied into **Resources › Fonts** | A **Text** node set in it |
 | **Models** | `.glb` `.gltf` `.obj` `.fbx` `.stl` | Copied into **Resources › Models** | A **Constant** holding the model — or, dropped on a node that takes a model, that node's model setting |
