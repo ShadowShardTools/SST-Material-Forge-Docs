@@ -9099,6 +9099,161 @@
       ]
     },
     {
+      "type": "flatten-lighting",
+      "label": "Flatten Lighting",
+      "category": "Effects",
+      "description": "Evens out light that fell unevenly across a photograph — the sun on one side, a lamp in a corner, a darkened border — so it can tile without a bright and a dark side repeating. Each pixel is divided by the light around it, the image blurred over Size, and brought back to the whole image’s average brightness: shading broader than Size goes, and texture finer than it stays with its own colors. Size is in image widths; keep it well above the largest feature that belongs to the material, or that is flattened too. Even Out on Brightness keeps the material’s colors; on Color it also takes out a tinted light, and any change of color broader than Size. Strength is how much is evened out. Lighting is what was taken out, mid grey where it matched the average. Sampling decides whether the light at one edge counts the opposite edge as near, as a tiling photograph needs.",
+      "tags": [
+        "delight",
+        "de-light",
+        "photo",
+        "even out",
+        "uneven light",
+        "vignette",
+        "gradient removal",
+        "albedo",
+        "shading removal",
+        "normalize lighting",
+        "equalize light"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The photograph to even out. Mid grey when nothing is connected."
+        },
+        {
+          "id": "param:strength",
+          "label": "Strength",
+          "type": "grayscale",
+          "description": "How much of the uneven light is taken out: 0 leaves the image as it is, 1 evens it fully.",
+          "drives": "strength"
+        },
+        {
+          "id": "param:size",
+          "label": "Size",
+          "type": "grayscale",
+          "description": "How broad a change of brightness counts as light rather than the material, in image widths. Keep it well above the largest feature that belongs to the material, or that is flattened too.",
+          "drives": "size",
+          "fromInput": true
+        },
+        {
+          "id": "param:mode",
+          "label": "Even Out",
+          "type": "int",
+          "description": "Whether only the light’s brightness is evened out, or its color as well.",
+          "drives": "mode",
+          "fromInput": true
+        },
+        {
+          "id": "param:sampling",
+          "label": "Sampling",
+          "type": "int",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
+          "drives": "sampling",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgb",
+          "description": "The image evenly lit, at its own average brightness, of the same type as In. Alpha is kept as it was.",
+          "adaptive": true
+        },
+        {
+          "id": "lighting",
+          "label": "Lighting",
+          "type": "rgb",
+          "description": "The light that was taken out: mid grey where it matched the image’s average, brighter where the photograph was lit more, darker where less."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "size",
+          "label": "Size",
+          "kind": "float",
+          "description": "How broad a change of brightness counts as light rather than the material, in image widths. Keep it well above the largest feature that belongs to the material, or that is flattened too.",
+          "default": 0.15,
+          "min": 0.01,
+          "max": 1
+        },
+        {
+          "id": "strength",
+          "label": "Strength",
+          "kind": "float",
+          "description": "How much of the uneven light is taken out: 0 leaves the image as it is, 1 evens it fully.",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "mode",
+          "label": "Even Out",
+          "kind": "enum",
+          "description": "Whether only the light’s brightness is evened out, or its color as well.",
+          "default": "brightness",
+          "options": [
+            {
+              "value": "brightness",
+              "label": "Brightness",
+              "description": "One correction for all three channels: the light is evened out and the material keeps its own colors."
+            },
+            {
+              "value": "color",
+              "label": "Color",
+              "description": "A correction per channel: a tinted light is taken out as well, and with it any change of color broader than Size."
+            }
+          ]
+        },
+        {
+          "id": "sampling",
+          "label": "Sampling",
+          "kind": "enum",
+          "description": "What the node reads where it reaches past the edge of its input: the image wrapped around, the image mirrored, or a border. Past the top and bottom too, while Sampling Down is Same.",
+          "group": "Sampling",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "Repeat",
+              "description": "Wraps around to the opposite edge, so a tiling image stays tiling."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "Reflects at the edge, so the image goes on as its own mirror image: for a photo that does not tile, read past its edge with no seam from the far side and no smear."
+            },
+            {
+              "value": "black",
+              "label": "Black",
+              "description": "Reads black past the edge, as if the image ended there."
+            },
+            {
+              "value": "white",
+              "label": "White",
+              "description": "Reads white past the edge."
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent",
+              "description": "Reads transparent black past the edge: nothing is there."
+            }
+          ]
+        }
+      ],
+      "notes": "Flatten Lighting evens out light that fell unevenly across a photograph. A texture photographed outdoors is often brighter on the side the sun was on, darker in a corner, or darkened all round its border by the lens; tiled, that shading repeats as a bright and a dark band. The node measures the light around each pixel — the image blurred over Size — divides the pixel by it, and brings the result back to the whole image's average brightness. Shading broader than Size goes; texture finer than it stays, with its own colors.\n\nUse it as the first step of making a material from a photograph, before Make Seamless and before deriving height, roughness or AO from the colors.\n\n### Tips\n- Choose Size by the light, not the material: well above the largest stone, plank or tile, and below the width of the gradient you want gone. 0.15 to 0.3 suits most photographs.\n- Even Out on Brightness keeps the material's own colors; switch to Color when the light itself was tinted, such as warm sunlight on one side and blue shade on the other.\n- Look at Lighting to check what is being taken out: it should be a smooth shape with no texture in it. If you can see the material in it, Size is too small.\n- Follow it with Remove AO and an AO map to take out the small-scale shading in the creases as well.\n\n### Watch for\n- A change of color or brightness broader than Size is flattened even when it belongs to the material, such as a wall that really is lighter at the top. Raise Size, or lower Strength.\n- Nearly black corners are brightened at most eight times, so a corner that was almost unlit stays darker than the rest instead of turning into magnified noise.\n- The average is the whole image's, so a bake made in tiles renders this node whole.",
+      "related": [
+        "high-pass",
+        "remove-ao",
+        "make-seamless",
+        "color-match",
+        "auto-range"
+      ]
+    },
+    {
       "type": "emboss",
       "label": "Emboss",
       "category": "Effects",
@@ -32223,6 +32378,89 @@
         "temperature",
         "color-correct",
         "levels"
+      ]
+    },
+    {
+      "type": "remove-ao",
+      "label": "Remove AO",
+      "category": "Adjustments",
+      "description": "Takes the ambient occlusion baked into a photograph’s colors back out. Cracks, mortar and the gaps between stones look dark in a photograph partly because light could not reach into them; left in a base color, a renderer darkens them again with its own occlusion and they come out doubly dark. Each color is divided by the AO map there — one baked with the material, or made with Height to AO from its height — so the creases come back to the material’s own color. Strength is how much of the occlusion is taken out; Limit the most a color is brightened, so a crease near black is not brightened into its noise. A color brightened stops at 1. Alpha passes through.",
+      "tags": [
+        "ambient occlusion",
+        "occlusion",
+        "delight",
+        "de-light",
+        "photo",
+        "albedo",
+        "cavity",
+        "crevice",
+        "shadow removal",
+        "unshade"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "In",
+          "type": "rgba",
+          "description": "The color with occlusion baked into it, usually a photographed base color. Mid grey when nothing is connected."
+        },
+        {
+          "id": "ao",
+          "label": "AO",
+          "type": "grayscale",
+          "description": "The ambient occlusion in the color: white where light reached fully, dark in the creases. White when nothing is connected, which changes nothing."
+        },
+        {
+          "id": "param:strength",
+          "label": "Strength",
+          "type": "grayscale",
+          "description": "How much of the occlusion is taken out: 1 divides it out fully, lower leaves part of the creases’ darkness.",
+          "drives": "strength"
+        },
+        {
+          "id": "param:limit",
+          "label": "Limit",
+          "type": "grayscale",
+          "description": "The most a color is brightened, as a factor: a crease near black is brightened this much at most, rather than into its noise.",
+          "drives": "limit"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Output",
+          "type": "rgb",
+          "description": "The color with the occlusion taken out, of the same type as In. A brightened color stops at 1. Alpha is kept as it was.",
+          "adaptive": true
+        }
+      ],
+      "parameters": [
+        {
+          "id": "strength",
+          "label": "Strength",
+          "kind": "float",
+          "description": "How much of the occlusion is taken out: 1 divides it out fully, lower leaves part of the creases’ darkness.",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "limit",
+          "label": "Limit",
+          "kind": "float",
+          "description": "The most a color is brightened, as a factor: a crease near black is brightened this much at most, rather than into its noise.",
+          "default": 4,
+          "min": 1,
+          "max": 16
+        }
+      ],
+      "notes": "Remove AO takes the ambient occlusion baked into a photograph's colors back out. In a photograph, cracks, mortar lines and the gaps between stones look dark partly because light could not reach into them. That darkness is shading, not the material's color: left in the base color, a renderer darkens the same creases again with its own ambient occlusion, and they come out doubly dark and look painted on.\n\nEach color is divided by the AO map at that point, so where the map says a crease received half the light, its color is doubled back to what the surface really is. The result is a base color that looks right under any lighting, with the renderer adding the shadows back where they belong.\n\n### Tips\n- Any AO map will do: one that came with the scan, one made with Height to AO from the material's height, or Normal to AO from its normal map. The closer the map matches how the photograph was lit, the cleaner the result.\n- Start at Strength 1 and lower it if the creases come out too bright: an AO map made from height usually shows more occlusion than the photograph really has.\n- Run Flatten Lighting first to take out the broad light, then this for the small-scale shading.\n\n### Watch for\n- Limit caps how far a color is brightened (4 times by default). A crease that was nearly black in the photograph has little real color left in it, and brightening it further only shows its noise.\n- A brightened color stops at 1, so a light material in a deep crease can flatten to white; lower Strength if that happens.",
+      "related": [
+        "flatten-lighting",
+        "height-to-ao",
+        "normal-to-ao",
+        "levels",
+        "pbr-range-check"
       ]
     },
     {
