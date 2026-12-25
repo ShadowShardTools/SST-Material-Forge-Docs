@@ -35,7 +35,7 @@ To repeat a few nodes without making a subgraph of them, put them between a **Re
 
 ## Structures {#structures}
 
-A **structure** carries several images on one wire, each a named **field**: the maps of a bake, the parts of a material handed to a subgraph whole. Its ports and wires are deep cyan, and it connects only to another structure port.
+A **structure** carries several images on one wire, each a named **field**: the maps of a bake, the parts of a material handed to a subgraph whole. Its ports and wires are deep cyan, and it connects to another structure port, or to an image input of an ordinary node, which then works on every field (see [Structures through any node](#structures-through-nodes)).
 
 - **Structure Split** (Channels) takes a structure apart: an output for each field, named as the structure names it. The outputs follow the structure wired in. A field keeps its output as fields are added, removed or reordered, so no wire ever moves to another field. A field the structure no longer has is marked missing — dimmed and struck through — and stays while something is wired to it; it reads as nothing. With nothing wired into it, a Split has no fields: those with no wire leaving them go, and those still wired stay, marked missing. Wire a structure in again and each field comes back on the output it had.
 - **Structure Combine** (Channels) puts images together as one structure: a field for each, named in its Properties, where **Add field** adds one and the bin removes one with its wire. A field takes the type of what is wired to it; one left unwired reads as nothing.
@@ -44,6 +44,16 @@ A **structure** carries several images on one wire, each a named **field**: the 
 Neither Split nor Combine renders anything or holds any memory: each field is read straight from the node that makes it, and a field nothing reads is not made. A structure travels through reroutes like any wire.
 
 A subgraph can take and give structures. Give an input or an output the type **Structure** and list its **Fields** in Properties, each a name and a type. Where a structure meets it, each field it declares is matched to the structure's field of the same id, else of the same name — letter case aside — and a field with no match reads as nothing. **Use the Model Bake maps** declares every map a Model Bake node bakes, by the maps' own ids, so a baked set matches field for field. Custom nodes take and give structures too (see [Passes](../reference/custom-node-language.md#passes), under [Writing your own nodes](../reference/custom-node-language.md)).
+
+### Structures through any node {#structures-through-nodes}
+
+Wire a structure into an image input of an ordinary node — a Blur, a Levels, a Blend, a Transform — and the node works on each field in turn, as if it were wired to each image alone: its outputs become structures with the same fields, each field what the node makes of that image. A Blur fed a structure of a height and a normal gives a structure of the height blurred and the normal blurred, which goes on into the next node, or into a Structure Split to use a field alone.
+
+- The first input wired with a structure decides the fields. A second structure, wired into another of the node's inputs, is matched to it field by field — by id, else by name, letter case aside; a field it lacks reads the input's own value, as if unwired.
+- An image wired beside a structure is used for every field: a Blend with a structure as its Foreground and one image as its Background lays each field over the same background.
+- Each field keeps its own type through the node, as an image would: a grayscale field blurred stays grayscale beside a color one.
+- Only the fields something reads are made, as anywhere else.
+- A structure cannot go into a setting's port, into a node that already takes or gives structures or materials of its own, into the ends of a repeat zone or a material Output's channels, nor into a node whose outputs go on to an input that takes only an image: Split the structure there, or wire the field you want.
 
 A node whose first output is a structure shows every field in its thumbnail, fitted into the square in a grid as square as they make, each named in a band over it where its cell is large enough to read the name; the thumbnail's tooltip lists them all. Past 64 fields the cells stop shrinking and the last one counts the rest.
 

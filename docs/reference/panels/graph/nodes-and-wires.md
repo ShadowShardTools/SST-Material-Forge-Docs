@@ -68,7 +68,7 @@ A port and its wires are colored by what they carry: bright for images, pale for
 | Pale pink | Button | A press: nothing is carried, the wire says which buttons a Button input presses | Button ports only |
 | Pink | Spline | Curves, not pixels | Spline ports only |
 | Bronze | Matrix | One 2 × 2, 3 × 3 or 4 × 4 matrix for the whole image | Matrix ports only |
-| Deep cyan | Structure | Several images on one wire, each a named field | Structure ports only |
+| Deep cyan | Structure | Several images on one wire, each a named field | Structure ports, and the image inputs of a node run for each field (see [Structures through any node](../../../how-to/subgraphs-and-structures.md#structures-through-nodes)) |
 | Magenta | Material | A whole material: every channel of its mode and its profile's outputs | Material ports only |
 | Dark green | Subgraph | A whole subgraph, chosen for a Subgraph input | Subgraph ports only |
 
