@@ -555,7 +555,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -780,7 +780,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -846,7 +846,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -964,7 +964,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -1925,7 +1925,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -2147,7 +2147,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -2267,7 +2267,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -2548,7 +2548,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -2631,7 +2631,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -2791,7 +2791,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -2843,7 +2843,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         }
       ],
@@ -2919,7 +2919,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -3029,7 +3029,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -3255,7 +3255,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -3372,7 +3372,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -3550,7 +3550,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -3652,7 +3652,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -3812,7 +3812,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -3884,7 +3884,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -4007,7 +4007,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -4101,7 +4101,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         },
         {
@@ -4224,7 +4224,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -5036,7 +5036,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         }
       ],
@@ -5071,7 +5071,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -5150,7 +5150,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed"
         }
       ],
@@ -5227,7 +5227,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -10462,7 +10462,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -10597,7 +10597,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -10782,7 +10782,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -10858,7 +10858,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
@@ -11679,7 +11679,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -12052,7 +12052,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -14148,7 +14148,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -14523,7 +14523,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -22622,7 +22622,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -22888,7 +22888,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -28614,7 +28614,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -28640,7 +28640,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -28711,7 +28711,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -28745,7 +28745,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -29074,7 +29074,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -29108,7 +29108,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -29208,7 +29208,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -29234,7 +29234,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000
@@ -29374,7 +29374,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -29484,7 +29484,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "group": "Variation",
           "default": 0,
           "min": 0,
@@ -30369,7 +30369,7 @@
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "drives": "seed",
           "fromInput": true
         },
@@ -30438,7 +30438,7 @@
           "id": "seed",
           "label": "Seed",
           "kind": "int",
-          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result. While it is not exposed, it is mixed with the material’s Seed, set on its Output, so changing that one number varies every such node at once; exposed, it is the node’s own, or what is wired to it. On a subgraph’s node it varies the nodes inside the subgraph the same way.",
           "default": 0,
           "min": 0,
           "max": 1000

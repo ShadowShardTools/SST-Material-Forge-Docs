@@ -58,3 +58,11 @@ Three words that are easy to mix up:
 They meet in two places. A setting with a plug beside it can show a port and be **set by a wired map**, pixel by pixel ([Driving settings with images](../how-to/driving-settings-with-images.md)), or by an input, as one value everywhere ([Material settings and presets](../how-to/material-settings-and-presets.md)). And a material's inputs are what someone who uses it changes, without opening its graph.
 
 When a wire joins ports of different kinds, the value is converted on the way: a color read by a grayscale port gives its luminance, and a grayscale image read by a color port gives the same value in red, green and blue. The colors of ports, and the range of values they carry, are on [Ports and values](./ports-and-values.md).
+
+### One seed for the whole material {#material-seed}
+
+The material's **Seed**, a setting of its **Output**, varies every node at once. Each node's own **Seed** that is not exposed is mixed with it, so changing that one number gives another version of the whole material — other bricks, other noise, other scatter — with nothing else touched. At 0, its default, each node is exactly as its own seed makes it.
+
+- A node's Seed still sets that node apart from the others: two noises of different seeds stay different under every material Seed.
+- **Expose** a node's Seed to keep it as it is: an exposed Seed is the node's own, or what is wired to it, whatever the material's Seed is.
+- A subgraph's node has a Seed of its own, which follows the material's in the same way; the nodes inside the subgraph follow that one, so two copies of a subgraph differ, and each changes with the material.

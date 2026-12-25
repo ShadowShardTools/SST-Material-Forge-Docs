@@ -11,7 +11,7 @@ These commands picture a project with the editor's own renderers on your GPU. Th
 ```text
 sstmf render <project> --out <file> [--scene <name>] [--camera <name>] [--renderer raster|raytraced]
              [--profile <name>] [--size <WxH>[,…]] [--samples <count>] [--format <format>] [--raw] [--colorspace <space>]
-             [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [options]
+             [--turntable <frames>] [--quality <percent>] [--set <input=value>]… [--seed <n>] [options]
 sstmf render <project> --out <file> --shape <shape> [--material <name>] [--yaw <degrees>] [--pitch <degrees>]
              [--scene <name>] [render options]
 ```
@@ -36,6 +36,7 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 | `--turntable <frames>` | Render the scene's models turning once about their middle, in 2 to 3600 frames; the lights, the environment and the camera stay still. | One still |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
+| `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
 | `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
 
 A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision. `--colorspace` writes it in another space, raw light too: `--raw --colorspace acescg --out shot.exr` for an ACES grade.
@@ -79,7 +80,7 @@ A scene or camera name with spaces goes in quotes: `--scene "Court yard"`. A nam
 
 ```text
 sstmf thumbnails <project> [--material <name>]… [--scene <name>] [--camera <name>] [--size <pixels>[,…]]
-                 [--out <folder>] [--set <input=value>]… [options]
+                 [--out <folder>] [--set <input=value>]… [--seed <n>] [options]
 ```
 
 A square picture of each material, on a scene's models, seen by its camera: every model of the scene is dressed in the material for its picture only.
@@ -92,7 +93,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 | `--shape <shape>`, `--yaw`, `--pitch` | Picture each material on a built-in shape instead of the scene's models, as `render` does (see [On a built-in shape](#on-a-built-in-shape)). | The scene's models |
 | `--size <pixels>` | The pictures' size, 64 to 2048. Several with commas between (`128,512`) picture each in turn, the size added to each file's name: `Granite_128.png`. | 512 |
 | `--out <folder>` | The folder to write them into, one PNG each, named after the material — after its Explorer path where two share a name. | The working folder |
-| `--set`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
+| `--set`, `--seed`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
 
 **Output.** How many thumbnails were written and where, then each file.
 
@@ -110,7 +111,7 @@ sstmf thumbnails Rocks.sstmfproj --scene "Shader ball" --size 256 --out library/
 
 ```text
 sstmf docs <project> --out <folder> [--material <name>]… [--html] [--no-pictures] [--scene <name>] [--camera <name>]
-           [--size <pixels>] [--shape <shape>] [--set <input=value>]… [options]
+           [--size <pixels>] [--shape <shape>] [--set <input=value>]… [--seed <n>] [options]
 ```
 
 A page for each material, for a studio's wiki or a library's catalogue, written as Markdown — and with `--html` as a stand-alone HTML page beside it, styled and needing nothing else. Each page has:
@@ -132,6 +133,7 @@ A page for each material, for a studio's wiki or a library's catalogue, written 
 | `--scene`, `--camera`, `--shape`, `--yaw`, `--pitch` | What the pictures are made on, as on `thumbnails`. | The scene the project shows |
 | `--size <pixels>` | The pictures' size, 64 to 1024. | 256 |
 | `--set <input=value>` | An input's value for the pictures, as on `render`. | |
+| `--seed <n>` | The material's Seed for the pictures, as on `render`. | |
 
 **Output.** How many pages were written and where, then the index and each page. With `--json` the `result` gives each material's page, HTML page and picture.
 
@@ -149,7 +151,7 @@ sstmf docs Rocks.sstmfproj --out pages --no-pictures
 sstmf contact-sheet <project> --out <file> [--material <name>]… [--scene <name>] [--camera <name>]
                     [--shape <shape>] [--yaw <degrees>] [--pitch <degrees>]
                     [--size <pixels>] [--columns <count>] [--plain] [--format <format>]
-                    [--quality <percent>] [--set <input=value>]… [options]
+                    [--quality <percent>] [--set <input=value>]… [--seed <n>] [options]
 ```
 
 Every material, or those named, pictured on a scene's models in one grid image, each named under its picture: a page for a review. The scene's lights, environment and camera are used as they are.
@@ -166,6 +168,7 @@ Every material, or those named, pictured on a scene's models in one grid image, 
 | `--format <format>` | The format, where the extension has more than one. | The extension's first |
 | `--quality <percent>` | JPEG and WebP quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
+| `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
 
 The sheet is at most 16384 pixels a side; a larger one is refused before anything is rendered, saying to give a smaller `--size` or other `--columns`.
 

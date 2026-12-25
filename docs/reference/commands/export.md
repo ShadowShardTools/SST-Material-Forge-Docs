@@ -11,10 +11,10 @@ sidebar_position: 3
 ```text
 sstmf export <project> [--material <name>]… [--map <name>]… [--engine <name>] [--preset <name>|all]… [--format <format>]
              [--normals opengl|directx] [--colorspace <space>] [--resolution <pixels>[,…]] [--quality <percent>]
-             [--out <folder>] [--name <template>] [--layers] [--set <input=value>]… [--vary <input=values>]… [--table <file>]
+             [--out <folder>] [--name <template>] [--layers] [--set <input=value>]… [--seed <n>] [--vary <input=values>]… [--table <file>]
              [--manifest <file>] [--skip-unchanged] [--preset-file <file>] [--list] [options]
 sstmf export <project> --node <Material/Node>… [--format <format>] [--colorspace <space>] [--resolution <pixels>[,…]]
-             [--out <folder>] [--name <template>] [--set <input=value>]… [options]
+             [--out <folder>] [--name <template>] [--set <input=value>]… [--seed <n>] [options]
 ```
 
 Each map the material fills becomes a file — or, with `--engine`, the files that engine reads, packed maps included — at the material's own resolution or the one given. Maps larger than the GPU can hold at once are rendered in tiles, as exports from the editor are, and come out the same.
@@ -35,6 +35,7 @@ Each map the material fills becomes a file — or, with `--engine`, the files th
 | `--name <template>` | Name each file from a template (below). | `material_preset_map_size` |
 | `--layers` | Write each material's maps as the layers of one OpenEXR file (below). | A file a map |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | The material's own |
+| `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it (see [One seed for the whole material](../../concepts/graphs-and-evaluation.md#material-seed)); a material input called Seed is set with `--set`. | The material's own |
 | `--vary <input=values>` | Export once for each value (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)). Repeatable. | |
 | `--table <file>` | Export once for each row of a CSV or JSON table. | |
 | `--manifest <file>` | Also write a JSON record of every file written (below). | |
@@ -63,6 +64,7 @@ sstmf export Rocks.sstmfproj --preset all --format exr16 --out maps
 
 # One input changed for this run only
 sstmf export Rocks.sstmfproj --set Granite/Seed=12 --out maps/seed12
+sstmf export Rocks.sstmfproj --material Granite --seed 7 --out maps/another-granite
 
 # Block compressed for the GPU, with mip maps
 sstmf export Rocks.sstmfproj --engine godot --format ktx2 --out maps
