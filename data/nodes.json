@@ -29711,7 +29711,7 @@
       "type": "facing-mask",
       "label": "Facing Mask",
       "category": "Masks",
-      "description": "A mask from which way a surface faces, read off its normal map. Direction picks out the slopes turned towards Angle (clockwise from pointing right, so 270 is up the image) and Elevation, how far that direction rises out of the image: snow and dust on the tops of stones, moss on one side, light catching the edges that face it. Steepness measures how far the surface tilts from flat, 0 flat to 1 upright — the flat tops of a relief, or the steep sides where dirt cannot settle. Threshold is where the mask turns on, Softness how gradually, and Invert turns it over. Feed it a normal map: a height through Height to Normal, or a scanned one.",
+      "description": "A mask from which way a surface faces, read off its normal map. In Tangent space the map is an ordinary normal map and directions are the image’s; in Object space it is an object-space normal map of a model — Model Bake’s Object Normal, or Model Data Extract’s — and directions are the model’s own, standing on Up: Angle turns round the up axis and Elevation rises from the horizon, so 90 is straight up and below 0 faces down, and Steepness is the tilt from up. That puts snow and dust on what faces the sky and grime under overhangs, however the texture lies on the model. Direction picks out the slopes turned towards Angle (clockwise from pointing right, so 270 is up the image) and Elevation, how far that direction rises out of the image: snow and dust on the tops of stones, moss on one side, light catching the edges that face it. Steepness measures how far the surface tilts from flat, 0 flat to 1 upright — the flat tops of a relief, or the steep sides where dirt cannot settle. Threshold is where the mask turns on, Softness how gradually, and Invert turns it over. Feed it a normal map: a height through Height to Normal, or a scanned one.",
       "tags": [
         "direction mask",
         "slope mask",
@@ -29729,7 +29729,7 @@
           "id": "in",
           "label": "Normal",
           "type": "rgb",
-          "description": "The normal map to read, with green pointing up the image. Nothing connected is flat."
+          "description": "The normal map to read: in Tangent space with green pointing up the image, in Object space in the model’s own axes. Nothing connected is flat."
         },
         {
           "id": "param:threshold",
@@ -29746,6 +29746,22 @@
           "drives": "softness"
         },
         {
+          "id": "param:space",
+          "label": "Space",
+          "type": "int",
+          "description": "Which frame the normal map is in, and so what the directions are measured against: the image, or the model.",
+          "drives": "space",
+          "fromInput": true
+        },
+        {
+          "id": "param:up",
+          "label": "Up",
+          "type": "int",
+          "description": "Which of the model’s axes is up, as the object-space normal map was baked.",
+          "drives": "up",
+          "fromInput": true
+        },
+        {
           "id": "param:mode",
           "label": "Mode",
           "type": "int",
@@ -29757,7 +29773,7 @@
           "id": "param:angle",
           "label": "Angle",
           "type": "grayscale",
-          "description": "Which way across the image the direction points, in degrees clockwise from pointing right: 270 is up the image.",
+          "description": "Which way the direction points, in degrees. In Tangent space, across the image, clockwise from pointing right: 270 is up the image. In Object space, round the model’s up axis from its X axis, clockwise as seen from above.",
           "drives": "angle",
           "fromInput": true
         },
@@ -29765,7 +29781,7 @@
           "id": "param:elevation",
           "label": "Elevation",
           "type": "grayscale",
-          "description": "How far the direction rises out of the image, in degrees: near 0 it picks out steep slopes turned towards Angle, at 90 the flat tops.",
+          "description": "How far the direction rises, in degrees. In Tangent space, out of the image: near 0 it picks out steep slopes turned towards Angle, at 90 the flat tops. In Object space, from the horizon: 90 is straight up, for what faces the sky, and below 0 faces down, for undersides and overhangs.",
           "drives": "elevation",
           "fromInput": true
         },
@@ -29788,6 +29804,50 @@
       ],
       "parameters": [
         {
+          "id": "space",
+          "label": "Space",
+          "kind": "enum",
+          "description": "Which frame the normal map is in, and so what the directions are measured against: the image, or the model.",
+          "default": "tangent",
+          "options": [
+            {
+              "value": "tangent",
+              "label": "Tangent",
+              "description": "An ordinary normal map, green up the image: directions are the image’s, so the tops of the stones are the slopes facing up the image."
+            },
+            {
+              "value": "object",
+              "label": "Object",
+              "description": "An object-space normal map of a model, such as Model Bake’s Object Normal or Model Data Extract’s: directions are the model’s own, so up is up wherever the texture lies on it."
+            }
+          ]
+        },
+        {
+          "id": "up",
+          "label": "Up",
+          "kind": "enum",
+          "description": "Which of the model’s axes is up, as the object-space normal map was baked.",
+          "visibleWhen": {
+            "parameter": "space",
+            "values": [
+              "object"
+            ]
+          },
+          "default": "y",
+          "options": [
+            {
+              "value": "y",
+              "label": "Y",
+              "description": "The model stands on Y, as the editor reads models and Model Bake bakes by default."
+            },
+            {
+              "value": "z",
+              "label": "Z",
+              "description": "The model stands on Z."
+            }
+          ]
+        },
+        {
           "id": "mode",
           "label": "Mode",
           "kind": "enum",
@@ -29802,7 +29862,7 @@
             {
               "value": "steepness",
               "label": "Steepness",
-              "description": "How far the surface tilts from flat: 0 flat, 1 upright."
+              "description": "How far the surface tilts from facing up — out of the image in Tangent space, along Up in Object space: 0 facing up, 1 upright."
             }
           ]
         },
@@ -29810,7 +29870,7 @@
           "id": "angle",
           "label": "Angle",
           "kind": "float",
-          "description": "Which way across the image the direction points, in degrees clockwise from pointing right: 270 is up the image.",
+          "description": "Which way the direction points, in degrees. In Tangent space, across the image, clockwise from pointing right: 270 is up the image. In Object space, round the model’s up axis from its X axis, clockwise as seen from above.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
@@ -29825,7 +29885,7 @@
           "id": "elevation",
           "label": "Elevation",
           "kind": "float",
-          "description": "How far the direction rises out of the image, in degrees: near 0 it picks out steep slopes turned towards Angle, at 90 the flat tops.",
+          "description": "How far the direction rises, in degrees. In Tangent space, out of the image: near 0 it picks out steep slopes turned towards Angle, at 90 the flat tops. In Object space, from the horizon: 90 is straight up, for what faces the sky, and below 0 faces down, for undersides and overhangs.",
           "visibleWhen": {
             "parameter": "mode",
             "values": [
@@ -29833,7 +29893,7 @@
             ]
           },
           "default": 30,
-          "min": 0,
+          "min": -90,
           "max": 90
         },
         {
@@ -29862,7 +29922,7 @@
           "default": false
         }
       ],
-      "notes": "Facing Mask makes a mask from the way a surface faces, read off its normal map. Direction picks out the slopes turned towards a direction, set by Angle across the image and Elevation out of it; Steepness measures how far the surface tilts from flat, regardless of which way.\n\nUse Direction for snow and dust settling on the tops of stones, moss growing on one side, or light catching the edges that face it; use Steepness for the flat tops of a relief, or the steep sides where dirt cannot settle.\n\n### Tips\n- Make the normal map from a height with Height to Normal; the mask then follows the relief exactly.\n- For a \"top of the stones\" mask, use Direction with Angle 270 (up the image) and a moderate Elevation, then raise Softness for a natural fade.\n- Combine it with a noise through a blend to break up a mask that is too clean.\n\n### Watch for\n- It expects normal maps with green pointing up the image; a map with green pointing down reads upside down.\n- A flat normal map gives an even result everywhere, so the mask is only as detailed as the normals it reads.",
+      "notes": "Facing Mask makes a mask from the way a surface faces, read off its normal map. Direction picks out the slopes turned towards a direction, set by Angle across the image and Elevation out of it; Steepness measures how far the surface tilts from flat, regardless of which way.\n\nUse Direction for snow and dust settling on the tops of stones, moss growing on one side, or light catching the edges that face it; use Steepness for the flat tops of a relief, or the steep sides where dirt cannot settle.\n\n### Tips\n- Make the normal map from a height with Height to Normal; the mask then follows the relief exactly.\n- For a \"top of the stones\" mask, use Direction with Angle 270 (up the image) and a moderate Elevation, then raise Softness for a natural fade.\n- Combine it with a noise through a blend to break up a mask that is too clean.\n- On a material made for one model, switch Space to Object and feed it Model Bake's Object Normal or Model Data Extract's: snow and dust then settle on whatever faces the sky (Elevation 90), however the texture is laid on the model, and an Elevation below 0 picks out the undersides where grime gathers.\n\n### Watch for\n- In Tangent space it expects normal maps with green pointing up the image; a map with green pointing down reads upside down.\n- In Object space, Up must match the axis the map was baked standing on; Model Bake's Object Normal Up setting says which.\n- Object space describes the model's surface as baked: the fine detail of a tangent-space normal map is not in it. Multiply the mask by a Tangent-space Facing Mask of the detail normals for both.\n- A flat normal map gives an even result everywhere, so the mask is only as detailed as the normals it reads.",
       "related": [
         "height-to-normal",
         "normal-to-curvature",
