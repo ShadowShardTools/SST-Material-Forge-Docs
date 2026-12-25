@@ -8,7 +8,7 @@ Click a material or subgraph in the Explorer — even the one open — and Prope
 
 ![Properties showing a material: its name and Material at the head, then Nodes, Width, Height and Precision, the Presets and the Settings](/img/guide/properties/material.png)
 
-The first section, **Material** (**Subgraph** for a subgraph), says how the material is worked on:
+The first section, **Material** (**Subgraph** for a subgraph), says how the material is worked on, and its Seed:
 
 | Row | What it does | Default and choices |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The first section, **Material** (**Subgraph** for a subgraph), says how the mate
 | Width | How many texels across the material is evaluated at while it is edited and shown, its own: each material keeps one. Exports and bakes choose a size of their own. Sizes larger than your graphics card makes images of are not offered. Its reset goes back to 256. | 256 · 64 to 8192 |
 | Height | How many texels down, beside its Width. The two may differ, each a power of two, in any ratio: see [Materials that are not square](../../concepts/resolution-and-gpu-memory.md#not-square). Its reset goes back to 256. | 256 · 64 to 8192 |
 | Precision | The format the material's node outputs are held in while it is edited and shown, its own. 32-bit matches what 16-bit and float exports bake at, for twice the GPU memory; 8-bit holds half, handing on 256 steps of 0–1. Its reset goes back to 16-bit float. | 16-bit float · 8-bit, 16-bit float, 32-bit float |
+| Seed | A material's alone, not a subgraph's: varies the whole material at once. Every node's Seed that is not exposed is mixed with it, and so are the subgraphs the material uses; 0 leaves each node as its own seed makes it. The die beside it picks another at random. The same setting as the Output's Seed (see [One seed for the whole material](../../concepts/graphs-and-evaluation.md#material-seed)). Its reset goes back to 0. | 0 · 0 to 1000 |
 
 Each is a step of undo. What they cost, and what the editor does when a material needs more GPU memory than it has, is in [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md).
 
