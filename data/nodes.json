@@ -40,7 +40,7 @@
       "type": "gradient",
       "label": "Gradient",
       "category": "Gradients",
-      "description": "Linear, radial or angular grayscale ramp. Rotation turns it clockwise.",
+      "description": "A grayscale ramp: Linear, Radial, Angular, Mirror (white along a line, black to either side), Spiral (the angular sweep wound outward Twist turns, Repeat arms), or Between Points (black at Start to white at End). Centre moves the middle of every ramp but Between Points, and Rotation turns it clockwise.",
       "tags": [
         "ramp",
         "linear",
@@ -51,15 +51,64 @@
           "id": "param:rotation",
           "label": "Rotation",
           "type": "grayscale",
-          "description": "Turns the ramp about the image’s middle, in degrees; positive values turn it clockwise. A radial ramp looks the same at any angle.",
+          "description": "Turns the ramp about its centre, in degrees; positive values turn it clockwise. A radial ramp looks the same at any angle.",
           "drives": "rotation"
         },
         {
           "id": "param:repeat",
           "label": "Repeat",
           "type": "int",
-          "description": "How many times the ramp runs from black to white. Above 1 each run ends in a hard step back to black, for stripes, rings or sectors.",
+          "description": "How many times the ramp runs from black to white. Above 1 each run ends in a hard step back to black, for stripes, rings or sectors. On a spiral, how many arms it has.",
           "drives": "repeat"
+        },
+        {
+          "id": "param:centreX",
+          "label": "Centre X",
+          "type": "grayscale",
+          "description": "Where the middle of the ramp sits across the image: 0 the left edge, 1 the right.",
+          "drives": "centreX"
+        },
+        {
+          "id": "param:centreY",
+          "label": "Centre Y",
+          "type": "grayscale",
+          "description": "Where the middle of the ramp sits down the image: 0 the top edge, 1 the bottom.",
+          "drives": "centreY"
+        },
+        {
+          "id": "param:twist",
+          "label": "Twist",
+          "type": "grayscale",
+          "description": "How many turns the spiral winds from its centre out to the radial ramp’s edge, half the image’s width away. Negative values wind it the other way; 0 is the angular sweep.",
+          "drives": "twist"
+        },
+        {
+          "id": "param:startX",
+          "label": "Start X",
+          "type": "grayscale",
+          "description": "Where the ramp is black, across the image: 0 the left edge, 1 the right.",
+          "drives": "startX"
+        },
+        {
+          "id": "param:startY",
+          "label": "Start Y",
+          "type": "grayscale",
+          "description": "Where the ramp is black, down the image: 0 the top edge, 1 the bottom.",
+          "drives": "startY"
+        },
+        {
+          "id": "param:endX",
+          "label": "End X",
+          "type": "grayscale",
+          "description": "Where the ramp reaches white, across the image: 0 the left edge, 1 the right.",
+          "drives": "endX"
+        },
+        {
+          "id": "param:endY",
+          "label": "End Y",
+          "type": "grayscale",
+          "description": "Where the ramp reaches white, down the image: 0 the top edge, 1 the bottom.",
+          "drives": "endY"
         },
         {
           "id": "param:mode",
@@ -100,6 +149,21 @@
               "value": "angular",
               "label": "Angular",
               "description": "A sweep round the middle, rising from black to white clockwise, starting and ending at the left."
+            },
+            {
+              "value": "mirror",
+              "label": "Mirror",
+              "description": "White along a line through the centre, falling to black half the image’s width to either side: a ridge, or a band when turned."
+            },
+            {
+              "value": "spiral",
+              "label": "Spiral",
+              "description": "The angular sweep wound outward from the centre, Twist turns to the radial ramp’s edge, with Repeat arms."
+            },
+            {
+              "value": "points",
+              "label": "Between Points",
+              "description": "Black at Start, rising straight to white at End, flat beyond each: a ramp of any direction and length."
             }
           ]
         },
@@ -107,7 +171,17 @@
           "id": "rotation",
           "label": "Rotation",
           "kind": "float",
-          "description": "Turns the ramp about the image’s middle, in degrees; positive values turn it clockwise. A radial ramp looks the same at any angle.",
+          "description": "Turns the ramp about its centre, in degrees; positive values turn it clockwise. A radial ramp looks the same at any angle.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "linear",
+              "radial",
+              "angular",
+              "mirror",
+              "spiral"
+            ]
+          },
           "default": 0,
           "min": -180,
           "max": 180
@@ -116,13 +190,126 @@
           "id": "repeat",
           "label": "Repeat",
           "kind": "int",
-          "description": "How many times the ramp runs from black to white. Above 1 each run ends in a hard step back to black, for stripes, rings or sectors.",
+          "description": "How many times the ramp runs from black to white. Above 1 each run ends in a hard step back to black, for stripes, rings or sectors. On a spiral, how many arms it has.",
           "default": 1,
           "min": 1,
           "max": 8
+        },
+        {
+          "id": "centreX",
+          "label": "Centre X",
+          "kind": "float",
+          "description": "Where the middle of the ramp sits across the image: 0 the left edge, 1 the right.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "linear",
+              "radial",
+              "angular",
+              "mirror",
+              "spiral"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "centreY",
+          "label": "Centre Y",
+          "kind": "float",
+          "description": "Where the middle of the ramp sits down the image: 0 the top edge, 1 the bottom.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "linear",
+              "radial",
+              "angular",
+              "mirror",
+              "spiral"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "twist",
+          "label": "Twist",
+          "kind": "float",
+          "description": "How many turns the spiral winds from its centre out to the radial ramp’s edge, half the image’s width away. Negative values wind it the other way; 0 is the angular sweep.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "spiral"
+            ]
+          },
+          "default": 1,
+          "min": -8,
+          "max": 8
+        },
+        {
+          "id": "startX",
+          "label": "Start X",
+          "kind": "float",
+          "description": "Where the ramp is black, across the image: 0 the left edge, 1 the right.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "points"
+            ]
+          },
+          "default": 0.2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "startY",
+          "label": "Start Y",
+          "kind": "float",
+          "description": "Where the ramp is black, down the image: 0 the top edge, 1 the bottom.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "points"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "endX",
+          "label": "End X",
+          "kind": "float",
+          "description": "Where the ramp reaches white, across the image: 0 the left edge, 1 the right.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "points"
+            ]
+          },
+          "default": 0.8,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "endY",
+          "label": "End Y",
+          "kind": "float",
+          "description": "Where the ramp reaches white, down the image: 0 the top edge, 1 the bottom.",
+          "visibleWhen": {
+            "parameter": "mode",
+            "values": [
+              "points"
+            ]
+          },
+          "default": 0.5,
+          "min": 0,
+          "max": 1
         }
       ],
-      "notes": "Gradient makes a grayscale ramp: Linear runs from black at the left to white at the right, Radial from white in the middle to black on a circle as wide as the image, and Angular sweeps round the middle like the hand of a clock. Rotation turns the linear and angular ramps, and Repeat runs the ramp several times for stripes, rings or sectors.\n\nRamps are building blocks rather than finished looks. Use them as masks to fade one material into another, to drive a setting across the surface, to shape other patterns through Gradient Map or Levels, or as the input of a warp or a blend.\n\n### Tips\n- Radial into Levels gives a vignette or a soft spot of any size and hardness.\n- Angular with a Repeat of a few gives pie-slice sectors; into Gradient Map, a color wheel or a radial fan.\n- Linear with a high Repeat and a soft threshold gives even stripes; wire a noise into Rotation for wobbly ones.\n\n### Watch for\n- Rotation turns the ramp clockwise for positive values, as every angle in the app does.\n- A linear ramp at an angle runs across the image width along its direction, so the corners clamp to black or white rather than reaching them exactly.\n- With Repeat at 1 the ramp does not tile: black meets white at the image edges. Linear with a whole Repeat above 1 and no rotation does tile.\n- Above a Repeat of 1 each run ends in a hard step, which is aliased; soften it afterwards if it must be smooth.",
+      "notes": "Gradient makes a grayscale ramp: Linear runs from black at the left to white at the right, Radial from white in the middle to black on a circle as wide as the image, and Angular sweeps round the middle like the hand of a clock. Mirror is white along a line and black to either side, Spiral winds the angular sweep outward into arms, and Between Points runs from black at one point to white at another, in any direction and over any length. Centre moves the middle of every ramp but Between Points, Rotation turns the ramps about it, and Repeat runs the ramp several times for stripes, rings or sectors.\n\nRamps are building blocks rather than finished looks. Use them as masks to fade one material into another, to drive a setting across the surface, to shape other patterns through Gradient Map or Levels, or as the input of a warp or a blend.\n\n### Tips\n- Radial into Levels gives a vignette or a soft spot of any size and hardness.\n- Angular with a Repeat of a few gives pie-slice sectors; into Gradient Map, a color wheel or a radial fan.\n- Linear with a high Repeat and a soft threshold gives even stripes; wire a noise into Rotation for wobbly ones.\n- Mirror into Levels gives a soft band or a ridge of any width; turned with Rotation and moved with Centre, it lays a stripe anywhere.\n- Spiral with a few arms and a Twist of 1 to 3 gives swirls and whirlpools; into a Warp, it twists another image.\n- Between Points fades exactly from one place to another: a fade across part of a material, a puddle's shore, a drip running down.\n\n### Watch for\n- Rotation turns the ramp clockwise for positive values, as every angle in the app does, about Centre.\n- A spiral always wraps from white back to black along one line per arm: it is a sweep, so Repeat sets its arms rather than stepping it again.\n- A linear ramp at an angle runs across the image width along its direction, so the corners clamp to black or white rather than reaching them exactly.\n- With Repeat at 1 the ramp does not tile: black meets white at the image edges. Linear with a whole Repeat above 1 and no rotation does tile.\n- Above a Repeat of 1 each run ends in a hard step, which is aliased; soften it afterwards if it must be smooth.",
       "related": [
         "gradient-map",
         "levels",
@@ -611,10 +798,194 @@
       ]
     },
     {
+      "type": "tiles",
+      "label": "Tiles",
+      "category": "Patterns",
+      "description": "A floor of tiles with grout, bevel and a tone per tile, in one of five tilings: Hexagon lays a honeycomb, Triangle rows of triangles pointing up and down in turn, Rhombus diamonds three to a hexagon so they read as stacked cubes, Octagon octagons with small squares between them, and Cairo the pentagons of old street paving. Columns says how many repeats of the tiling go across the image; the rows down are fitted to keep the tiles as near regular as a tiling image allows. Tile ID gives each tile a value of its own, and UV each tile its own coordinates, centred on it, for a texture laid into every tile.",
+      "tags": [
+        "tiling",
+        "hexagon",
+        "hex",
+        "honeycomb",
+        "triangle",
+        "rhombus",
+        "diamond",
+        "cube",
+        "tumbling blocks",
+        "octagon",
+        "cairo",
+        "pentagon",
+        "floor",
+        "pavement",
+        "mosaic",
+        "grout"
+      ],
+      "inputs": [
+        {
+          "id": "param:gap",
+          "label": "Gap",
+          "type": "grayscale",
+          "description": "How wide the grout between tiles is, as a share of the main tile’s inner radius.",
+          "drives": "gap"
+        },
+        {
+          "id": "param:bevel",
+          "label": "Bevel",
+          "type": "grayscale",
+          "description": "How far the tiles’ edges slope up from the grout to their flat tops, as a share of the main tile’s inner radius: 0 is a hard step, 1 rounds a tile into a pillow.",
+          "drives": "bevel"
+        },
+        {
+          "id": "param:variation",
+          "label": "Tone Variation",
+          "type": "grayscale",
+          "description": "How much the tiles’ tones differ: each tile is 1 less a random amount up to this.",
+          "drives": "variation"
+        },
+        {
+          "id": "param:seed",
+          "label": "Seed",
+          "type": "int",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "drives": "seed"
+        },
+        {
+          "id": "param:kind",
+          "label": "Shape",
+          "type": "int",
+          "description": "Which tiling to lay.",
+          "drives": "kind",
+          "fromInput": true
+        },
+        {
+          "id": "param:columns",
+          "label": "Columns",
+          "type": "int",
+          "description": "How many repeats of the tiling go across the image. The repeats down are fitted to it, so the tiles stay as near regular as a tiling image allows.",
+          "drives": "columns",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Height",
+          "type": "grayscale",
+          "description": "The tiles as a height or mask: black grout, rising over the bevel to each tile’s own tone."
+        },
+        {
+          "id": "id",
+          "label": "Tile ID",
+          "type": "grayscale",
+          "description": "A value per tile, the same all over it and unrelated to its neighbours’ — the grout takes its nearest tile’s. Drives a color, a roughness or a wear per tile."
+        },
+        {
+          "id": "uv",
+          "label": "UV",
+          "type": "rgb",
+          "description": "Where each pixel sits in its own tile, 0.5 at its centre and 0 and 1 at its farthest corner’s reach. Read a texture through it to lay one copy into every tile."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "kind",
+          "label": "Shape",
+          "kind": "enum",
+          "description": "Which tiling to lay.",
+          "default": "hexagon",
+          "options": [
+            {
+              "value": "hexagon",
+              "label": "Hexagon",
+              "description": "A honeycomb of hexagons, their points up and down."
+            },
+            {
+              "value": "triangle",
+              "label": "Triangle",
+              "description": "Rows of triangles, pointing up and down in turn."
+            },
+            {
+              "value": "rhombus",
+              "label": "Rhombus",
+              "description": "Diamonds of 60° and 120°, three to a hexagon: with a tone each, they read as stacked cubes."
+            },
+            {
+              "value": "octagon",
+              "label": "Octagon",
+              "description": "Octagons, with a small square in each gap between four of them."
+            },
+            {
+              "value": "cairo",
+              "label": "Cairo",
+              "description": "Pentagons in pairs turned to each other, as on old street paving."
+            }
+          ]
+        },
+        {
+          "id": "columns",
+          "label": "Columns",
+          "kind": "int",
+          "description": "How many repeats of the tiling go across the image. The repeats down are fitted to it, so the tiles stay as near regular as a tiling image allows.",
+          "default": 7,
+          "min": 1,
+          "max": 64
+        },
+        {
+          "id": "gap",
+          "label": "Gap",
+          "kind": "float",
+          "description": "How wide the grout between tiles is, as a share of the main tile’s inner radius.",
+          "group": "Shape",
+          "default": 0.06,
+          "min": 0,
+          "max": 0.6
+        },
+        {
+          "id": "bevel",
+          "label": "Bevel",
+          "kind": "float",
+          "description": "How far the tiles’ edges slope up from the grout to their flat tops, as a share of the main tile’s inner radius: 0 is a hard step, 1 rounds a tile into a pillow.",
+          "group": "Shape",
+          "default": 0.18,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "variation",
+          "label": "Tone Variation",
+          "kind": "float",
+          "description": "How much the tiles’ tones differ: each tile is 1 less a random amount up to this.",
+          "group": "Variation",
+          "default": 0.35,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "kind": "int",
+          "description": "Picks one of the variations the node can make. The same seed always gives the same result.",
+          "group": "Variation",
+          "default": 0,
+          "min": 0,
+          "max": 1000
+        }
+      ],
+      "notes": "Tiles lays a floor in one of five tilings — Hexagon, Triangle, Rhombus, Octagon and Cairo — as a grayscale height: black grout, each tile rising over a sloped bevel to a flat top, and every tile its own tone. Alongside, Tile ID gives each tile a value of its own and UV gives each tile its own coordinates, so a color, a wear or a whole texture can be laid per tile without finding the tiles again.\n\nUse it for floor and wall tiles, mosaics, honeycombs, cobbles, scales, paving and parquet-like patterns, then add noise for wear and color.\n\n### Tips\n- Rhombus with a strong Tone Variation reads as a field of stacked cubes; wire Tile ID through Levels to give the three faces of each cube their own tone.\n- Octagon lays the classic floor of octagons with small squares between: wire Tile ID through Gradient Map for a light octagon and a dark square, or pick the squares out with Levels.\n- Cairo is old street paving of pentagons; a small Gap and a large Bevel turn it into rounded cobbles.\n- Feed it into Height to Normal for the relief, and multiply it with a noise, or warp it slightly, so the tiles are no longer perfectly clean.\n- Read a texture through UV to lay a copy into every tile, centred on it.\n\n### Watch for\n- Columns says how many repeats of the tiling go across; the repeats down are fitted to it. Hexagon, Triangle and Rhombus repeat over a rectangle about 1.73 times as tall as it is wide, so on a square image some counts fit better than others: 7 columns are nearly regular, 6 are stretched by about 15%.\n- Gap and Bevel are shares of the main tile's inner radius, so they grow and shrink as you change Columns. On Octagon the squares are smaller than that radius, so a wide Gap closes them up first.\n- Columns and Seed set the layout: driving Seed with a map that changes across the image tears the floor.",
+      "related": [
+        "bricks",
+        "grid",
+        "bevel",
+        "height-to-normal",
+        "gradient-map",
+        "find-islands"
+      ]
+    },
+    {
       "type": "shape",
       "label": "Shape",
       "category": "Patterns",
-      "description": "A primitive shape as a mask, ready to use in one node. Every shape 2D SDF Shape draws, and Dome, a rounded height rather than a flat one: Circle, Ellipse, Square, Rhombus, Diamond, Parallelogram (Skew), Trapezoid (Top Width), Triangle, Isosceles Triangle, N-gon of Sides sides, Star of Points points with its hollows at Inner Radius, Hexagram, Cross, X, Heart, Egg (Point), Teardrop, Vesica (Narrowness), Crescent (Bite), Cut Disk (Kept), Pie and Arc (Sweep degrees), Tunnel, Stairs (Steps), Capsule (Top Size), Gear of Teeth teeth cut Tooth Depth into its rim, Cloverleaf, Line, Arrow, Chevron and Spiral of Turns turns. Thickness is how wide the drawn ones are. Each faces up where it has a way to face. Size is the shape across; Stretch X and Y make a circle an ellipse and a square a rectangle; Corner Rounding rounds the corners of shapes that have them; Outline keeps only a band Outline Width wide inside the edge, for rings and frames. Softness fades the edge inward, Rotation turns the shape clockwise and Centre places it. For many copies, feed it into Scatter. A shape placed across an edge comes back in at the other, so it tiles. To join shapes smoothly, cut one from another, offset, ring or repeat them, start from 2D SDF Shape instead.",
+      "description": "A primitive shape as a mask, ready to use in one node. Every shape 2D SDF Shape draws, and Dome, a rounded height rather than a flat one: Circle, Ellipse, Square, Rhombus, Diamond, Parallelogram (Skew), Trapezoid (Top Width), Triangle, Isosceles Triangle, N-gon of Sides sides, Star of Points points with its hollows at Inner Radius, Hexagram, Cross, X, Heart, Egg (Point), Teardrop, Vesica (Narrowness), Crescent (Bite), Cut Disk (Kept), Pie and Arc (Sweep degrees), Tunnel, Stairs (Steps), Capsule (Top Size), Gear of Teeth teeth cut Tooth Depth into its rim, Cloverleaf, Line, Arrow, Chevron and Spiral of Turns turns. Thickness is how wide the drawn ones are. Each faces up where it has a way to face. Size is the shape across; Stretch X and Y make a circle an ellipse and a square a rectangle; Corner Rounding rounds the corners of shapes that have them; Outline keeps only a band Outline Width wide inside the edge, for rings and frames. Softness fades the edge inward, along the curve Profile picks — at Softness 1 a height all the way to the middle: a cone or pyramid, a rounded cushion or a spike — Rotation turns the shape clockwise and Centre places it. For many copies, feed it into Scatter. A shape placed across an edge comes back in at the other, so it tiles. To join shapes smoothly, cut one from another, offset, ring or repeat them, start from 2D SDF Shape instead.",
       "tags": [
         "circle",
         "disk",
@@ -822,7 +1193,7 @@
           "id": "param:softness",
           "label": "Softness",
           "type": "grayscale",
-          "description": "Fades the edge inward, over this share of the way from the edge to the middle (to the middle of the line, for drawn shapes and outlines). 0 is a hard edge with no smoothing.",
+          "description": "Fades the edge inward, over this share of the way from the edge to the middle (to the middle of the line, for drawn shapes and outlines). 0 is a hard edge with no smoothing; 1 makes the whole shape a slope, a height to the middle.",
           "drives": "softness"
         },
         {
@@ -860,6 +1231,14 @@
           "type": "boolean",
           "description": "Keeps only a band inside the shape’s edge, Outline Width wide, for rings and frames.",
           "drives": "outline",
+          "fromInput": true
+        },
+        {
+          "id": "param:profile",
+          "label": "Profile",
+          "type": "int",
+          "description": "The curve the edge climbs along over Softness: how a height made of the shape is shaped in cross-section.",
+          "drives": "profile",
           "fromInput": true
         }
       ],
@@ -1378,10 +1757,39 @@
           "id": "softness",
           "label": "Softness",
           "kind": "float",
-          "description": "Fades the edge inward, over this share of the way from the edge to the middle (to the middle of the line, for drawn shapes and outlines). 0 is a hard edge with no smoothing.",
+          "description": "Fades the edge inward, over this share of the way from the edge to the middle (to the middle of the line, for drawn shapes and outlines). 0 is a hard edge with no smoothing; 1 makes the whole shape a slope, a height to the middle.",
           "default": 0.1,
           "min": 0,
           "max": 1
+        },
+        {
+          "id": "profile",
+          "label": "Profile",
+          "kind": "enum",
+          "description": "The curve the edge climbs along over Softness: how a height made of the shape is shaped in cross-section.",
+          "default": "smooth",
+          "options": [
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "Eases out of the flat and into the top: a soft edge, or at high Softness a rounded mound."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "A straight slope: at Softness 1 a circle is a cone and a square a pyramid."
+            },
+            {
+              "value": "round",
+              "label": "Round",
+              "description": "A quarter circle, steep at the edge and levelling off on top: cushions, pillows, rounded studs."
+            },
+            {
+              "value": "concave",
+              "label": "Concave",
+              "description": "Shallow at the edge and steep near the top: spikes, horns, a flared foot."
+            }
+          ]
         },
         {
           "id": "rotation",
@@ -1413,7 +1821,7 @@
           "max": 1
         }
       ],
-      "notes": "Shape draws one primitive shape as a mask: discs, polygons, stars, hearts, arrows, gears, spirals and more, over thirty in all. Size sets how big it is in image widths, Stretch X and Y make it wider or taller, Rotation turns it and Centre places it; Corner Rounding rounds the corners of shapes that have them, Outline keeps only a band inside the edge, and Softness fades the edge inward. Line, Arc, Cross, X, Arrow, Chevron and Spiral are drawn as strokes of a set Thickness rather than filled. Dome is the odd one out: a rounded height rather than a flat mask.\n\nUse it as the single piece that patterns are made from: feed it into Scatter for rivets, studs, holes and pebbles, into a Structure Combine for a set of shapes for Scatter on Multi, or use it alone for a decal, a stamp or a vignette mask.\n\n### Tips\n- Keep a little Softness for a smooth edge; at 0 the edge is hard and aliased.\n- For a rounded bump rather than a flat disc, use Dome, or a high Softness on a circle, and turn it into a normal with Height to Normal.\n- Outline with a thin width gives rings, frames and borders; combine it with Corner Rounding for rounded-rectangle frames.\n- To join shapes smoothly, cut one from another, grow, shrink or repeat them, start from 2D SDF Shape instead and turn it into a mask at the end.\n\n### Watch for\n- Softness is a share of the distance from edge to middle, not a pixel width: the same Softness gives a wider fade on a bigger shape.\n- A shape placed across the image edge comes back in at the opposite edge, so a large shape near a border wraps round.\n- Shapes other than Square, Ellipse, Rhombus, Isosceles Triangle and Tunnel are stretched as a whole, so their outline and edge fade grow uneven at strong stretches.",
+      "notes": "Shape draws one primitive shape as a mask: discs, polygons, stars, hearts, arrows, gears, spirals and more, over thirty in all. Size sets how big it is in image widths, Stretch X and Y make it wider or taller, Rotation turns it and Centre places it; Corner Rounding rounds the corners of shapes that have them, Outline keeps only a band inside the edge, and Softness fades the edge inward. Line, Arc, Cross, X, Arrow, Chevron and Spiral are drawn as strokes of a set Thickness rather than filled. Dome is the odd one out: a rounded height rather than a flat mask.\n\nUse it as the single piece that patterns are made from: feed it into Scatter for rivets, studs, holes and pebbles, into a Structure Combine for a set of shapes for Scatter on Multi, or use it alone for a decal, a stamp or a vignette mask.\n\n### Tips\n- Keep a little Softness for a smooth edge; at 0 the edge is hard and aliased.\n- For a height rather than a flat mask, raise Softness to 1 and pick a Profile: Linear makes cones and pyramids, Round cushions and studs, Concave spikes. Turn it into a normal with Height to Normal.\n- A low Softness with Profile Round gives a bevelled edge round a flat top, as for buttons and tiles.\n- Outline with a thin width gives rings, frames and borders; combine it with Corner Rounding for rounded-rectangle frames.\n- To join shapes smoothly, cut one from another, grow, shrink or repeat them, start from 2D SDF Shape instead and turn it into a mask at the end.\n\n### Watch for\n- Softness is a share of the distance from edge to middle, not a pixel width: the same Softness gives a wider fade on a bigger shape.\n- A shape placed across the image edge comes back in at the opposite edge, so a large shape near a border wraps round.\n- Shapes other than Square, Ellipse, Rhombus, Isosceles Triangle and Tunnel are stretched as a whole, so their outline and edge fade grow uneven at strong stretches.",
       "related": [
         "sdf2d-shape",
         "scatter",
@@ -1505,6 +1913,13 @@
           "type": "grayscale",
           "description": "Draws the cells out sideways or up and down: above 1 makes them wider than tall, below 1 taller than wide. The pattern still tiles.",
           "drives": "stretch"
+        },
+        {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
         },
         {
           "id": "param:seed",
@@ -1720,6 +2135,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -1729,7 +2153,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Fractal Noise is the general-purpose organic noise. It adds up several layers (octaves) of a smooth noise, each finer and fainter than the one before, so broad shapes carry smaller and smaller detail on top. The result is scaled so its contrast stays the same however many octaves you add, and it tiles across the image edges at any setting.\n\nReach for it whenever a material needs natural, unpatterned variation: clouds and smoke, dirt and grime masks, roughness breakup, color variation on a base color, rolling heights for terrain or plaster. One octave gives plain smooth noise; Ridged octaves give mountain ridges and veins, Billow gives puffy clouds and lumpy stone.\n\n### Tips\n- Start with Scale for the size of the biggest shapes, then add Octaves for detail. Raise Diminish for a rougher, grainier surface; lower it for a soft one.\n- Use Amplitude and Pivot instead of a separate Levels node for quick contrast and brightness: Amplitude 1 with Pivot 0.5 gives a punchy mask that clips at both ends.\n- A little Warp (0.1 to 0.3) breaks up the regular rolling look and gives marbled, flowing shapes.\n- Set Channels to RG and feed it into Warp's vector input for a smooth random displacement of another image.\n- Stretch above 1 draws the shapes out sideways, for strata, rock layers or wind-blown dust.\n\n### Watch for\n- Scale, Octaves and Seed set the whole lattice: driving them with a map that changes across the image tears the noise instead of varying it smoothly.\n- Octaves finer than the image's pixels fade out on their own, so a low-resolution preview and a large bake look alike, but extra octaves add nothing at a small resolution.\n- Lacunarity is rounded per octave to a whole number of cells so the noise keeps tiling: odd values such as 2.3 land only close to what is asked.\n- Amplitude above 0.5 clips the brightest and darkest values flat; check heights for plateaus if you raise it.",
+      "notes": "2D Fractal Noise is the general-purpose organic noise. It adds up several layers (octaves) of a smooth noise, each finer and fainter than the one before, so broad shapes carry smaller and smaller detail on top. The result is scaled so its contrast stays the same however many octaves you add, and it tiles across the image edges at any setting.\n\nReach for it whenever a material needs natural, unpatterned variation: clouds and smoke, dirt and grime masks, roughness breakup, color variation on a base color, rolling heights for terrain or plaster. One octave gives plain smooth noise; Ridged octaves give mountain ridges and veins, Billow gives puffy clouds and lumpy stone.\n\n### Tips\n- Evolution changes the noise without moving it — the hills and hollows swell, shrink and reform where they are — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- Start with Scale for the size of the biggest shapes, then add Octaves for detail. Raise Diminish for a rougher, grainier surface; lower it for a soft one.\n- Use Amplitude and Pivot instead of a separate Levels node for quick contrast and brightness: Amplitude 1 with Pivot 0.5 gives a punchy mask that clips at both ends.\n- A little Warp (0.1 to 0.3) breaks up the regular rolling look and gives marbled, flowing shapes.\n- Set Channels to RG and feed it into Warp's vector input for a smooth random displacement of another image.\n- Stretch above 1 draws the shapes out sideways, for strata, rock layers or wind-blown dust.\n\n### Watch for\n- Scale, Octaves and Seed set the whole lattice: driving them with a map that changes across the image tears the noise instead of varying it smoothly.\n- Octaves finer than the image's pixels fade out on their own, so a low-resolution preview and a large bake look alike, but extra octaves add nothing at a small resolution.\n- Lacunarity is rounded per octave to a whole number of cells so the noise keeps tiling: odd values such as 2.3 land only close to what is asked.\n- Amplitude above 0.5 clips the brightest and darkest values flat; check heights for plateaus if you raise it.",
       "related": [
         "worley-noise-2d",
         "anisotropic-noise-2d",
@@ -1831,6 +2255,13 @@
           "type": "grayscale",
           "description": "Draws the cells out sideways or up and down: above 1 makes them wider than tall, below 1 taller than wide. The pattern still tiles.",
           "drives": "stretch"
+        },
+        {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
         },
         {
           "id": "param:seed",
@@ -2105,6 +2536,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -2114,7 +2554,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, dots at the points themselves, the nearest two distances multiplied or divided, lines of a set width along the borders, or a random color for each cell. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone color or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n- Edge gives a ready mask of the borders, as wide as Edge Width, for grout, leading or veins, with no threshold to tune.\n- Ratio runs from 0 at every point to 1 at every border whatever the cell's size, so a gradient map over it shades small and large cells alike.\n- Cell Color gives each cell its own color: an ID map that later nodes can pick cells from, or a quick stained-glass mosaic.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks and Edge Width are measured in cells, not pixels, so their width grows and shrinks with Scale.\n- Edge measures how much nearer the nearest point is than the next, which is about twice the distance to the border, and slightly wider where cells are long and thin.",
+      "notes": "2D Worley Noise is cellular noise. Every cell of a grid holds one point, moved off-centre at random by Jitter, and each pixel looks at the points nearest to it. Style decides what it shows: the distance to the nearest point (round bumps or pits), a flat random value for the whole cell (a mosaic), the cracks between cells, the distance to the second nearest point, dots at the points themselves, the nearest two distances multiplied or divided, lines of a set width along the borders, or a random color for each cell. Metric sets the cells' shape: round, diamond or square.\n\nUse it for anything made of cells or pieces: cobbles and flagstones, cracked mud, scales, leather, crystals, cell walls, hammered metal. With several channels, each one holds the next point out, which gives you related layers of the same cells to combine.\n\n### Tips\n- Evolution changes the noise without moving it — every feature point glides back and forth inside its cell, so the cells grow, shrink and trade borders — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- Cracks gives clean lines along the cell borders; run it through a threshold or Levels to make crack masks or grout lines.\n- Cell Value gives each cell one tone: use it as a per-stone color or height variation with Cracks on top.\n- Jitter 0 with Cell Value and the Chebyshev metric gives a grid of flat random squares, useful for per-tile variation.\n- Distance, inverted, gives rounded domes over each point: a quick hammered or pebbled height.\n- A small Warp makes the cells less geometric, like organic tissue or eroded stone.\n- Edge gives a ready mask of the borders, as wide as Edge Width, for grout, leading or veins, with no threshold to tune.\n- Ratio runs from 0 at every point to 1 at every border whatever the cell's size, so a gradient map over it shades small and large cells alike.\n- Cell Color gives each cell its own color: an ID map that later nodes can pick cells from, or a quick stained-glass mosaic.\n\n### Watch for\n- Octaves are averaged rather than summed, so adding octaves blends finer cells in and softens the coarse ones' contrast; raise Amplitude to win it back.\n- The third and fourth nearest points (RGB and RGBA), and the Manhattan metric, search a wider area and cost more to draw.\n- Scale, Octaves and Seed set the cells: driving them with a varying map tears the pattern.\n- Cracks and Edge Width are measured in cells, not pixels, so their width grows and shrinks with Scale.\n- Edge measures how much nearer the nearest point is than the next, which is about twice the distance to the border, and slightly wider where cells are long and thin.",
       "related": [
         "fractal-noise-2d",
         "height-to-normal",
@@ -2179,6 +2619,13 @@
           "type": "grayscale",
           "description": "Draws the cells out sideways or up and down: above 1 makes them wider than tall, below 1 taller than wide. The pattern still tiles.",
           "drives": "stretch"
+        },
+        {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
         },
         {
           "id": "param:seed",
@@ -2332,6 +2779,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -2341,7 +2797,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D White Noise gives every cell its own random value with no relation to its neighbours. At the largest Scale each pixel is its own cell at any resolution, which makes fine grain; at a lower Scale you get a grid of flat random squares. Gaussian distribution gathers the values about the middle, the way film and sensor grain behave, while Uniform spreads them evenly from dark to light.\n\nUse it for grain and speckle, for breaking up banding in smooth gradients, for subtle roughness noise, and at a low Scale for per-tile or per-pixel-block random values.\n\n### Tips\n- Blend a faint, Gaussian white noise over a smooth roughness or color map to break up banding and the too-clean look of procedural textures.\n- Lower Scale to the number of tiles in a tiled pattern to get one random value per tile.\n- Blur it slightly for a soft, fine-grained texture that still has no larger structure.\n- Stretch draws the cells into thin strips, a quick way to get scratchy, streaky grain.\n\n### Watch for\n- At the largest Scale the result changes completely with the material's resolution, since every pixel is its own cell: a preview and a bake at another size do not match pixel for pixel.\n- Gaussian values beyond three standard deviations, and any value pushed past 0 or 1 by Amplitude, are clipped.\n- It has no smooth structure at all, so it rarely makes a good height on its own: it becomes harsh, noisy normals.",
+      "notes": "2D White Noise gives every cell its own random value with no relation to its neighbours. At the largest Scale each pixel is its own cell at any resolution, which makes fine grain; at a lower Scale you get a grid of flat random squares. Gaussian distribution gathers the values about the middle, the way film and sensor grain behave, while Uniform spreads them evenly from dark to light.\n\nUse it for grain and speckle, for breaking up banding in smooth gradients, for subtle roughness noise, and at a low Scale for per-tile or per-pixel-block random values.\n\n### Tips\n- Evolution changes the noise without moving it — every cell drifts through its own values, for grain that flickers and repeats — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- Blend a faint, Gaussian white noise over a smooth roughness or color map to break up banding and the too-clean look of procedural textures.\n- Lower Scale to the number of tiles in a tiled pattern to get one random value per tile.\n- Blur it slightly for a soft, fine-grained texture that still has no larger structure.\n- Stretch draws the cells into thin strips, a quick way to get scratchy, streaky grain.\n\n### Watch for\n- At the largest Scale the result changes completely with the material's resolution, since every pixel is its own cell: a preview and a bake at another size do not match pixel for pixel.\n- Gaussian values beyond three standard deviations, and any value pushed past 0 or 1 by Amplitude, are clipped.\n- It has no smooth structure at all, so it rarely makes a good height on its own: it becomes harsh, noisy normals.",
       "related": [
         "blue-noise-2d",
         "blur",
@@ -2563,6 +3019,13 @@
           "drives": "stretch"
         },
         {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
@@ -2780,6 +3243,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -2789,7 +3261,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Anisotropic Noise is fractal noise drawn out into long streaks, Anisotropy times longer than they are wide, running left to right or up and down. Each streak is a soft run of light or dark, with finer streaks layered over the broad ones by Octaves.\n\nUse it for brushed and sanded metal, fibres, hair, wood grain, streaked rust and rain stains, and as an anisotropic roughness breakup where a material has a direction.\n\n### Tips\n- For brushed metal, use a high Anisotropy (64 or more), a few octaves and a low Amplitude, then feed it into roughness.\n- Value basis gives crisper, more fibrous streaks; Perlin gives smoother, wavier ones.\n- A little Warp bends the streaks, as wood grain bends round a knot.\n- For another direction, turn the result with UV Transform; quarter turns keep it tiling.\n\n### Watch for\n- The noise is Scale × Anisotropy cells across the streaks. When that comes near the image's resolution the finer octaves fade out, and past it the noise fades to a flat grey: lower Scale or Anisotropy, or raise the resolution.\n- Because of that, the same settings can show fine streaks in a large bake and fewer in a small preview.\n- Turning the result by an angle that is not a quarter turn stops it tiling.",
+      "notes": "2D Anisotropic Noise is fractal noise drawn out into long streaks, Anisotropy times longer than they are wide, running left to right or up and down. Each streak is a soft run of light or dark, with finer streaks layered over the broad ones by Octaves.\n\nUse it for brushed and sanded metal, fibres, hair, wood grain, streaked rust and rain stains, and as an anisotropic roughness breakup where a material has a direction.\n\n### Tips\n- Evolution changes the noise without moving it — the streaks brighten, fade and reform where they lie — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- For brushed metal, use a high Anisotropy (64 or more), a few octaves and a low Amplitude, then feed it into roughness.\n- Value basis gives crisper, more fibrous streaks; Perlin gives smoother, wavier ones.\n- A little Warp bends the streaks, as wood grain bends round a knot.\n- For another direction, turn the result with UV Transform; quarter turns keep it tiling.\n\n### Watch for\n- The noise is Scale × Anisotropy cells across the streaks. When that comes near the image's resolution the finer octaves fade out, and past it the noise fades to a flat grey: lower Scale or Anisotropy, or raise the resolution.\n- Because of that, the same settings can show fine streaks in a large bake and fewer in a small preview.\n- Turning the result by an angle that is not a quarter turn stops it tiling.",
       "related": [
         "fractal-noise-2d",
         "gabor-noise-2d",
@@ -2888,6 +3360,13 @@
           "type": "grayscale",
           "description": "Draws the cells out sideways or up and down: above 1 makes them wider than tall, below 1 taller than wide. The pattern still tiles.",
           "drives": "stretch"
+        },
+        {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
         },
         {
           "id": "param:seed",
@@ -3059,6 +3538,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -3068,7 +3556,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Gabor Noise scatters short wave packets over the image: little patches of stripes, each running roughly along Angle, give or take Spread. Unlike waves that run across the whole image, the packets are local and overlap at random, so the result has a clear direction and stripe size but no repeating order.\n\nUse it for oriented grain: sanded and brushed surfaces, fine scratches, fabric weave and knit texture, wood fibres and ripples in sand. With Spread at 180 the stripes point every way, which gives a busy, maze-like texture of a set stripe size.\n\n### Tips\n- The stripe size is set by Scale and Frequency together: Scale sets how big the cells are, Frequency how many stripes a packet holds across one.\n- Raise Bandwidth for a grainy, short-stroke look; lower it for long, flowing stripes.\n- The noise sits close to the middle grey by default; raise Amplitude to around 1 to 1.5 for full contrast.\n- Layer two Gabor noises at different Angles for a woven or cross-hatched look.\n\n### Watch for\n- Cost grows with Impulses: every pixel adds up the packets of nine cells, so 16 impulses is twice the work of 8.\n- Angle is measured to the direction the stripes run across, so the stripes themselves stand at right angles to it: Angle 0 gives upright stripes.",
+      "notes": "2D Gabor Noise scatters short wave packets over the image: little patches of stripes, each running roughly along Angle, give or take Spread. Unlike waves that run across the whole image, the packets are local and overlap at random, so the result has a clear direction and stripe size but no repeating order.\n\nUse it for oriented grain: sanded and brushed surfaces, fine scratches, fabric weave and knit texture, wood fibres and ripples in sand. With Spread at 180 the stripes point every way, which gives a busy, maze-like texture of a set stripe size.\n\n### Tips\n- Evolution changes the noise without moving it — each packet stays where it is and its stripes roll through it — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- The stripe size is set by Scale and Frequency together: Scale sets how big the cells are, Frequency how many stripes a packet holds across one.\n- Raise Bandwidth for a grainy, short-stroke look; lower it for long, flowing stripes.\n- The noise sits close to the middle grey by default; raise Amplitude to around 1 to 1.5 for full contrast.\n- Layer two Gabor noises at different Angles for a woven or cross-hatched look.\n\n### Watch for\n- Cost grows with Impulses: every pixel adds up the packets of nine cells, so 16 impulses is twice the work of 8.\n- Angle is measured to the direction the stripes run across, so the stripes themselves stand at right angles to it: Angle 0 gives upright stripes.",
       "related": [
         "wave-noise-2d",
         "anisotropic-noise-2d",
@@ -3152,6 +3640,13 @@
           "type": "grayscale",
           "description": "Draws the cells out sideways or up and down: above 1 makes them wider than tall, below 1 taller than wide. The pattern still tiles.",
           "drives": "stretch"
+        },
+        {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
         },
         {
           "id": "param:seed",
@@ -3305,6 +3800,15 @@
           ]
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -3314,7 +3818,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Wave Noise adds up a number of sine waves that run across the whole image, their directions spread around Angle. One wave is a plain set of bands; several interfere, making ripple, moiré and wood-grain patterns that are regular in scale but never quite repeat within the image.\n\nUse it for ripples on water and sand, wood grain and growth rings, moiré and interference effects, and as a banded base that a warp bends into flowing, marbled lines.\n\n### Tips\n- Waves 1 with Spread 0 makes clean stripes; add a Warp to bend them into wood grain or marble.\n- A few waves with a small Spread give gently beating bands; many waves with a wide Spread give a busy ripple field.\n- For waves in short local packets rather than across the whole image, use 2D Gabor Noise.\n\n### Watch for\n- Every wave has to come round a whole number of times to tile, so at a low Scale only a few directions are possible: Angle and Spread move in visible steps. Raise Scale for finer control.\n- Waves run across the whole image, so the pattern's regularity can show on a large surface; warp it or mix it with another noise to hide that.",
+      "notes": "2D Wave Noise adds up a number of sine waves that run across the whole image, their directions spread around Angle. One wave is a plain set of bands; several interfere, making ripple, moiré and wood-grain patterns that are regular in scale but never quite repeat within the image.\n\nUse it for ripples on water and sand, wood grain and growth rings, moiré and interference effects, and as a banded base that a warp bends into flowing, marbled lines.\n\n### Tips\n- Evolution changes the noise without moving it — each wave rolls along its own direction, so the interference shifts and returns — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- Waves 1 with Spread 0 makes clean stripes; add a Warp to bend them into wood grain or marble.\n- A few waves with a small Spread give gently beating bands; many waves with a wide Spread give a busy ripple field.\n- For waves in short local packets rather than across the whole image, use 2D Gabor Noise.\n\n### Watch for\n- Every wave has to come round a whole number of times to tile, so at a low Scale only a few directions are possible: Angle and Spread move in visible steps. Raise Scale for finer control.\n- Waves run across the whole image, so the pattern's regularity can show on a large surface; warp it or mix it with another noise to hide that.",
       "related": [
         "gabor-noise-2d",
         "warp",
@@ -3587,6 +4091,13 @@
           "drives": "stretch"
         },
         {
+          "id": "param:evolution",
+          "label": "Evolution",
+          "type": "grayscale",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "drives": "evolution"
+        },
+        {
           "id": "param:seed",
           "label": "Seed",
           "type": "int",
@@ -3701,6 +4212,15 @@
           "max": 64
         },
         {
+          "id": "evolution",
+          "label": "Evolution",
+          "kind": "float",
+          "description": "Changes the noise smoothly in place without moving it: the pattern shifts and reforms, and at 1 is back where it started. Animate it from 0 to 1 for a seamless loop, or set it for another variation of the same look.",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
           "id": "seed",
           "label": "Seed",
           "kind": "int",
@@ -3710,7 +4230,7 @@
           "max": 1000
         }
       ],
-      "notes": "2D Curl Noise is a swirling flow field: at each pixel it gives a direction and strength of flow, sideways in red and vertical in green, with 0.5 standing still. The field is taken from the slopes of a fractal noise in a way that makes it divergence-free: the flow never gathers into a point or spreads out from one, it only turns. What it pushes swirls and folds around itself rather than pinching together, as smoke and liquids do.\n\nFeed it into Warp's vector input to swirl another image: smoke and ink, marble and agate, turbulent liquid, stirred paint, wispy cloud edges.\n\n### Tips\n- In Warp, keep Intensity low at first, then raise Steps so a strong warp follows the flow round its swirls instead of folding over itself.\n- Set Warp's Path to Average to streak the image along the flow, for smoke trails and stirred paint.\n- More Octaves add small eddies inside the large swirls; fewer give broad, lazy currents.\n\n### Watch for\n- It is a vector, not a height: viewed as an image it looks like a soft color noise, and using it directly as a mask or height rarely makes sense.\n- A small part of the field, where the octaves line up, can still pass the 0 to 1 range and be clipped.\n- Two channels of 2D Fractal Noise are not a substitute: their flow gathers and spreads, so what it warps pinches and stretches.",
+      "notes": "2D Curl Noise is a swirling flow field: at each pixel it gives a direction and strength of flow, sideways in red and vertical in green, with 0.5 standing still. The field is taken from the slopes of a fractal noise in a way that makes it divergence-free: the flow never gathers into a point or spreads out from one, it only turns. What it pushes swirls and folds around itself rather than pinching together, as smoke and liquids do.\n\nFeed it into Warp's vector input to swirl another image: smoke and ink, marble and agate, turbulent liquid, stirred paint, wispy cloud edges.\n\n### Tips\n- Evolution changes the noise without moving it — the swirls turn over and reform without the flow ever gathering or spreading — and at 1 it is back to the image at 0. Animate it from 0 to 1 for a seamless loop; a small change gives a close variation, where a new Seed gives a wholly different one.\n- In Warp, keep Intensity low at first, then raise Steps so a strong warp follows the flow round its swirls instead of folding over itself.\n- Set Warp's Path to Average to streak the image along the flow, for smoke trails and stirred paint.\n- More Octaves add small eddies inside the large swirls; fewer give broad, lazy currents.\n\n### Watch for\n- It is a vector, not a height: viewed as an image it looks like a soft color noise, and using it directly as a mask or height rarely makes sense.\n- A small part of the field, where the octaves line up, can still pass the 0 to 1 range and be clipped.\n- Two channels of 2D Fractal Noise are not a substitute: their flow gathers and spreads, so what it warps pinches and stretches.",
       "related": [
         "warp",
         "fractal-noise-2d",
@@ -6868,7 +7388,7 @@
       "type": "height-to-ao",
       "label": "Height to AO",
       "category": "Surface",
-      "description": "Ambient occlusion from a height map: how much surrounding relief within Radius hides each point from the sky. Depth is how tall a height of 1 stands, as a share of the texture’s width — the Depth Height to Normal and Height to Shadow take, so a normal map, its occlusion and its shadows agree on how deep the relief is. Intensity strengthens or weakens the result. The search looks in many directions at once, sixteen sets of them blended, so the result is smooth, free of grain, and the same at any resolution. Sampling says what lies past the edge: Repeat tiles, a border treats the image as a decal with nothing around it.",
+      "description": "Ambient occlusion from a height map: how much surrounding relief within Radius hides each point from the sky. Depth is how tall a height of 1 stands, as a share of the texture’s width — the Depth Height to Normal and Height to Shadow take, so a normal map, its occlusion and its shadows agree on how deep the relief is. Intensity strengthens or weakens the result. Falloff makes far relief shade less than near, and Spread narrows the cone of sky counted, so only relief rising steeply over a point shades it. The search looks in many directions at once, sixteen sets of them blended, so the result is smooth, free of grain, and the same at any resolution. Sampling says what lies past the edge: Repeat tiles, a border treats the image as a decal with nothing around it.",
       "tags": [
         "ao",
         "ambient occlusion",
@@ -6905,6 +7425,22 @@
           "type": "grayscale",
           "description": "How strong the occlusion is. Higher darkens more; 0 leaves the map white.",
           "drives": "intensity"
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "int",
+          "description": "How much an occluder shades by how far off it is, as a share of Radius.",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:spread",
+          "label": "Spread",
+          "type": "grayscale",
+          "description": "The width of the cone of sky counted, in degrees, 180 being the whole half sphere. Narrower counts only relief that rises steeply over the point, so a wall far off no longer darkens the floor at its foot.",
+          "drives": "spread",
+          "fromInput": true
         },
         {
           "id": "param:quality",
@@ -6958,6 +7494,39 @@
           "default": 1,
           "min": 0,
           "max": 2
+        },
+        {
+          "id": "falloff",
+          "label": "Falloff",
+          "kind": "enum",
+          "description": "How much an occluder shades by how far off it is, as a share of Radius.",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None",
+              "description": "Anything within Radius shades fully, however far off."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "An occluder shades less the farther off it is, in step with its share of Radius."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, eased in and out, so far occluders barely shade."
+            }
+          ]
+        },
+        {
+          "id": "spread",
+          "label": "Spread",
+          "kind": "float",
+          "description": "The width of the cone of sky counted, in degrees, 180 being the whole half sphere. Narrower counts only relief that rises steeply over the point, so a wall far off no longer darkens the floor at its foot.",
+          "default": 180,
+          "min": 0,
+          "max": 180
         },
         {
           "id": "quality",
@@ -7019,7 +7588,7 @@
           ]
         }
       ],
-      "notes": "Height to AO bakes ambient occlusion from a height map: from every point it looks out in many directions up to Radius and finds how high the surrounding relief rises above the surface. The more of the sky that relief hides, the darker the point. Slopes do not shade themselves; only relief that rises above the surface around the point counts.\n\nWire the result into the material's Ambient Occlusion, or use it as a mask for dirt and grime that collect in cracks and hollows. The search is done in sixteen interleaved sets of directions that are then blended, so the result is smooth, free of grain and the same at any resolution.\n\n### Tips\n- Keep Depth the same as on the Height to Normal fed by the same height, so the occlusion matches the relief the normal map shows.\n- A small Radius picks out fine cracks between stones; a large one shades whole hollows. Two of them multiplied together give both.\n- Use Intensity to strengthen or soften the result rather than changing Depth, which also changes which relief counts as occluding.\n\n### Watch for\n- Cost grows with Quality: High casts more than twice the samples of Medium. Try Medium first.\n- With Sampling set to Repeat the occlusion tiles; with a border, relief near the edge is treated as having nothing around it, as for a decal.\n- A very large Radius on a fine height can miss thin walls between its steps; raise Quality if thin occluders flicker in and out.",
+      "notes": "Height to AO bakes ambient occlusion from a height map: from every point it looks out in many directions up to Radius and finds how high the surrounding relief rises above the surface. The more of the sky that relief hides, the darker the point. Slopes do not shade themselves; only relief that rises above the surface around the point counts.\n\nWire the result into the material's Ambient Occlusion, or use it as a mask for dirt and grime that collect in cracks and hollows. The search is done in sixteen interleaved sets of directions that are then blended, so the result is smooth, free of grain and the same at any resolution.\n\n### Tips\n- Keep Depth the same as on the Height to Normal fed by the same height, so the occlusion matches the relief the normal map shows.\n- A small Radius picks out fine cracks between stones; a large one shades whole hollows. Two of them multiplied together give both.\n- Use Intensity to strengthen or soften the result rather than changing Depth, which also changes which relief counts as occluding.\n- Falloff and Spread shape it as a bake's occlusion rays are shaped: Linear or Smooth makes far relief shade less than near, and a narrower Spread counts only relief that rises steeply over the point — keeping a wall from darkening the floor far from its foot. Model Bake's Occlusion Falloff and Spread mean the same.\n\n### Watch for\n- Cost grows with Quality: High casts more than twice the samples of Medium. Try Medium first.\n- With Sampling set to Repeat the occlusion tiles; with a border, relief near the edge is treated as having nothing around it, as for a decal.\n- A very large Radius on a fine height can miss thin walls between its steps; raise Quality if thin occluders flicker in and out.",
       "related": [
         "normal-to-ao",
         "height-to-bent-normal",
@@ -7324,7 +7893,7 @@
       "type": "normal-to-ao",
       "label": "Normal to AO",
       "category": "Surface",
-      "description": "Ambient occlusion from a tangent-space normal map: the height it implies is solved for, then each point is asked how much of the surrounding relief within Radius hides it from the sky. The relief is as deep as the normal map says — the occlusion Height to AO gives the height it was made from — and Intensity strengthens or weakens the result. Tileable. A normal map records no absolute height, so a flat face bounded by a sharp wall comes back slightly domed: the face itself carries no slope to integrate, and only its edges say anything.",
+      "description": "Ambient occlusion from a tangent-space normal map: the height it implies is solved for, then each point is asked how much of the surrounding relief within Radius hides it from the sky. The relief is as deep as the normal map says — the occlusion Height to AO gives the height it was made from — and Intensity strengthens or weakens the result. Falloff makes far relief shade less than near, and Spread narrows the cone of sky counted. Tileable. A normal map records no absolute height, so a flat face bounded by a sharp wall comes back slightly domed: the face itself carries no slope to integrate, and only its edges say anything.",
       "tags": [
         "ao",
         "ambient occlusion",
@@ -7354,6 +7923,22 @@
           "type": "grayscale",
           "description": "How strong the occlusion is. Higher darkens more; 0 leaves the map white.",
           "drives": "intensity"
+        },
+        {
+          "id": "param:falloff",
+          "label": "Falloff",
+          "type": "int",
+          "description": "How much an occluder shades by how far off it is, as a share of Radius.",
+          "drives": "falloff",
+          "fromInput": true
+        },
+        {
+          "id": "param:spread",
+          "label": "Spread",
+          "type": "grayscale",
+          "description": "The width of the cone of sky counted, in degrees, 180 being the whole half sphere. Narrower counts only relief that rises steeply over the point, so a wall far off no longer darkens the floor at its foot.",
+          "drives": "spread",
+          "fromInput": true
         },
         {
           "id": "param:quality",
@@ -7398,6 +7983,39 @@
           "default": 1,
           "min": 0,
           "max": 2
+        },
+        {
+          "id": "falloff",
+          "label": "Falloff",
+          "kind": "enum",
+          "description": "How much an occluder shades by how far off it is, as a share of Radius.",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None",
+              "description": "Anything within Radius shades fully, however far off."
+            },
+            {
+              "value": "linear",
+              "label": "Linear",
+              "description": "An occluder shades less the farther off it is, in step with its share of Radius."
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth",
+              "description": "As Linear, eased in and out, so far occluders barely shade."
+            }
+          ]
+        },
+        {
+          "id": "spread",
+          "label": "Spread",
+          "kind": "float",
+          "description": "The width of the cone of sky counted, in degrees, 180 being the whole half sphere. Narrower counts only relief that rises steeply over the point, so a wall far off no longer darkens the floor at its foot.",
+          "default": 180,
+          "min": 0,
+          "max": 180
         },
         {
           "id": "quality",
@@ -7459,7 +8077,7 @@
           ]
         }
       ],
-      "notes": "Normal to AO bakes ambient occlusion from a tangent-space normal map. It first solves for the height the normal map implies, then runs the same horizon search as Height to AO on it: each point is asked how much of the surrounding relief within Radius hides it from the sky.\n\nThere is no Depth: the normal map already says how steep its relief is, so the relief is searched as deep as the map makes it. The result is what Height to AO gives the height the map was made from, at the Depth it was made at.\n\n### Tips\n- Wire it into the material's Ambient Occlusion when all you have is a normal map, such as a scan.\n- Use Intensity to strengthen or soften the result.\n\n### Watch for\n- A normal map records no absolute height, so a flat face bounded by a sharp wall comes back slightly domed, and its occlusion follows.\n- It costs a height solve plus the occlusion search; it is one of the slower nodes at large sizes.",
+      "notes": "Normal to AO bakes ambient occlusion from a tangent-space normal map. It first solves for the height the normal map implies, then runs the same horizon search as Height to AO on it: each point is asked how much of the surrounding relief within Radius hides it from the sky.\n\nThere is no Depth: the normal map already says how steep its relief is, so the relief is searched as deep as the map makes it. The result is what Height to AO gives the height the map was made from, at the Depth it was made at.\n\n### Tips\n- Wire it into the material's Ambient Occlusion when all you have is a normal map, such as a scan.\n- Use Intensity to strengthen or soften the result.\n- Falloff and Spread shape it as a bake's occlusion rays are shaped: Linear or Smooth makes far relief shade less than near, and a narrower Spread counts only relief that rises steeply over the point — keeping a wall from darkening the floor far from its foot. Model Bake's Occlusion Falloff and Spread mean the same.\n\n### Watch for\n- A normal map records no absolute height, so a flat face bounded by a sharp wall comes back slightly domed, and its occlusion follows.\n- It costs a height solve plus the occlusion search; it is one of the slower nodes at large sizes.",
       "related": [
         "height-to-ao",
         "normal-to-height",
@@ -22560,6 +23178,246 @@
       ]
     },
     {
+      "type": "erosion",
+      "label": "Erosion",
+      "category": "Effects",
+      "description": "Wears a height away as rain would. Rain falls on every part of it each step, runs downhill and gathers into streams, and the water carries ground away where it runs fast and steep and lays it down where it slows and pools, cutting gullies and branching channels and filling the hollows below them with sediment. Slumping lets ground steeper than Slope Limit slide onto what is below it, softening cliffs into scree. Iterations is how long it rains; Rain how much falls a step, Evaporation how fast water dries up again, Strength how much ground running water can carry and Deposition how quickly it lets it fall. Height is how tall the input stands, in image widths: taller is steeper, and wears faster. Detail is the size the water runs at: the change is added to the input at the image’s size, so finer detail in the input stays and a small preview wears as its bake does, and the cost is Iterations at Detail, whatever the size of the image. Flow shows where water ran, Deposit where ground was laid down and Wear where it was taken, each 0 to 1, for masks of dirt, moss or wet. Mask limits where the height changes. Tiles: water running off one edge comes back in at the other.",
+      "tags": [
+        "erode",
+        "weathering",
+        "hydraulic",
+        "thermal",
+        "rain",
+        "water",
+        "river",
+        "gully",
+        "terrain",
+        "sediment",
+        "flow",
+        "wear",
+        "landscape",
+        "scree"
+      ],
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Height",
+          "type": "grayscale",
+          "description": "The height to weather, 0 to 1. Mid grey when nothing is connected, which stays flat."
+        },
+        {
+          "id": "mask",
+          "label": "Mask",
+          "type": "grayscale",
+          "description": "Where the height may change: white wears fully, black not at all. White when nothing is connected."
+        },
+        {
+          "id": "param:iterations",
+          "label": "Iterations",
+          "type": "int",
+          "description": "How many steps the rain falls and the water runs: how long the height weathers. More cuts deeper, longer channels, and takes longer.",
+          "drives": "iterations",
+          "fromInput": true
+        },
+        {
+          "id": "param:rain",
+          "label": "Rain",
+          "type": "grayscale",
+          "description": "How much rain falls on every part of the height each step. More water gathers into bigger streams that cut harder.",
+          "drives": "rain",
+          "fromInput": true
+        },
+        {
+          "id": "param:evaporation",
+          "label": "Evaporation",
+          "type": "grayscale",
+          "description": "How much of the standing water dries up each step. Low lets water pool and spread into wide streams; high keeps only the steep, fast runs wet.",
+          "drives": "evaporation",
+          "fromInput": true
+        },
+        {
+          "id": "param:strength",
+          "label": "Strength",
+          "type": "grayscale",
+          "description": "How much ground running water can carry: the harder it runs and the steeper the ground, the more. Higher cuts deeper gullies.",
+          "drives": "strength",
+          "fromInput": true
+        },
+        {
+          "id": "param:deposition",
+          "label": "Deposition",
+          "type": "grayscale",
+          "description": "How quickly water lets fall what it can no longer carry once it slows. High piles sediment close below the slopes; low carries it further into the hollows.",
+          "drives": "deposition",
+          "fromInput": true
+        },
+        {
+          "id": "param:slumping",
+          "label": "Slumping",
+          "type": "grayscale",
+          "description": "How much ground steeper than Slope Limit slides onto the ground below it each step, softening cliffs and ridges into slopes of scree. 0 leaves slopes to the water alone.",
+          "drives": "slumping",
+          "fromInput": true
+        },
+        {
+          "id": "param:slopeLimit",
+          "label": "Slope Limit",
+          "type": "grayscale",
+          "description": "The steepest slope, in degrees, that stays where it is: steeper ground slumps.",
+          "drives": "slopeLimit",
+          "fromInput": true
+        },
+        {
+          "id": "param:height",
+          "label": "Height",
+          "type": "grayscale",
+          "description": "How tall the input stands at 1, in image widths. Taller heights are steeper, so water runs faster down them and wears them more.",
+          "drives": "height",
+          "fromInput": true
+        },
+        {
+          "id": "param:detail",
+          "label": "Detail",
+          "type": "int",
+          "description": "The size, in pixels across, the water runs at, whatever the image’s size: larger cuts finer channels and costs four times as much per doubling. The change is added to the input, so the input’s own fine detail stays.",
+          "drives": "detail",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Height",
+          "type": "grayscale",
+          "description": "The weathered height: the input with what was worn away taken off and what was laid down added."
+        },
+        {
+          "id": "flow",
+          "label": "Flow",
+          "type": "grayscale",
+          "description": "Where the water ran, 0 to 1: brightest along the streams and channels. A mask for wet, dark or mossy streaks."
+        },
+        {
+          "id": "deposit",
+          "label": "Deposit",
+          "type": "grayscale",
+          "description": "Where sediment was laid down, 0 to 1: the floors of hollows and the foot of slopes. A mask for dirt and silt."
+        },
+        {
+          "id": "wear",
+          "label": "Wear",
+          "type": "grayscale",
+          "description": "Where ground was worn away, 0 to 1: the gullies and channels the water cut."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "iterations",
+          "label": "Iterations",
+          "kind": "int",
+          "description": "How many steps the rain falls and the water runs: how long the height weathers. More cuts deeper, longer channels, and takes longer.",
+          "default": 100,
+          "min": 1,
+          "max": 256
+        },
+        {
+          "id": "rain",
+          "label": "Rain",
+          "kind": "float",
+          "description": "How much rain falls on every part of the height each step. More water gathers into bigger streams that cut harder.",
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "evaporation",
+          "label": "Evaporation",
+          "kind": "float",
+          "description": "How much of the standing water dries up each step. Low lets water pool and spread into wide streams; high keeps only the steep, fast runs wet.",
+          "default": 0.02,
+          "min": 0,
+          "max": 0.5
+        },
+        {
+          "id": "strength",
+          "label": "Strength",
+          "kind": "float",
+          "description": "How much ground running water can carry: the harder it runs and the steeper the ground, the more. Higher cuts deeper gullies.",
+          "default": 0.5,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "deposition",
+          "label": "Deposition",
+          "kind": "float",
+          "description": "How quickly water lets fall what it can no longer carry once it slows. High piles sediment close below the slopes; low carries it further into the hollows.",
+          "default": 0.1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "slumping",
+          "label": "Slumping",
+          "kind": "float",
+          "description": "How much ground steeper than Slope Limit slides onto the ground below it each step, softening cliffs and ridges into slopes of scree. 0 leaves slopes to the water alone.",
+          "default": 0.2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "id": "slopeLimit",
+          "label": "Slope Limit",
+          "kind": "float",
+          "description": "The steepest slope, in degrees, that stays where it is: steeper ground slumps.",
+          "default": 40,
+          "min": 5,
+          "max": 85
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "kind": "float",
+          "description": "How tall the input stands at 1, in image widths. Taller heights are steeper, so water runs faster down them and wears them more.",
+          "default": 0.1,
+          "min": 0.005,
+          "max": 0.5
+        },
+        {
+          "id": "detail",
+          "label": "Detail",
+          "kind": "enum",
+          "description": "The size, in pixels across, the water runs at, whatever the image’s size: larger cuts finer channels and costs four times as much per doubling. The change is added to the input, so the input’s own fine detail stays.",
+          "default": "512",
+          "options": [
+            {
+              "value": "256",
+              "label": "256",
+              "description": "Broad channels; quick."
+            },
+            {
+              "value": "512",
+              "label": "512",
+              "description": "The middle ground."
+            },
+            {
+              "value": "1024",
+              "label": "1024",
+              "description": "Fine channels; slow at many Iterations."
+            }
+          ]
+        }
+      ],
+      "notes": "Erosion weathers a height the way rain does. Each step, rain falls on every part of the height, runs downhill and gathers into streams. Running water picks up ground where it moves fast down a steep slope and drops it again where it slows and pools. Over the steps, gullies branch down the slopes, ridges sharpen between them, and the hollows below fill with flat beds of sediment. Slumping lets ground steeper than Slope Limit slide onto what is below it, softening cliffs into slopes of scree.\n\nUse it to turn a plain noise into terrain, rock and weathered stone: mountains and valleys seen from above, the face of an old cliff, sandstone worn by water, a muddy bank. Flow, Deposit and Wear tell you where the water went, which makes them ready-made masks for wet streaks, moss in the gullies and dirt or silt where the sediment settled.\n\n### Tips\n- Start from a 2D Fractal Noise with a few octaves. Erosion needs slopes to work on, so a flat or very soft input changes little.\n- Iterations and Strength do most of the work: raise them together for deep, branching gullies; keep both low for a light weathering of fine detail.\n- Raise Height for a steeper, more dramatic input: water runs faster down it and cuts harder. Lower it for gentle rolling ground.\n- Detail 256 cuts broad channels and is quick to adjust; 1024 cuts fine ones, at four times the cost of 512.\n- Low Evaporation lets water spread into wide rivers along the valley floors; high Evaporation keeps only the steep, fast runs wet.\n- Feed the result to Height to Normal to see the channels as light and shadow, and Flow into the roughness or base color for wet, darkened streaks.\n\n### Watch for\n- The simulation runs at Detail's size, not the image's, and its change is added to the input: detail finer than Detail comes from the input alone. A small preview therefore wears as its bake does.\n- The time it takes is Iterations at Detail, whatever the image's size: 256 Iterations at 1024 is many times slower than the default.\n- Water that runs off one edge comes back in at the opposite one, so the result tiles, and so does the input it should be fed.\n- Mask limits where the height changes, but the water still runs everywhere: streams that start outside the mask still carry sediment into it.",
+      "related": [
+        "fractal-noise-2d",
+        "height-to-normal",
+        "blur",
+        "morphology",
+        "levels"
+      ]
+    },
+    {
       "type": "crop",
       "label": "Crop",
       "category": "Transform",
@@ -23747,7 +24605,7 @@
       "type": "normal-blend",
       "label": "Normal Blend",
       "category": "Surface",
-      "description": "Combines two normal maps, putting Detail on top of Base. Adding them channel by channel is wrong in a way that looks almost right — the sum of two unit vectors is not one — so pick a mode instead. Reoriented turns the detail into the base’s frame, so a bump on a slope leans with the slope; it is the most correct and the one to reach for. Whiteout is cheaper and keeps detail crisp, flattening a steep base a little. Slopes adds the two surfaces’ slopes, which is what combining their heights would have done. Replace keeps only the detail and ignores the base. Strength leans the detail before it is combined, so turning it down leaves the base as it was rather than fading everything towards flat — except in Replace, where Strength 0 gives a flat map.",
+      "description": "Combines two normal maps, putting Detail on top of Base. Adding them channel by channel is wrong in a way that looks almost right — the sum of two unit vectors is not one — so pick a mode instead. Reoriented turns the detail into the base’s frame, so a bump on a slope leans with the slope; it is the most correct and the one to reach for. Whiteout is cheaper and keeps detail crisp, flattening a steep base a little. Slopes adds the two surfaces’ slopes, which is what combining their heights would have done. Replace keeps only the detail and ignores the base. Mix blends from Base to Detail by Strength, 0 the base and 1 the detail, the vectors brought back to unit length: one map in places and the other elsewhere, a mask wired to Strength saying where. In the other modes Strength leans the detail before it is combined, so turning it down leaves the base as it was rather than fading everything towards flat — except in Replace, where Strength 0 gives a flat map.",
       "tags": [
         "normal combine",
         "detail normal",
@@ -23772,7 +24630,7 @@
           "id": "param:strength",
           "label": "Strength",
           "type": "grayscale",
-          "description": "How far the detail's normals lean before they are combined. 0 leaves the base unchanged in every mode but Replace, where it gives a flat map; above 1 exaggerates the detail.",
+          "description": "How far the detail's normals lean before they are combined. 0 leaves the base unchanged in every mode but Replace, where it gives a flat map; above 1 exaggerates the detail. In Mix, how much of the detail is taken in place of the base, 0 to 1.",
           "drives": "strength"
         },
         {
@@ -23843,6 +24701,11 @@
               "value": "replace",
               "label": "Replace",
               "description": "Keeps only the detail, leaned by Strength; the base is not used."
+            },
+            {
+              "value": "mix",
+              "label": "Mix",
+              "description": "Blends from the base to the detail by Strength, 0 the base and 1 the detail, kept at unit length: one map in places and the other elsewhere, as a mask wired to Strength says."
             }
           ]
         },
@@ -23850,7 +24713,7 @@
           "id": "strength",
           "label": "Strength",
           "kind": "float",
-          "description": "How far the detail's normals lean before they are combined. 0 leaves the base unchanged in every mode but Replace, where it gives a flat map; above 1 exaggerates the detail.",
+          "description": "How far the detail's normals lean before they are combined. 0 leaves the base unchanged in every mode but Replace, where it gives a flat map; above 1 exaggerates the detail. In Mix, how much of the detail is taken in place of the base, 0 to 1.",
           "default": 1,
           "min": 0,
           "max": 4
@@ -23951,7 +24814,7 @@
           ]
         }
       ],
-      "notes": "Normal Blend combines two normal maps, laying Detail on top of Base. Adding normal maps channel by channel looks almost right but is wrong: the sum of two unit vectors is not one, and the detail ends up tilted by whatever the base was doing. Each mode here is a correct way of combining them.\n\nReoriented, the default, turns the detail into the base's frame so a bump on a slope leans with the slope. Whiteout is cheaper and keeps detail crisp, flattening a steep base a little. Slopes adds the two surfaces' slopes, as adding their heights would. Replace keeps only the detail.\n\n### Tips\n- Use Strength to fade the detail in or out: at 0 the base comes through unchanged (except in Replace mode).\n- Chain several Normal Blends to stack a shape, a medium detail and a fine detail.\n- The result keeps the base's alpha.\n\n### Watch for\n- In Replace mode Strength 0 gives a flat map, not the base.\n- A detail leaning away from a base that is already nearly horizontal is held at the horizontal rather than turned into the surface.",
+      "notes": "Normal Blend combines two normal maps, laying Detail on top of Base. Adding normal maps channel by channel looks almost right but is wrong: the sum of two unit vectors is not one, and the detail ends up tilted by whatever the base was doing. Each mode here is a correct way of combining them.\n\nReoriented, the default, turns the detail into the base's frame so a bump on a slope leans with the slope. Whiteout is cheaper and keeps detail crisp, flattening a steep base a little. Slopes adds the two surfaces' slopes, as adding their heights would. Replace keeps only the detail. Mix is not one map on the other but one in places and the other elsewhere: it blends from Base to Detail by Strength, 0 the base and 1 the detail, and brings the result back to unit length.\n\n### Tips\n- Use Strength to fade the detail in or out: at 0 the base comes through unchanged (except in Replace mode).\n- Chain several Normal Blends to stack a shape, a medium detail and a fine detail.\n- The result keeps the base's alpha.\n- To show a normal map only where a mask says — a decal, worn paint, a patch of tiles — wire the mask to Strength in Mix mode.\n\n### Watch for\n- In Replace mode Strength 0 gives a flat map, not the base.\n- In Mix mode Strength runs 0 to 1; above 1 is the detail alone. Halfway between two very different normals is a normal between them, which can look flatter than either.\n- A detail leaning away from a base that is already nearly horizontal is held at the horizontal rather than turned into the surface.",
       "related": [
         "normal-normalize",
         "height-to-normal",
@@ -24324,7 +25187,7 @@
       "type": "model-bake",
       "label": "Model Bake",
       "category": "Surface",
-      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission and Opacity are carried over from the materials on the slots of the high poly — those its import settings give them, or with Override on the node’s own — each read through the UV set it is laid by, and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it; Texture Sets bakes each of the low poly’s material slots as maps of their own, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
+      "description": "Bakes the detail of a high poly model into maps laid out on the UVs of a low poly one: a tangent-space normal map, object-space normals, positions, the height of the detail over the low surface, an ID color for each material slot or the colors painted on its vertices, which texels the low poly covers, ambient occlusion, a bent normal, the thickness of the model behind the surface, its curvature, light on edges that stand out and dark in creases, and its vertex colors. UV Set chooses the set of texture coordinates of the low poly that the maps are laid out in. Normal X and Object Normal Up give the normal maps of other conventions; the ranges put heights, positions and thicknesses into 0–1, and Curvature Contrast steepens curvature; at 8 bits, flat normals are kept on 128 and the maps can be dithered. Occlusion Falloff, Spread, Weighting, Floor, Two-Sided Occlusion and Own Part Only shape the occlusion rays. Pairing bakes each part of the low poly from the parts of the high poly of its name — or, by name then overlap, from the part whose bounds overlap it most — and words after the name of a part mark a cage, a floating part or one whose back faces rays pass; the Parts table in Properties gives each pair its own distances or leaves it out. Base Color, Roughness, Metallic, Emission, Opacity and a Material Channel of your choosing — any channel the Output has — are carried over from the materials on the slots of the high poly — those its import settings give them, or with Override on the node’s own — each read through the UV set it is laid by, and the normal maps of those materials turn the normals of the high poly in the Normal and Object Normal maps; baked from the low poly itself, they are the materials of the low poly’s own slots, so a model of several materials bakes into one set of maps. Bake Check colors what went wrong where: red where no ray met the high poly, blue where it reaches outside the cage, orange where a ray met a back face first, magenta where UVs overlap. ID Source can also tell apart the high poly’s meshes, its elements, the names its parts pair by or the ways its faces turn, or the low poly’s UV islands, in hues, random colors or grays, each color made from its name where asked. Wireframe, Hard Edges, UV Seams, UV Map and Vector Displacement draw the low poly’s layout: its edges, its hard edges, its UV seams, its texture coordinates, and the way from it to the high poly in its tangent space or the model’s own. Padding Mode fills the texels the padding reaches with the nearest texel’s color, with the surface as it goes on across a seam of the UVs, or with a smooth blend, and Fill Whole Image fills every texel past the islands. Bake From can make the low poly its own high poly, for the maps of its shape alone; Bevel Normal is its normal with every edge rounded to Bevel Radius, and Edge Mask marks those edges. Texture coordinates outside the 0–1 square wrap into it; Texture Sets bakes each of the low poly’s material slots as maps of their own, each set an output — or, One for the model, every slot into the same maps. With no cage model, Estimate Cage in Properties measures how far out the high poly lies over each place of the low poly, looking no farther than Cage Search Distance, and paints the cage that far and Cage Margin more: the rays then start where it is painted. With Rebake While Painting on, each stroke of the Cage Brush in the Node View rebakes the region it painted as it ends. Adaptive Sampling lets each texel stop casting the rays of Ambient Occlusion, Bent Normal, Thickness and the bevel once they agree to within Noise Threshold, and Denoise smooths Ambient Occlusion, Bent Normal and Thickness within each UV island. Antialiasing takes one sample in each texel, or a grid of 2x2, 4x4 or 8x8, and averages them; a texel at an island’s edge casts the rays of its samples that fall outside from those inside. Past the Padding leaves the texels beyond the padding at the map’s flat value, makes them transparent — the padded outputs then carry an alpha — or gives them a Background Color. The node gives its maps as a structure — the maps switched on, each a field — and a Structure Split takes it apart into a map an output; in texture sets, each set is a structure of its own, named as the set — the low poly’s material slots, listed as soon as it is chosen, so the outputs can be wired before the first bake. Choose the models, then press Bake — or a map’s own Bake in Properties, for that map alone; the maps are kept with the project and nothing is baked again until Bake is pressed. After a model or a setting changes, the maps last baked stay shown, out of date, until then. File Names says what the maps are called when saved as textures.",
       "tags": [
         "mesh bake",
         "bake",
@@ -24523,7 +25386,7 @@
           "id": "param:storedDepth",
           "label": "Bit Depth",
           "type": "int",
-          "description": "How precisely the maps are kept. Maps of lengths in metres and Emission are kept as floats at any depth.",
+          "description": "How precisely the maps are kept. Maps of lengths in metres, Emission and Material Channel are kept as floats at any depth.",
           "drives": "storedDepth",
           "fromInput": true
         },
@@ -24539,7 +25402,7 @@
           "id": "param:dither",
           "label": "Dither",
           "type": "boolean",
-          "description": "Moves each value by part of a step before it is rounded, the same for a texel every time, so smooth maps show no bands at 8 bits. ID, Coverage, Bake Check, Wireframe and Hard Edges are never dithered.",
+          "description": "Moves each value by part of a step before it is rounded, the same for a texel every time, so smooth maps show no bands at 8 bits. ID, Coverage, Bake Check, Wireframe, Hard Edges and UV Seams are never dithered.",
           "drives": "dither",
           "fromInput": true
         },
@@ -24728,6 +25591,14 @@
           "fromInput": true
         },
         {
+          "id": "param:bakeTransferExtra",
+          "label": "Material Channel",
+          "type": "boolean",
+          "description": "Carries over the channel of the high poly's materials chosen under Channel: any channel the Output has.",
+          "drives": "bakeTransferExtra",
+          "fromInput": true
+        },
+        {
           "id": "param:bakeCheckMap",
           "label": "Bake Check",
           "type": "boolean",
@@ -24749,6 +25620,14 @@
           "type": "boolean",
           "description": "Bakes the Hard Edges map: lines along the edges where the low poly's normals part, which a normal map has to bend round.",
           "drives": "bakeHardEdges",
+          "fromInput": true
+        },
+        {
+          "id": "param:bakeUvSeams",
+          "label": "UV Seams",
+          "type": "boolean",
+          "description": "Bakes the UV Seams map: lines along the edges where the low poly's texture coordinates part between the two triangles that share them, a mask for the seams a texture has to hide.",
+          "drives": "bakeUvSeams",
           "fromInput": true
         },
         {
@@ -24789,6 +25668,14 @@
           "type": "int",
           "description": "How large the high poly's materials are evaluated for the bake, in texels on a side. Where they would not fit the GPU memory budget they are read smaller, and the bake says so.",
           "drives": "transferSize",
+          "fromInput": true
+        },
+        {
+          "id": "param:transferChannel",
+          "label": "Channel",
+          "type": "int",
+          "description": "Which channel of the high poly's materials the Material Channel map carries over. A color is averaged as light, the rest as they are.",
+          "drives": "transferChannel",
           "fromInput": true
         },
         {
@@ -25456,7 +26343,7 @@
           "id": "storedDepth",
           "label": "Bit Depth",
           "kind": "enum",
-          "description": "How precisely the maps are kept. Maps of lengths in metres and Emission are kept as floats at any depth.",
+          "description": "How precisely the maps are kept. Maps of lengths in metres, Emission and Material Channel are kept as floats at any depth.",
           "default": "16",
           "options": [
             {
@@ -25493,7 +26380,7 @@
           "id": "dither",
           "label": "Dither",
           "kind": "bool",
-          "description": "Moves each value by part of a step before it is rounded, the same for a texel every time, so smooth maps show no bands at 8 bits. ID, Coverage, Bake Check, Wireframe and Hard Edges are never dithered.",
+          "description": "Moves each value by part of a step before it is rounded, the same for a texel every time, so smooth maps show no bands at 8 bits. ID, Coverage, Bake Check, Wireframe, Hard Edges and UV Seams are never dithered.",
           "visibleWhen": {
             "parameter": "storedDepth",
             "values": [
@@ -25787,6 +26674,14 @@
           "default": false
         },
         {
+          "id": "bakeTransferExtra",
+          "label": "Material Channel",
+          "kind": "bool",
+          "description": "Carries over the channel of the high poly's materials chosen under Channel: any channel the Output has.",
+          "group": "Material Transfer",
+          "default": false
+        },
+        {
           "id": "bakeCheckMap",
           "label": "Bake Check",
           "kind": "bool",
@@ -25807,6 +26702,14 @@
           "label": "Hard Edges",
           "kind": "bool",
           "description": "Bakes the Hard Edges map: lines along the edges where the low poly's normals part, which a normal map has to bend round.",
+          "group": "Maps",
+          "default": false
+        },
+        {
+          "id": "bakeUvSeams",
+          "label": "UV Seams",
+          "kind": "bool",
+          "description": "Bakes the UV Seams map: lines along the edges where the low poly's texture coordinates part between the two triangles that share them, a mask for the seams a texture has to hide.",
           "group": "Maps",
           "default": false
         },
@@ -25879,6 +26782,242 @@
               "value": "8192",
               "label": "8192 × 8192",
               "description": "Maps 8192 texels on a side: the finest, much slower to bake and very large in the project."
+            }
+          ]
+        },
+        {
+          "id": "transferChannel",
+          "label": "Channel",
+          "kind": "enum",
+          "description": "Which channel of the high poly's materials the Material Channel map carries over. A color is averaged as light, the rest as they are.",
+          "group": "Material Transfer",
+          "visibleWhen": {
+            "parameter": "bakeTransferExtra",
+            "values": [
+              "true"
+            ]
+          },
+          "default": "height",
+          "options": [
+            {
+              "value": "baseWeight",
+              "label": "Base Weight",
+              "description": "Base Weight: how much of the base layer's color shows."
+            },
+            {
+              "value": "baseColor",
+              "label": "Base Color",
+              "description": "Base Color: the surface's own color, averaged as light."
+            },
+            {
+              "value": "normal",
+              "label": "Normal",
+              "description": "Normal: the materials' normal map values as stored, in the high poly's own tangent frame. For a normal map of the low poly, use the Normal map, which already takes them in."
+            },
+            {
+              "value": "metallic",
+              "label": "Metallic",
+              "description": "Metallic: where the surface is metal (1) or not (0)."
+            },
+            {
+              "value": "diffuseRoughness",
+              "label": "Diffuse Roughness",
+              "description": "Diffuse Roughness: how flat and dusty the diffuse light looks."
+            },
+            {
+              "value": "specularWeight",
+              "label": "Specular Weight",
+              "description": "Specular Weight: how strong the gloss is."
+            },
+            {
+              "value": "specularColor",
+              "label": "Specular Color",
+              "description": "Specular Color: the tint of the gloss."
+            },
+            {
+              "value": "roughness",
+              "label": "Roughness",
+              "description": "Roughness: how blurred the reflections are."
+            },
+            {
+              "value": "specularAnisotropy",
+              "label": "Anisotropy",
+              "description": "Anisotropy: how much the gloss stretches along one direction, as on brushed metal."
+            },
+            {
+              "value": "specularRotation",
+              "label": "Anisotropy Rotation",
+              "description": "Anisotropy Rotation: how far the stretched gloss is turned about the surface, a whole turn from 0 to 1."
+            },
+            {
+              "value": "tangent",
+              "label": "Tangent",
+              "description": "Tangent: the direction the stretched gloss runs, as the materials' tangent maps store it."
+            },
+            {
+              "value": "specularIor",
+              "label": "Specular IOR",
+              "description": "Specular IOR: the index of refraction of the gloss."
+            },
+            {
+              "value": "height",
+              "label": "Height",
+              "description": "Height: the materials' height maps, as their values stand."
+            },
+            {
+              "value": "ambientOcclusion",
+              "label": "Ambient Occlusion",
+              "description": "Ambient Occlusion: the materials' own occlusion maps."
+            },
+            {
+              "value": "coatWeight",
+              "label": "Coat Weight",
+              "description": "Coat Weight: how much clear coat lies over the surface."
+            },
+            {
+              "value": "coatColor",
+              "label": "Coat Color",
+              "description": "Coat Color: the tint of the clear coat."
+            },
+            {
+              "value": "coatRoughness",
+              "label": "Coat Roughness",
+              "description": "Coat Roughness: how blurred the coat's reflections are."
+            },
+            {
+              "value": "coatAnisotropy",
+              "label": "Coat Anisotropy",
+              "description": "Coat Anisotropy: how much the coat's gloss stretches along one direction."
+            },
+            {
+              "value": "coatRotation",
+              "label": "Coat Anisotropy Rotation",
+              "description": "Coat Anisotropy Rotation: how far the coat's stretched gloss is turned, a whole turn from 0 to 1."
+            },
+            {
+              "value": "coatIor",
+              "label": "Coat IOR",
+              "description": "Coat IOR: the index of refraction of the clear coat."
+            },
+            {
+              "value": "coatDarkening",
+              "label": "Coat Darkening",
+              "description": "Coat Darkening: how much the light caught under the coat deepens the base's color."
+            },
+            {
+              "value": "coatNormal",
+              "label": "Coat Normal",
+              "description": "Coat Normal: the coat's own tangent-space normal maps."
+            },
+            {
+              "value": "coatTangent",
+              "label": "Coat Tangent",
+              "description": "Coat Tangent: the direction the coat's stretched gloss runs."
+            },
+            {
+              "value": "fuzzWeight",
+              "label": "Fuzz Weight",
+              "description": "Fuzz Weight: how much soft sheen of fibres lies over the top."
+            },
+            {
+              "value": "fuzzColor",
+              "label": "Fuzz Color",
+              "description": "Fuzz Color: the color of the sheen."
+            },
+            {
+              "value": "fuzzRoughness",
+              "label": "Fuzz Roughness",
+              "description": "Fuzz Roughness: how spread the sheen is."
+            },
+            {
+              "value": "thinFilmWeight",
+              "label": "Thin Film Weight",
+              "description": "Thin Film Weight: how much iridescent film covers the surface."
+            },
+            {
+              "value": "thinFilmThickness",
+              "label": "Thin Film Thickness",
+              "description": "Thin Film Thickness: how thick the film is, in micrometres."
+            },
+            {
+              "value": "thinFilmIor",
+              "label": "Thin Film IOR",
+              "description": "Thin Film IOR: the index of refraction of the film."
+            },
+            {
+              "value": "transmissionWeight",
+              "label": "Transmission Weight",
+              "description": "Transmission Weight: how much light passes through the body."
+            },
+            {
+              "value": "transmissionColor",
+              "label": "Transmission Color",
+              "description": "Transmission Color: the color light takes on passing through."
+            },
+            {
+              "value": "transmissionDepth",
+              "label": "Transmission Depth",
+              "description": "Transmission Depth: how far light travels inside before it takes on the Transmission Color, in centimetres."
+            },
+            {
+              "value": "transmissionScatter",
+              "label": "Transmission Scatter",
+              "description": "Transmission Scatter: how cloudy the inside is, by color."
+            },
+            {
+              "value": "transmissionAnisotropy",
+              "label": "Transmission Scatter Anisotropy",
+              "description": "Scatter Anisotropy: whether light inside scatters mostly forward or back."
+            },
+            {
+              "value": "dispersionScale",
+              "label": "Dispersion",
+              "description": "Dispersion: how strongly white light passing through splits into colors."
+            },
+            {
+              "value": "dispersionAbbe",
+              "label": "Abbe Number",
+              "description": "Abbe Number: how the dispersion spreads across colors; lower spreads them more."
+            },
+            {
+              "value": "subsurfaceWeight",
+              "label": "Subsurface Weight",
+              "description": "Subsurface Weight: how much light wanders under the surface before coming out."
+            },
+            {
+              "value": "subsurfaceColor",
+              "label": "Subsurface Color",
+              "description": "Subsurface Color: the overall color of the light that comes back out."
+            },
+            {
+              "value": "subsurfaceRadius",
+              "label": "Subsurface Radius",
+              "description": "Subsurface Radius: how far light travels under the surface, in centimetres."
+            },
+            {
+              "value": "subsurfaceRadiusScale",
+              "label": "Subsurface Radius Scale",
+              "description": "Radius Scale: how much farther each of red, green and blue travels under the surface."
+            },
+            {
+              "value": "subsurfaceAnisotropy",
+              "label": "Subsurface Anisotropy",
+              "description": "Subsurface Anisotropy: whether light under the surface scatters mostly forward or back."
+            },
+            {
+              "value": "emission",
+              "label": "Emission",
+              "description": "Emission: the light the surface gives off, kept brighter than white where it is."
+            },
+            {
+              "value": "emissionLuminance",
+              "label": "Emission Luminance",
+              "description": "Emission Luminance: how much the emission is multiplied."
+            },
+            {
+              "value": "opacity",
+              "label": "Opacity",
+              "description": "Opacity: where the surface is solid (1) or see-through (0)."
             }
           ]
         },
@@ -40499,6 +41638,87 @@
         "auto-range",
         "color-correct",
         "material-extract"
+      ]
+    },
+    {
+      "type": "specular-to-metallic",
+      "label": "Specular to Metallic",
+      "category": "Material",
+      "description": "Turns the maps of a specular/glossiness material into the metallic/roughness ones this editor’s materials take. Diffuse is the color the surface scatters back, Specular the color it reflects at once, Glossiness how smooth it is. Metallic is solved for at each pixel as the share of metal that reflects that specular and scatters that diffuse — 0 where the specular is no stronger than a non-metal’s, Dielectric F0 — Base Color is the color both give, from the diffuse where the surface is a non-metal and from the specular where it is a metal, and Roughness is 1 − Glossiness. The colors are read and given as stored (sRGB); the solve is made on the light they stand for.",
+      "tags": [
+        "specular glossiness",
+        "spec gloss",
+        "metallic roughness",
+        "metal rough",
+        "convert",
+        "workflow",
+        "pbr"
+      ],
+      "inputs": [
+        {
+          "id": "diffuse",
+          "label": "Diffuse",
+          "type": "rgb",
+          "description": "The specular/glossiness material’s diffuse (albedo) color, as stored (sRGB): the color it scatters back. Unconnected, mid grey."
+        },
+        {
+          "id": "specular",
+          "label": "Specular",
+          "type": "rgb",
+          "description": "Its specular color, as stored (sRGB): the color it reflects at once. Unconnected, a non-metal’s 4%."
+        },
+        {
+          "id": "glossiness",
+          "label": "Glossiness",
+          "type": "grayscale",
+          "description": "Its glossiness, 1 for a mirror: Roughness is 1 minus it. Unconnected, 0.5."
+        },
+        {
+          "id": "param:dielectric",
+          "label": "Dielectric F0",
+          "type": "grayscale",
+          "description": "How much light a non-metal reflects at once, as a share (0.04 is 4%, most non-metals): a specular no stronger than this is no metal at all, and stronger is the more metallic the more it passes it.",
+          "drives": "dielectric",
+          "fromInput": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "baseColor",
+          "label": "Base Color",
+          "type": "rgb",
+          "description": "The base color, as stored (sRGB): the diffuse where the surface is a non-metal, the specular where it is a metal, and between where it is between. Alpha is the diffuse’s."
+        },
+        {
+          "id": "metallic",
+          "label": "Metallic",
+          "type": "grayscale",
+          "description": "How metallic each pixel is, from 0 to 1, solved so that it reflects the specular and scatters the diffuse back."
+        },
+        {
+          "id": "roughness",
+          "label": "Roughness",
+          "type": "grayscale",
+          "description": "The roughness: 1 minus Glossiness."
+        }
+      ],
+      "parameters": [
+        {
+          "id": "dielectric",
+          "label": "Dielectric F0",
+          "kind": "float",
+          "description": "How much light a non-metal reflects at once, as a share (0.04 is 4%, most non-metals): a specular no stronger than this is no metal at all, and stronger is the more metallic the more it passes it.",
+          "default": 0.04,
+          "min": 0.02,
+          "max": 0.08
+        }
+      ],
+      "notes": "Specular to Metallic turns the maps of a specular/glossiness material — the older way of describing a physically based surface, still used by many scanned materials and older engines — into the metallic/roughness maps this editor's materials take. Wire its three outputs into the Output's Base Color, Metallic and Roughness.\n\nThe two ways say the same thing differently. Specular/glossiness gives the color a surface reflects at once (Specular) and the color it scatters back from under it (Diffuse). Metallic/roughness gives one Base Color and says, with Metallic, how much of the surface is metal. The node solves at each pixel for the metallic that reflects that specular and scatters that diffuse; Base Color then comes from the diffuse where the surface is a non-metal, from the specular where it is a metal, and between the two where it is between. Roughness is 1 − Glossiness.\n\n### Tips\n- A non-metal's specular is a dark gray, about 56 of 255 as stored (4% of the light): such pixels come out with a Metallic of 0 and a Base Color equal to their diffuse.\n- A metal's diffuse is black and its specular its color: such pixels come out fully metallic, their Base Color the specular.\n- Check the result with PBR Range Check: a converted material from a photograph often has values a little out of range.\n\n### Watch for\n- Dielectric F0 is the reflectance below which a surface counts as no metal at all. Raise it a little (0.05) for a set whose non-metals were authored brighter, so they do not come out slightly metallic.\n- A glossiness map stored as smoothness squared, or in another curve, gives a roughness that is off by the same curve: adjust it with Levels or Curves first.\n- Diffuse and Specular are read as stored (sRGB), as the graph holds colors. A specular map stored as linear values comes out too metallic: convert it first.",
+      "related": [
+        "pbr-range-check",
+        "material-extract",
+        "levels",
+        "invert"
       ]
     },
     {
