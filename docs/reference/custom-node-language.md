@@ -48,6 +48,8 @@ While the code does not compile, its nodes keep running the last version that di
 | Keep loops inside what a node may do, and make a node fast | [Limits and performance](custom-nodes/limits.md) |
 | Start from a complete node that already works | [Cookbook](custom-nodes/examples.md) |
 | Bring shader code you already know | [Coming from HLSL](custom-nodes/coming-from-hlsl.md) |
+| Write an effect for the 3D View instead of a node | [Writing your own effects](custom-nodes/effects.md) |
+| Write how a material takes light | [Writing your own material shaders](custom-nodes/material-shaders.md) |
 | Find a node's mistake when it draws the wrong thing | [Debug a custom node](../how-to/debug-a-custom-node.md) |
 | See everything on one page | [Quick reference](custom-nodes/quick-reference.md) |
 

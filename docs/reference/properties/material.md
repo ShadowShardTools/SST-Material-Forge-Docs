@@ -1,6 +1,6 @@
 ---
 title: Material
-description: A material's or subgraph's Properties, its width, height and precision, presets and settings.
+description: A material's or subgraph's Properties, its width, height and precision, shader, presets and settings.
 sidebar_position: 4
 ---
 
@@ -19,6 +19,17 @@ The first section, **Material** (**Subgraph** for a subgraph), says how the mate
 | Seed | A material's alone, not a subgraph's: varies the whole material at once. Every node's Seed that is not exposed is mixed with it, and so are the subgraphs the material uses; 0 leaves each node as its own seed makes it. The die beside it picks another at random. The same setting as the Output's Seed (see [One seed for the whole material](../../concepts/graphs-and-evaluation.md#material-seed)). Its reset goes back to 0. | 0 · 0 to 1000 |
 
 Each is a step of undo. What they cost, and what the editor does when a material needs more GPU memory than it has, is in [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md).
+
+## Shader {#shader}
+
+How the material takes the lights of the scene. Shown for a material, also in its Output node's Properties; not for a subgraph, nor a material of the Flat Color shading model, which takes no light.
+
+| Row | What it does | Default and choices |
+| --- | --- | --- |
+| Shader | **Standard** lights the material as its shading model does. The others are the [material shaders](../custom-nodes/material-shaders.md) written in the project's **Custom Nodes** folders, then those of your library and of the plugins you run, each copied into the project when chosen. The light of the environment stays as it is, unless the shader has an [`[Ambient]` function](../custom-nodes/material-shaders.md#ambient). | Standard |
+| *Its settings* | What the shader's code declares. Shown while one is chosen. | As its code says |
+
+A shader whose code has errors lights the material as it last did. Where its file is no longer in the project, or never compiled, a note says so and the material is lit as Standard. Each change is a step of undo.
 
 ## Presets {#presets}
 

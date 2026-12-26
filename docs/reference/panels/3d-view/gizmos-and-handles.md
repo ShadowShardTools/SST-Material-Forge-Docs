@@ -39,6 +39,7 @@ The **Gizmos** button on the view's bar has two halves. Its left half, *Show giz
 | **Light probes** | The scene's probe volumes, a box each in its mode's color; while the **Light Probes** heading or a volume is picked, its baked probes as dots in their light — a probe inside a model, which is not used, as a red cross | On |
 | **Probe points** | Under Light probes: the probes' dots at any time, not only while they are picked | Off |
 | **Reflection probes** | The scene's reflection probes, each its box, sphere, rectangle or outline, turned as it is, with a small ball where its picture is taken from | On |
+| **Plugin drawings** | The lines, words and handles your plugins draw over the scene (see [Write a plugin](../../../how-to/write-a-plugin.md#drawings)). A press on one of their handles drags it, and <kbd>Ctrl</kbd> snaps it to tenths | On |
 
 A view opened next starts with the toggles of the view last worked in; one opened again with the layout keeps its own. Their colors come from the theme (see [Appearance](../../settings/appearance.md#3d-view-gizmos)).
 

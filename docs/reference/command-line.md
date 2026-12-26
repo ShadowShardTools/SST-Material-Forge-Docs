@@ -40,6 +40,8 @@ Commands:
   new            Make a project from a studio's template: its materials set by --set, saved as a new file.
   relink         Point a project's linked files from one folder to another, and save it.
   library        List, add to and take out of an asset library: your own, or a studio's shared folder.
+  plugin         List, install and remove plugins.
+  run            Run a plugin's command on a project.
   serve          Stay running and take commands as JSON lines, the GPU and its shaders kept warm between them.
   compare        Compare two images, or two folders of them, against tolerances: exit 1 past them.
   diff           Say how one project differs from another: materials, nodes, parameters, wires, resources, scenes.
@@ -247,6 +249,8 @@ Options a farm gives every run can be set once in a config file, `sstmf.json`, i
 | `upgrade <project>` | Saves a project, or every project in a folder, in this version's file format. | [Baking and changing projects](./commands/change-projects.md#upgrade) |
 | `pack <project>` | A copy with every linked file inside it, ready to send. | [Baking and changing projects](./commands/change-projects.md#pack) |
 | `library <action>` | Lists, adds to and takes out of an asset library. | [Asset library](./commands/library.md) |
+| `run <project> [command] --plugin <plugin>` | Runs a plugin's command on a project. | [Plugins](./commands/plugins.md#run) |
+| `plugin <action>` | Lists, installs and removes plugins. | [Plugins](./commands/plugins.md#plugin) |
 | `jobs <file>` | Runs the commands a job file lists, in one start. | [Job files](#job-files) |
 | `serve` | Stays running and takes commands, its GPU and shaders warm. | [Runs and machines](./commands/runs.md#serve) |
 | `gpus` | The GPUs, numbered as `--gpu` takes them. | [Runs and machines](./commands/runs.md#gpus) |

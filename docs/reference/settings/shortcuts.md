@@ -20,6 +20,7 @@ Every command and the key that reaches it. A key you bind applies at once, in ev
 - **The 3D View's commands** hold only while the 3D View is the panel you are working in, and there they may share a key with a command of the whole editor: <kbd>F</kbd> frames the graph, and in the 3D View what is picked; <kbd>Delete</kbd> and <kbd>Ctrl</kbd>+<kbd>D</kbd> delete and duplicate nodes, and in the 3D View what is picked there. Binding such a key is not refused: the page says what the key now does in the 3D View and what it does everywhere else.
 - **Nudge keys** — the 3D View's arrow keys — take their key with <kbd>Shift</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd> held too, for larger and finer steps, so those combinations count as taken as well, and a refusal says so.
 - **A second key** some commands also answer to is shown after the first, as "or …"; that one is fixed.
+- **A plugin's commands** are not listed here: give them keys on the [Plugins](plugins.md#keys) page. A key one of them has counts as taken.
 - **Fixed keys:** the graph's own controls — the node menu, nudging nodes with the arrows, <kbd>Alt</kbd>-click to disconnect a wire — cannot be rebound and are not listed.
 
 To see what each command is bound to now from inside the editor, press <kbd>?</kbd> (see [Keyboard and mouse](../keyboard-and-mouse.md)). The tables below list the default keys.

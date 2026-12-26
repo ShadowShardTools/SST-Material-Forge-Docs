@@ -16,7 +16,7 @@ Settings are the editor's, not a project's: they belong to this machine, and app
 
 ## The pages {#pages}
 
-The list down the left of the window holds seven pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
+The list down the left of the window holds eight pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
 
 | Page | What it holds |
 | --- | --- |
@@ -26,6 +26,7 @@ The list down the left of the window holds seven pages, in this order. Click one
 | [Display](display.md) | HDR output, and how bright this machine's display is. |
 | [Import](import.md) | The import settings each kind of file starts with as it is imported. |
 | [Shortcuts](shortcuts.md) | Every command and its key. |
+| [Plugins](plugins.md) | The plugins installed: adding one, what each may do, turning it on and off, and keys for its commands (desktop app). |
 | [Backup](backup.md) | Every setting as one file, to export and import, and resetting all shortcuts. |
 
 ## All settings at a glance {#at-a-glance}
@@ -109,7 +110,7 @@ Settings has no undo. Each way back to a default says what it puts back:
 
 ![Reset page… on the Editor page, asking whether to put the changed settings back](/img/guide/settings/reset-page.png)
 
-The Appearance and Backup pages have no **Reset page…**: themes and files have no default to go back to. To go back to the editor's own look, choose the **Dark** or **Light** theme. To keep a way back before you change much, export your settings from [Backup](backup.md) first.
+The Appearance, Plugins and Backup pages have no **Reset page…**: themes and files have no default to go back to. To go back to the editor's own look, choose the **Dark** or **Light** theme. To keep a way back before you change much, export your settings from [Backup](backup.md) first.
 
 ## Help in the window {#help}
 

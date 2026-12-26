@@ -42,7 +42,7 @@ These run on the open project, as it is now — unsaved changes included — so 
 
 ### Commands for a terminal only {#terminal-only}
 
-Commands that work on files or machines rather than the open project run only in a terminal: `upgrade`, `pack`, `new`, `watch`, `library`, `compare`, `diff`, `serve`, `gpus`, `licence` and `jobs`. Typed here, they say so — `"pack" runs on the command line only: sstmf pack <project> …` — and do nothing. <kbd>Tab</kbd> does not offer them.
+Commands that work on files or machines rather than the open project run only in a terminal: `upgrade`, `pack`, `new`, `watch`, `library`, `plugin`, `run`, `compare`, `diff`, `serve`, `gpus`, `licence` and `jobs`. Typed here, they say so — `"pack" runs on the command line only: sstmf pack <project> …` — and do nothing. <kbd>Tab</kbd> does not offer them.
 
 So do the options for runs started from a terminal: `--json`, `--log`, `--gpu`, `--gpu-memory`, `--timeout`, `--licence`, `--remap` and `--server`. Given here, the command runs without them, with a warning: `--json is for the command line; left out here.`
 

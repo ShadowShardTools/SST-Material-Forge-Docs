@@ -50,6 +50,7 @@ Every line has one of four levels. The level buttons show and hide them; a line'
 | **Activity** | Work begun — `Saving project: started`, **Verbose** — and finished, with how long it took: `Saving project: finished in 1.3 s`, **Info** |
 | **Custom node** | A custom node's compile messages, as `‹node›, line ‹line›:‹column›: ‹message›`, once its code has not changed for a second; `‹node›: compiles without problems` when a node that had messages has none |
 | **Command** | A line run from the input line — `> export --out maps` — then everything it says, its result last (see [Console commands](../console-commands.md)) |
+| **Plugin** | What a plugin writes, or what went wrong in it, after the plugin's name (see [Plugins](../settings/plugins.md)) |
 
 ## Lines {#lines}
 

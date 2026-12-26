@@ -1,0 +1,149 @@
+---
+title: Writing your own effects
+description: Effects written in code that rework what the 3D View shows — what they read of the frame, what they work over, their passes and limits, and how a render profile draws with them.
+sidebar_position: 11
+---
+
+An effect is code that reworks the picture the 3D View draws: an outline around the model, a glow, a look no setting gives. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. What differs is what it is for: a node draws an image in a graph, an effect is drawn over every frame of the cameras that use it.
+
+```hlsl effect
+[Effect("Edge Tint", Over = "Picture", Description = "Colors the picture toward its edges.")]
+
+[Color("Tint")] float3 Tint = float3(0.1, 0.15, 0.4);
+[Param("Amount", 0, 1)] float Amount = 0.5;
+
+[Output] float3 Main(float2 uv) {
+    float3 c = Frame.Color.Sample(uv).rgb;
+    float edge = length(uv - 0.5) / length(float2(0.5, 0.5));
+    return lerp(c, c * Tint, Amount * edge * edge);
+}
+```
+
+## Making an effect {#making-an-effect}
+
+1. Right-click **Custom Nodes** in the Explorer and choose **New** › **View effect**. A working effect, **New Effect**, is added. Right-click it and choose **Edit source** to open its code.
+2. Open a render profile of your own — click it under **Render Profiles** in the Explorer — and, under **Effects** in Properties, choose the effect in **Add**. Every camera shown through that look now draws with it.
+3. Edit the code. Each pause in typing compiles it again, and the 3D View shows the result. While it does not compile, the last version that did keeps drawing.
+
+The settings the code declares appear under the effect's name in the render profile, so one effect can be set differently in two looks. Effects are drawn from the top of the list down, each over what the one before it left. See [Effects](../properties/render-profile.md#effects) for the rows.
+
+**Add** also lists the effects of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the project's **Custom Nodes** folder, so the project looks the same on any machine.
+
+A camera render and the command line draw the same effects as the 3D View. While the view shades plain — **Wireframe**, **Solid** or **Debug** — none are drawn.
+
+## What an effect declares {#declaring}
+
+A source is an effect when it starts with `[Effect]` instead of `[Node]`.
+
+| Part | What it says |
+| --- | --- |
+| `[Effect("Name", Over = "Light", Description = "…")]` | That this is an effect. Without a name it is called whatever its entry in the Explorer is. |
+| `Over = "Light"` | It works over the light as rendered, before the camera's exposure, bloom and the look. Values have no upper limit: a lamp can be hundreds of times brighter than a wall. This is where it is when `Over` is left out. |
+| `Over = "Picture"` | It works over the picture as shown, after tone mapping and grading, before anti-aliasing. Values run from 0 to 1, and past 1 on an HDR display. |
+| `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
+| `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../custom-node-language.md#passes). |
+| `[Output]` | The one function that gives what the effect leaves: a `float3` or a `float4`. |
+
+An effect takes no `[Input]`: what it reads is the frame.
+
+The output's color replaces the frame's. A `float3` leaves the frame's alpha — how much of the pixel is the scene, and not the camera's background — as it was; a `float4` sets it too. Light and color below 0 are taken as 0.
+
+## What it reads of the frame {#frame}
+
+`Frame` holds the images an effect can read, each with `Sample`, `SamplePoint` or `Load`:
+
+| Image | What it holds |
+| --- | --- |
+| `Frame.Color` | The light, or the picture, as the effects before this one left it: a `float4`. |
+| `Frame.Depth` | How far what the pixel shows is from the camera, in meters along the way it looks: a `float`. Where nothing is, the distance the camera sees to. |
+| `Frame.Normal` | Which way the surface faces, in the world: a `float3` of length 1. Zero where nothing is. |
+
+Depth and normals are of the opaque surfaces and glass, and only the **Raster** view has them: an effect that reads either is left out of the **Ray Traced** view, and its rows in the render profile say so. Reading past the edge of the frame reads its mirror image.
+
+`Resolution`, `ImageSize`, `TexelSize` and `TexelStep` are of the picture as it is drawn, so a distance in `TexelStep` is a number of pixels on the screen.
+
+This one draws a dark line wherever the depth or the direction of the surface jumps between neighboring pixels:
+
+```hlsl effect
+[Effect("Outline", Over = "Picture", Description = "Lines along the model's edges.")]
+
+[Color("Line")] float3 Line = float3(0.02, 0.02, 0.03);
+[Param("Width", 1, 4)] float Width = 1;
+[Param("Creases", 0, 1)] float Creases = 0.5;
+
+float jump(float2 a, float2 b) {
+    float near = min(Frame.Depth.SamplePoint(a), Frame.Depth.SamplePoint(b));
+    float apart = abs(Frame.Depth.SamplePoint(a) - Frame.Depth.SamplePoint(b)) / max(near, 0.001);
+    float turned = 1 - dot(Frame.Normal.SamplePoint(a), Frame.Normal.SamplePoint(b));
+    return saturate(apart * 20) + saturate(turned * Creases);
+}
+
+[Output] float3 Main(float2 uv) {
+    float2 across = float2(TexelStep.x * Width, 0);
+    float2 down = float2(0, TexelStep.y * Width);
+    float edge = saturate(jump(uv - across, uv + across) + jump(uv - down, uv + down));
+    return lerp(Frame.Color.Sample(uv).rgb, Line, edge);
+}
+```
+
+## Working in steps {#steps}
+
+A wide blur is cheap in two passes, one along each side, where one pass would read the square of as many pixels. This glow keeps what is brighter than a threshold, blurs it across and then down, and adds it back:
+
+```hlsl effect
+[Effect("Soft Glow", Over = "Light", Description = "Bright light spreads into what is around it.")]
+
+[Param("Threshold", 0, 10)] float Threshold = 1;
+[Param("Radius", 1, 16)] int Radius = 8;
+[Param("Amount", 0, 1)] float Amount = 0.3;
+
+float weight(int i) { return exp(-4.0 * i * i / float(Radius * Radius)); }
+
+[Pass] float3 Bright(float2 uv) {
+    float3 c = Frame.Color.Sample(uv).rgb;
+    float light = max(c.r, max(c.g, c.b));
+    return c * saturate((light - Threshold) / max(light, 0.0001));
+}
+
+[Pass] float3 Across(float2 uv) {
+    float3 sum = 0;
+    float total = 0;
+    for (int i = -Radius; i <= Radius; i++) {
+        sum += weight(i) * Bright.Sample(uv + float2(TexelStep.x * i, 0));
+        total += weight(i);
+    }
+    return sum / total;
+}
+
+[Pass] float3 Down(float2 uv) {
+    float3 sum = 0;
+    float total = 0;
+    for (int i = -Radius; i <= Radius; i++) {
+        sum += weight(i) * Across.Sample(uv + float2(0, TexelStep.y * i));
+        total += weight(i);
+    }
+    return sum / total;
+}
+
+[Output] float3 Main(float2 uv) {
+    return Frame.Color.Sample(uv).rgb + Down.Sample(uv) * Amount;
+}
+```
+
+The light an effect over the light reads is already near the camera's exposure, so a threshold of 1 is about where a surface starts to look white.
+
+## Limits {#limits}
+
+An effect is drawn with every frame, so it may do less work than a node: together, its passes may do the work of 512 image reads for one pixel, a repeating pass counted as many times as it can repeat. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses an effect that could go past the limit:
+
+```hlsl effect error="This effect could do the work of 2,438 image reads for one pixel, and an effect may do 512, as it is drawn every frame: shorten its loops, end them on a number or a setting, or lower what a setting they end on goes up to"
+[Effect("Too Wide")]
+
+[Output] float3 Main(float2 uv) {
+    float3 sum = 0;
+    for (int i = 0; i < 2000; i++) sum += Frame.Color.Sample(uv + TexelStep * i).rgb;
+    return sum / 2000;
+}
+```
+
+A loop that ends on what an image holds has no bound the compiler can count, so it counts as all 4096 rounds a pixel may take. Make effects narrow, and prefer two passes to one wide loop; [Limits and performance](limits.md) says what each kind of work costs.

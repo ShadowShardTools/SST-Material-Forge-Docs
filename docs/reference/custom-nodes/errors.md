@@ -230,7 +230,7 @@ The fix: `float grid[6];`, and `grid[1 * 3 + 2] = uv.x;`.
 | Message | What it means and what to do |
 | --- | --- |
 | `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle] or [Option], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
-| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`). |
+| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`, in an effect `Frame`, and in a material shader `Surface` and `Light`). |
 | `An [Input] is a Texture2D of float, float2, float3 or float4: Texture2D<float4> Source;` | `[Input]` goes on a texture (or a structure). |
 | `A Texture2D holds float, float2, float3 or float4` | `Texture2D<int>` and the like: images hold floats. |
 | `There is no type called ‹name›` | A misspelt type, a type the language does not have (`SamplerState`, `Texture3D`), or a `struct` used above its declaration — at the top of the file or inside a function. The variable is still declared, so its uses say nothing more. |
@@ -424,6 +424,39 @@ See [Limits](limits.md#loop-budget) for how loops are counted, and the [worked e
 | `The loops here take up to ‹n› steps a pixel, past the 4096 a node may take in all; shorten them, or lower the maximum of a setting that bounds them` | The loops' known bounds allow more rounds than the budget. Lower a setting's maximum, split a square loop into two passes (see the [blur recipe](examples.md#blur)), or step further each round. |
 | `The loops here do the work of up to ‹n› image reads a pixel, past the 32768 a node may do in all; shorten them, or do less each round` | The rounds fit, but what they do in all is past the work limit. Read fewer pixels a round, or fewer rounds. |
 | `A round of the loops here does the work of up to ‹n› image reads, and a loop whose bound is not known before it runs may run all 4096 rounds: past the 32768 a pixel may do. Give it a bound the compiler can count, or do less each round` | A `while`, `do` or uncounted `for` with too much in each round. Turn it into a `for` up to a number, a constant or a setting. |
+
+## Effects {#effects}
+
+Said only of a source headed `[Effect]` (see [Writing your own effects](effects.md)).
+
+| Message | What it means and what to do |
+| --- | --- |
+| `A source is a [Node] or an [Effect], not both` | Keep the one it is: a node is used in graphs, an effect in render profiles. |
+| `An effect takes no inputs: it reads the frame, as Frame.Color, Frame.Depth and Frame.Normal` | Remove the `[Input]` and read `Frame` instead. |
+| `An effect needs one [Output] function, giving what it leaves in the frame’s place` | Mark the function that gives the result `[Output]`. |
+| `An effect has one [Output], and ‹name› is it; make ‹name› a [Pass]` | A frame is one image: the steps before it are passes. |
+| `An effect gives one image, a float3 or a float4, not a structure` / `An effect’s output is a color, float3 or float4; ‹name› returns ‹type›` | Return a color. |
+| `Over is "Light", before the camera’s exposure and the look, or "Picture", as it is shown` | `Over =` takes one of these two words, in quotes. |
+| `This effect could do the work of ‹n› image reads for one pixel, and an effect may do 512, …` | An effect is drawn every frame. Shorten its loops, split a wide one into two passes, or lower the top of the setting it ends on. |
+
+## Material shaders {#material-shaders}
+
+Said only of a source headed `[Shader]` (see [Writing your own material shaders](material-shaders.md)), but for the last.
+
+| Message | What it means and what to do |
+| --- | --- |
+| `A source is a [Shader] or a [Node], not both` / `A source is a [Shader] or an [Effect], not both` | Keep the one it is: a shader is chosen in a material's Properties. |
+| `A shader takes no images: it reads the material’s, as Surface.BaseColor, Surface.Normal and the rest` | Remove the `[Input]` and read `Surface` instead. |
+| `A shader draws no images; its [Light] function gives what a light adds` | Remove `[Pass]` and `[Output]`: plain functions the `[Light]` one calls take their place. |
+| `A shader needs one [Light] function, giving what a light adds to the surface` | Mark the function that gives the result `[Light]`. |
+| `A shader has one [Light], and ‹name› is it` | Take `[Light]` off the others and call them from it. The same is said of `[Ambient]`. |
+| `A [Light] function takes nothing: it reads Surface and Light. Write ‹name›()` | Remove its parameters. |
+| `A [Light] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
+| `An [Ambient] function takes nothing: it reads Surface. Write ‹name›()` | Remove its parameters. |
+| `An [Ambient] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
+| `An [Ambient] function has no light to read: ‹name› reads ‹value›. It gives the share of the light from all round that the surface sends on, 0 to 1` | It reads `Light`, itself or in a function it calls. The light from all round has no direction: return how much of it is sent on. |
+| `‹name› could do the work of ‹n› image reads for one light at one point, and may do 64, …` | A shader is asked about every light in every frame. Shorten its loops, or lower the top of the setting they end on. |
+| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]` function, or an `[Ambient]` one. |
 
 ## While the node runs {#while-the-node-runs}
 

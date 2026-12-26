@@ -1,0 +1,155 @@
+---
+title: Writing your own material shaders
+description: Shaders written in code that say how a material takes the lights of the scene — what they read of the surface and the light, what stays as it is, and how a material is given one.
+sidebar_position: 12
+---
+
+A material shader is code that says how a surface looks under a light: in steps like a drawing, soft like cloth, or in colors no real surface has. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. A material's nodes still make its maps; the shader takes those maps and the scene's lights, and gives the light that reaches the eye. It works in both the **Raster** and the **Ray Traced** view.
+
+```hlsl shader
+[Shader("Stepped Light", Description = "Takes light in steps, like a drawing.")]
+
+[Param("Steps", 1, 8)] int Steps = 3;
+[Color("Shade")] float3 Shade = float3(0.05, 0.05, 0.12);
+
+static const float PI = 3.14159265;
+
+[Light] float3 Lit() {
+    float facing = saturate(dot(Surface.Normal, Light.Direction));
+    float stepped = ceil(facing * Steps) / Steps;
+    return Surface.BaseColor * lerp(Shade, 1, stepped) * Light.Color / PI;
+}
+```
+
+## Making a material shader {#making-a-material-shader}
+
+1. Right-click **Custom Nodes** in the Explorer and choose **New** › **Material shader**, then what to start from. A working shader is added under that name. Right-click it and choose **Edit source** to open its code.
+2. Click a material in the Explorer and, under **Shader** in its Properties, choose the shader. The material is lit by it wherever it is shown. See [Shader](../properties/material.md#shader) for the rows.
+3. Give the scene a light, if it has none: a shader is asked about the lights under **Lights** in the Explorer, not about the environment (see [What stays as it is](#what-stays)).
+4. Edit the code. Each pause in typing compiles it again, and the 3D View shows the result. While it does not compile, the last version that did keeps lighting the material.
+
+| Start | What it shows |
+| --- | --- |
+| **Stepped light** | Light in flat bands, as a drawing has it. The shortest of the three; the light from all round stays the material's. |
+| **Cloth** | Soft threads, and a sheen of loose fibers where the cloth turns away from the eye. Its `[Ambient]` function keeps reflections off it. |
+| **Two-layer paint** | Metal flakes whose color turns with the angle, under a smooth clear coat with a highlight of its own. |
+
+The **Shader** row also lists the material shaders of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the project's **Custom Nodes** folder, so the project opens the same on any machine.
+
+The settings the code declares appear under the shader in the material's Properties, so two materials can use one shader and be set apart. Changing one compiles nothing.
+
+## What a shader declares {#declaring}
+
+A source is a material shader when it starts with `[Shader]` instead of `[Node]`.
+
+| Part | What it says |
+| --- | --- |
+| `[Shader("Name", Description = "…")]` | That this is a material shader. Without a name it is called whatever its entry in the Explorer is. |
+| `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
+| `[Light]` | The one function that gives what a light adds: a `float3`, taking nothing. |
+| `[Ambient]` | If you want one: a function that gives what share of the light from all round the surface sends on. See [The light from all round](#ambient). |
+
+It has no `[Input]`, `[Pass]` or `[Output]`: it reads no images of its own and draws none. It may have as many other functions, structures and constants as it needs.
+
+## What it reads {#reading}
+
+The `[Light]` function is asked once for each light of the scene that the point faces. `Surface` is the point, `Light` the light:
+
+| Value | What it is |
+| --- | --- |
+| `Surface.BaseColor` | The material's Base Color, in linear light: a `float3`. |
+| `Surface.Normal` | Which way the surface faces in the world, as the Normal map bends it: a `float3` of length 1. |
+| `Surface.Roughness`, `Surface.Metallic` | The material's Roughness and Metallic: a `float`, 0 to 1. |
+| `Surface.Occlusion` | The Ambient Occlusion map: 1 is open, 0 closed in. |
+| `Surface.UV` | The place on the maps: a `float2`, (0, 0) their top left. Past 0 and 1 where the maps repeat. |
+| `Surface.Position` | Where the point is in the world, in meters: a `float3`. |
+| `Surface.ToCamera` | The way from the point to the eye: a `float3` of length 1. |
+| `Light.Direction` | The way from the point to the light: a `float3` of length 1. |
+| `Light.Color` | The light that reaches the point, less what its shadow takes: a `float3`. |
+| `Light.Unshadowed` | The same as if nothing stood in the light's way. |
+| `Light.Shadow` | How much of the light is not in shadow, 0 to 1. It is in `Light.Color` already. |
+
+What the function returns is added to the picture as light. Light below 0 is taken as 0.
+
+`Light.Color` is in real units, the lux that arrive on a surface facing the light: about 100,000 for the sun, a few hundred for a lamp in a room. So multiply by it rather than compare it with 1, and to be as bright as the standard material, divide by π, as the example above does: a matte surface sends the light it gets out over half a sphere. A function that returns a color without `Light.Color` in it gives a fixed light, almost black under a camera exposed for the day.
+
+This one keeps the shadow's edge soft, tints it, and adds a rim where the surface turns away from the eye:
+
+```hlsl shader
+[Shader("Velvet", Description = "Soft light with a bright rim.")]
+
+[Color("Shadow Tint")] float3 ShadowTint = float3(0.12, 0.05, 0.1);
+[Param("Wrap", 0, 1)] float Wrap = 0.4;
+[Param("Rim", 0, 4)] float Rim = 1.5;
+
+static const float PI = 3.14159265;
+
+float rim() {
+    float away = 1 - saturate(dot(Surface.Normal, Surface.ToCamera));
+    return pow(away, lerp(2, 6, 1 - Surface.Roughness));
+}
+
+[Light] float3 Lit() {
+    float facing = dot(Surface.Normal, Light.Direction);
+    float wrapped = saturate((facing + Wrap) / (1 + Wrap));
+    float3 lit = Surface.BaseColor * wrapped * lerp(ShadowTint, 1, Light.Shadow);
+    return (lit + Rim * rim() * wrapped * Light.Shadow) * Light.Unshadowed / PI;
+}
+```
+
+## The light from all round {#ambient}
+
+A scene has more light than its lights: the environment's, its map's sun included, and what bounces off other surfaces. A shader leaves that light to the material's shading model, reflections and all, unless it has an `[Ambient]` function:
+
+```hlsl shader
+[Shader("Chalk", Description = "Flat light in two tones, no reflections.")]
+
+[Color("Shade")] float3 Shade = float3(0.25, 0.25, 0.4);
+
+static const float PI = 3.14159265;
+
+[Light] float3 Lit() {
+    float lit = step(0.3, dot(Surface.Normal, Light.Direction) * Light.Shadow);
+    return Surface.BaseColor * lit * Light.Unshadowed / PI;
+}
+
+[Ambient] float3 Around() {
+    return Surface.BaseColor * Shade;
+}
+```
+
+`[Ambient]` takes nothing and reads `Surface` alone: this light comes from everywhere, so there is no `Light` to ask about. It returns the share of it the surface sends on, for red, green and blue: 0 is none, 1 is all of it. More than 1 is taken as 1, so that light bouncing between surfaces always dies down. The surface then sends that light on evenly, like chalk, and reflects nothing. The Ambient Occlusion map darkens it as it does a standard material; do not multiply by `Surface.Occlusion` yourself.
+
+A material with glass (**Transmission**) keeps its own reflections and what is seen through it, whatever the function says.
+
+## What stays as it is {#what-stays}
+
+The shader answers for the lights you place in the scene. The rest is the material's own, as its shading model makes it:
+
+- the light from all round, unless the shader has an `[Ambient]` function;
+- the material's Emission, Opacity, displacement, and glass;
+- what the material gives light probes: they are baked as if it were lit the standard way.
+
+For a look of the shader's lights alone, set the environment's color to black.
+
+A light that the point faces away from, by its smooth shape or as its Normal map bends it, is not asked about: both views leave such lights out. The function is asked in shadow, so a shadow can be given a color.
+
+The **Ray Traced** view keeps at most four lights at a point for each sample. Where more reach it, some are drawn by chance and stand for the rest, so a scene of many lights takes more samples to come clean. An area light, or a point or spot light with a radius, is one place on the light for each sample there, and in the **Raster** view one direction that stands for the whole of it: an even shading comes out the same, a hard band softer in the **Ray Traced** view.
+
+A material of the **Flat Color** shading model takes no light, and so no shader. While the 3D View shades plain, in **Wireframe**, **Solid** or **Debug**, shaders are not drawn. Exported maps are the material's own, whatever its shader: another program does not read it.
+
+## Limits {#limits}
+
+A point may be lit by dozens of lights in every frame, so one call may do the work of 64 image reads. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses a shader that could go past the limit:
+
+```hlsl shader error="Lit could do the work of 501 image reads for one light at one point, and may do 64, as it is asked for every light in every frame: shorten its loops, end them on a number or a setting, or lower what a setting they end on goes up to"
+[Shader("Too Slow")]
+
+[Light] float3 Lit() {
+    float3 sum = 0;
+    for (int i = 0; i < 2000; i++) sum += sin(Surface.BaseColor * i);
+    return sum * Light.Color;
+}
+```
+
+[Limits and performance](limits.md) says what each kind of work costs.

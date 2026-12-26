@@ -87,7 +87,7 @@ Like every command but `help`, `compare` runs under the application's licence, e
 sstmf diff <a> <b> [--layout] [--fail] [options]
 ```
 
-Says how one project differs from another: materials, folders and resources added, removed, renamed or moved; nodes added and removed, their parameters and settings, wires; scenes and render profiles. It reads the two files without opening them in an editor, evaluates nothing, and needs no GPU.
+Says how one project differs from another: materials, folders and resources added, removed, renamed or moved; nodes added and removed, their parameters and settings, wires; scenes, their models, cameras, environments and lights, and render profiles. It reads the two files without opening them in an editor, evaluates nothing, and needs no GPU.
 
 | Argument or option | | Left out |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Says how one project differs from another: materials, folders and resources adde
 | `--layout` | Also tell nodes and comments moved in the graph. | Where nodes sit is not a difference |
 | `--fail` | Exit 1 where the projects differ, for scripts that stop on a change. | Exit 0 either way |
 
-Resources, scenes and render profiles are matched by their ids, so a rename or a move is told as one; two projects saved apart, which share no ids, are matched by names. A node is named by its type, with its id where the material holds that type more than once.
+Resources, scenes, what is in a scene, and render profiles are matched by their ids, so a rename or a move is told as one; two projects saved apart, which share no ids, are matched by names. A node is named by its type, with its id where the material holds that type more than once.
 
 **Output.** An item a line — `+` added, `-` removed, `~` changed — with its kind and path, and `(was …)` where it moved; under it, indented, what differs inside it: `~ <what>: <before> → <after>`. Last, `The projects are the same.`, or how many differences in how many items. With `--json`, `data` holds every change, a node's or wire's whole record among them.
 

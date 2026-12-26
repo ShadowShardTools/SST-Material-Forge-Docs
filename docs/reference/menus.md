@@ -1,10 +1,10 @@
 ---
 title: Menus
-description: Every item of the menu bar's File, Edit, Arrange, View, Window and Help menus with its key, and the editor's right-click menus.
+description: Every item of the menu bar's File, Edit, Arrange, View, Plugins, Window and Help menus with its key, and the editor's right-click menus.
 sidebar_position: 0
 ---
 
-The menu bar runs along the top of the editor: **File**, **Edit**, **Arrange**, **View**, **Window** and **Help** on the left, and **Undo** and **Redo** buttons on the right. A menu item shows beside it the key it is bound to now; the keys below are the defaults, and those of commands can be changed under **Settings → Shortcuts** (see [Shortcuts](./settings/shortcuts.md)). Items that act on a graph act on the one being edited — the graph in the panel you worked in last.
+The menu bar runs along the top of the editor: **File**, **Edit**, **Arrange**, **View**, **Plugins** (in the desktop app), **Window** and **Help** on the left, and **Undo** and **Redo** buttons on the right. A menu item shows beside it the key it is bound to now; the keys below are the defaults, and those of commands can be changed under **Settings → Shortcuts** (see [Shortcuts](./settings/shortcuts.md)). Items that act on a graph act on the one being edited — the graph in the panel you worked in last.
 
 ## Using the menu bar {#using-the-menu-bar}
 
@@ -75,6 +75,15 @@ These act on the selected nodes, groups and comments of the graph, each as one s
 
 In the 3D View <kbd>F</kbd> frames what is picked there instead (see [3D View keys](./panels/3d-view/keys-and-mouse.md#keys)).
 
+## Plugins {#plugins}
+
+In the desktop app only. The commands of the plugins that run come first, each with its plugin's name beside it.
+
+| Item | What it does |
+| --- | --- |
+| A plugin's command | Runs it. Dimmed while the plugin is not answering |
+| **Manage plugins…** | Opens the [Plugins page of Settings](./settings/plugins.md) |
+
 ## Window {#window}
 
 | Item | Key | What it does |
@@ -83,7 +92,8 @@ In the 3D View <kbd>F</kbd> frames what is picked there instead (see [3D View ke
 | **New 3D View** | | Opens another 3D View |
 | **New graph panel** | | Opens another graph panel |
 | **New Properties** | | Opens another Properties panel |
-| **Explorer**, **Asset Library**, **Nodes**, **Console** | | Opens the panel, or brings forward the one there is |
+| **Explorer**, **Asset Library**, **Nodes**, **Console**, **Frame** | | Opens the panel, or brings forward the one there is |
+| **Plugins** | | The same, in the desktop app only |
 | **Code** | | Opens a Code panel showing the custom node picked in the Explorer |
 | **Maximize panel** | <kbd>Shift</kbd>+<kbd>Space</kbd> | Lets the panel you are working in fill the window, the others hidden; again to put the layout back. Ticked while maximized; not for a floating panel or one in a window of its own |
 | **Full screen** | <kbd>F11</kbd> | Puts the window into full screen, or out of it; <kbd>Esc</kbd> leaves it too |
@@ -130,10 +140,10 @@ Each row's menu offers what can be made where it is, and renaming, duplicating a
 | A light | **New light**, **Move to** a light group, **Rename**, **Duplicate**, **Delete** |
 | Light Probes, Reflection Probes | A new volume or probe, **Bake light probes** / **Bake reflection probes** |
 | **Packages** heading | **New package**, **Import package…** |
-| A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
+| A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
 | Materials, Subgraphs | **New** › **Material** / **Subgraph**, or **Folder** |
 | Custom Nodes, Resources and its folders | **Import files…** — files of every kind, each filed in its kind's folder — and on the desktop **Link files…** |
-| A custom node | **New** › **Custom node** or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
+| A custom node | **New** › **Custom node**, **View effect**, **Material shader** (from a [start](./custom-nodes/material-shaders.md) of your choice) or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
 | Several rows picked | **Delete *N* items** |
 
 Every row's menu is listed in [Right-click menus](./panels/explorer/menus.md).

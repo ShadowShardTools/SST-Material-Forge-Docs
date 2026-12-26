@@ -34,6 +34,7 @@ Five parts of the editor say things to the Console — its [sources](./panels/co
 - **Activity** — work as it began (**Verbose**: `Saving project: started`) and as it finished, with how long it took (**Info**: `Saving project: finished in 1.3 s`). Times under a second are given to a hundredth, under a minute to a tenth, then in minutes and seconds: `2 min 5 s`.
 - **Custom node** — a custom node's compile messages, once its code has rested for a second, so typing does not fill the Console a key at a time; a project opened with a node that does not compile says so at once. A node that had messages and has none says `‹node›: compiles without problems` (see [Errors and warnings](./custom-nodes/errors.md)).
 - **Command** — every line run from the input line and what it said (see [Console commands](./console-commands.md)).
+- **Plugin** — what the plugins running write, and what goes wrong in them, each line with the plugin's name (see [Plugins](./settings/plugins.md)).
 
 Each line has a level, which says how much it matters to you:
 
@@ -70,7 +71,7 @@ After `Caught by:` comes the stack, where there is one: the trail of the editor'
 The four level buttons and the source list together decide which lines are shown; the search narrows them further.
 
 - **Errors**, **Warnings**, **Info** and **Verbose** each show or hide their level. The count on each is of the whole Console — whatever the source list and the search hide — with a line said again counted once.
-- The source list shows **All sources**, or one alone. It lists only the sources there are lines from, in the order Problem, Notice, Activity, Custom node, Command; one you chose stays listed after **Clear**.
+- The source list shows **All sources**, or one alone. It lists only the sources there are lines from, in the order Problem, Notice, Activity, Custom node, Command, Plugin; one you chose stays listed after **Clear**.
 
 Filters only hide: a hidden line is still kept, counted and copied once shown again. When every line is hidden, the list says **No entry matches the filter.**
 

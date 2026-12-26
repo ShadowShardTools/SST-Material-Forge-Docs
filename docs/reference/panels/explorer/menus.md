@@ -21,14 +21,14 @@ What a menu offers follows from where the row is. A row that is not a folder off
 
 | Row | Entries |
 | --- | --- |
-| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
+| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
 | **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material or folder, then **Save to Asset Library**, **Rename** and **Delete** |
 | **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **New** › **Subgraph** |
 | **Profiles** | **New** › **Material profile** or **Subgraph profile** |
 | **Material Profiles**, or a folder in it | **New** › **Material profile** or **Folder**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
 | **Subgraph Profiles**, or a folder in it | **New** › **Subgraph profile** or **Folder**; on a folder, as above |
 | A profile | **New** › **Material profile** or **Subgraph profile** (as its folder) or **Folder**, **Save to Asset Library**, **Rename**, **Duplicate**, **Delete** |
-| **Custom Nodes**, or a folder in it | **New** › **Custom node** or **Folder**, **Open Asset Library folder** (desktop app), **Import files…**, **Link files…** (desktop app); on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| **Custom Nodes**, or a folder in it | **New** › **Custom node**, **View effect**, **Material shader** or **Folder**, **Open Asset Library folder** (desktop app), **Import files…**, **Link files…** (desktop app); on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
 | A custom node | What Custom Nodes offers, then **Edit source**, **Export node…**, **Save to Asset Library** — or, once it is kept there, **Update in Asset Library** and **Remove from Asset Library** — then **Rename**, **Delete** |
 | **Resources** | **Import files…** and, in the desktop app, **Link files…** — files of every kind, each filed in its own folder |
 | **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** or **IES Profiles**, or a folder in one | **New** › **Folder**; **Import files…** and, in the desktop app, **Link files…**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |

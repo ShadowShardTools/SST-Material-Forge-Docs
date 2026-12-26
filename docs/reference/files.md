@@ -12,6 +12,7 @@ sidebar_position: 8
 | **Package** `.sstmfpkg` | One package on its own, with everything it uses, to hand to someone else or add to another project. No scenes or render profiles | Right-click a package → **Export package…**; **Save to Asset Library** |
 | **Theme pack** `.sstmftheme` | One theme: its colors, style, icons, fonts and stylesheet | **Export theme…** on the Appearance page (see [Theme the app](../how-to/theme-the-app.md#share-a-theme)) |
 | **Custom node** `.sstmfsl` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./custom-node-language.md)) |
+| **Plugin** `.zip` | A plugin: its code and what it says of itself, for the desktop app to install | Its author zips it (see [Write a plugin](../how-to/write-a-plugin.md#sharing)) |
 | **Settings file** `.json` | Every setting, the shortcuts and your themes — or the shortcuts alone. No project and no material | **Export all settings…** on the Backup page; **Export keys…** on the Shortcuts page (see [Backup](./settings/backup.md)) |
 
 A project or package is one file that holds the document and the files it uses side by side. Imported images, environment maps, fonts and models go in byte for byte, as the files you chose, and a file used twice is stored once. A file **linked** to its place on disk is not inside the project; the project keeps only where it is (see [Linked files](../how-to/images-and-resources.md#linked-files)).
@@ -22,7 +23,7 @@ Every project and package records the **file format** it was saved in. This rele
 
 - **An older file** — saved by an earlier release — opens in this one and every later one, brought up to date as it opens, with a message saying what changed. The first time you save over it, the original is kept beside it, as `Wall (format 1).sstmfproj`, for an older version of the app to open. `sstmf upgrade` brings a file up to date without opening the editor.
 - **A newer file** — saved by a later release — does not open; the message names the release that saved it and the format this one reads up to, so you know to update.
-- **A file in this format from a later release** opens. A later release can add node types without a new format: a node of a type this version does not know is kept as it was saved and written back unchanged, but cannot be evaluated or wired here (see [Nodes made by a newer version](./troubleshooting.md#nodes-made-by-a-newer-version)).
+- **A file in this format from a later release** opens. A later release can add node types without a new format: a node of a type this version does not know is kept as it was saved and written back unchanged, but cannot be evaluated or wired here (see [Nodes made by a newer version](./troubleshooting.md#nodes-made-by-a-newer-version)). So is anything else in the project this version does not know, such as what a plugin you do not have keeps there.
 
 `sstmf info <project>` says what format a project is in and what opening it would upgrade, without evaluating anything (see [Command line](./command-line.md#commands)).
 

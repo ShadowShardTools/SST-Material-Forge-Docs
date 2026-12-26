@@ -6,7 +6,7 @@ sidebar_position: 2
 
 **Save as** — the download button at the end of the Node View's footer — renders the node the view shows on its own, at a resolution of its own, and saves it: to a file, into your asset library, or into a package of the project as a texture. Its title names the node: **Save Blur as**. On a structure it saves the field opened alone, or the first field while all are shown (see [Node View](../panels/node-view/index.md#save-as)).
 
-The node is rendered with every channel, whatever the view shows, and with the graph's inputs at their defaults. A node whose output is not an image — a curve, a number, text — has nothing to save, and the dialog says so.
+The node is rendered with every channel, whatever the view shows, and with the material's settings as they are, as in the view. A node whose output is not an image — a curve, a number, text — has nothing to save, and the dialog says so.
 
 ## Fields {#fields}
 

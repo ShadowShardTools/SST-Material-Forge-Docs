@@ -182,3 +182,15 @@ Both renderers blur through the same lens; the raster view gathers the blur at t
 | Curvature | How round the blades' sides bow: 0 straight, 1 a circle. Shown when Blades is 3 or more. | 0 |
 | Anamorphism | Squeezes the aperture: above 0 wider than tall, as an anamorphic lens draws bright points. −1 to 1. Shown when Enabled is on. | 0 |
 | Barrel Clipping | How much the lens barrel cuts the aperture toward the picture's edges, so bright points there come out as a cat's eye. 0 to 1. Shown when Enabled is on. | 0 |
+
+## Effects {#effects}
+
+Effects written for the project, drawn over what the 3D View shows (see [Writing your own effects](../custom-nodes/effects.md)). They are drawn from the top down, each over what the one before it left: those that work over the light before the camera's exposure, those that work over the picture after the look.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Add | Adds an effect after those the look has: one of the project's, or one of your library's or a plugin's, listed under its name and copied into the project. The same effect can be added twice, each with settings of its own. | — |
+| *An effect's name* | Whether it is drawn. The arrows move it earlier and later, and the bin removes it. | On |
+| *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |
+
+An effect whose code has errors draws as it last did, or not at all if it never compiled. One that reads the scene's depth or normals is left out of the Ray Traced view.
