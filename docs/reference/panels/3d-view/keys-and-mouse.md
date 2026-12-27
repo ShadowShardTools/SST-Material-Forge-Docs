@@ -30,7 +30,7 @@ These work while the 3D View is the panel you are working in — the one you las
 
 | Default key | Command | What it does |
 | --- | --- | --- |
-| <kbd>Esc</kbd> | Cancel nudging a handle, or let go of what is picked | A nudge under way is put back first; pressed again, nothing is picked |
+| <kbd>Esc</kbd> | Cancel nudging a handle, or let go of what is picked | A [plugin's tool](./gizmos-and-handles.md#plugin-tools) in use is put away, or a nudge under way put back, first; pressed again, nothing is picked |
 | <kbd>Delete</kbd>, or <kbd>Backspace</kbd> | Delete what is picked | A model (the whole model, even with one of its meshes picked), a light, a camera (not a scene's last), a probe volume or a reflection probe; one step of undo |
 | <kbd>Ctrl</kbd>+<kbd>D</kbd> | Duplicate what is picked | The copy stands where it does, picked, ready to drag away |
 

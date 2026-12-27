@@ -10,10 +10,10 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `mode` | `'orbit' \| 'free'` | How the 3D View moves it: orbiting what it looks at, or flown freely. |
 | `width` | `number` | The picture's size in pixels: what Render Image writes, and the frame the 3D View shows. |
 | `height` | `number` |  |
 | `renderer` | `'raster' \| 'raytraced'` |  |
+| `mode` | `'orbit' \| 'free'` | How the 3D View moves it: orbiting what it looks at, or flown freely. |
 | `fov` | `number` | Its angle of view, top to bottom, in degrees: narrow as a long lens's, wide as a wide one's. |
 | `near` | `number` | Its clipping planes, in the scene's units: what is nearer than `near` — a wall the camera stands just behind — or farther than `far` is not drawn. Ray Traced takes the near one; it traces as far as there is. |
 | `far` | `number` |  |
@@ -35,26 +35,24 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `mode` | `'color' \| 'map' \| 'procedural'` | How it lights the scene: by `color`, `map` or `sky`. The others are kept while one is in use. |
-| `color` | [`Color`](values.md#color) | In Color mode, the light all around: a color, as it is picked, at the intensity (a white of 1 is a nit at 0 EV). |
-| `map` | `string` | The map, by id: empty for the default one. In use in Map mode. |
-| `sky` | [`SkySettings`](values.md#skysettings) | A sun and sky's settings: in use in Procedural mode. |
-| `rotation` | `number` | Turn of the map about the vertical axis, in degrees: for a sun and sky, the sun's compass direction. |
-| `fog` | [`FogSettings`](values.md#fogsettings) | The air of the scene: none, a veil by distance, or a medium thinning upward. |
 | `intensityMode` | `'exposure' \| 'lux'` |  |
 | `intensity` | `number` | Exposure: the map's values times 2^intensity, in nits. |
 | `lux` | `number` | Lux: the illuminance its upper half gives a surface facing up. |
+| `mode` | `'color' \| 'map' \| 'procedural'` | How it lights the scene: by `color`, `map` or `sky`. The others are kept while one is in use. |
+| `map` | `string` | The map, by id: empty for the default one. In use in Map mode. |
+| `color` | [`Color`](values.md#color) | In Color mode, the light all around: a color, as it is picked, at the intensity (a white of 1 is a nit at 0 EV). |
+| `sky` | [`SkySettings`](values.md#skysettings) | A sun and sky's settings: in use in Procedural mode. |
+| `rotation` | `number` | Turn of the map about the vertical axis, in degrees: for a sun and sky, the sun's compass direction. |
+| `fog` | [`FogSettings`](values.md#fogsettings) | The air of the scene: none, a veil by distance, or a medium thinning upward. |
 
 ## LightSettings {#lightsettings}
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `width` | `number` |  |
-| `height` | `number` |  |
-| `rotation` | [`Vec3`](values.md#vec3) | Its turn in degrees, as a camera's (Y, then X, then Z): it shines along its own −Z. |
-| `intensity` | `number` | How bright, in `unit`. |
 | `kind` | `'directional' \| 'point' \| 'spot' \| 'area'` |  |
 | `position` | [`Vec3`](values.md#vec3) | Where it stands, in the scene's units; a directional light's is only where its gizmo is drawn. |
+| `rotation` | [`Vec3`](values.md#vec3) | Its turn in degrees, as a camera's (Y, then X, then Z): it shines along its own −Z. |
+| `intensity` | `number` | How bright, in `unit`. |
 | `unit` | `'lux' \| 'lumen' \| 'candela' \| 'nits'` |  |
 | `temperature` | `number` | Its color as a temperature, in kelvin. |
 | `tint` | [`Color`](values.md#color) | A filter over its temperature's color: white lets it all through. |
@@ -66,6 +64,8 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `innerPercent` | `number` |  |
 | `aspect` | `number` | A pyramid's width over its height: 1 square, 2 twice as wide as it is high. |
 | `shape` | `'rectangle' \| 'disc' \| 'tube'` | An area light's shape, and its size (scene units): a rectangle's width and height, a tube's length (width); a box spot's width and height. |
+| `width` | `number` |  |
+| `height` | `number` |  |
 | `cookie` | `string \| null` | A texture of the project's the light is shaped by (spot, directional, rectangle); null for none. |
 | `cookieSize` | `number` | How large one tile of a directional light's cookie is, in the scene's units. |
 | `ies` | `string \| null` | An IES profile of the project's the light spreads by (point, spot); null for none. |
@@ -92,11 +92,11 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `scale` | [`Vec3`](values.md#vec3) | How large it is along its own X, Y and Z: 1 as its shape is made. Scaled first, then turned, then placed. |
-| `rotation` | [`Vec3`](values.md#vec3) | Its turn about X, then Y, then Z, in degrees. |
-| `position` | [`Vec3`](values.md#vec3) | Where its middle stands, in the scene's units. |
 | `mesh` | [`SceneMesh`](values.md#scenemesh) | A built-in shape, or 'custom' for a model imported into the project. |
 | `model` | `string \| null` | The imported model shown, by id — a custom model's; null for a primitive, or a custom model with none chosen. It is shown where its file puts it and as large as the file made it — a street, a room, a chair at a chair's size — its position, turn and scale about the file's origin. |
+| `position` | [`Vec3`](values.md#vec3) | Where its middle stands, in the scene's units. |
+| `rotation` | [`Vec3`](values.md#vec3) | Its turn about X, then Y, then Z, in degrees. |
+| `scale` | [`Vec3`](values.md#vec3) | How large it is along its own X, Y and Z: 1 as its shape is made. Scaled first, then turned, then placed. |
 | `allMeshes` | [`MeshSurface`](values.md#meshsurface) | What every mesh of it is dressed in where it sets nothing of its own. |
 | `meshes` | [`Readonly<Record<string, MeshOwn>>`](values.md#meshown) | Each mesh's own, by key; a mesh with none is as `allMeshes`, where the file put it. |
 
@@ -104,40 +104,37 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `mode` | `'detail' \| 'exclude'` |  |
 | `position` | [`Vec3`](values.md#vec3) | Its middle, and its size each way. |
 | `size` | [`Vec3`](values.md#vec3) |  |
+| `mode` | `'detail' \| 'exclude'` |  |
 | `spacing` | `number` | A Detail volume's spacing (scene units): its probes no farther apart than this. |
 
 ## ReflectionProbeSettings {#reflectionprobesettings}
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `near` | `number` | The capture's clipping planes: nothing nearer than `near` or past `far` is in its picture (scene units). |
-| `far` | `number` |  |
-| `shadowDistance` | `number` | How far from its capture point a sun's shadows reach in its picture (scene units), as a render profile's Shadow Distance. |
-| `background` | `'environment' \| 'color'` | What its picture shows where no surface is, and the color, for 'color'. |
-| `rotation` | [`Vec3`](values.md#vec3) | Its box's turn about X, then Y, then Z, in degrees, as a model's: a room not lined up with the scene's axes. |
-| `intensity` | `number` | How bright what it reflects is, times. |
-| `position` | [`Vec3`](values.md#vec3) | Its middle, and its size each way along its own axes: a box's; a plane's rectangle (X, Z) and the space above it (Y). |
-| `radius` | `number` | A sphere's radius. |
 | `shape` | `'box' \| 'sphere' \| 'plane' \| 'custom'` | What it stands for. |
+| `position` | [`Vec3`](values.md#vec3) | Its middle, and its size each way along its own axes: a box's; a plane's rectangle (X, Z) and the space above it (Y). |
 | `size` | [`Vec3`](values.md#vec3) |  |
+| `radius` | `number` | A sphere's radius. |
 | `outline` | [`readonly OutlinePoint[]`](values.md#outlinepoint) | A custom shape's outline: its corners in turn, either way round, about its middle — its walls between them, straight up and down as far as half its Size's Y each way. Kept whatever its shape, for a return to it. |
 | `captureOffset` | [`Vec3`](values.md#vec3) | Where its picture is captured from, from its middle, along its own axes: away from a table or a pillar the middle falls in, the box or sphere it reads by staying where it is. A plane's is above it: where it is seen from best. |
+| `rotation` | [`Vec3`](values.md#vec3) | Its box's turn about X, then Y, then Z, in degrees, as a model's: a room not lined up with the scene's axes. |
 | `importance` | `number` | Which wins where boxes overlap: the higher; of the same, the smaller box. A corridor's probe over the room's it runs through, say. |
 | `blendDistance` | `number` | How far in from its sides it fades out to what is about it (scene units). |
 | `resolution` | `64 \| 128 \| 256 \| 512 \| 1024 \| 2048 \| 4096` | Its cube's faces' size, in texels. |
+| `intensity` | `number` | How bright what it reflects is, times. |
 | `boxProjection` | `boolean` | Whether what it reflects is corrected to the box — the room it stands for — or taken as far off, as an environment is. |
+| `near` | `number` | The capture's clipping planes: nothing nearer than `near` or past `far` is in its picture (scene units). |
+| `far` | `number` |  |
+| `background` | `'environment' \| 'color'` | What its picture shows where no surface is, and the color, for 'color'. |
 | `backgroundColor` | [`Color`](values.md#color) |  |
+| `shadowDistance` | `number` | How far from its capture point a sun's shadows reach in its picture (scene units), as a render profile's Shadow Distance. |
 
 ## RenderProfileSettings {#renderprofilesettings}
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `shadowDistance` | `number` | How far from the camera directional lights' shadows reach (scene units; a shape of radius 1 is 20 cm across that): their cascades are cut from it, or from the scene's far side where that is nearer. |
-| `temperature` | `number` | The white the picture is balanced for, in kelvin: 6500 is daylight, as rendered; lower is warmer light, so the picture comes out cooler. |
-| `tint` | `number` | Green (negative) to magenta (positive), across the temperature's line. |
 | `exposure` | `number` | Exposure compensation in stops, over the camera's exposure. |
 | `exposureMode` | `'manual' \| 'automatic'` | How the light is exposed: at an EV100 set (ev100), or one metered from the picture. |
 | `ev100` | `number` | Manual: the EV100 the light is exposed at. |
@@ -146,6 +143,8 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `adaptDarkToLight` | `number` | Automatic: how fast it follows a picture growing brighter, and darker. |
 | `adaptLightToDark` | `number` |  |
 | `toneMapper` | `'aces' \| 'agx' \| 'neutral' \| 'reinhard' \| 'lpm' \| 'none'` |  |
+| `temperature` | `number` | The white the picture is balanced for, in kelvin: 6500 is daylight, as rendered; lower is warmer light, so the picture comes out cooler. |
+| `tint` | `number` | Green (negative) to magenta (positive), across the temperature's line. |
 | `contrast` | `number` | -1 to 1, around middle gray. |
 | `saturation` | `number` | 0 is gray, 1 as rendered, 2 twice as vivid. |
 | `hue` | `number` | Degrees every hue is turned by. |
@@ -203,6 +202,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `sssQuality` | `'low' \| 'medium' \| 'high'` | How many samples the subsurface light is spread with. |
 | `shadows` | `boolean` | Shadows from the environment's lights — a sun, softboxes — that the model casts on itself. Raster only: the ray tracer finds them by tracing. |
 | `shadowQuality` | `'low' \| 'medium' \| 'high'` | How large the lights' shadow maps are, and how many taps soften their edges. |
+| `shadowDistance` | `number` | How far from the camera directional lights' shadows reach (scene units; a shape of radius 1 is 20 cm across that): their cascades are cut from it, or from the scene's far side where that is nearer. |
 | `cascadeSplitMode` | `'auto' \| 'manual'` | How the cascades are cut: from the view's depth on a curve (Auto), or at set shares of the shadow distance. |
 | `cascadeSplit1` | `number` | Where the first three cascades end, as shares of the shadow distance (Manual), each past the one before. |
 | `cascadeSplit2` | `number` |  |

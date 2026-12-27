@@ -52,6 +52,7 @@ The controls sit on the panel's tab. When the panel is too narrow for them they 
 | **Debug channel** | Shown while Debug is on: the channel of the materials to show, unlit. See [Debug channels](./shading.md#debug-channels) |
 | **Gizmos** | Two halves. The left, *Show gizmos*, shows or hides everything drawn over the picture at once — dark teal while shown; the arrow opens the menu of each: **Axes**, **Grid**, **Selection outline**, **Selection wireframe**, **Cameras** (with their **Range**), **Lights**, **Light probes** (with **Probe points**), and **Reflection probes**. A Model Bake node's diagnostics are drawn in the Node View instead (see [The bake overlay](../../../how-to/baking-from-models/baking-and-checks.md#the-bake-overlay)). See [The Gizmos menu](./gizmos-and-handles.md#the-gizmos-menu) |
 | **Move**, **Rotate**, **Scale** | The *Transform tool*: arrows and squares to move what is picked, rings to rotate it, squares along a model's own axes to scale it. Their tooltips name their keys, <kbd>W</kbd>, <kbd>E</kbd> and <kbd>R</kbd> to begin with. See [Move, rotate and scale](./gizmos-and-handles.md#move-rotate-and-scale) |
+| Plugins' tools | A button for each tool your [plugins](../../settings/plugins.md) add, after Scale. See [Plugins' tools](./gizmos-and-handles.md#plugin-tools) |
 
 Each 3D View keeps its own gizmos and tool with the layout; a view opened next starts with those of the view last worked in.
 

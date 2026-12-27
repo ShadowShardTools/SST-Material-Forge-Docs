@@ -1,10 +1,10 @@
 ---
 title: Writing your own material shaders
-description: Shaders written in code that say how a material takes the lights of the scene — what they read of the surface and the light, what stays as it is, and how a material is given one.
+description: Shaders written in code that change a material’s maps where it is shown and say how it takes the lights of the scene — what they read, what stays as it is, and how a material is given one.
 sidebar_position: 12
 ---
 
-A material shader is code that says how a surface looks under a light: in steps like a drawing, soft like cloth, or in colors no real surface has. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. A material's nodes still make its maps; the shader takes those maps and the scene's lights, and gives the light that reaches the eye. It works in both the **Raster** and the **Ray Traced** view.
+A material shader is code that says how a surface looks under a light: in steps like a drawing, soft like cloth, or in colors no real surface has. It can also change the material's maps by where the surface is and how it is turned, as snow lies on whatever faces up. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. A material's nodes still make its maps; the shader takes those maps and the scene's lights, and gives the light that reaches the eye. It works in both the **Raster** and the **Ray Traced** view.
 
 ```hlsl shader
 [Shader("Stepped Light", Description = "Takes light in steps, like a drawing.")]
@@ -30,9 +30,10 @@ static const float PI = 3.14159265;
 
 | Start | What it shows |
 | --- | --- |
-| **Stepped light** | Light in flat bands, as a drawing has it. The shortest of the three; the light from all round stays the material's. |
+| **Stepped light** | Light in flat bands, as a drawing has it. The shortest of the four; the light from all round stays the material's. |
 | **Cloth** | Soft threads, and a sheen of loose fibers where the cloth turns away from the eye. Its `[Ambient]` function keeps reflections off it. |
 | **Two-layer paint** | Metal flakes whose color turns with the angle, under a smooth clear coat with a highlight of its own. |
+| **Snow** | Snow on whatever faces up. Its `[Surface]` function changes the maps, and the material's own shading lights them. |
 
 The **Shader** row also lists the material shaders of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the project's **Custom Nodes** folder, so the project opens the same on any machine.
 
@@ -46,8 +47,11 @@ A source is a material shader when it starts with `[Shader]` instead of `[Node]`
 | --- | --- |
 | `[Shader("Name", Description = "…")]` | That this is a material shader. Without a name it is called whatever its entry in the Explorer is. |
 | `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
-| `[Light]` | The one function that gives what a light adds: a `float3`, taking nothing. |
-| `[Ambient]` | If you want one: a function that gives what share of the light from all round the surface sends on. See [The light from all round](#ambient). |
+| `[Light]` | A function that gives what a light adds: a `float3`, taking nothing. |
+| `[Ambient]` | A function that gives what share of the light from all round the surface sends on. It goes with a `[Light]` one. See [The light from all round](#ambient). |
+| `[Surface]` | A function that changes the maps before any light reaches them. See [Changing the maps](#surface). |
+
+A shader has a `[Light]` function, a `[Surface]` one, or both, and no more than one of each.
 
 It has no `[Input]`, `[Pass]` or `[Output]`: it reads no images of its own and draws none. It may have as many other functions, structures and constants as it needs.
 
@@ -122,13 +126,40 @@ static const float PI = 3.14159265;
 
 A material with glass (**Transmission**) keeps its own reflections and what is seen through it, whatever the function says.
 
+## Changing the maps {#surface}
+
+A material's nodes make its maps once, the same wherever the material is used. A `[Surface]` function changes them where the material is shown, by what the nodes cannot know: where the point is in the world, how it is turned, and from where it is seen. It gives nothing back; it assigns to the maps in `Surface`:
+
+```hlsl shader
+[Shader("Tide Line", Description = "Wet below a height, and dark at the edge of it.")]
+
+[Param("Height", -2, 2)] float Height = 0;
+[Param("Edge", 0.01, 0.5)] float Edge = 0.1;
+[Param("Darker", 0, 1)] float Darker = 0.5;
+
+[Surface] void Wet() {
+    float wet = 1 - smoothstep(Height - Edge, Height + Edge, Surface.Position.y);
+    Surface.BaseColor *= 1 - Darker * wet;
+    Surface.Roughness *= lerp(1, 0.4, wet);
+    Surface.Normal = lerp(Surface.Normal, float3(0, 1, 0), 0.2 * wet);
+}
+```
+
+It is asked once for each point, before any light. What it may assign to is `Surface.BaseColor`, `Surface.Normal`, `Surface.Roughness`, `Surface.Metallic` and `Surface.Occlusion`; a map it leaves alone stays as the nodes made it. The rest of `Surface` can be read and not changed, and there is no `Light` yet. Once it is done, the normal is brought back to a length of 1, and the other four are held to 0 to 1.
+
+The Roughness a shader reads is already raised where the Normal map's bumps are too small to see from there, so that they do not glitter. Change it by what it is, as the example does, rather than set one number; a number set outright on a bumpy material sparkles from afar, and the two views draw it less alike.
+
+What then lights the point sees the maps as they were left: the `[Light]` and `[Ambient]` functions of the same shader or, in a shader without a `[Light]`, the material's own shading, with its reflections and the light from all round. So a shader of a `[Surface]` alone is lit just as the material is without one.
+
+Emission, Opacity, displacement and the layers of OpenPBR beside its base, such as the coat, are not `Surface`'s to change. Glass keeps the color of the shadow it casts, and seen from within, as through the far side of a glass ball, a material has its maps as the nodes made them.
+
 ## What stays as it is {#what-stays}
 
 The shader answers for the lights you place in the scene. The rest is the material's own, as its shading model makes it:
 
-- the light from all round, unless the shader has an `[Ambient]` function;
+- the light from all round, unless the shader has an `[Ambient]` function, though it falls on the maps as a `[Surface]` function leaves them;
 - the material's Emission, Opacity, displacement, and glass;
-- what the material gives light probes: they are baked as if it were lit the standard way.
+- what the material gives light probes: they are baked with the maps as its nodes made them, lit the standard way.
 
 For a look of the shader's lights alone, set the environment's color to black.
 
@@ -136,13 +167,13 @@ A light that the point faces away from, by its smooth shape or as its Normal map
 
 The **Ray Traced** view keeps at most four lights at a point for each sample. Where more reach it, some are drawn by chance and stand for the rest, so a scene of many lights takes more samples to come clean. An area light, or a point or spot light with a radius, is one place on the light for each sample there, and in the **Raster** view one direction that stands for the whole of it: an even shading comes out the same, a hard band softer in the **Ray Traced** view.
 
-A material of the **Flat Color** shading model takes no light, and so no shader. While the 3D View shades plain, in **Wireframe**, **Solid** or **Debug**, shaders are not drawn. Exported maps are the material's own, whatever its shader: another program does not read it.
+A material of the **Flat Color** shading model takes no light, and so no shader. While the 3D View shades plain, in **Wireframe**, **Solid** or **Debug**, no light is drawn, and so nothing of `[Light]` and `[Ambient]`; **Debug** shows the maps as `[Surface]` leaves them. Exported maps are the material's own, whatever its shader: another program does not read it.
 
 ## Limits {#limits}
 
-A point may be lit by dozens of lights in every frame, so one call may do the work of 64 image reads. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses a shader that could go past the limit:
+A point may be lit by dozens of lights in every frame, so one call of any of the three functions may do the work of 64 image reads. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses a shader that could go past the limit:
 
-```hlsl shader error="Lit could do the work of 501 image reads for one light at one point, and may do 64, as it is asked for every light in every frame: shorten its loops, end them on a number or a setting, or lower what a setting they end on goes up to"
+```hlsl shader error="Lit could do the work of 501 image reads for one light at one point, and may do 64, as it is asked for every one in every frame: shorten its loops, end them on a number or a setting, or lower what a setting they end on goes up to"
 [Shader("Too Slow")]
 
 [Light] float3 Lit() {

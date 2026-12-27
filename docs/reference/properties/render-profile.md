@@ -191,6 +191,7 @@ Effects written for the project, drawn over what the 3D View shows (see [Writing
 | --- | --- | --- |
 | Add | Adds an effect after those the look has: one of the project's, or one of your library's or a plugin's, listed under its name and copied into the project. The same effect can be added twice, each with settings of its own. | — |
 | *An effect's name* | Whether it is drawn. The arrows move it earlier and later, and the bin removes it. | On |
+| WGSL | For an effect [written in WGSL](../custom-nodes/effects.md#allow-wgsl) that you have not allowed: **Allow** has it drawn, in every project on this computer. | Left out |
 | *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |
 
 An effect whose code has errors draws as it last did, or not at all if it never compiled. One that reads the scene's depth or normals is left out of the Ray Traced view.

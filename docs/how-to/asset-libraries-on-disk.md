@@ -17,13 +17,13 @@ The empty space of a folder in the panel offers **Show in folder**, which opens 
 
 ## What the folder holds {#folder}
 
-- **Your files, as they are.** What you keep from the editor is an ordinary file — a `.png`, a `.glb`, a `.sstmfpkg` package, a `.sstmfsl` custom node, a `.sstmftheme` theme — in the folder you kept it in. Files you put there with a file manager, a script or a sync service are assets as well, whatever folders they are in: what a file is follows from its extension (see [Kinds of asset](../reference/panels/asset-library.md#kinds)).
+- **Your files, as they are.** What you keep from the editor is an ordinary file — a `.png`, a `.glb`, a `.sstmfpkg` package, a `.sstmfsl` custom node, a `.sstmftheme` theme, a `.zip` plugin — in the folder you kept it in. Files you put there with a file manager, a script or a sync service are assets as well, whatever folders they are in: what a file is follows from its extension (see [Kinds of asset](../reference/panels/asset-library.md#kinds)).
 - **Import settings travel with their file.** An image, model, vector image, font or IES profile saved to the library from a project has its import settings beside it, in a small file of the same name and `.sstmfimport` (`Bricks.png.sstmfimport`), which the library does not list. Renamed, moved, copied or deleted in the editor, the settings file goes with its file. Doing the same with a file manager, take both. Delete the settings file and the asset comes in as **Settings → Import** says.
 - **Folder colors travel with the folder.** A folder's color is kept in a small hidden file inside it, `.folder.json`, so a folder copied or synced elsewhere keeps its color.
 - **Nothing else is written there.** Thumbnails are kept in the application's own data, not the library's folder, so the folder holds only what you put in it. A file being written is written beside its place and renamed over it when whole, so a library file is never left half written; a leftover from a write cut short is cleared away the next time the folder is read.
 - **What is not listed.** Names starting with a dot, names with characters Windows refuses (`< > : " \ | ? *`) and names longer than 120 characters are left out, so a library synced between Windows, macOS and Linux shows the same files on each. Folders deeper than eight levels are not read into, and the library is read up to 5000 files and folders.
 - **Size.** A library file up to 512 MB can be read — to add it to a project or picture it — and one up to 1 GB written. On the desktop a package is written into the library a file at a time, never held whole in memory.
-- **When changes are seen.** The editor reads the folder when the panel is shown and whenever its window comes back to the front, so files added outside appear as you return to the editor. A theme kept from the Settings window shows at once.
+- **When changes are seen.** The editor reads the folder when the panel is shown and whenever its window comes back to the front, so files added outside appear as you return to the editor. A theme or a plugin kept from the Settings window shows at once.
 
 ## Built-in {#built-in}
 
@@ -62,6 +62,7 @@ Any library file can be sent on its own — **Show in folder** finds it — and 
 | A material, subgraph, profile or folder, with what it uses | **Save to Asset Library** in the Explorer, then send the `.sstmfpkg` file — or **Export package…** on its package for the whole package |
 | A custom node | **Export node…** in the Explorer, or the export button of its Code panel: a `.sstmfsl` file |
 | A theme | **Export theme…** on **Settings → Appearance**: a `.sstmftheme` file. Check its fonts' licenses first (see [Theme the app](./theme-the-app.md)) |
+| A plugin | **Save to asset library** on **Settings → Plugins**, where you share a library: the others install it from there. Or, for one you write, **Save as file…**: a `.zip` file |
 
 A package file received can also be added to a project directly, with **Import package…** (see [Saving, opening and exporting](./saving-and-exporting.md)).
 

@@ -4,7 +4,7 @@ description: The Asset Library panel — its folder list, toolbar, views, every 
 sidebar_position: 7
 ---
 
-The Asset Library panel browses your asset library: the packages, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes and themes you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
+The Asset Library panel browses your asset library: the packages, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, themes and plugins you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
 
 This page describes every part of the panel. For the tasks — finding an asset and using it, keeping things in the library, organising it — see [The asset library](../../how-to/asset-library.md); for where the library is kept on disk and how to share one, see [Asset libraries on disk and shared](../../how-to/asset-libraries-on-disk.md).
 
@@ -22,7 +22,7 @@ The panel opens on the top of **Library**, your own section.
 
 ## In the editor and on the start screen {#editor-and-start-screen}
 
-Both show the same library and offer the same folders, search, views, menus and keys, with one difference: the start screen has no project yet. There, an asset has no **Add to project**, double-clicking one does nothing unless it is a theme, and an asset dragged out goes nowhere. Organising — folders, colors, renaming, moving, deleting, importing — works the same in both. Each remembers its own view size.
+Both show the same library and offer the same folders, search, views, menus and keys, with one difference: the start screen has no project yet. There, an asset has no **Add to project**, double-clicking one does nothing unless it is a theme or a plugin, and an asset dragged out goes nowhere. Organising — folders, colors, renaming, moving, deleting, importing — works the same in both. Each remembers its own view size.
 
 ## Folder list {#folder-list}
 
@@ -44,7 +44,7 @@ Both show the same library and offer the same folders, search, views, menus and 
 | **Up one folder** | Goes up to the folder the shown one is in. Shown only inside a folder |
 | The folder path | The section's name, then each folder down to the one shown: click one to go back to it. At the top of a section it is empty |
 | **Search assets** | Shows the assets whose names hold every word typed, from the folder shown and every folder inside it (see [Search and kind](#search-and-kind)) |
-| **Kind** | **All kinds**, or one: **Packages**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes) or **Themes** |
+| **Kind** | **All kinds**, or one: **Packages**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes), **Themes** or **Plugins** |
 | **View size** | A slider with five stops: **List**, **Small tiles**, **Medium tiles**, **Large tiles**, **Extra large tiles** (see [Views](#views)) |
 | **New folder** | Makes a folder in the folder shown, called New Folder, with its name ready to type over |
 | **Import files** | Asks for files and keeps them in the folder shown. A file of a kind the library does not hold is left out, and named in a notice |
@@ -65,7 +65,7 @@ Typing in **Search assets**, or choosing a kind, turns the folder shown into a s
 
 ## Folders and items {#folders-and-items}
 
-On the right are the folder's own folders, by name, then its assets, by name. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node** or **Theme**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
+On the right are the folder's own folders, by name, then its assets, by name. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node**, **Theme** or **Plugin**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
 
 Click an item to pick it; one item is picked at a time. Double-click a folder, or press <kbd>Enter</kbd> on it, to open it; double-click an asset to use it (see [Kinds of asset](#kinds)).
 
@@ -100,6 +100,7 @@ What a file is follows from its extension. A file whose extension is not one of 
 | **IES Profiles** | `.ies` | Copied into **Resources › IES Profiles** | Added to the project only |
 | **Nodes** | `.sstmfsl` | Copied into **Custom Nodes** | The custom node itself |
 | **Themes** | `.sstmftheme` | Made the editor's theme; never added to a project | Nothing |
+| **Plugins** | `.zip` | Installed, once you agree to what it may do; never added to a project | Nothing |
 
 An asset added to the project goes into that folder of the package of what is picked in the Explorer — or of the first package — and into the picked folder itself when that is a folder of the right kind. A notice says **Added "*name*" to the project**. The project keeps its own copy, so it opens the same where the library is different or gone. What each kind is for is explained in [Images, models and other resources](../../how-to/images-and-resources.md), [Custom node language](../custom-node-language.md) and [Theme the app](../../how-to/theme-the-app.md).
 
@@ -123,6 +124,10 @@ A model dragged onto the [3D View](./3d-view/index.md) is copied into the projec
 
 A theme is how the editor looks, never part of a project. Double-click it, or choose **Use theme** in its menu, to make it the editor's theme — on the start screen too. A built-in theme is simply chosen; one of yours is added to your themes in **Settings → Appearance** the first time, and chosen from there after. See [Theme the app](../../how-to/theme-the-app.md).
 
+### Plugins {#plugins}
+
+A plugin is a program that adds commands, panels, nodes and presets to the editor. Double-click it, or choose **Install plugin…** in its menu: you are told what it may do, and nothing of it runs before you agree (see [Install a plugin](../dialogs/install-plugin.md)). Installed, it is copied to your computer and runs from there, so it works without the library too. When the library gets a newer version of a plugin you have, the editor tells you, and the [Plugins page](../settings/plugins.md#newer) of Settings updates it. Plugins are saved here from the [Plugins page](../settings/plugins.md) of Settings, and run in the desktop app only. Any `.zip` is listed as a plugin; one that holds none says so when you install it.
+
 ## Thumbnails {#thumbnails}
 
 Each asset is shown by a picture of itself, drawn the first time it is shown and kept:
@@ -137,7 +142,7 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | Color LUT | Every hue across and light to dark down, through the table: what it does to color |
 | IES profile | The light the fixture throws on a wall behind it, from near the top, aimed down |
 | Theme | The editor drawn small in its colors |
-| Custom node | Its icon, always |
+| Custom node, plugin | Its icon, always |
 
 - **Drawn once, kept.** Pictures are drawn one at a time, in the background, as items are first shown; a folder of large EXRs takes a moment the first time and none after. They are kept between runs, outside the library's folder, by the file's path, size and time: a file changed on disk is pictured again, and one renamed or moved in the panel keeps its picture. The environment maps that ship with the application come with their pictures.
 - **Images are decoded away from the editor**, so a large image never holds it still while it is pictured.
@@ -150,19 +155,20 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 
 | Right-clicked | Entries |
 | --- | --- |
-| An asset of yours | **Add to project** — for an EXR or HDR, **Add to project as texture** and **Add to project as environment map**; for a theme, **Use theme** instead — then **Rename**, **Show in folder** (desktop) and **Delete** |
+| An asset of yours | **Add to project** — for an EXR or HDR, **Add to project as texture** and **Add to project as environment map**; for a theme, **Use theme** instead; for a plugin, **Install plugin…** (desktop) — then **Rename**, **Show in folder** (desktop) and **Delete** |
 | A built-in asset | **Add to project** (or its EXR and HDR pair, or **Use theme**), then **Copy to My Library** |
 | A folder of yours | **Open**, **New folder inside**, **Rename**, **Folder color…**, **Show in folder** (desktop), **Delete** |
 | A built-in folder | **Open** |
 | Empty space in a folder of yours | **New folder**, **Import files…**, **Show in folder** (desktop) |
 | Empty space in a built-in folder | No menu |
 
-On the start screen there is no project, so the **Add to project** entries are left out; **Use theme** stays.
+On the start screen there is no project, so the **Add to project** entries are left out; **Use theme** and **Install plugin…** stay.
 
 | Entry | What it does |
 | --- | --- |
 | **Add to project** | Copies the asset into the project (see [Kinds of asset](#kinds)) |
 | **Use theme** | Makes the theme the editor's |
+| **Install plugin…** | Says what the plugin may do and asks whether to install it. Desktop only |
 | **Copy to My Library** | Copies a built-in asset to the top of your Library, shows it there and picks it, to change as your own |
 | **Open** | Shows the folder |
 | **New folder**, **New folder inside** | Makes a folder in the folder shown, or in the one right-clicked, with its name ready to type |
@@ -192,7 +198,7 @@ Built-in items can be dragged out to the graph, the Explorer and the 3D View, bu
 | --- | --- | --- |
 | Click | An item | Picks it |
 | Double-click, or <kbd>Enter</kbd> | A folder | Opens it |
-| Double-click, or <kbd>Enter</kbd> | An asset | Adds it to the project; a theme becomes the editor's theme. On the start screen, only a theme does anything |
+| Double-click, or <kbd>Enter</kbd> | An asset | Adds it to the project; a theme becomes the editor's theme, and a plugin is offered to be installed. On the start screen, only a theme or a plugin does anything |
 | <kbd>F2</kbd> | An item of yours | Renames it |
 | <kbd>Delete</kbd> | An item of yours | Deletes it, after asking |
 | Right-click, <kbd>Shift</kbd>+<kbd>F10</kbd> or the menu key | An item | Opens its [menu](#right-click-menus) |

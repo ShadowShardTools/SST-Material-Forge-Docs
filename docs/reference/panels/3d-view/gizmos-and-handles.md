@@ -119,6 +119,10 @@ A picked light also shows small squares on its shape (with **Lights** shown): dr
 
 A picked reflection probe shows its shape handles — its faces, its edges, its radius — with the Move or Scale tool; the Rotate tool shows its rings alone. A probe of a custom outline shows its corners too: drag one along the floor, press the plus on a side to split it there, or <kbd>Alt</kbd>-click a corner to take it away. <kbd>Ctrl</kbd> snaps sizes to tenths of a unit. See [Probes](../../../concepts/scenes/probes.md#reflection-probes).
 
+### Plugins' tools {#plugin-tools}
+
+A [plugin](../../settings/plugins.md) can add tools of its own: a button each, after Scale. Press one, then press or drag on a model or on the ground, and the plugin does its work there. All one drag does is one step of undo. Meanwhile the handles on what is picked are hidden, and a click picks nothing. To turn the view, drag beside the scene or hold <kbd>Alt</kbd>. <kbd>Esc</kbd>, the button again, or Move, Rotate or Scale puts the tool away.
+
 ### Focus point {#focus-point}
 
 While the camera's render profile focuses its depth of field on a point, the point is marked over the view with a ring and a cross. Drag it onto a model to focus there — off every model it moves across the plane facing the camera — and the lens follows as you drag. It is marked as picked while its row in the Explorer is. See [Depth of field](../../properties/render-profile.md#depth-of-field).

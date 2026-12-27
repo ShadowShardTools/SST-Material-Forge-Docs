@@ -1,10 +1,10 @@
 ---
 title: The asset library
-description: Find an asset and use it in a minute; keep textures, models, materials, custom nodes and themes for every project; organise them; and fix what goes wrong.
+description: Find an asset and use it in a minute; keep textures, models, materials, custom nodes, themes and plugins for every project; organise them; and fix what goes wrong.
 sidebar_position: 6
 ---
 
-The asset library keeps what you use again and again — packages of materials, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes and themes — outside any project, to use in all of them. Two things to know before anything else:
+The asset library keeps what you use again and again — packages of materials, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, themes and plugins — outside any project, to use in all of them. Two things to know before anything else:
 
 - **A project always takes its own copy.** Using an asset copies it into the project. Renaming, moving, changing or deleting it in the library later changes nothing in a project that already has it, and a project opens the same on a computer whose library is different, or empty.
 - **Built-in is read-only.** The library has two sections: **Built-in**, what SST Material Forge comes with, and **Library**, your own. Built-in assets can be used and copied, never changed; **Copy to My Library** makes one your own.
@@ -34,6 +34,7 @@ Every way of using an asset copies it into the project first.
 | Choose it for a setting | Press the round button of a field that takes a texture, model, LUT, IES profile, environment map, material, subgraph or profile, and open the **Asset Library** tab of the window that opens: what you choose there is added to the project and set (see [Picker windows](../reference/dialogs/others.md#picker-windows)) |
 | Use a custom node | Open the node menu: your library's custom nodes, from whatever folder, are under **Custom** (a search there says **Custom › My Library**) |
 | Use a theme | Double-click it, or right-click it and choose **Use theme**. A theme is the editor's look, never part of a project — it can be used from the start screen too |
+| Install a plugin (desktop) | Double-click it, or right-click it and choose **Install plugin…**. You are asked first, as on the [Plugins page](../reference/settings/plugins.md) of Settings; where you have the plugin already, the library's takes its place |
 
 **An EXR or HDR file** is added as a texture, like any image — Built-in's maps in **HDRIs** too. To light the 3D View with one, right-click it and choose **Add to project as environment map**, which adds it as an image of **Texture Type** **Environment** — or choose it from the **Asset Library** tab of the environment's **Map** field, which lists the built-in maps and every EXR or HDR of yours. See [Texture Type](./images-and-resources.md#texture-type).
 
@@ -55,6 +56,7 @@ Whatever comes in goes into the folder shown, or — from elsewhere in the edito
 | A custom node | Right-click it in the Explorer → **Save to Asset Library**, or the library button at the top of its Code panel | Its source, `.sstmfsl`, at the top of your Library — or over the node of the same name, wherever you have filed it: the menu then says **Update in Asset Library**, beside **Remove from Asset Library** |
 | One node's output | The Node View's **Save as**, with **Save to** set to **Asset Library** and a folder of yours (see [Save as](../reference/dialogs/save-as.md)) | The rendered image, in the format chosen |
 | A theme | **Save to library** on **Settings → Appearance** | A `.sstmftheme` file in a **Themes** folder of your Library, made the first time (see [Theme the app](./theme-the-app.md)) |
+| A plugin (desktop) | **Save to asset library** under it on **Settings → Plugins** | A `.zip` file in a **Plugins** folder of your Library, in place of the same plugin saved there before. In a [shared library](./asset-libraries-on-disk.md) everyone who uses it can install it from there |
 | A built-in asset | Right-click it → **Copy to My Library** | A copy at the top of your Library, shown and picked |
 | A script or build machine | `sstmf library add` (see [Asset library from the command line](../reference/commands/library.md)) | As **Save to Asset Library** keeps it |
 
@@ -110,7 +112,7 @@ Pictures are drawn one at a time, the first time each item is shown — a folder
 
 ### Double-clicking does nothing {#double-click-does-nothing}
 
-On the start screen there is no project to add to: only a theme does something there. Open or start a project first. In the editor, a notice says when an asset could not be added — a damaged file, or one too large to read (on the desktop, a library file above 512 MB).
+On the start screen there is no project to add to: only a theme or a plugin does something there. Open or start a project first. In the editor, a notice says when an asset could not be added — a damaged file, or one too large to read (on the desktop, a library file above 512 MB).
 
 ### Dragging onto the graph does not make a node {#drag-makes-no-node}
 

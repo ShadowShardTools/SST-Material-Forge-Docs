@@ -75,8 +75,9 @@ Attributes come first, before `static`, `const` or the type. An attribute the la
 | `Node` | any declaration, or on its own | Name; `Category =`, `Description =` |
 | `Effect` | nothing — it heads the source of an [effect of the 3D View](effects.md) | Name; `Over =`, `Description =` |
 | `Shader` | nothing — it heads the source of a [material shader](material-shaders.md) | Name; `Description =` |
-| `Light` | the one function of a material shader | — |
+| `Light` | the function of a material shader that gives what a [light adds](material-shaders.md#reading) | — |
 | `Ambient` | the function of a material shader that answers the [light from all round](material-shaders.md#ambient); it can be left out | — |
+| `Surface` | the function of a material shader that [changes the maps](material-shaders.md#surface) before they are lit | — |
 | `Category`, `Description` | any declaration, or on its own | The text |
 | `Input` | a `Texture2D` global, or a structure global | Label; `Default =` |
 | `Param` | a `float`, `int`, `uint` or `float2`–`float4` global | Label, minimum, maximum; `Min =`, `Max =`, `Step =`, `Group =` |

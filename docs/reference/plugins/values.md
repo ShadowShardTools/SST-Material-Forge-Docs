@@ -6,6 +6,94 @@ sidebar_position: 7
 
 What the settings on the pages before this one are made of. [Write a plugin](../../how-to/write-a-plugin.md) says how to use it.
 
+## CommandMore {#commandmore}
+
+What a command is besides its name and what it runs.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `about?` | `string` | What it does, in a line: told in the menu. |
+| `settings?` | `Of` | What the user is asked for in a dialog each time before it runs, by the names it is given them by. From the command line they are given as options. |
+
+## OwnSettings {#ownsettings}
+
+Settings of the plugin itself, which the user finds under it on the Plugins page of Settings. They are kept from one start to the next.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `values` | [`SettingValues<Of>`](#settingvalues) | What each is set to now: `settings.values.unit`. |
+| `set(name: Name, value: SettingValues<Of>[Name])` | `void` |  |
+| `whenChanged(listener: () => void)` | `() => void` | Calls `listener` each time one is set, by the user or the plugin; the function returned ends it. |
+
+## ChoiceSetting {#choicesetting}
+
+One of a list of names, or of pairs of a value and its name.
+
+It is a [`Called`](#called) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `value` | `string` |  |
+| `choices` | [`readonly (string \| Choice)[]`](sheets.md#choice) |  |
+
+## ColorSetting {#colorsetting}
+
+It is a [`Called`](#called) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `value` | [`Color`](#color) |  |
+
+## NumberSetting {#numbersetting}
+
+It is a [`Called`](#called) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `value` | `number` |  |
+
+## Setting {#setting}
+
+```text
+type Setting = NumberSetting | SwitchSetting | ChoiceSetting | TextSetting | ColorSetting;
+```
+
+Something the user sets: `value` is what it starts as, which says what kind of setting it is.
+
+## Settings {#settings}
+
+```text
+type Settings = Readonly<Record<string, Setting>>;
+```
+
+Settings by the names the code has for them.
+
+## SettingValues {#settingvalues}
+
+```text
+type SettingValues<Of extends Settings> = { readonly [Name in keyof Of]: Of[Name]['value'] extends boolean ? boolean : Of[Name]['value'] extends number ? number : Of[Name]['value'] extends string ? string : Color; };
+```
+
+What settings are set to, by the same names.
+
+## SwitchSetting {#switchsetting}
+
+It is a [`Called`](#called) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `value` | `boolean` |  |
+
+## TextSetting {#textsetting}
+
+A line of text.
+
+It is a [`Called`](#called) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `value` | `string` |  |
+
 ## ThingKept {#thingkept}
 
 What the plugin keeps of a thing, in the project: saved with it, copied with it, undone as any edit, and seen by no other plugin. It stays in the project where the plugin is not. Up to 1 MB of each thing; of a node, keep it with its material.
@@ -25,6 +113,13 @@ Linear 0..1 RGB triplet used by color parameters.
 | `r` | `number` |  |
 | `g` | `number` |  |
 | `b` | `number` |  |
+
+## Called {#called}
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `label?` | `string` | What it is called, where the name it has in the code is not what the user should read. |
+| `tip?` | `string` | What it does, said while the pointer rests on it. |
 
 ## ParameterValue {#parametervalue}
 
@@ -109,22 +204,6 @@ type SvgBox = readonly [x: number, y: number, width: number, height: number];
 ```
 
 A box in a drawing's own units: left, top, width, height.
-
-## ProfileInput {#profileinput}
-
-```text
-type ProfileInput = GraphInput;
-```
-
-An input a subgraph profile declares: as a graph's own inputs are, by id, name, type and default.
-
-## ProfileOutput {#profileoutput}
-
-```text
-type ProfileOutput = CustomOutput;
-```
-
-An output a profile adds: as a material's own outputs are, a name and a value type.
 
 ## CameraView {#cameraview}
 
@@ -299,27 +378,6 @@ Several curves drawn in one node, as the Path tool of a drawing program makes th
 | Name | Gives | What it is |
 | --- | --- | --- |
 | `paths` | [`readonly Spline[]`](#spline) |  |
-
-## GraphInput {#graphinput}
-
-An input of a subgraph, declared once for the whole graph: nodes using the subgraph get a port for it, and any number of Subgraph Input nodes inside the subgraph read it.
-
-| Name | Gives | What it is |
-| --- | --- | --- |
-| `id` | `string` |  |
-| `name` | `string` |  |
-| `type` | `'boolean' \| 'float' \| 'vector2' \| 'vector3' \| 'vector4' \| 'matrix2' \| 'matrix3' \| 'matrix4' \| 'enum' \| 'color' \| 'texture' \| 'spline' \| 'text' \| 'svg' \| 'font' \| 'gradient' \| 'material' \| 'subgraph' \| 'model' \| 'button' \| 'structure'` |  |
-| `value` | [`InputValue`](#inputvalue) | The value used where nothing is connected; read according to the type. |
-| `options?` | `readonly string[]` | Enum inputs: the names to choose between, in order. The value is the index. |
-| `group?` | `string` | Id of the group this input is filed under, or absent for none. A material with four settings needs no headings; one with twenty is unusable without them. The group itself lives on the graph — see `GraphInputGroup`. |
-| `mode?` | `'slider'` | Float and vector inputs: set by a slider rather than typed, between `min` and `max`. Absent is Regular. |
-| `min?` | `number` |  |
-| `max?` | `number` |  |
-| `intMode?` | `true` | Float, vector and matrix inputs: whole numbers only — the value rounded, and a Float carried on the integer wire. Absent is not. |
-| `profile?` | `string` | Material and Subgraph inputs: the profile a material or subgraph must have, or be under, to be chosen — what the input gives, and for a subgraph takes, is that profile's. |
-| `fields?` | [`readonly CustomOutput[]`](#customoutput) | Structure inputs: the fields the subgraph takes, each declared as an output is. What is wired to it gives each the field of the same id, else of the same name; one it lacks reads as nothing. |
-| `description?` | `string` | What the setting is for: its hover text in the material's Settings, and on the port of a node using the subgraph. |
-| `shownWhen?` | [`InputCondition`](#inputcondition) | Shown in Settings only while another input — a Boolean or an Enum — holds one of the values named. |
 
 ## SlotLook {#slotlook}
 

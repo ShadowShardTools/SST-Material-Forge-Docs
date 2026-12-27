@@ -59,6 +59,15 @@ It is a [`Thing<Settings>`](project.md#thing) and has all that one has.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `lods` | `'none' \| 'file' \| 'generate' \| 'fileElseGenerate'` |  |
+| `lodLevels` | `number` | How many levels past the full shape are made (1–6). |
+| `lodReduction` | `number` | How much each made level takes away from the one before, in percent of its triangles. |
+| `lodErrorLimit` | `number` | How far a made level may stray from the full shape, in percent of the part's size: a level that would stray further keeps more triangles. |
+| `lodLockBorders` | `boolean` | The open edges of each part (where one material meets another, or the mesh ends) kept as they are, so levels never open cracks there. |
+| `lodScreenSizes` | `string` | The screen size below which each level is drawn, in percent of the view's height the part's bounds cover, comma separated, one a level; empty: made from the reduction. |
+| `lodCull` | `boolean` | Whether the model is left out altogether — its levels' units, their shadows too — below a screen size. |
+| `lodCullBelow` | `number` | The screen size below which it is left out, in percent of the view's height its bounds cover, where it is. |
+| `materialImport` | `'none' \| 'create' \| 'remap'` |  |
 | `units` | `'file' \| 'mm' \| 'cm' \| 'm' \| 'in' \| 'ft'` |  |
 | `scale` | `number` | The real size multiplied by this, after the units: a model made too large or small. |
 | `upAxis` | `'file' \| 'z'` |  |
@@ -77,22 +86,13 @@ It is a [`Thing<Settings>`](project.md#thing) and has all that one has.
 | `meshOrder` | `'file' \| 'name'` |  |
 | `importCameras` | `boolean` | Whether the file's cameras and lights are copied into a scene the model is placed in (app/models/sceneImport): off by default. Neither reads the shape otherwise, so neither is in its key. |
 | `importLights` | `boolean` |  |
+| `keepQuads` | `boolean` |  |
 | `generateUvs` | `'off' \| 'missing' \| 'newSet' \| 'replace'` |  |
 | `uvAtlasSize` | `number` | The square texture the layout is made for, in texels a side: padding is in its texels. |
 | `uvPadding` | `number` | Texels left between charts at that size, so a texture's filtering and its mip levels do not bleed. |
 | `uvChartStretch` | `number` | How far a chart may bend from flat before another is begun: lower makes more, flatter charts with less stretch. |
 | `uvRotateCharts` | `boolean` | Charts turned to pack tighter. |
 | `uvHardEdges` | `boolean` | Charts always cut where the normals break (hard edges), so a map baked onto them has no seam inside a chart. |
-| `lods` | `'none' \| 'file' \| 'generate' \| 'fileElseGenerate'` |  |
-| `lodLevels` | `number` | How many levels past the full shape are made (1–6). |
-| `lodReduction` | `number` | How much each made level takes away from the one before, in percent of its triangles. |
-| `lodErrorLimit` | `number` | How far a made level may stray from the full shape, in percent of the part's size: a level that would stray further keeps more triangles. |
-| `lodLockBorders` | `boolean` | The open edges of each part (where one material meets another, or the mesh ends) kept as they are, so levels never open cracks there. |
-| `lodScreenSizes` | `string` | The screen size below which each level is drawn, in percent of the view's height the part's bounds cover, comma separated, one a level; empty: made from the reduction. |
-| `lodCull` | `boolean` | Whether the model is left out altogether — its levels' units, their shadows too — below a screen size. |
-| `lodCullBelow` | `number` | The screen size below which it is left out, in percent of the view's height its bounds cover, where it is. |
-| `materialImport` | `'none' \| 'create' \| 'remap'` |  |
-| `keepQuads` | `boolean` |  |
 
 ## IesProfileSettings {#iesprofilesettings}
 
@@ -165,18 +165,59 @@ It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one h
 | --- | --- | --- |
 | `source` | `string` |  |
 
+## ProfileInputSettings {#profileinputsettings}
+
+What a profile's input declares: as a material's own does.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `type` | `'boolean' \| 'float' \| 'vector2' \| 'vector3' \| 'vector4' \| 'matrix2' \| 'matrix3' \| 'matrix4' \| 'enum' \| 'color' \| 'texture' \| 'spline' \| 'text' \| 'svg' \| 'font' \| 'gradient' \| 'material' \| 'subgraph' \| 'model' \| 'button' \| 'structure'` |  |
+| `value` | [`InputValue`](values.md#inputvalue) | The value used where nothing is connected; read according to the type. |
+| `options?` | `readonly string[]` | Enum inputs: the names to choose between, in order. The value is the index. |
+| `mode?` | `'slider'` | Float and vector inputs: set by a slider rather than typed, between `min` and `max`. Absent is Regular. |
+| `min?` | `number` |  |
+| `max?` | `number` |  |
+| `intMode?` | `true` | Float, vector and matrix inputs: whole numbers only — the value rounded, and a Float carried on the integer wire. Absent is not. |
+| `profile?` | `string` | Material and Subgraph inputs: the profile a material or subgraph must have, or be under, to be chosen — what the input gives, and for a subgraph takes, is that profile's. |
+| `fields?` | [`readonly CustomOutput[]`](values.md#customoutput) | Structure inputs: the fields the subgraph takes, each declared as an output is. What is wired to it gives each the field of the same id, else of the same name; one it lacks reads as nothing. |
+| `description?` | `string` | What the setting is for: its hover text in the material's Settings, and on the port of a node using the subgraph. |
+| `shownWhen?` | [`InputCondition`](values.md#inputcondition) | Shown in Settings only while another input — a Boolean or an Enum — holds one of the values named. |
+
+## ProfileInput {#profileinput}
+
+An input a profile adds to its subgraphs.
+
+It is a [`Thing<ProfileInputSettings>`](project.md#thing) and has all that one has.
+
+## ProfileOutputSettings {#profileoutputsettings}
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `type` | `'boolean' \| 'float' \| 'vector2' \| 'vector3' \| 'vector4' \| 'matrix2' \| 'matrix3' \| 'matrix4' \| 'enum' \| 'color' \| 'texture' \| 'spline' \| 'text' \| 'svg' \| 'font' \| 'gradient' \| 'material' \| 'subgraph' \| 'model' \| 'button' \| 'structure'` |  |
+
+## ProfileOutput {#profileoutput}
+
+An output a profile adds to its materials or subgraphs.
+
+It is a [`Thing<ProfileOutputSettings>`](project.md#thing) and has all that one has.
+
+## ProfileSettings {#profilesettings}
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `parent` | `string` | The id of the profile it is under: a built-in one's — `flat-color`, `simple-pbr`, `openpbr` or `subgraph` — or another's of the project. |
+
 ## Profile {#profile}
 
 A profile made in the project, for materials or subgraphs.
 
-It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one has.
+It is a [`Thing<ProfileSettings>`](project.md#thing) and has all that one has.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
 | `target` | `'material' \| 'subgraph'` |  |
-| `parent` | `string` | The id of the profile it is under, a built-in one's or another's of the project. |
-| `inputs` | [`readonly ProfileInput[]`](values.md#profileinput) | What it adds to those of its parent. |
-| `outputs` | [`readonly ProfileOutput[]`](values.md#profileoutput) |  |
+| `inputs` | [`Things<ProfileInput, ProfileInputSettings>`](project.md#things) | What it adds to those of its parent. Only one for subgraphs has inputs. |
+| `outputs` | [`Things<ProfileOutput, ProfileOutputSettings>`](project.md#things) |  |
 
 ## Folder {#folder}
 
@@ -190,6 +231,25 @@ It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one h
 | `materials` | [`Things<Material>`](project.md#things) |  |
 | `subgraphs` | [`Things<Material>`](project.md#things) |  |
 | `contents` | [`Thing<object>[]`](project.md#thing) | Everything in it, whatever it is; what is in its folders is theirs. |
+
+## PictureFileOptions {#picturefileoptions}
+
+How a picture is written as a file.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `holds?` | `'color' \| 'data' \| 'normals'` | What its numbers are. A color is written as other programs read colors: light in the float formats, sRGB in the others. The numbers of data and of normals are written as they are. A color, where it is not said. |
+| `channels?` | `1 \| 3 \| 4` | How many of its channels are written: 1 for red alone, as gray; 3 for no alpha; 4, where it is not said. |
+| `quality?` | `number` | For the lossy formats, from 0 to 1: 0.9, where it is not said. |
+
+## PictureFile {#picturefile}
+
+A picture as a file's bytes.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `ending` | `string` | What a name of such a file ends with, without the dot: `png`. |
+| `bytes` | `Uint8Array` |  |
 
 ## Picture {#picture}
 

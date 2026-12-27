@@ -448,15 +448,22 @@ Said only of a source headed `[Shader]` (see [Writing your own material shaders]
 | `A source is a [Shader] or a [Node], not both` / `A source is a [Shader] or an [Effect], not both` | Keep the one it is: a shader is chosen in a material's Properties. |
 | `A shader takes no images: it reads the material’s, as Surface.BaseColor, Surface.Normal and the rest` | Remove the `[Input]` and read `Surface` instead. |
 | `A shader draws no images; its [Light] function gives what a light adds` | Remove `[Pass]` and `[Output]`: plain functions the `[Light]` one calls take their place. |
-| `A shader needs one [Light] function, giving what a light adds to the surface` | Mark the function that gives the result `[Light]`. |
-| `A shader has one [Light], and ‹name› is it` | Take `[Light]` off the others and call them from it. The same is said of `[Ambient]`. |
+| `A shader needs a [Light] function, giving what a light adds to the surface, or a [Surface] function, changing the maps` | Mark the function that gives the result `[Light]`, or the one that assigns to the maps `[Surface]`. |
+| `A shader has one [Light], and ‹name› is it` | Take `[Light]` off the others and call them from it. The same is said of `[Ambient]` and `[Surface]`. |
 | `A [Light] function takes nothing: it reads Surface and Light. Write ‹name›()` | Remove its parameters. |
 | `A [Light] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
 | `An [Ambient] function takes nothing: it reads Surface. Write ‹name›()` | Remove its parameters. |
 | `An [Ambient] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
 | `An [Ambient] function has no light to read: ‹name› reads ‹value›. It gives the share of the light from all round that the surface sends on, 0 to 1` | It reads `Light`, itself or in a function it calls. The light from all round has no direction: return how much of it is sent on. |
-| `‹name› could do the work of ‹n› image reads for one light at one point, and may do 64, …` | A shader is asked about every light in every frame. Shorten its loops, or lower the top of the setting they end on. |
-| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]` function, or an `[Ambient]` one. |
+| `An [Ambient] function goes with a [Light] one: without it the material’s own profile lights the surface` | Add a `[Light]` function, or remove `[Ambient]`. |
+| `A [Surface] function takes nothing: it reads Surface. Write ‹name›()` | Remove its parameters. |
+| `A [Surface] function gives nothing: it assigns to the maps, as in Surface.Roughness = 0.2. Write void ‹name›()` | Make it `void`, and assign to the maps in place of the `return`. |
+| `A [Surface] function has no light to read: ‹name› reads ‹value›. It changes the maps, before any light reaches the surface` | It reads `Light`, itself or in a function it calls. What depends on a light belongs in `[Light]`. |
+| `Only a shader’s [Surface] function changes ‹map›` | A map is assigned to in another function. Move the line into the `[Surface]` one; a function it calls can return the value. |
+| `‹value› is as the scene has it: a shader reads it, and cannot change it` | Only the five maps can be assigned to (see [Changing the maps](material-shaders.md#surface)). |
+| `‹name› is asked once, before the point is lit: no function calls it` | Put what both need in a function of its own, and call that. |
+| `‹name› could do the work of ‹n› image reads for one light at one point, and may do 64, …` | A shader is asked about every point, and every light there, in every frame. Shorten its loops, or lower the top of the setting they end on. |
+| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]`, `[Ambient]` or `[Surface]` function. |
 
 ## While the node runs {#while-the-node-runs}
 

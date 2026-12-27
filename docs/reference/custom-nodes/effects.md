@@ -147,3 +147,60 @@ An effect is drawn with every frame, so it may do less work than a node: togethe
 ```
 
 A loop that ends on what an image holds has no bound the compiler can count, so it counts as all 4096 rounds a pixel may take. Make effects narrow, and prefer two passes to one wide loop; [Limits and performance](limits.md) says what each kind of work costs.
+
+## Effects written in WGSL {#wgsl}
+
+WGSL is the graphics card's own language. An effect can be written in it where this language does not reach: work done in a compute shader, a count or a list that all the pixels add to, a picture written out of order. Most effects need none of that and are shorter, checked and safe as above.
+
+The source is a WGSL module whose first comment is the effect's head. The head is written as the declarations above are: `[Effect]`, then the settings, then any `[Memory]`. Each `@compute` and `@fragment` function after it is one pass, drawn in the order they are written, and the last one gives what the effect leaves. This one stretches the picture from its darkest to its brightest pixel:
+
+```hlsl effect
+/*
+[Effect("Full Range", Over = "Picture", Description = "Stretches the picture from its darkest to its brightest.")]
+[Param("Amount", 0, 1)] float Amount = 0.5;
+[Memory(2)] uint Ends;
+*/
+
+fn brightness(color: vec3f) -> f32 {
+  return clamp(dot(color, vec3f(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+}
+
+@compute @workgroup_size(8, 8)
+fn measure(@builtin(global_invocation_id) id: vec3u) {
+  if (any(id.xy >= textureDimensions(frameColor))) { return; }
+  let seen = u32(brightness(textureLoad(frameColor, id.xy, 0).rgb) * 1000.0);
+  atomicMax(&Ends[0], 1000u - seen);
+  atomicMax(&Ends[1], seen);
+}
+
+@fragment
+fn stretch(@builtin(position) at: vec4f) -> @location(0) vec4f {
+  let seen = textureLoad(frameColor, vec2i(at.xy), 0);
+  let darkest = 1.0 - f32(atomicLoad(&Ends[0])) / 1000.0;
+  let brightest = f32(atomicLoad(&Ends[1])) / 1000.0;
+  let stretched = (seen.rgb - darkest) / max(brightest - darkest, 0.001);
+  return vec4f(mix(seen.rgb, stretched, settings.Amount), seen.a);
+}
+```
+
+These names are declared for you; declare none of them, and no `@group` or `@binding`:
+
+| Name | What it is |
+| --- | --- |
+| `settings` | The settings of the head by their names: `settings.Amount`. A toggle is a `u32`, 0 or 1; an option an `i32`, its place in the list. |
+| `frameColor`, `frameDepth`, `frameNormal` | What `Frame` holds, as `texture_2d<f32>`. Read `frameDepth` with `textureLoad`: it cannot be sampled. |
+| `frameSampler` | A sampler that blends neighboring pixels, for `textureSampleLevel`. |
+| `written` | What a compute pass writes: `textureStore(written, id.xy, color)`. |
+| *a pass's name* `Texture` | What an earlier pass drew or wrote: `measureTexture` for the pass `measure`. |
+| *a memory's name* | An array of so many values that the passes of one frame share, zero as the frame starts. `[Memory(256)]` can be of `uint` and `int`, which many pixels at once can add to with `atomicAdd`, and of `float`, `float2` and `float4`. All of an effect's together hold at most 64 MB. |
+
+A pass covers the whole picture: a `@fragment` function is given its pixel as `@builtin(position)`, and a `@compute` function runs in workgroups that cover the picture, their size given in numbers. The graphics card's own compiler checks the code, and what it has against it is listed in the Code panel by line and column.
+
+### Allowing one {#allow-wgsl}
+
+The editor counts how much work an effect in its own language does, and refuses one that is too slow. It cannot do that for WGSL, and a shader that takes too long makes the driver stop the graphics card. So an effect written in WGSL is drawn only where you allow it:
+
+- One in a project, whoever wrote it, is drawn once you press **Allow** under its name in the render profile. This is kept for this computer, by the code itself: the same effect is then drawn in every project, and one whose code was changed by someone else asks again. Your own edits in the Code panel stay allowed.
+- One a plugin brings is drawn while that plugin runs, if you gave it the permission as you installed it. Without the plugin, its copy in the project asks as any other.
+- If the graphics card stops while one is drawn, it is left out until you allow it again. The message that tells you names it.
+- The command line draws those allowed in the editor on the same computer. [`--allow-wgsl`](../commands/render.md) draws the others for one run.

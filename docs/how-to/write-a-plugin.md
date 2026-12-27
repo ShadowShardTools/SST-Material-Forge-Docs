@@ -21,7 +21,9 @@ Make a folder with two files in it. The first, `plugin.json`, says what the plug
   "author": "Your name",
   "description": "Adds a blur after every 2D Fractal Noise.",
   "api": 1,
-  "permissions": ["project"]
+  "permissions": {
+    "change-project": "Adds the blur, and wires it in."
+  }
 }
 ```
 
@@ -31,8 +33,10 @@ Make a folder with two files in it. The first, `plugin.json`, says what the plug
 | `name`, `version`, `author` | Shown to whoever installs it |
 | `description` | What it is for. It can be left out |
 | `api` | The version of what is described here: 1 |
+| `editor` | The first version of the editor it works in, such as `"2027.1"`: an older one says so and does not run it. Left out, any will do |
+| `waits` | `true` for a plugin that adds only commands, tools and importers: it starts when one of them is first used, not with the editor, so it costs nothing until then (see [Waiting](#waiting)) |
 | `main` | The file it starts in. Left out, it is `main.ts` |
-| `permissions` | What it needs beyond adding commands. `project`: to read the open project and change it |
+| `permissions` | What it needs beyond adding commands, each with why. Whoever installs it reads your words, so say what it is for. `read-project`: to read the open project. `change-project`: to change it, and read it. `wgsl`: to bring effects written in WGSL (see [Nodes, effects and presets](#brings)) |
 
 ## The code {#code}
 
@@ -72,7 +76,7 @@ The types of the project's things are in the same module: `import type { ScenePo
 2. Choose the folder and press **Link and run**.
 3. Open a material with a 2D Fractal Noise in it and choose **Plugins → Soften noise**.
 
-Change `radius` in the file and save: the plugin starts over by itself. What it logs, and what goes wrong in it, is in the Console, with the line of your file.
+Change `radius` in the file and save: the plugin starts over by itself, as it does for any file it uses, and not for the others in the folder. What it logs, and what goes wrong in it, is in the Console, with the line of your file.
 
 ## Reading the project {#reading}
 
@@ -83,7 +87,7 @@ A plugin has a copy of the project, kept up to date as the project changes. So r
 | `project.openMaterial` | The material or subgraph that is open, or `null` |
 | `project.materials`, `project.subgraphs` | All there are, whatever folder they are in |
 | `project.textures`, `project.vectorImages`, `project.fonts`, `project.modelFiles`, `project.luts`, `project.iesProfiles` | The imported files. Their `settings` are their import settings |
-| `project.customNodes`, `project.profiles` | A custom node has its `source`; a profile its `target`, `parent`, `inputs` and `outputs` |
+| `project.customNodes`, `project.profiles` | A custom node has its `source`; a profile its `target`, the `inputs` and `outputs` it adds, and in its `settings` the `parent` it is under |
 | `project.packages` | The packages, each with its `folders`; a folder has `folders`, `materials` and `subgraphs`, and `contents`, which is everything in it |
 | `project.openScene`, `project.scenes` | A scene has `cameras`, `environments`, `models`, `lightGroups`, `lights`, `probeVolumes` and `reflectionProbes` |
 | `project.renderProfiles` | The render profiles |
@@ -94,14 +98,14 @@ Everything there is has a `name`, a `kind`, an `id` that stays the same, and `se
 
 An imported file has its type as `mime`, and `linked` and `missing`; a texture its `width` and `height`, a font its `family`, a model file its `format`, a LUT its `size`, an IES profile its `peak` and `lumens`. A plugin is not told where on the disk a file is.
 
-A material has `path`, `nodes`, `inputs`, `groups` and `comments`, and its size and precision in its `settings`: `width`, `height`, `precision` and `shader`, which is `null` where its own profile lights it. A node has `type`, its place `at`, the settings it shows as inputs (`exposed`), and its ports:
+A material has `path`, `nodes`, `inputs`, `presets`, `groups` and `comments`, the `preset` applied last, and its size and precision in its `settings`: `width`, `height`, `precision` and `shader`, which is `null` where its own profile lights it. A node has `type`, its place `at`, the settings it shows as inputs (`exposed`), and its ports:
 
 - `node.output('Name').to` is the inputs an output is wired to, and `node.input('Name').from` the output an input is wired to. A port goes by the name it shows; `output()` with no name is the first.
 - `material.nodes.ofType('Blur')` is the nodes of a type, by the name the node menu gives it.
 
 Settings go by the names the project's file has for them, which are not always the ones Properties shows. The reference lists those of [scenes](../reference/plugins/scenes.md), [files](../reference/plugins/files.md) and [materials](../reference/plugins/materials.md); a node's are in what `log(node)` writes. All a plugin can call is under [What a plugin calls](../reference/plugins/calls.md).
 
-`project.whenChanged(listener)` calls your function with the things that changed, once for each edit, whoever made it. `whenChanged` on a thing is for that one alone.
+`project.whenChanged(listener)` calls your function with the things that changed, once for each edit, and with who made it: `'user'`, `'me'` for your own plugin, or `'plugin'` for another. A listener that edits should answer the user alone, or two plugins could answer each other without end: `project.whenChanged((things, by) => { if (by === 'user') … })`. `whenChanged` on a thing is for that one alone, and is told only who.
 
 ## Changing it {#changing}
 
@@ -113,7 +117,7 @@ edit('Dim the lights', () => {
 });
 ```
 
-The user undoes an edit as one step, by the name you give it. As with any change, undo reaches the project and the open material: one that changes several materials is undone in each. An edit is done whole or not at all: where something in it cannot be done, nothing is, and the error says why. What you change can be read at once, before the edit is over.
+The user undoes an edit as one step, by the name you give it. All the edits of one command are one step too, with the name of the first, however long it waits between them; so are those of a file imported or a button of a panel. As with any change, undo reaches the project and the open material: one that changes several materials is undone in each. An edit is done whole or not at all: where something in it cannot be done, nothing is, and the error says why. What you change can be read at once, before the edit is over.
 
 | Change | How |
 | --- | --- |
@@ -132,10 +136,59 @@ The user undoes an edit as one step, by the name you give it. As with any change
 | Put a group around nodes | `material.groups.around(nodes, 'Masks', { color: 'blue' })`. A group's and a comment's `name` is what is written on it, and `settings.bounds` where it stands |
 | Add a comment | `material.comments.add('Ask before changing', { bounds: { x: 0, y: -200, width: 240, height: 120 } })` |
 | Give a material an input | `material.inputs.add('Amount', { type: 'float' })`; `material.nodes.addInput(input)` adds the node that reads it. Its `settings.value` is its default, `settings.current` what the material sets it to |
+| Save a preset | `material.presets.add('Wet')` keeps what the inputs are set to now. `preset.settings.inputs` is what it holds: a value for each input, by the input's `id` |
+| Apply a preset | `preset.apply()` sets the inputs to what it holds, and any it does not name to their defaults |
+| Make a profile | `project.addProfile('Terrain', { parent: 'openpbr' })`, then `profile.outputs.add('Wetness', { type: 'float' })`. One under `'subgraph'` can have `inputs` too |
 
 The function you give `edit` runs at once and cannot wait for anything. `edit` itself gives a promise, kept once the editor has done it: write `await edit(…)`, or return it from your command as above, so that what goes wrong is told.
 
-A material's presets are not told to a plugin so far. The source of a custom node and what a profile holds can be read but not changed, and so can the order of a model file's meshes once a scene keeps settings of them.
+The source of a custom node can be read but not changed, and so can the order of a model file's meshes once a scene keeps settings of them.
+
+## Settings of a command {#command-settings}
+
+A command that needs to know something first says so, and the editor asks the user in a [dialog](../reference/dialogs/plugin-command.md) before it runs:
+
+```text
+command('Scatter copies', (settings) => {
+  for (let at = 0; at < settings.count; at += 1) log(settings.prefix, at);
+}, {
+  about: 'Adds copies of the picked model around it.',
+  settings: {
+    count: { value: 10, min: 1, max: 500, whole: true, label: 'How many' },
+    prefix: { value: 'Copy' },
+    along: { value: 'floor', choices: [['floor', 'The floor'], ['walls', 'The walls']] },
+    keepSize: { value: true },
+  },
+});
+```
+
+What a setting starts as says what kind it is: a number, text, `true` or `false`, or a color. A number can have `min`, `max`, `step` and `whole`; text with `choices` is one of a list. `label` is what the user reads, where the name in your code will not do. Your function gets what the user set by the same names — after the things, for a command [in things' own menus](#calls) — and TypeScript knows the type of each. The dialog starts with what was set last. From a [command line](../reference/commands/plugins.md) they are given as `--set count=200`.
+
+### Settings of the plugin {#own-settings}
+
+`settings` gives the plugin itself settings, which the user finds under it on the [Plugins page](../reference/settings/plugins.md#own-settings) and which are kept from one start to the next. They are written as a command's are:
+
+```text
+const mine = settings({ unit: { value: 'm', choices: ['m', 'cm'], label: 'Lengths in' } });
+command('Say the unit', () => log(mine.values.unit));
+mine.whenChanged(() => log('Set to', mine.values.unit));
+```
+
+## A long command {#long}
+
+What takes longer than a moment is shown in the bar at the bottom of the window, with the plugin's name and **Cancel**. Say how far it is with `progress(done, total)`:
+
+```text
+command('Take every picture', async () => {
+  const { cameras } = project.openScene;
+  for (const [at, camera] of [...cameras].entries()) {
+    progress(at, cameras.length);
+    await project.addTexture(camera.name, await camera.render());
+  }
+});
+```
+
+**Cancel** needs nothing of you: whatever your command asks of the editor next is refused, which ends it there, and what it has changed so far stays as one step of undo. A command that asks for nothing and goes on for three more seconds has its plugin started over. The same happens to a command still running as the user opens another project, so it never goes on in a project it was not run in.
 
 ## Images, files and models {#heavy}
 
@@ -147,7 +200,7 @@ The contents of files are large, so they are not in the plugin's copy of the pro
 | `await texture.pixels(size)` | `width`, `height` and `data`: four numbers for each pixel — red, green, blue and alpha, 0 to 1 — with the top row first, read as its import settings say. `size` is the longer side, 1024 where left out; an image is never made larger. `isLinear` says whether the numbers are light itself, as in OpenEXR files, or encoded for display |
 | `await modelFile.geometry()` | `positions` in meters, `normals`, `uvs` (a list of sets), `colors` where it has any, `triangles`, and `parts`: which triangles are of which mesh and material slot |
 
-And what a plugin made is added to the project so. Each is a step of undo of its own, and gives the thing it added:
+And what a plugin made is added to the project so. Each is a step of undo, or part of the command's, and gives the thing it added:
 
 | Call | What it does |
 | --- | --- |
@@ -157,7 +210,7 @@ And what a plugin made is added to the project so. Each is a step of undo of its
 
 Each takes a folder last, to put it in: `project.importFile('Bark.png', bytes, folder)`.
 
-Or it takes the place of what a file holds. The file stays the same thing, so what uses it uses the new contents, read by the import settings it has. This is a step of undo of its own too; a linked file is kept in the project from then on:
+Or it takes the place of what a file holds. The file stays the same thing, so what uses it uses the new contents, read by the import settings it has. This is a step of undo in the same way; a linked file is kept in the project from then on:
 
 | Call | What it does |
 | --- | --- |
@@ -198,6 +251,31 @@ command('Take pictures', async () => {
 });
 ```
 
+## When the editor has done something {#done}
+
+`whenDone` runs a function of yours each time the editor has done one of these, whoever asked for it:
+
+| What | What the function is given |
+| --- | --- |
+| `'save'` | `file`, the name of the project's file |
+| `'export'` | The `material` and the names of the `files`. `node` is the node, where the output of one was saved |
+| `'bake'` | The Model Bake `node`, and the `material` it is in |
+| `'render'` | The `camera`, the name of the `file`, and its `width` and `height` |
+
+```text
+whenDone('export', ({ material, files }) => {
+  edit('Note the export', () => material.kept.set('exported', files.length));
+});
+```
+
+- Only what went well is told: not what was stopped, or could not be done.
+- You are told file names, never the folders they are in.
+- What goes wrong in your function is written in the Console. The save or the export is done by then, and stays so.
+- You are not told of a bake your plugin asked for itself.
+- `whenDone` gives back a function that ends it.
+
+The plugin needs the permission `read-project`, and has to be running: [one that waits](#waiting) cannot use it.
+
 ## A panel of its own {#panels}
 
 `panel(name, write)` adds a panel, which the Plugins menu opens and you dock like any other. `write` is given the panel and writes its rows from the top down:
@@ -205,9 +283,8 @@ command('Take pictures', async () => {
 ```text
 panel('Lights', (panel) => {
   for (const light of project.openScene.lights) {
-    panel.number(light.name, light.settings.intensity, { min: 0, max: 5000 }, (intensity) => {
-      edit('Set a light', () => { light.settings.intensity = intensity; });
-    });
+    const set = (intensity: number) => edit('Set a light', () => { light.settings.intensity = intensity; });
+    panel.number(light.name, light.settings.intensity, set, { min: 0, max: 5000 });
   }
 });
 ```
@@ -215,18 +292,53 @@ panel('Lights', (panel) => {
 | Row | What it is |
 | --- | --- |
 | `panel.text(said)` | A paragraph |
+| `panel.info(name, said)` | A name and what is so of it, to read |
 | `panel.button(name, press)` | A button |
-| `panel.number(name, value, range, change)` | A slider, or a field to type in where `range` has no `min` and `max`. It can also have a `step`, and `whole: true` for whole numbers |
+| `panel.buttons([{ name, press }, …], { name })` | Several buttons side by side, beside what they are for |
+| `panel.number(name, value, change)` | A slider with `{ min, max }`, a field to type in without. It can also have a `step`, `whole: true` for whole numbers, and `logarithmic: true` where small numbers need the room |
+| `panel.point(name, value, change)` | Three numbers, `[x, y, z]`: a place or a size, or a turn in degrees with `isTurn: true` |
 | `panel.checkbox(name, value, change)` | A switch |
-| `panel.choice(name, value, choices, change)` | One of a list of names, or of pairs of a value and its name |
+| `panel.choice(name, value, choices, change)` | One of a list of names. In place of a name, `[value, name, tip]` says what a choice is called and what it does |
 | `panel.field(name, value, change)` | A line of text |
 | `panel.color(name, value, change)` | A color, `{ r, g, b }` from 0 to 1, as settings have it |
-| `panel.picture(name, picture)` | Pixels, as `pixels()` and `render()` give them |
+| `panel.picture(name, picture, { press })` | Pixels, as `pixels()` and `render()` give them. `press` is called with the point pressed, `[x, y]` from 0 to 1 |
+| `panel.pictures(name, value, choices, change)` | One of several `{ value, name, picture }`, chosen by how they look |
 | `panel.section(title, write)` | Rows under a heading that folds them |
+| `panel.under(write)` | Rows set in a step, that belong to the one before them |
 
-You never change a row: write the panel as it should be now, and it is written again when the project changes and after each of its controls. So read what it shows each time, and keep what is the panel's own in a variable outside. Where it shows something else, that you waited for, say, call `refresh()` on what `panel` gave you. A panel nobody looks at is not written.
+How a row looks comes last, and all of it can be left out:
 
-A slider calls `change` while it is dragged. The edits of one drag are one step of undo, as long as they have the same name and are made before your function waits for anything.
+| Look | What it does |
+| --- | --- |
+| `tip` | What is said while the pointer rests on the row |
+| `start` | What the value starts as. While it is something else, a button beside the name puts it back |
+| `isDisabled` | `true` shows the row, and does not let it be changed |
+| `spoken` | What the control is called where it is read aloud, if its name says too little on its own |
+| `icon` | For a button: one of the editor's icons by [its name](../reference/plugins/sheets.md), or a small picture of your own |
+| `isOn` | For a button that turns something on and off: whether it is on |
+
+You never change a row: write the panel as it should be now, and it is written again when the project changes, and after all that the user has the plugin do: a control of the panel, a command, a tool. So read what it shows each time, and keep what is the panel's own in a variable outside. Where it shows something else, that you waited for, say, call `refresh()` on what `panel` gave you. A panel nobody looks at is not written.
+
+A slider calls `change` while it is dragged. The edits of one drag are one step of undo.
+
+### Rows for settings {#setting-rows}
+
+Where several rows show the settings of one thing, `panel.of(settings, change)` gives a writer that names each setting once. It reads the value, and gives `change` what the user changed:
+
+```text
+panel('Sun', (panel) => {
+  const sun = project.openScene.lights[0];
+  const rows = panel.of(sun.settings, (changed) => edit('Set the sun', () => Object.assign(sun.settings, changed)), {
+    ranges: { intensity: [0, 100_000] },
+  });
+  rows.number('intensity', 'Intensity', { step: 100 });
+  rows.color('tint', 'Tint');
+  rows.checkbox('castShadows', 'Shadows');
+  if (sun.settings.castShadows) rows.under(() => rows.number('radius', 'Softness'));
+});
+```
+
+The third argument is for what is known of the settings: `ranges`, from what to what each number goes, and `start`, what each starts as. Most of the editor's own Properties are written this way, so yours look and work as they do.
 
 ### In Properties {#sections}
 
@@ -274,7 +386,38 @@ drawOver('scene', 'Ruler', (drawing) => {
 
 A point of a scene is `[x, y, z]` in meters, as the positions of its things are. A point of an image is `[x, y]` from 0 to 1, from its top left corner. In a scene a handle without `along` goes across the view, at the distance it is.
 
-A drawing is written again as a panel is: after each of its handles, when the project changes, and when you call `refresh()` on what `drawOver` gave you. The edits of one drag are one step of undo. The user hides all of it with **Plugin drawings** in the view's Gizmos menu. What goes wrong in it is said in the Console.
+A drawing is written again as a panel is: after each of its handles or anything else the user has the plugin do, when the project changes, and when you call `refresh()` on what `drawOver` gave you. The edits of one drag are one step of undo. The user hides all of it with **Plugin drawings** in the view's Gizmos menu. What goes wrong in it is said in the Console.
+
+## A tool in the 3D View {#tools}
+
+`sceneTool(name, tool)` adds a button beside Move, Rotate and Scale. While it is the tool in use, what the user presses and drags in the view goes to it:
+
+```text
+sceneTool('Hang lamps', {
+  icon: 'light',
+  about: 'Puts a lamp where you press, 20 cm off the surface',
+  press: ({ scene, at, facing }) =>
+    edit('Hang a lamp', () => {
+      const [x, y, z] = at;
+      scene.lightGroups[0].lights.add('Lamp', { kind: 'point', position: [x + facing[0] * 0.2, y + facing[1] * 0.2, z + facing[2] * 0.2] });
+    }),
+});
+```
+
+| What | When it is called |
+| --- | --- |
+| `press(point)` | The pointer is pressed on a model, or on the ground where no model is under it |
+| `move(point)` | It is moved, pressed still. Can be left out |
+| `release()` | It is let go. Can be left out |
+
+A `point` has the `scene`, the `model` under the pointer or `null` for the ground, `at` on its surface, `facing`, the way the surface faces there, and whether `shift` and `ctrl` are held. The ground is the plane at height 0.
+
+- All a tool changes from a press to letting go is one step of undo.
+- Each call is waited for before the next. What the pointer does meanwhile is not lost: it is told after.
+- A press beside the scene turns the view, and so does any drag with <kbd>Alt</kbd> held. <kbd>Esc</kbd> puts the tool away, and so does pressing its button again.
+- `icon` is one of [the editor's icons](../reference/plugins/sheets.md#buttonlook), and `about` is said as the pointer rests on the button.
+
+To show what the tool would do, [draw it over the view](#drawings). A plugin has at most 10 tools.
 
 ## Values of your own {#kept}
 
@@ -302,6 +445,10 @@ A plugin never reaches the network, and reaches no file on the disk but those th
 | `importer('csv', run)` | Takes the files the editor does not know by the ending of their names, dropped on the Explorer or chosen in **Import files…**. `run` is given the `file`, with its `name` and `bytes`, and the folder it is for |
 | `openFiles('csv', 'txt')` | Asks the user for files with these endings, or any with none given, and gives those they chose |
 | `saveFile(name, contents)` | Asks the user where to keep bytes or text, and saves them there. Gives whether they did |
+| `chooseFolder()` | Asks the user for a folder to write in, and gives it, or `null`. `folder.save('maps/wood.png', contents)` writes a file in it, as many as you like, in place of one there of that name. What else is in the folder you do not see |
+| `pictureFile(picture, format, options)` | Makes a file of pixels, in any format the [Bake dialog](../reference/dialogs/bake.md) writes: `'png8'`, `'png16'`, `'exr16'`, `'tga'`, `'jpeg'`, `'dds-bc7'`… Gives its `bytes` and the `ending` for its name. `holds: 'data'` or `'normals'` writes the numbers as they are, `channels` is 1, 3 or 4, and `quality` 0 to 1 |
+| `ownFile(path)` | A file of your plugin's own folder, a table or a picture you ship with it: its `name` and `bytes` |
+| `readPicture(file, size)` | The pixels of a picture file, as `texture.pixels` gives them: `await readPicture(await ownFile('stamps/leaf.png'))` |
 
 An exporter is a command in the menu of materials that saves a file of the maps the material makes:
 
@@ -318,13 +465,43 @@ command('Save average colors…', async ([material]) => {
 }, { on: 'material' });
 ```
 
+Or of the maps themselves, as many files as there are:
+
+```text
+command('Export for the archive…', async (materials) => {
+  const folder = await chooseFolder();
+  if (!folder) return;
+  for (const material of materials) {
+    for (const map of await material.maps()) {
+      const { ending, bytes } = await pictureFile(await map.pixels(2048), 'png16', { holds: map.isColor ? 'color' : 'data', channels: map.values });
+      await folder.save(`${material.name}/${map.name}.${ending}`, bytes);
+    }
+  }
+}, { on: 'material' });
+```
+
+Where several plugins import files of one ending, the user is asked which should.
+
+### Code in WebAssembly {#webassembly}
+
+Code written in another language, or made to be fast, runs in a plugin as WebAssembly. Put the `.wasm` file in your folder and start it from its bytes:
+
+```text
+const { bytes } = await ownFile('simplify.wasm');
+const { instance } = await WebAssembly.instantiate(bytes);
+const twice = instance.exports.twice as (of: number) => number;
+command('Try it', () => log(twice(21)));
+```
+
+It has what your plugin has and no more: no network, no files, no graphics card, and one thread. Its memory counts as the plugin's, 2 GB in all. Loading by an address, as `WebAssembly.instantiateStreaming(fetch(…))` does, is refused. A tool that makes a script beside the `.wasm` file has to be told to take the bytes from you.
+
 ## Nodes, effects and presets {#brings}
 
-A plugin can bring files for the editor to offer while it runs. They need no permission and no code: put them in these two folders beside `plugin.json`.
+A plugin can bring files for the editor to offer while it runs. They need no code, and but for WGSL no permission: put them in these two folders beside `plugin.json`.
 
 | Folder | What it holds |
 | --- | --- |
-| `nodes` | Custom nodes, one `.sstmfsl` file each (see [Custom node language](../reference/custom-node-language.md)). They are in the node menu under **Custom**, in a group with the plugin's name. [Effects](../reference/custom-nodes/effects.md) and [material shaders](../reference/custom-nodes/material-shaders.md) go here too: they are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin |
+| `nodes` | Custom nodes, one `.sstmfsl` file each (see [Custom node language](../reference/custom-node-language.md)). They are in the node menu under **Custom**, in a group with the plugin's name. [Effects](../reference/custom-nodes/effects.md) and [material shaders](../reference/custom-nodes/material-shaders.md) go here too: they are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin. An [effect written in WGSL](../reference/custom-nodes/effects.md#wgsl), a `.wgsl` file, goes here too, and needs the permission `wgsl` |
 | `export-presets` | Presets for the **Engine** list of the Bake dialog, in `.json` files as a studio writes them (see [Preset files](../reference/studio-pipeline.md#preset-files)) |
 
 Your code can add such a node by its name, as any other: `material.nodes.add('Glow')`. An effect and a material shader go by the names of their files:
@@ -346,13 +523,23 @@ A file that cannot be read, or a node with a mistake in it, is told in the Conso
 | --- | --- |
 | `command(name, run)` | Adds a command to the Plugins menu. One of the same name takes the place of the one before. The user can [give it a key](../reference/settings/plugins.md#keys), which stays with its name |
 | `command(name, run, { on: 'material' })` | Adds it to the right-click menu that things of that `kind` have in the Explorer instead, or, for `'node'`, nodes in the graph. `run` is given a list of those it was asked for. `on` can be a list of kinds |
+| `command(name, run, { about, settings, when })` | `about` says what it does, as the pointer rests on it in the menu; `settings` is [asked for first](#command-settings); `when` is a function asked as the menu opens, given the same things, and the command is gray where it gives `false` |
+| `progress(done, total)` | Says how far [a long command](#long) is |
 | `badge(kind, words, is)` | Says something after the names of things in the [Explorer](#badges) |
 | `show(thing)` | Picks a thing, as a click on it does, so Properties shows it. A material or a scene is opened, a node with its material. Several go together: `show(...nodes)` |
 | `showWindow('Console')` | Brings one of the editor's windows forward, by the name on its tab. `show()` on what `panel` gave you does it for a panel of your own |
 | `log(…)` | Writes a line in the Console |
 
+### Waiting until it is needed {#waiting}
+
+Every plugin that runs takes some memory, about 75 MB. With `"waits": true` in `plugin.json` yours does not run until one of its commands, tools or importers is used: the editor remembers what it added the last time and shows that meanwhile. It runs once when it is installed, and after each change, to find out. Panels, sections, badges, drawings and `whenDone` need the plugin running, so a plugin that waits cannot use them, and `when` is asked only once it runs.
+
 ## Sharing it {#sharing}
 
 Press **Save as file…** under the plugin on the Plugins page. It makes one `.zip` file, and whoever you give it to installs it from their own Plugins page. The file has all that is in the folder but `sstmf-plugin.d.ts`, `tsconfig.json`, `node_modules` and what is hidden, with a dot before its name. File names in it are plain letters, digits, spaces and `-_.()+`.
+
+Give each version you hand out a higher `version` in `plugin.json`. Saved to a shared [asset library](../reference/panels/asset-library.md#plugins), it is then [offered as an update](../reference/settings/plugins.md#newer) to everyone who has the one before.
+
+Where a studio [shares an asset library](./asset-libraries-on-disk.md), press **Save to asset library** instead: the plugin goes into its **Plugins** folder, and everyone installs it from the Asset Library panel. A new version saved there takes the place of the old one; each person installs it again to have it.
 
 You can also zip the folder yourself, or give out the zip a code host makes of it: what is left out above is left out as it is installed.

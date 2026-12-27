@@ -147,6 +147,34 @@ It is a [`Things<GraphNote, NoteSettings>`](project.md#things) and has all that 
 | --- | --- | --- |
 | `around(nodes: readonly GraphNode[], name: string, settings?: Partial<Pick<NoteSettings, 'color'>>)` | [`GraphNote`](#graphnote) | Adds a group that stands around these nodes of the material. |
 
+## PresetSettings {#presetsettings}
+
+What a preset sets each input to, by the input's `id`; one it does not name goes to its default.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `inputs` | [`Readonly<Record<string, InputValue>>`](values.md#inputvalue) |  |
+
+## Preset {#preset}
+
+A preset of a material: a named set of what its inputs are set to.
+
+It is a [`Thing<PresetSettings>`](project.md#thing) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `apply()` | `void` | Sets the material's inputs to what it says. |
+
+## Presets {#presets}
+
+The presets of a material.
+
+It is a [`Things<Preset, PresetSettings>`](project.md#things) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `add(name: string, settings?: PresetSettings)` | [`Preset`](#preset) | Adds one of what the inputs are set to now, or to what `settings` says. |
+
 ## MaterialSettings {#materialsettings}
 
 The size of a material's own images, each way, how finely each of their values is held, and what lights it: null for its shading model's own way.
@@ -168,6 +196,9 @@ It is a [`Thing<MaterialSettings>`](project.md#thing) and has all that one has.
 | --- | --- | --- |
 | `nodes` | [`Nodes`](#nodes) |  |
 | `inputs` | [`Things<MaterialInput, InputSettings>`](project.md#things) | What the material can be set to from outside. |
+| `inputValues` | [`Record<string, InputValue>`](values.md#inputvalue) | What its inputs are set to, by their ids: as a preset has it. |
+| `presets` | [`Presets`](#presets) |  |
+| `preset` | [`Preset \| null`](#preset) | The preset applied last, though inputs may have been set otherwise since; null for none. |
 | `groups` | [`Groups`](#groups) | Its groups and its comments. |
 | `comments` | [`Things<GraphNote, NoteSettings>`](project.md#things) |  |
 | `maps()` | [`Promise<MaterialMap[]>`](#materialmap) | The maps an export of it makes: those something is wired to. |

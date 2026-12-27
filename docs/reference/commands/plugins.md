@@ -9,8 +9,8 @@ sidebar_position: 6.5
 ## run {#run}
 
 ```text
-sstmf run <project> [command] --plugin <plugin> [--open <material>] [--on <path>]… [--give <file>]…
-          [--files <folder>] [--save] [--out <file>] [options]
+sstmf run <project> [command] --plugin <plugin> [--open <material>] [--on <path>]… [--set <name=value>]…
+          [--give <file>]… [--files <folder>] [--save] [--out <file>] [options]
 ```
 
 | Argument or option | | Left out |
@@ -20,8 +20,9 @@ sstmf run <project> [command] --plugin <plugin> [--open <material>] [--on <path>
 | `--plugin <plugin>` | The plugin: the id of an installed one, or a plugin file (`.zip`) or folder. A file or folder runs without being installed. | It must be given |
 | `--open <material>` | The material to have open, for a command that works on the open one. | The one open when the project was saved |
 | `--on <path>` | A thing to run the command on, by its name or its place in the Explorer: `Package/Folder/Name`, `Scene/Camera`. For a command of the Explorer's right-click menus. Repeatable. | Every thing of the command's kind |
+| `--set <name=value>` | A setting that the command asks for in [a dialog](../dialogs/plugin-command.md) in the editor. Repeatable. Run it with no command to see the settings of each and what they can be. | As each starts |
 | `--give <file>` | A file the plugin gets where it asks the user to choose one. Repeatable: it gets those with the endings it asks for. | A plugin that asks for a file stops |
-| `--files <folder>` | The folder for the files the plugin saves. | A plugin that saves a file stops |
+| `--files <folder>` | The folder for the files the plugin saves, and the one it gets where it asks for a folder. | A plugin that saves a file stops |
 | `--save` | Save the project in place. | Not saved |
 | `--out <file>` | Save the project as another file, leaving this one as it was. | Not saved |
 
@@ -40,6 +41,7 @@ sstmf run <project> [command] --plugin <plugin> [--open <material>] [--on <path>
 ```sh
 sstmf run Rocks.sstmfproj --plugin soften-noise
 sstmf run Rocks.sstmfproj "Soften noise" --plugin soften-noise --open Granite --save
+sstmf run Rocks.sstmfproj Scatter --plugin scatter --set amount=200 --set seed=7 --save
 sstmf run Rocks.sstmfproj "Save average colors…" --plugin //server/plugins/Colors.zip --on Granite --files colors
 ```
 
@@ -52,7 +54,7 @@ sstmf plugin remove <id> [options]
 ```
 
 - **list** prints a line for each plugin: its id, name, version and author, and whether it is on. With `--json` it gives all its `plugin.json` says.
-- **install** prints what the plugin asks to be allowed. It installs it only with `--allow`, in place of one with the same id.
+- **install** prints what the plugin asks to be allowed, and why its author says it needs that. It installs it only with `--allow`, in place of one with the same id.
 - **remove** takes one out, with what it kept. The folder of a linked plugin stays.
 
 The plugins are those the editor lists in [Settings](../settings/plugins.md). An editor that is running learns of the change when it starts next. These commands need no GPU.
