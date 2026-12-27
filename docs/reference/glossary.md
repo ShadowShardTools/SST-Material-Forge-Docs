@@ -13,7 +13,7 @@ sidebar_position: 10
 - **Bit depth** — How a node's output is held between nodes: inherited from its material, or 8-bit, 16-bit float or 32-bit float of its own. See [Resolution and GPU memory](../concepts/resolution-and-gpu-memory.md).
 - **Block compression** — The BC1 to BC7 formats of DDS and KTX2 files, which a graphics card reads as they are. See [Saving, opening and exporting](../how-to/saving-and-exporting.md).
 - **Cage** — A surface pushed out from the low poly that the bake's rays start from, so they find the high poly however far it stands off; it can be painted by hand. See [Rays and cages](../how-to/baking-from-models/rays-and-cages.md#a-painted-cage).
-- **Camera** — How a scene is looked at: its picture's size, its renderer, its samples, its environment and light group, and its render profile. See [Cameras](../concepts/scenes/cameras.md).
+- **Camera** — How a scene is looked at: its picture's size, its renderer, its samples, its environment and lights, and its render profile. See [Cameras](../concepts/scenes/cameras.md).
 - **Channel** — One of the maps a material gives — Base Color, Normal, Roughness and the rest — each a slot on its Output; or one of an image's red, green, blue and alpha. See [Building a material](../get-started/first-material.md).
 - **Color data** — A map that is a color, held as sRGB and decoded to light for shading, such as Base Color and Emission. See [Color](../concepts/color.md#color-and-non-color-data).
 - **Color LUT** — A color table from a grading tool, a `.cube` file, applied by a render profile after tone mapping. See [Color LUTs](../concepts/color.md#color-luts).
@@ -40,7 +40,7 @@ sidebar_position: 10
 ## I–M {#i-m}
 
 - **Input** — A value the whole material or subgraph offers — a wear amount, a tint, a switch — read by as many nodes as you like and set in the material's Settings. See [Material settings and presets](../how-to/material-settings-and-presets.md).
-- **Light group** — The lights of a scene that light a camera together; each camera is lit by one group, or none. See [Lights](../concepts/scenes/lights.md).
+- **Light group** — Some of a scene's lights, kept together. A camera is lit by every light of its scene, or by one group's alone. See [Lights](../concepts/scenes/lights.md).
 - **Light probe** — Points through a scene's air, baked by the ray tracer, that light models in Raster with the light bounced around them. See [Light probes](../concepts/scenes/probes.md#light-probes).
 - **Linked file** — An imported file the project reads from its place on disk rather than keeping inside it. See [Linked files](../how-to/images-and-resources.md#linked-files).
 - **LOD** — Level of detail: a coarser shape of a model that Raster draws in its place as it grows small on screen. See [Levels of detail](../concepts/scenes/model-import-settings.md#levels-of-detail).

@@ -26,7 +26,7 @@ The Scenes section lists the scenes in the order they were made, and after them 
 | **Reading meshes…** | A mesh | Shown under a model while its file is read for its meshes, the first time the model is opened | — | No | No | — |
 | A mesh | A mesh | One [mesh](../../../concepts/scenes/models.md#meshes) of the model's file, by the name its file gives it | — | No: it is its file's | No | — |
 | **Lights** | A bulb shining | The scene's [lights](../../../concepts/scenes/lights.md) | Its light groups | No | No | — |
-| A light group | Two bulbs | A set of lights a camera is lit by | Its lights | Yes | Yes, with its lights | Onto a camera's **Light Group** field |
+| A light group | Two bulbs | Lights kept together, which a camera can be lit by alone | Its lights | Yes | Yes, with its lights | Onto a camera's **Light Group** field |
 | A light | Its kind's: a sun (Directional), a bulb (Point), a lamp and its cone (Spot), a panel shining down (Area) | One light | — | Yes | Yes | Into another light group, or between two lights |
 | **Light Probes** | A lattice of probes | The scene's [light probes](../../../concepts/scenes/probes.md#light-probes): click it for how they are placed and baked | Folders, then the probe volumes | No | No | — |
 | A probe volume | A box with probes at its corners | A box where light probes are placed more densely | — | Yes | Yes | Into a folder of Light Probes |

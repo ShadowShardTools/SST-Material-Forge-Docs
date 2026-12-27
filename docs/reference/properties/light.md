@@ -4,7 +4,7 @@ description: Every setting of a scene's light in Properties, its place, anchor, 
 sidebar_position: 25
 ---
 
-A light is one of a scene's own lights — a sun, a bulb, a spot, a softbox — in physical units, beside the light of its environment. Lights belong to [light groups](./light-group.md) under the scene's **Lights** heading in the Explorer, and a camera is lit by one group. Click a light to set it up here, or move it with the 3D View's handles. Every change is a step of undo: changes to the same setting in quick succession — a slider dragged, a number typed — are one step, and a preset picked under Anchor is a step of its own. See [Lights](../../concepts/scenes/lights.md).
+A light is one of a scene's own lights — a sun, a bulb, a spot, a softbox — in physical units, beside the light of its environment. Lights belong to [light groups](./light-group.md) under the scene's **Lights** heading in the Explorer, and a camera is lit by all of them, or by one group alone. Click a light to set it up here, or move it with the 3D View's handles. Every change is a step of undo: changes to the same setting in quick succession — a slider dragged, a number typed — are one step, and a preset picked under Anchor is a step of its own. See [Lights](../../concepts/scenes/lights.md).
 
 ![Properties showing a spot light: its name and Spot Light at the head, then the Transform, Anchor and Light sections](/img/guide/properties/light.png)
 

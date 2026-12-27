@@ -35,7 +35,7 @@ The **Gizmos** button on the view's bar has two halves. Its left half, *Show giz
 | **Selection wireframe** | The picked model's edges facing the view; <kbd>Shift</kbd>+<kbd>W</kbd> shows or hides it | Off |
 | **Cameras** | The scene's other cameras: where each stands, and its view drawn out as far as **Range** says, with a mark over its top. Click one to pick it | On |
 | **Range** | Under Cameras: how far each camera's view is drawn out from it, in the scene's units, 0.1 to 50 | 1.5 |
-| **Lights** | The lights of the camera's light group: an icon where each stands, a directional light's way, a spot's cone, pyramid or box drawn out to its range, an area light's face or tube with a line out to its range. Click one to pick it | On |
+| **Lights** | The lights the camera is lit by, all of the scene's or one light group's: an icon where each stands, a directional light's way, a spot's cone, pyramid or box drawn out to its range, an area light's face or tube with a line out to its range. Click one to pick it | On |
 | **Light probes** | The scene's probe volumes, a box each in its mode's color; while the **Light Probes** heading or a volume is picked, its baked probes as dots in their light — a probe inside a model, which is not used, as a red cross | On |
 | **Probe points** | Under Light probes: the probes' dots at any time, not only while they are picked | Off |
 | **Reflection probes** | The scene's reflection probes, each its box, sphere, rectangle or outline, turned as it is, with a small ball where its picture is taken from | On |

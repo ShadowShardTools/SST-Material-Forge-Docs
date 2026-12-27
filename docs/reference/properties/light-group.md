@@ -1,10 +1,10 @@
 ---
 title: Light group
-description: A light group in Properties, its name, the cameras it lights, its lights and the scene's light layers.
+description: A light group in Properties, its name, the cameras it alone lights, its lights and the scene's light layers.
 sidebar_position: 26
 ---
 
-A light group is a set of a scene's lights that shine together. A scene's groups are under its **Lights** heading in the Explorer, and each camera is lit by one group of its scene, or none, besides its environment. Click a group to set it up here. Every change is a step of undo: its name, its layers' names, and which cameras it lights. None of its rows has a reset arrow. See [Lights](../../concepts/scenes/lights.md).
+A light group keeps some of a scene's lights together, so that a camera can be lit by them alone. A scene's groups are under its **Lights** heading in the Explorer, and a camera is lit by the lights of all of them unless one is chosen for it. Click a group to set it up here. Every change is a step of undo: its name, its layers' names, and which cameras it alone lights. None of its rows has a reset arrow. See [Lights](../../concepts/scenes/lights.md).
 
 ![Properties showing a light group: its name, then the Cameras, Lights and Light layers sections](/img/guide/properties/light-group.png)
 
@@ -18,7 +18,7 @@ One row for each of the scene's cameras, named after it.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| *Camera name* | Whether this group lights the camera. A camera is lit by one group at most: ticking it here takes it from the group it had; clearing it leaves the camera lit by its environment alone. The same as the camera's own **Light Group** row (see [Camera](./camera.md#light-and-background)). | Ticked for the cameras lit by this group; a camera whose group is gone shows ticked on the scene's first group |
+| *Camera name* | Whether the camera is lit by this group's lights alone. Cleared, it is lit by every light of the scene. The same as choosing the group in the camera's own **Light Group** row, where **None** can be chosen too (see [Camera](./camera.md#light-and-background)). | Off |
 
 ## Lights {#lights}
 

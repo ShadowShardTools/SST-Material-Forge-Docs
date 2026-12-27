@@ -95,7 +95,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **New camera** | A camera at the default view, picked and named at once; the 3D View last worked in looks through it |
 | **New environment** | An environment at the defaults, picked and named at once |
 | **New model** ▸ | **Custom** — a model whose imported model you choose in its Properties ([Model](../../properties/model.md)) — or **Primitives** ▸ **Sphere**, **Cube**, **Plane**, **Cylinder** or **Torus Knot**. Picked and named at once |
-| **New light** ▸ | A **Directional**, **Point**, **Spot** or **Area** light, picked and named at once. From a scene or the Lights heading it goes into the light group the camera in use is lit by, or the first group; from a group or a light, into that group. A scene with no group is given one, lighting the camera in use |
+| **New light** ▸ | A **Directional**, **Point**, **Spot** or **Area** light, picked and named at once. From a scene or the Lights heading it goes into the light group the camera in use is lit by alone, or else the first group; from a group or a light, into that group. A scene with no group is given one |
 | **New light group** | An empty light group, picked and named at once |
 | **New probe volume** / **New reflection probe** | One more, picked and named at once (see [Probes](../../../concepts/scenes/probes.md)) |
 | **Bake light probes** / **Bake reflection probes** | Bakes the scene's probes now |
@@ -110,7 +110,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Rename** | Opens the row's name to type |
 | **Duplicate** | A copy beside the original, picked and named at once. A light group is copied with its lights. A duplicated scene keeps its folders and is shown at once in the 3D View last worked in, but is not named at once |
 | **Reset** | Puts the scene back as a new one starts: one model (keeping the first model's material), one camera at the defaults (keeping the name of the camera in use), one environment at the defaults (keeping the first one's name), the starting lights, and no folders. Its name stays. One step of undo |
-| **Delete** | Deletes the row. A light group goes with its lights, and a camera it lit is then lit by the scene's first group left. A scene folder goes alone: what it held moves up into the folder it was in, or its heading. A scene shown in a 3D View is replaced there by its neighbour |
+| **Delete** | Deletes the row. A light group goes with its lights, and a camera lit by it alone is then lit by every light of the scene. A scene folder goes alone: what it held moves up into the folder it was in, or its heading. A scene shown in a 3D View is replaced there by its neighbour |
 
 ## Several rows picked {#several-rows}
 

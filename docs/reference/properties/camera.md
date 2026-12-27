@@ -8,7 +8,7 @@ A camera is a way of looking at a scene, with the picture it takes. Each 3D View
 
 ![Properties showing a camera: its name and Camera at the head, then Transform, the Camera section with Size and Field of View, and Rendering](/img/guide/properties/camera.png) See [Cameras](../../concepts/scenes/cameras.md) for how cameras are moved and used.
 
-The rows above the first heading are the editor's **Camera** section, after **Transform** for a Free camera. A setting changed from its default — the Default column below — shows a reset arrow beside its name; **Name** and **Light Group** have none. A new camera starts as the camera in use is set, so it may show reset arrows from the start. The **Camera** heading's hover says whether a 3D View looks through the camera. **Render image…**, at the foot of the editor, renders the camera's picture at its size and saves it to a file.
+The rows above the first heading are the editor's **Camera** section, after **Transform** for a Free camera. A setting changed from its default — the Default column below — shows a reset arrow beside its name; **Name** has none. A new camera starts as the camera in use is set, so it may show reset arrows from the start. The **Camera** heading's hover says whether a 3D View looks through the camera. **Render image…**, at the foot of the editor, renders the camera's picture at its size and saves it to a file.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -49,6 +49,6 @@ Shown for a Free camera, before its other settings. Typed, the camera moves ther
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Environment | Which of the scene's [environments](./environment.md) lights the camera's picture: drop one from under the scene in the Explorer, or pick one. Another scene's is refused. | The scene's first |
-| Light Group | Which of the scene's [light groups](./light-group.md) lights it besides its environment, chosen the same way, or **None** for the environment alone. The same as ticking the camera in the group's **Cameras**. Its reset puts back the group every scene starts with (the scene's first, where that is gone). | The scene's first |
+| Light Group | Which of the scene's lights light it besides its environment. **All**: every light, whichever [light groups](./light-group.md) they are in. A group's name: that group's lights alone, the same as ticking the camera in the group's **Cameras**; a group can be dropped here from the Explorer too, and another scene's is refused. **None**: the environment alone. | All |
 | Background | What is shown behind the models: **Environment**, as it lights them, or **Color**. | Color |
 | Color | The background color, shown exactly as picked whatever the render profile does to the light, with an opacity: below full, a rendered image keeps its alpha where the format has one (PNG, TGA, TIFF, WebP, JPEG XL, OpenEXR). Shown when Background is Color, set in under it; switched to Environment and back, it is the color last picked. | Near black, opaque |

@@ -26,7 +26,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | A scene | A 3D View | That view shows the scene |
 | A render profile | A camera's **Render Profile** field | The camera is shown through it |
 | An environment | A camera's **Environment** field | The camera is lit by it |
-| A light group | A camera's **Light Group** field | The camera is lit by its lights |
+| A light group | A camera's **Light Group** field | The camera is lit by its lights alone |
 | A light group | A light's **Light Group** field | Moves the light into that group |
 | A model (under a scene) | An orbit point's **From Model** field, or a light's anchor model field | Sets the field |
 

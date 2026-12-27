@@ -34511,14 +34511,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where the condition does not hold. Unconnected, it is black."
-        },
-        {
-          "id": "param:condition",
-          "label": "Condition",
-          "type": "boolean",
-          "description": "Picks In 1 when on and In 2 when off, for the whole image, while nothing is connected to the Condition input.",
-          "drives": "condition",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -34582,22 +34574,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where Value 1 is equal to or less than Value 2. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -34673,22 +34649,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where Value 1 is less than Value 2. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -34764,30 +34724,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where the two values differ by more than Tolerance. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
-        },
-        {
-          "id": "param:tolerance",
-          "label": "Tolerance",
-          "type": "grayscale",
-          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
-          "drives": "tolerance",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -34920,30 +34856,6 @@
           "label": "In 10",
           "type": "rgba",
           "description": "Comes out where Which is 9 or higher. Unconnected, it is black."
-        },
-        {
-          "id": "param:inputs",
-          "label": "Inputs",
-          "type": "int",
-          "description": "How many In inputs the node has. Lowering it removes the inputs past the new count, with their wires.",
-          "drives": "inputs",
-          "fromInput": true
-        },
-        {
-          "id": "param:which",
-          "label": "Which",
-          "type": "int",
-          "description": "Which input comes out, counted from 0 for In 1, for the whole image while nothing is connected to the Which input. A number past the last input picks the last.",
-          "drives": "which",
-          "fromInput": true
-        },
-        {
-          "id": "param:share",
-          "label": "Which",
-          "type": "grayscale",
-          "description": "Which input comes out, as a share of the inputs from 0 to 1, for the whole image while nothing is connected to the Which input: 0 is In 1, 1 the last, the inputs evenly between.",
-          "drives": "share",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35059,22 +34971,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where Value 1 is equal to or greater than Value 2. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35151,22 +35047,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where Value 1 is greater than Value 2. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35242,30 +35122,6 @@
           "label": "In 2",
           "type": "rgba",
           "description": "What comes out where they are equal, to within Tolerance. Unconnected, it is black."
-        },
-        {
-          "id": "param:value1",
-          "label": "Value 1",
-          "type": "grayscale",
-          "description": "The first value compared, for the whole image, while nothing is connected to the Value 1 input.",
-          "drives": "value1",
-          "fromInput": true
-        },
-        {
-          "id": "param:value2",
-          "label": "Value 2",
-          "type": "grayscale",
-          "description": "The second value compared, for the whole image, while nothing is connected to the Value 2 input.",
-          "drives": "value2",
-          "fromInput": true
-        },
-        {
-          "id": "param:tolerance",
-          "label": "Tolerance",
-          "type": "grayscale",
-          "description": "How far apart the two values may be and still count as equal. 0 compares them exactly; a small tolerance, such as 0.001, lets values worked out from maps match despite rounding.",
-          "drives": "tolerance",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35338,22 +35194,6 @@
           "label": "B",
           "type": "boolean",
           "description": "The second boolean, per pixel. Unconnected, the B setting is used."
-        },
-        {
-          "id": "param:a",
-          "label": "A",
-          "type": "boolean",
-          "description": "A for the whole image, while nothing is connected to the A input.",
-          "drives": "a",
-          "fromInput": true
-        },
-        {
-          "id": "param:b",
-          "label": "B",
-          "type": "boolean",
-          "description": "B for the whole image, while nothing is connected to the B input.",
-          "drives": "b",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35413,22 +35253,6 @@
           "label": "B",
           "type": "boolean",
           "description": "The second boolean, per pixel. Unconnected, the B setting is used."
-        },
-        {
-          "id": "param:a",
-          "label": "A",
-          "type": "boolean",
-          "description": "A for the whole image, while nothing is connected to the A input.",
-          "drives": "a",
-          "fromInput": true
-        },
-        {
-          "id": "param:b",
-          "label": "B",
-          "type": "boolean",
-          "description": "B for the whole image, while nothing is connected to the B input.",
-          "drives": "b",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35487,22 +35311,6 @@
           "label": "B",
           "type": "boolean",
           "description": "The second boolean, per pixel. Unconnected, the B setting is used."
-        },
-        {
-          "id": "param:a",
-          "label": "A",
-          "type": "boolean",
-          "description": "A for the whole image, while nothing is connected to the A input.",
-          "drives": "a",
-          "fromInput": true
-        },
-        {
-          "id": "param:b",
-          "label": "B",
-          "type": "boolean",
-          "description": "B for the whole image, while nothing is connected to the B input.",
-          "drives": "b",
-          "fromInput": true
         }
       ],
       "outputs": [
@@ -35555,14 +35363,6 @@
           "label": "A",
           "type": "boolean",
           "description": "The boolean turned over, per pixel: a comparison such as If Greater, a Constant set to Boolean or a Boolean input. Unconnected, the A setting is used."
-        },
-        {
-          "id": "param:a",
-          "label": "A",
-          "type": "boolean",
-          "description": "A for the whole image, while nothing is connected to the A input.",
-          "drives": "a",
-          "fromInput": true
         }
       ],
       "outputs": [

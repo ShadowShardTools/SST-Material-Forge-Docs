@@ -59,7 +59,7 @@ A scene holds four kinds of thing, each under its own heading below the scene in
 
 A sky lights everything evenly. A light of your own picks out the subject.
 
-1. Right-click the scene's **Lights** heading and choose **New light → Area**. It goes into **Light Group**, the group the camera in use is lit by.
+1. Right-click the scene's **Lights** heading and choose **New light → Area**. It goes into **Light Group**, the group every scene starts with.
 2. In its Properties, under **Emission**, set **Intensity** to **3000** with **Unit** **Lumen**, and **Temperature** to **4500** K, a slightly warm white.
 3. Place it with its anchor instead of its position. Under **Anchor**, turn on **Anchored**, choose the torus knot as **Model**, and press the **Front left** preset.
 
@@ -77,7 +77,7 @@ A sky lights everything evenly. A light of your own picks out the subject.
     | **Mode** | Orbit | Turns about the point it looks at, which is easier to frame with |
     | **Render Profile** | Natural | A soft, film-like look; press the field's round button to choose it |
     | **Environment** | the scene's environment | Already chosen for a new camera |
-    | **Light Group** | Light Group | Already chosen: the group holding both lights |
+    | **Light Group** | All | Already chosen: both lights light it |
 
 4. Frame the shot in the 3D View: drag with the right mouse button to turn about the models, and roll the wheel to come nearer or go farther. For a set view, open Hero's row in the Explorer and click its **Orbit Point**: under **Angle** in its Properties, **Three-quarter front left** puts the camera there in one click, keeping its distance.
 

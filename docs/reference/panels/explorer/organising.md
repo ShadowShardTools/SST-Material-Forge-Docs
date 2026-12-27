@@ -69,7 +69,7 @@ Pick a row and press <kbd>Delete</kbd>, click the **Delete** bin on the Explorer
 | A material, subgraph, profile, custom node or imported file | Itself | — |
 | A scene | Everything in it; a 3D View showing it shows its neighbour | The project's last scene cannot be deleted |
 | A camera or environment | Itself | A scene's last camera and last environment cannot be deleted |
-| A light group | Its lights; a camera it lit is lit by the scene's first group left, or none | — |
+| A light group | Its lights; a camera lit by it alone is lit by every light of the scene | — |
 | A scene folder | Only the folder | What it held, moved up a level |
 
 A package's own folders, the scene headings, meshes, and focus and orbit points cannot be deleted.

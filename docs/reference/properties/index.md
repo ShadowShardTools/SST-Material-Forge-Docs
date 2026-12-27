@@ -28,7 +28,7 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | A render profile under Scenes | The look the view is shown through | [Render profile](./render-profile.md) |
 | An environment of a scene | Its map, intensity and fog | [Environment](./environment.md) |
 | A light | Its transform, emission, shape and shadows | [Light](./light.md) |
-| A light group | The cameras it lights, its lights and the scene's light layers | [Light group](./light-group.md) |
+| A light group | The cameras it alone lights, its lights and the scene's light layers | [Light group](./light-group.md) |
 | A scene's light probes | How the probes are placed and baked | [Light probes](./light-probes.md) |
 | A probe volume | Its box and its own spacing | [Probe volume](./probe-volume.md) |
 | A scene's reflection probes | What every reflection probe of the scene shares | [Reflection probes](./reflection-probes.md) |
