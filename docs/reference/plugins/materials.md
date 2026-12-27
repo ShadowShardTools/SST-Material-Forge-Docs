@@ -202,6 +202,7 @@ It is a [`Thing<MaterialSettings>`](project.md#thing) and has all that one has.
 | `groups` | [`Groups`](#groups) | Its groups and its comments. |
 | `comments` | [`Things<GraphNote, NoteSettings>`](project.md#things) |  |
 | `maps()` | [`Promise<MaterialMap[]>`](#materialmap) | The maps an export of it makes: those something is wired to. |
+| `export({ presets, ...options }?: MaterialExport)` | [`Promise<NamedFile[]>`](calls.md#namedfile) | Its maps as finished files, named, packed and written as the Bake dialog does it for an engine, and the document some engines read beside them: `await material.export({ engine: 'godot', size: 2048 })`. |
 | `path` | `string` | Its folders and package, from the outside in: `Package/Folder/Name`. |
 
 ## Port {#port}

@@ -115,8 +115,8 @@ A color table exported by a grading tool (a `.cube` file you have imported), app
 | Mode | **Manual**: the light exposed at the EV100 set, as a camera set by hand. **Automatic**: metered from the picture, weighted to its middle, within the limits and followed at the speeds below, as an eye adapts. | Manual |
 | Limit Min | The darkest EV100 Automatic meters to: a darker picture is exposed at this. −10 to 20 EV. Shown when Mode is Automatic. | −4 EV |
 | Limit Max | The brightest EV100 Automatic meters to. −10 to 20 EV. Shown when Mode is Automatic. | 18 EV |
-| Dark to Light | How fast Automatic follows a picture growing brighter. 0.1 (slow) to 20 (all but at once). Shown when Mode is Automatic. | 3 |
-| Light to Dark | How fast Automatic follows a picture growing darker. 0.1 to 20. Shown when Mode is Automatic. | 1 |
+| To Brighter | How fast Automatic follows a picture growing brighter. 0.1 (slow) to 20 (all but at once). Shown when Mode is Automatic. | 3 |
+| To Darker | How fast Automatic follows a picture growing darker. 0.1 to 20. Shown when Mode is Automatic. | 1 |
 | EV100 | The exposure Manual uses: a clear day's sun about 15, an overcast day 12 or 13, a lit room 7 or 8, a street at night 2 or 3. 12.74, where a profile starts, shows the default environment's map as its own values. −10 to 20 EV. Shown when Mode is Manual. | 12.74 EV |
 | Compensation | Brightens or darkens either mode, in stops. −6 to +6 EV. | 0 EV |
 
@@ -143,7 +143,7 @@ A color table exported by a grading tool (a `.cube` file you have imported), app
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Vignette | Darkens toward the corners: 0 none, 1 black at the corners. 0 to 1. | 0 |
-| Smoothness | 0 a hard edge kept to the corners, 1 a soft falloff from the middle. 0 to 1. Shown when Vignette is above 0. | 0.5 |
+| Softness | 0 a hard edge kept to the corners, 1 a soft falloff from the middle. 0 to 1. Shown when Vignette is above 0. | 0.5 |
 | Aberration | Chromatic aberration: red and blue parted toward the edges, as a simple lens does. 0 to 1. | 0 |
 | Distortion | Barrel distortion above 0, pincushion below. −1 to 1. | None (0) |
 | Sharpen | Sharpens detail by brightness only, bounded by the detail around it so it makes no halos. 0 to 1. | 0 |
@@ -156,7 +156,7 @@ A color table exported by a grading tool (a `.cube` file you have imported), app
 | --- | --- | --- |
 | Amount | How much of the light spreads into a glow around bright things. The light is moved, not added. 0 to 1. | 0 |
 | Threshold | Light below this, after exposure, does not glow; 0 (**All light**) lets all light glow, as a lens does. 0 to 10. Shown when Amount is above 0. | All light (0) |
-| Scatter | How wide the glow spreads: 0 tight, 1 wide. 0 to 1. Shown when Amount is above 0. | 0.7 |
+| Spread | How wide the glow spreads: 0 tight, 1 wide. 0 to 1. Shown when Amount is above 0. | 0.7 |
 | Tint | The glow's color; white keeps the light's own. Shown when Amount is above 0. | White |
 
 ## Depth of field {#depth-of-field}
@@ -179,13 +179,13 @@ Both renderers blur through the same lens; the raster view gathers the blur at t
 | Far Blur | The far blur's most, as a share of the picture's height. 0% to 5%. Shown when Mode is Manual. | 1.50% |
 | Blades | The aperture's blades, which shape the blur of bright points: **Round**, or 3 to 9 for a polygon. Shown when Enabled is on. | Round |
 | Rotation | The polygon's turn. 0° to 180°. Shown when Blades is 3 or more. | 0° |
-| Curvature | How round the blades' sides bow: 0 straight, 1 a circle. Shown when Blades is 3 or more. | 0 |
-| Anamorphism | Squeezes the aperture: above 0 wider than tall, as an anamorphic lens draws bright points. −1 to 1. Shown when Enabled is on. | 0 |
-| Barrel Clipping | How much the lens barrel cuts the aperture toward the picture's edges, so bright points there come out as a cat's eye. 0 to 1. Shown when Enabled is on. | 0 |
+| Roundness | How round the blades' sides bow: 0 straight, 1 a circle. Shown when Blades is 3 or more. | 0 |
+| Squeeze | Squeezes the aperture: above 0 wider than tall, as an anamorphic lens draws bright points. −1 to 1. Shown when Enabled is on. | 0 |
+| Cat's Eye | How much the lens barrel cuts the aperture toward the picture's edges, so bright points there come out as a cat's eye. 0 to 1. Shown when Enabled is on. | 0 |
 
 ## Effects {#effects}
 
-Effects written for the project, drawn over what the 3D View shows (see [Writing your own effects](../custom-nodes/effects.md)). They are drawn from the top down, each over what the one before it left: those that work over the light before the camera's exposure, those that work over the picture after the look.
+Effects written for the project, drawn over what the 3D View shows (see [Writing your own effects](../custom-nodes/effects.md)). They are drawn from the top down, each over what the one before it left: those that work over the light before the camera's exposure, those that work over the picture after the look. An effect can also be [drawn in place of](../custom-nodes/effects.md#in-place-of) the ambient occlusion, the bloom or the look: the settings above for that then do nothing.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -194,4 +194,4 @@ Effects written for the project, drawn over what the 3D View shows (see [Writing
 | WGSL | For an effect [written in WGSL](../custom-nodes/effects.md#allow-wgsl) that you have not allowed: **Allow** has it drawn, in every project on this computer. | Left out |
 | *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |
 
-An effect whose code has errors draws as it last did, or not at all if it never compiled. One that reads the scene's depth or normals is left out of the Ray Traced view.
+An effect whose code has errors draws as it last did, or not at all if it never compiled. One that needs the scene's surfaces — their depth, normals, roughness or occlusion — is left out of the Ray Traced view.

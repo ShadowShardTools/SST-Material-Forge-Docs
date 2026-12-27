@@ -14,10 +14,10 @@ A setting changed from a new probe's shows a reset arrow beside its name; **Name
 | --- | --- | --- |
 | Name | The probe's name, as the Explorer shows it. | Reflection Probe |
 | Shape | **Box**: a room, its reflection corrected to the box. **Sphere**: the same, corrected to a sphere. **Plane**: a floor, a mirror or water — a rectangle facing its own +Y, its picture what it reflects of the scene seen from its Capture Offset above it. **Custom**: a room of any outline — a hexagon, an L — its walls straight up, its corners dragged in the 3D View. | Box |
-| Blend Distance | How far in from its edge its reflection fades out to what is about it; for a plane, how far in from the rectangle's sides, and how far off the plane surfaces still take it. 0 to 100. | 0.5 |
-| Importance | Which probe wins where probes overlap: the higher; of the same, the smaller. −100 to 100. | 0 |
+| Edge Fade | How far in from its edge its reflection fades out to what is about it; for a plane, how far in from the rectangle's sides, and how far off the plane surfaces still take it. 0 to 100. | 0.5 |
+| Priority | Which probe wins where probes overlap: the higher; of the same, the smaller. −100 to 100. | 0 |
 | Intensity | How bright what it reflects is: 1 as it was baked. 0 to 8. | 1 |
-| Box Projection | Lines what it reflects up with its shape — the room it stands for, or the space above a plane — so a wall's reflection is where the wall is. Off, it is seen as far off, as an environment is. | On |
+| Fit to Shape | Lines what it reflects up with its shape — the room it stands for, or the space above a plane — so a wall's reflection is where the wall is. Off, it is seen as far off, as an environment is. | On |
 
 ## Transform {#transform}
 

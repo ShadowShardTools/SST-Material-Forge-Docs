@@ -79,7 +79,7 @@ A material's **Output** node, and a subgraph's Output node, declare outputs of t
 | Fields | A Structure output only: the fields it gives, each a name of up to 32 characters, a type — Float, Vector 2, Vector 3, Vector 4 or Boolean — and an **Int** box for Float and the vectors. **Add field** adds *Field N*, a Vector 3, up to 256; **Use the Model Bake maps** replaces the fields with every map a Model Bake node bakes, matched by the maps' own ids. See [Structures](../../how-to/subgraphs-and-structures.md#structures). |
 | **Add output** | Adds another output. |
 
-An output the material's or subgraph's profile gives is named and typed by the profile: its name, type and fields cannot be changed here and it cannot be removed (see [Profile](./profile.md)).
+An output the material's or subgraph's profile gives is named and typed by the profile: its name, type and fields cannot be changed here and it cannot be removed (see [Profile](./profile.md)). Nor can those of an output that fills a [channel of the material's shader](../custom-nodes/material-shaders.md#channels), while the material has that shader.
 
 ## Teleport {#teleport}
 

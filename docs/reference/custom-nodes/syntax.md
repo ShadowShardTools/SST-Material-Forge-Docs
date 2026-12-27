@@ -73,8 +73,9 @@ Attributes come first, before `static`, `const` or the type. An attribute the la
 | Attribute | Goes on | Arguments |
 | --- | --- | --- |
 | `Node` | any declaration, or on its own | Name; `Category =`, `Description =` |
-| `Effect` | nothing — it heads the source of an [effect of the 3D View](effects.md) | Name; `Over =`, `Description =` |
+| `Effect` | nothing — it heads the source of an [effect of the 3D View](effects.md) | Name; `Over =` or `InPlaceOf =`, `Description =` |
 | `Shader` | nothing — it heads the source of a [material shader](material-shaders.md) | Name; `Description =` |
+| `Channel` | a `float`–`float4` global of a material shader: a [map of its own](material-shaders.md#channels) | Label; `Default =` |
 | `Light` | the function of a material shader that gives what a [light adds](material-shaders.md#reading) | — |
 | `Ambient` | the function of a material shader that answers the [light from all round](material-shaders.md#ambient); it can be left out | — |
 | `Surface` | the function of a material shader that [changes the maps](material-shaders.md#surface) before they are lit | — |

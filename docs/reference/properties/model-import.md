@@ -21,7 +21,7 @@ On the **About** tab. What the file comes to, read with the settings applied. Ev
 | Vertices | How many vertices the shape has. |
 | Triangles | How many triangles it has. |
 | Material Slots | How many material slots it has. |
-| Quads | Shown when **Keep Quads** is on in the settings applied. How many four-cornered faces of the file are kept; each is two of the triangles above. |
+| Quads | Shown when **Quad Faces** is on in the settings applied. How many four-cornered faces of the file are kept; each is two of the triangles above. |
 | Real Size | Width, height and depth as the model stands at its real size, with the units and scale applied. |
 | Smoothing Groups | Whether the file sorts its faces into smoothing groups, which calculated normals can follow: *In the file*, *None*, or *Not known (the file was not read)* where it was not read this session. |
 | Tangents | Where the tangents normal maps are read along come from: calculated, from the file, or from the file for some meshes. |
@@ -54,12 +54,12 @@ How the surface is shaded.
 | --- | --- | --- |
 | Weld Vertices | Corners at one place joined into one vertex, so a displaced surface opens no seam. Off keeps the file's vertices as they are. | On |
 | Normals | What the surface is shaded by: the file's own normals (made where it has none), or normals made again from its faces. | From the file · From the file, Calculate |
-| Smoothing Source | Shown when Normals is Calculate, set in under it. What the normals are smooth across: faces meeting at less than the smoothing angle, faces sharing a smoothing group of the file (a mesh with no groups is flat), or groups where the file has them and the angle for the rest. | From angle · From angle, From smoothing groups, Smoothing groups where the file has them, else angle |
-| Smoothing Angle | Shown when Normals is Calculate and Smoothing source uses the angle (From angle, or the groups where the file has them, else angle), set in under Normals. Smooth across folds shallower than this, in degrees; a sharp edge across deeper ones. | 60 · 0 to 180 |
+| Smooth Across | Shown when Normals is Calculate, set in under it. What the normals are smooth across: faces meeting at less than the smoothing angle, faces sharing a smoothing group of the file (a mesh with no groups is flat), or groups where the file has them and the angle for the rest. | From angle · From angle, From smoothing groups, Smoothing groups where the file has them, else angle |
+| Smoothing Angle | Shown when Normals is Calculate and Smooth across uses the angle (From angle, or the groups where the file has them, else angle), set in under Normals. Smooth across folds shallower than this, in degrees; a sharp edge across deeper ones. | 60 · 0 to 180 |
 | Hard Edges at UV Seams | Normals made hard wherever the first UV set has a seam, so shading breaks exactly at the UV islands' edges, as a normal map baked onto it expects. Elsewhere the normals stay as read. | Off |
 | Normals Weighting | Shown when Normals is Calculate or Hard edges at UV seams is on, set in a step. How much each face counts in a normal made from the faces about a vertex: Standard, or by the face's area, by its corner's angle, or by both. | Standard · Standard, Area, Angle, Area and angle |
 | Tangents | The tangents a normal map is read along, in both views and in bakes: calculated from the main UV set, or the file's own. A mesh the file gives none is calculated. | Calculate · Calculate, Import from file |
-| Keep Quads | Remember the file's four-cornered faces (OBJ and FBX; glTF and STL hold triangles only), so Smooth subdivision rounds them out as quads. The triangles drawn and baked stay the same. | Off |
+| Quad Faces | Remember the file's four-cornered faces (OBJ and FBX; glTF and STL hold triangles only), so Smooth subdivision rounds them out as quads. The triangles drawn and baked stay the same. | Off |
 
 ## UVs and colors {#uvs}
 

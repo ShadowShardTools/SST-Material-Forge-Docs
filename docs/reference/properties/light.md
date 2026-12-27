@@ -93,12 +93,12 @@ The rows shown while Cast Shadows is on are set in under it. A shadow that falls
 | Cast Shadows | Whether the light casts shadows from a shadow map. | On |
 | Shadow Layers | The light layers whose models cast the light's shadow; models on none of them let its light through. Shown when Cast Shadows is on. | All |
 | Resolution | How large the light's shadow map is: **Auto**, by its importance among the shadowed lights, or **Low (256)**, **Medium (512)**, **High (1024)** or **Ultra (2048)**. A point light's six faces, or a sun's cascades, share it. Shown when Cast Shadows is on. | Auto |
-| Dimmer | How dark its shadow falls: 0% none, 100% all of its light kept out. Shown when Cast Shadows is on. | 100% |
+| Darkness | How dark its shadow falls: 0% none, 100% all of its light kept out. Shown when Cast Shadows is on. | 100% |
 | Tint | The color the shadow is: what of the light the shadowed part keeps. Black keeps none. Shown when Cast Shadows is on. | Black |
 | Depth Bias | How far the shadow test keeps clear of the surface, times the editor's own amount: raise it where a surface shadows itself in stripes, lower it where a shadow comes away from what casts it. 0× to 10×. Shown when Cast Shadows is on. | 1× |
 | Normal Bias | The same, off the surface along its normal, more where it turns from the light. 0× to 10×. Shown when Cast Shadows is on. | 1× |
 | Fade Distance | How far from the camera its shadows are drawn; they fade out over the last tenth of it. **Off** (0) draws them all the way. 0 to 10,000. Shown when Cast Shadows is on. | Off |
-| Fog Dimmer | How dark its shadows fall in volumetric fog. 0% to 100%. Shown when Cast Shadows is on. | 100% |
+| Fog Darkness | How dark its shadows fall in volumetric fog. 0% to 100%. Shown when Cast Shadows is on. | 100% |
 | Contact Shadows | The render profile's **SS-Shadows** from this light: the fine shadows its map misses, and with Cast Shadows off, those alone. | On |
 
 ## Cookie {#cookie}

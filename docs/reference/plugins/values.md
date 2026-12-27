@@ -15,6 +15,28 @@ What a command is besides its name and what it runs.
 | `about?` | `string` | What it does, in a line: told in the menu. |
 | `settings?` | `Of` | What the user is asked for in a dialog each time before it runs, by the names it is given them by. From the command line they are given as options. |
 
+## EnginePreset {#enginepreset}
+
+One of the engines in the Bake dialog's list: the app's own, those of the studio's preset file and those plugins bring.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+
+## MaterialExport {#materialexport}
+
+How a material's maps are written as files.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `engine?` | `string` | The engine that reads them, by its id or its name: which files it wants, what each holds and in which format. Every map in a file of its own, where it is left out. |
+| `size?` | `number` | The longer side of each file, a multiple of 64 up to 8192: 2048, where it is not said. |
+| `format?` | `'png8' \| 'png16' \| 'jpeg' \| 'webp' \| 'tga' \| 'tiff8' \| 'tiff16' \| 'exr16' \| 'exr32' \| 'hdr' \| 'jxl8' \| 'jxl16' \| 'jxl32' \| 'jxl8-lossy' \| 'jxl16-lossy' \| 'jxl32-lossy' \| 'dds' \| 'dds-bc1' \| 'dds-bc3' \| 'dds-bc4' \| 'dds-bc5' \| 'dds-bc6h' \| 'dds-bc7' \| 'ktx2' \| 'ktx2-bc1' \| 'ktx2-bc3' \| 'ktx2-bc4' \| 'ktx2-bc5' \| 'ktx2-bc6h' \| 'ktx2-bc7'` | One format for all of them, in place of the engine's own; PNG with 8 bits where there is no engine either. |
+| `normals?` | `'opengl' \| 'directx'` | Which way the green of a normal map goes: up in `opengl`, down in `directx`. As the engine's preset says, or `opengl`. |
+| `quality?` | `number` | For the lossy formats, from 0 to 1: 0.92, where it is not said. |
+| `presets?` | [`readonly Preset[]`](materials.md#preset) | Presets of the material, for the files of each; as its inputs are set, where it is left out. |
+
 ## OwnSettings {#ownsettings}
 
 Settings of the plugin itself, which the user finds under it on the Plugins page of Settings. They are kept from one start to the next.

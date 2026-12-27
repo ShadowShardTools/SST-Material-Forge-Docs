@@ -446,7 +446,11 @@ Said only of a source headed `[Shader]` (see [Writing your own material shaders]
 | Message | What it means and what to do |
 | --- | --- |
 | `A source is a [Shader] or a [Node], not both` / `A source is a [Shader] or an [Effect], not both` | Keep the one it is: a shader is chosen in a material's Properties. |
-| `A shader takes no images: it reads the material’s, as Surface.BaseColor, Surface.Normal and the rest` | Remove the `[Input]` and read `Surface` instead. |
+| `A shader takes no images: it reads the material’s, as Surface.BaseColor and the rest, and [Channel("Name")] float Name; for one of its own` | Remove the `[Input]`. Read `Surface`, or declare a [channel](material-shaders.md#channels) for the material's nodes to fill. |
+| `[Channel] goes on a float, float2, float3 or float4, and ‹name› is ‹type›` | Declare it as one of those. A whole number or a yes or no can be read from a `float`. |
+| `A shader has at most 4 channels of its own; several values can share one, as the parts of a float4` | Put several in one `float4`, or make those that are the same all over a surface settings, with `[Param]`. |
+| `Two channels are called “‹name›”: each is an output of the material’s, by its name` | Give one another name. |
+| `A channel is filled by the material’s graph; what it is where nothing is wired is said as [Channel("…", Default = …)]` | Move the value after the `=` into `Default`. |
 | `A shader draws no images; its [Light] function gives what a light adds` | Remove `[Pass]` and `[Output]`: plain functions the `[Light]` one calls take their place. |
 | `A shader needs a [Light] function, giving what a light adds to the surface, or a [Surface] function, changing the maps` | Mark the function that gives the result `[Light]`, or the one that assigns to the maps `[Surface]`. |
 | `A shader has one [Light], and ‹name› is it` | Take `[Light]` off the others and call them from it. The same is said of `[Ambient]` and `[Surface]`. |
@@ -463,7 +467,7 @@ Said only of a source headed `[Shader]` (see [Writing your own material shaders]
 | `‹value› is as the scene has it: a shader reads it, and cannot change it` | Only the five maps can be assigned to (see [Changing the maps](material-shaders.md#surface)). |
 | `‹name› is asked once, before the point is lit: no function calls it` | Put what both need in a function of its own, and call that. |
 | `‹name› could do the work of ‹n› image reads for one light at one point, and may do 64, …` | A shader is asked about every point, and every light there, in every frame. Shorten its loops, or lower the top of the setting they end on. |
-| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]`, `[Ambient]` or `[Surface]` function. |
+| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]`, `[Ambient]` or `[Surface]` function, or a `[Channel]`. |
 
 ## While the node runs {#while-the-node-runs}
 

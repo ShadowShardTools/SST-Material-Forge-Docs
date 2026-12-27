@@ -61,7 +61,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `radius` | `number` | A point or spot light's size (scene units): how soft its shadows and highlights are; 0 for a point. A disc's or tube's radius. |
 | `spotShape` | `'cone' \| 'pyramid' \| 'box'` | What a spot shines into. |
 | `spotAngle` | `number` | A cone's or pyramid's angle, in degrees across (a pyramid's across its width), and how much of a spot is at full strength, 0 to 100 percent. |
-| `innerPercent` | `number` |  |
+| `innerShare` | `number` |  |
 | `aspect` | `number` | A pyramid's width over its height: 1 square, 2 twice as wide as it is high. |
 | `shape` | `'rectangle' \| 'disc' \| 'tube'` | An area light's shape, and its size (scene units): a rectangle's width and height, a tube's length (width); a box spot's width and height. |
 | `width` | `number` |  |
@@ -73,17 +73,17 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `range` | `number` | How far a point's, spot's or area light's light reaches (scene units): it fades smoothly to nothing there, as real-time lights commonly do, so the shape it is drawn as ends where its light does — and the raster view finds which lights reach a part of the screen by it. A directional light has none. |
 | `lightLayers` | `number` | The scene's light layers it lights: the models on any of them; a bit a layer. |
 | `shadowLayers` | `number` | The layers whose models cast its shadow: the rest let its light through. |
-| `shadowDimmer` | `number` | How dark its shadow falls, 0 (none) to 1 (all of its light kept out): a shadow dimmer. |
+| `shadowDarkness` | `number` | How dark its shadow falls, 0 (none) to 1 (all of its light kept out). |
 | `shadowTint` | [`Color`](values.md#color) | The color its shadow is: what of its light the shadowed part keeps, black for none. |
 | `shadowDepthBias` | `number` | How far its shadow test keeps clear of the surface it falls on, times the editor's own amount — a texel and a half of its map (Depth Bias), and a texel or so off the surface, more where it turns from the light (Normal Bias): raise them where a surface shadows itself in stripes (acne), lower them where a shadow comes away from what casts it (peter-panning). 1 for each as it was before the settings were. |
 | `shadowNormalBias` | `number` |  |
 | `shadowResolution` | `number` | How large its shadow map is in the atlas, in texels across; 0 for as its importance gives it (Auto). |
 | `contactShadows` | `boolean` | Contact shadows (the render profile's SS-Shadows) from this light: on its own, without a shadow map, where it casts none. |
 | `shadowFadeDistance` | `number` | How far from the camera its shadows are drawn (scene units): they fade out over the last tenth of it; 0 for all the way. |
-| `diffuseDimmer` | `number` | How much of its light a surface's diffuse and its gloss take, 0 to 1: a light that gives no highlight, or only one. |
-| `specularDimmer` | `number` |  |
-| `fogDimmer` | `number` | How brightly it lights volumetric fog, times its light, and how dark its shadows fall in it, 0 to 1. |
-| `fogShadowDimmer` | `number` |  |
+| `diffuseAmount` | `number` | How much of its light a surface's diffuse and its gloss take, 0 to 1: a light that gives no highlight, or only one. |
+| `specularAmount` | `number` |  |
+| `fogAmount` | `number` | How brightly it lights volumetric fog, times its light, and how dark its shadows fall in it, 0 to 1. |
+| `fogShadowDarkness` | `number` |  |
 | `barnDoorAngle` | `number` | A rectangle's barn doors: four flaps on its edges, `barnDoorLength` long (scene units), turned `barnDoorAngle` degrees from the way it shines — 90 lies them open, flat with its face, so they hold back nothing. |
 | `barnDoorLength` | `number` |  |
 | `anchor?` | [`LightAnchor`](values.md#lightanchor) | The point it is anchored to, where it is: its orbit, elevation, roll and distance about the point, which give it its position and rotation; none where it is placed by them alone. |
@@ -120,11 +120,11 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `outline` | [`readonly OutlinePoint[]`](values.md#outlinepoint) | A custom shape's outline: its corners in turn, either way round, about its middle — its walls between them, straight up and down as far as half its Size's Y each way. Kept whatever its shape, for a return to it. |
 | `captureOffset` | [`Vec3`](values.md#vec3) | Where its picture is captured from, from its middle, along its own axes: away from a table or a pillar the middle falls in, the box or sphere it reads by staying where it is. A plane's is above it: where it is seen from best. |
 | `rotation` | [`Vec3`](values.md#vec3) | Its box's turn about X, then Y, then Z, in degrees, as a model's: a room not lined up with the scene's axes. |
-| `importance` | `number` | Which wins where boxes overlap: the higher; of the same, the smaller box. A corridor's probe over the room's it runs through, say. |
-| `blendDistance` | `number` | How far in from its sides it fades out to what is about it (scene units). |
+| `priority` | `number` | Which wins where boxes overlap: the higher; of the same, the smaller box. A corridor's probe over the room's it runs through, say. |
+| `edgeFade` | `number` | How far in from its sides it fades out to what is about it (scene units). |
 | `resolution` | `64 \| 128 \| 256 \| 512 \| 1024 \| 2048 \| 4096` | Its cube's faces' size, in texels. |
 | `intensity` | `number` | How bright what it reflects is, times. |
-| `boxProjection` | `boolean` | Whether what it reflects is corrected to the box — the room it stands for — or taken as far off, as an environment is. |
+| `fitToShape` | `boolean` | Whether what it reflects is corrected to the box — the room it stands for — or taken as far off, as an environment is. |
 | `near` | `number` | The capture's clipping planes: nothing nearer than `near` or past `far` is in its picture (scene units). |
 | `far` | `number` |  |
 | `background` | `'environment' \| 'color'` | What its picture shows where no surface is, and the color, for 'color'. |
@@ -140,8 +140,8 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `ev100` | `number` | Manual: the EV100 the light is exposed at. |
 | `autoMinEv` | `number` | Automatic: the darkest and brightest EV100 it meters to — a picture brighter or darker is exposed at the limit. |
 | `autoMaxEv` | `number` |  |
-| `adaptDarkToLight` | `number` | Automatic: how fast it follows a picture growing brighter, and darker. |
-| `adaptLightToDark` | `number` |  |
+| `adaptBrighter` | `number` | Automatic: how fast it follows a picture growing brighter, and darker. |
+| `adaptDarker` | `number` |  |
 | `toneMapper` | `'aces' \| 'agx' \| 'neutral' \| 'reinhard' \| 'lpm' \| 'none'` |  |
 | `temperature` | `number` | The white the picture is balanced for, in kelvin: 6500 is daylight, as rendered; lower is warmer light, so the picture comes out cooler. |
 | `tint` | `number` | Green (negative) to magenta (positive), across the temperature's line. |
@@ -156,10 +156,10 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `effects` | [`readonly ProfileEffect[]`](values.md#profileeffect) | The effects written for the project, in the order they are drawn. |
 | `bloom` | `number` | How much of the light is spread into the glow around bright things: 0 none. Energy is kept, not added. |
 | `bloomThreshold` | `number` | Light below this (after exposure) does not glow; 0 lets all light glow, as a lens does. |
-| `bloomScatter` | `number` | How wide the glow spreads: 0 tight, 1 wide. |
+| `bloomSpread` | `number` | How wide the glow spreads: 0 tight, 1 wide. |
 | `bloomTint` | [`Color`](values.md#color) | The glow's color; white keeps the light's own. |
 | `vignette` | `number` | Darkening toward the corners: 0 none, 1 black at the corners. |
-| `vignetteSmoothness` | `number` | 0 a hard edge kept to the corners, 1 a soft falloff from the middle. |
+| `vignetteSoftness` | `number` | 0 a hard edge kept to the corners, 1 a soft falloff from the middle. |
 | `chromaticAberration` | `number` | Red and blue parted toward the edges, as a simple lens does: 0 none. |
 | `distortion` | `number` | Barrel (above zero) or pincushion (below) distortion. |
 | `grain` | `number` | Film grain, strongest in the midtones: 0 none. |
@@ -179,9 +179,9 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `fStop` | `number` | The aperture as a camera says it: lower is wider, and blurs more. |
 | `bokehBlades` | `number` | The aperture's blades, which shape the blur of bright points: 0 round, 3 to 9 a polygon. |
 | `bokehRotation` | `number` | The polygon's turn, in degrees. |
-| `bladeCurvature` | `number` | How round the polygon's sides bow, 0 straight to 1 a circle: a lens's blades curved, as most are. |
-| `anamorphism` | `number` | The aperture squeezed, -1 to 1: positive wider than tall, as an anamorphic lens draws bright points; 0 none. |
-| `barrelClipping` | `number` | How much the lens's barrel cuts the aperture toward the picture's edges, 0 to 1: bright points there come out as a cat's eye, cut on the side away from the middle, as many real lenses draw them; 0 none. |
+| `bladeRoundness` | `number` | How round the polygon's sides bow, 0 straight to 1 a circle: a lens's blades curved, as most are. |
+| `bokehSqueeze` | `number` | The aperture squeezed, -1 to 1: positive wider than tall, as an anamorphic lens draws bright points; 0 none. |
+| `bokehCatEye` | `number` | How much the lens's barrel cuts the aperture toward the picture's edges, 0 to 1: bright points there come out as a cat's eye, cut on the side away from the middle, as many real lenses draw them; 0 none. |
 | `ambientOcclusion` | `boolean` | Ambient occlusion found on screen, from the scene's depth: crevices and contact the materials' own maps do not hold — a model's folds, where displacement meets itself. Raster only: the ray tracer finds occlusion by tracing. |
 | `aoRadius` | `number` | How far a surface can hide the sky, in the view's units (a shape of radius 1 is 1). |
 | `aoQuality` | `'low' \| 'medium' \| 'high'` | How many directions and steps the occlusion is searched in. |

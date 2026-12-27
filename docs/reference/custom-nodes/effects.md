@@ -1,6 +1,6 @@
 ---
 title: Writing your own effects
-description: Effects written in code that rework what the 3D View shows — what they read of the frame, what they work over, their passes and limits, and how a render profile draws with them.
+description: Effects written in code that rework what the 3D View shows — what they read of the frame and the camera, what they work over or stand in for, their passes and limits, and how a render profile draws with them.
 sidebar_position: 11
 ---
 
@@ -40,6 +40,7 @@ A source is an effect when it starts with `[Effect]` instead of `[Node]`.
 | `[Effect("Name", Over = "Light", Description = "…")]` | That this is an effect. Without a name it is called whatever its entry in the Explorer is. |
 | `Over = "Light"` | It works over the light as rendered, before the camera's exposure, bloom and the look. Values have no upper limit: a lamp can be hundreds of times brighter than a wall. This is where it is when `Over` is left out. |
 | `Over = "Picture"` | It works over the picture as shown, after tone mapping and grading, before anti-aliasing. Values run from 0 to 1, and past 1 on an HDR display. |
+| `InPlaceOf = "Bloom"` | In place of `Over`: it is drawn instead of something of the frame's own. See [In place of a pass of the view's](#in-place-of). |
 | `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
 | `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../custom-node-language.md#passes). |
 | `[Output]` | The one function that gives what the effect leaves: a `float3` or a `float4`. |
@@ -57,8 +58,11 @@ The output's color replaces the frame's. A `float3` leaves the frame's alpha —
 | `Frame.Color` | The light, or the picture, as the effects before this one left it: a `float4`. |
 | `Frame.Depth` | How far what the pixel shows is from the camera, in meters along the way it looks: a `float`. Where nothing is, the distance the camera sees to. |
 | `Frame.Normal` | Which way the surface faces, in the world: a `float3` of length 1. Zero where nothing is. |
+| `Frame.Roughness` | How rough the surface is: a `float` from 0, a mirror, to 1. 1 where nothing is. |
+| `Frame.Occlusion` | How open the surface is to the light from all round, as the materials took it: a `float`, 1 where nothing near hides any. 1 everywhere while the look draws no ambient occlusion. |
+| `Frame.Previous` | What this effect itself left in the frame before: a `float4`. In the first frame, and after a jump to another camera, it is what `Frame.Color` is. |
 
-Depth and normals are of the opaque surfaces and glass, and only the **Raster** view has them: an effect that reads either is left out of the **Ray Traced** view, and its rows in the render profile say so. Reading past the edge of the frame reads its mirror image.
+Depth, normals, roughness and occlusion are of the opaque surfaces and glass, and only the **Raster** view has them: an effect that reads any of them is left out of the **Ray Traced** view, and its rows in the render profile say so. Reading past the edge of the frame reads its mirror image.
 
 `Resolution`, `ImageSize`, `TexelSize` and `TexelStep` are of the picture as it is drawn, so a distance in `TexelStep` is a number of pixels on the screen.
 
@@ -83,6 +87,83 @@ float jump(float2 a, float2 b) {
     float2 down = float2(0, TexelStep.y * Width);
     float edge = saturate(jump(uv - across, uv + across) + jump(uv - down, uv + down));
     return lerp(Frame.Color.Sample(uv).rgb, Line, edge);
+}
+```
+
+### Building on the frame before {#previous}
+
+`Frame.Previous` lets an effect gather over time. This one leaves a fading trail behind whatever moves:
+
+```hlsl effect
+[Effect("Trails", Over = "Picture", Description = "What moves leaves a fading trail.")]
+
+[Param("Length", 0, 0.98)] float Length = 0.8;
+
+[Output] float3 Main(float2 uv) {
+    return max(Frame.Color.Sample(uv).rgb, Frame.Previous.Sample(uv).rgb * Length);
+}
+```
+
+## The camera and the time {#camera}
+
+| Name | What it is |
+| --- | --- |
+| `Camera.Position` | Where the camera is in the world, in meters: a `float3`. |
+| `Camera.Forward`, `Camera.Right`, `Camera.Up` | The ways it looks, and what is right and up in its picture: `float3`s of length 1, in the world. |
+| `Camera.Slope` | How far right and up of the middle the picture's edges are for each meter ahead: a `float2`. |
+| `Time` | Seconds since the view was opened: a `float`. |
+| `FrameIndex` | Frames drawn since then: an `int`. |
+
+With the depth, they give the place in the world a pixel shows. This mist lies low over the ground, whichever way the camera looks:
+
+```hlsl effect
+[Effect("Ground Mist", Over = "Light", Description = "Mist that lies low over the ground.")]
+
+[Color("Mist")] float3 Mist = float3(0.6, 0.65, 0.7);
+[Param("Height", 0.01, 2)] float Height = 0.2;
+[Param("Density", 0, 4)] float Density = 1;
+
+float3 placeOf(float2 uv, float depth) {
+    float2 side = float2(uv.x * 2 - 1, 1 - uv.y * 2) * Camera.Slope;
+    return Camera.Position + (Camera.Forward + Camera.Right * side.x + Camera.Up * side.y) * depth;
+}
+
+[Output] float3 Main(float2 uv) {
+    float depth = Frame.Depth.SamplePoint(uv);
+    float low = exp(-max(placeOf(uv, depth).y, 0) / Height);
+    return lerp(Frame.Color.Sample(uv).rgb, Mist, 1 - exp(-Density * low * depth));
+}
+```
+
+A 3D View with nothing changing in it draws only a few frames a second. While it shows an effect that reads `Time`, `FrameIndex` or `Frame.Previous` it draws at full rate, so such an effect keeps the graphics card busy. In a camera render `Time` and `FrameIndex` are 0, so a render comes out the same each time.
+
+## In place of a pass of the view's {#in-place-of}
+
+`InPlaceOf` has an effect drawn instead of something the view draws itself, whatever the render profile sets for that:
+
+| Instead of | What the effect gives |
+| --- | --- |
+| `InPlaceOf = "Occlusion"` | The ambient occlusion: a `float`, 1 where nothing hides the light from all round, down to 0. The materials are lit by it. It is drawn before anything is lit, so it cannot read `Frame.Color` or `Frame.Occlusion`. Raster view only. |
+| `InPlaceOf = "Bloom"` | The glow, which is added to the light: a `float3`. `Frame.Color` is the light. |
+| `InPlaceOf = "Look"` | The picture as shown, from 0 to 1, in place of tone mapping, grading and the color LUT: a `float3`. `Frame.Color` is the light as the camera exposes it, with bloom and vignette. |
+
+One effect can stand in for each. With several for the same in one render profile, the last is drawn. The camera's background color is laid under a look afterward, as it was picked.
+
+This look prints the picture in two inks, with a dark one for the shadows:
+
+```hlsl effect
+[Effect("Two Inks", InPlaceOf = "Look", Description = "The picture in two inks on paper.")]
+
+[Color("Paper")] float3 Paper = float3(0.95, 0.92, 0.85);
+[Color("Ink")] float3 Ink = float3(0.85, 0.35, 0.25);
+[Color("Dark ink")] float3 DarkInk = float3(0.1, 0.12, 0.25);
+[Param("Softness", 0.001, 0.2)] float Softness = 0.02;
+
+[Output] float3 Main(float2 uv) {
+    float light = dot(Frame.Color.Sample(uv).rgb, float3(0.2126, 0.7152, 0.0722));
+    float shown = sqrt(light / (light + 0.5));
+    float3 inked = lerp(Ink, Paper, smoothstep(0.55 - Softness, 0.55 + Softness, shown));
+    return lerp(DarkInk, inked, smoothstep(0.25 - Softness, 0.25 + Softness, shown));
 }
 ```
 
@@ -188,7 +269,8 @@ These names are declared for you; declare none of them, and no `@group` or `@bin
 | Name | What it is |
 | --- | --- |
 | `settings` | The settings of the head by their names: `settings.Amount`. A toggle is a `u32`, 0 or 1; an option an `i32`, its place in the list. |
-| `frameColor`, `frameDepth`, `frameNormal` | What `Frame` holds, as `texture_2d<f32>`. Read `frameDepth` with `textureLoad`: it cannot be sampled. |
+| `frameColor`, `frameDepth`, `frameNormal`, `frameRoughness`, `frameOcclusion`, `framePrevious` | What `Frame` holds, as `texture_2d<f32>`. Read `frameDepth` with `textureLoad`: it cannot be sampled. |
+| `frameView` | The camera and the time: `frameView.cameraPosition`, `cameraForward`, `cameraRight`, `cameraUp`, `cameraSlope`, `time` and `frameIndex`. |
 | `frameSampler` | A sampler that blends neighboring pixels, for `textureSampleLevel`. |
 | `written` | What a compute pass writes: `textureStore(written, id.xy, color)`. |
 | *a pass's name* `Texture` | What an earlier pass drew or wrote: `measureTexture` for the pass `measure`. |

@@ -130,6 +130,14 @@ chooseFolder(): Promise<ChosenFolder | null>;
 
 Asks the user for a folder to write files in, and gives it, or null where they chose none: for many files, where `saveFile` would ask for each.
 
+## enginePresets() {#enginepresets}
+
+```text
+enginePresets(): Promise<EnginePreset[]>;
+```
+
+The engines `material.export` writes files for: those in the Bake dialog's list, by `id` and `name`.
+
 ## pictureFile() {#picturefile}
 
 ```text

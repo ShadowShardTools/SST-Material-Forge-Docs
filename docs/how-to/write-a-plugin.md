@@ -127,6 +127,7 @@ The user undoes an edit as one step, by the name you give it. All the edits of o
 | Add to a scene | `scene.cameras.add('Close up', { fov: 20 })`, and so for each list of a scene; `thing.duplicate()` copies |
 | Make a material | `project.addMaterial('Brick')`, or `folder.materials.add('Brick')` |
 | Make a custom node | `project.addCustomNode('Rings', source)` |
+| Change one, compiled anew with every node made of it | `node.source = node.source.replaceAll('0.5', '0.25')` |
 | Make a render profile | `project.renderProfiles.add('Dusk', { contrast: 0.2 })` |
 | Set how a file is imported | `texture.set({ textureType: 'normal', maxSize: 1024 })` |
 | Add a node | `material.nodes.add('Blur', { radius: 0.02 }, [x, y])`. With no place, it is placed by its wires |
@@ -142,7 +143,7 @@ The user undoes an edit as one step, by the name you give it. All the edits of o
 
 The function you give `edit` runs at once and cannot wait for anything. `edit` itself gives a promise, kept once the editor has done it: write `await edit(…)`, or return it from your command as above, so that what goes wrong is told.
 
-The source of a custom node can be read but not changed, and so can the order of a model file's meshes once a scene keeps settings of them.
+The order of a model file's meshes can be read but not changed once a scene keeps settings of them.
 
 ## Settings of a command {#command-settings}
 
@@ -240,6 +241,7 @@ A node's image, a camera's picture and a bake take the editor time. Ask for them
 | `await node.output('Name').pixels(size)` | What the output gives, as `texture.pixels` does: `size` is the longer side, a multiple of 64 up to 8192, 1024 where left out, in the material's shape. The material's inputs are as they are set, and the material need not be open |
 | `await camera.render({ width, height, renderer, samples, light })` | The picture the camera takes, as [Render Image](../reference/panels/3d-view/rendering.md) makes it. What you leave out is as the camera has it. `renderer` is `'raster'` or `'raytraced'`, and `samples` is for ray traced pictures. `light: true` gives the light itself, before exposure and color |
 | `await node.bake()` | Nothing: a Model Bake node has its maps once the wait is over |
+| `await material.export({ engine, size, format, normals, quality, presets })` | The material's maps as finished files, each with its `name` and `bytes`, as the [Bake dialog](../reference/dialogs/bake.md) makes them. `engine` is `'godot'`, `'gltf'` or another of those `await enginePresets()` gives, a studio's own and your plugin's among them; left out, every map is a file of its own. `size` is 2048 where left out. `presets` makes the files of each preset given |
 
 Pictures are made one after another. Where one cannot be made, the error says why. For example, a command that adds a picture of each camera as a texture:
 
@@ -465,7 +467,19 @@ command('Save average colors…', async ([material]) => {
 }, { on: 'material' });
 ```
 
-Or of the maps themselves, as many files as there are:
+For the files an engine reads, `material.export` packs and names them as the Bake dialog does:
+
+```text
+command('Send to the game…', async (materials) => {
+  const folder = await chooseFolder();
+  if (!folder) return;
+  for (const material of materials) {
+    for (const { name, bytes } of await material.export({ engine: 'godot', size: 1024 })) await folder.save(`${material.name}/${name}`, bytes);
+  }
+}, { on: 'material' });
+```
+
+Or take the maps one by one, and write each as you like:
 
 ```text
 command('Export for the archive…', async (materials) => {

@@ -78,7 +78,7 @@ It is a [`Thing<Settings>`](project.md#thing) and has all that one has.
 | `hardSeams` | `boolean` | Normals made hard wherever the first set of texture coordinates has a seam, so a low poly's shading breaks exactly where its UV islands do — what a map baked onto it expects. Off by default. |
 | `slots` | `'file' \| 'one'` |  |
 | `normalsWeighting` | `'standard' \| 'area' \| 'angle' \| 'areaAngle'` | How faces are weighed where normals are made: calculated ones, and those at hard UV seams. |
-| `smoothingSource` | `'angle' \| 'groups' \| 'groupsOrAngle'` | What calculated normals are smooth across: the smoothing angle, the file's smoothing groups, or groups where a mesh has them. |
+| `smoothAcross` | `'angle' \| 'groups' \| 'groupsOrAngle'` | What calculated normals are smooth across: the smoothing angle, the file's smoothing groups, or groups where a mesh has them. |
 | `tangents` | `'calculate' \| 'import'` |  |
 | `mainUvSet` | `number` | The set of texture coordinates made the first (from 0): the file's first by default; another swaps places with it. |
 | `uvSetsKept` | `'all' \| 'main'` |  |
@@ -86,7 +86,7 @@ It is a [`Thing<Settings>`](project.md#thing) and has all that one has.
 | `meshOrder` | `'file' \| 'name'` |  |
 | `importCameras` | `boolean` | Whether the file's cameras and lights are copied into a scene the model is placed in (app/models/sceneImport): off by default. Neither reads the shape otherwise, so neither is in its key. |
 | `importLights` | `boolean` |  |
-| `keepQuads` | `boolean` |  |
+| `quadFaces` | `boolean` |  |
 | `generateUvs` | `'off' \| 'missing' \| 'newSet' \| 'replace'` |  |
 | `uvAtlasSize` | `number` | The square texture the layout is made for, in texels a side: padding is in its texels. |
 | `uvPadding` | `number` | Texels left between charts at that size, so a texture's filtering and its mip levels do not bleed. |
@@ -159,11 +159,11 @@ It is a [`ImportedFile<IesProfileSettings>`](#importedfile) and has all that one
 
 A custom node, material shader or effect written in the project.
 
-It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one has.
+It is a [`Thing<{ source: string; }>`](project.md#thing) and has all that one has.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `source` | `string` |  |
+| `source` | `string` | Can be set. Its text. Changed, it is compiled anew, and every node made of it with it: the editor's Console says what is wrong with it. |
 
 ## ProfileInputSettings {#profileinputsettings}
 
@@ -240,7 +240,7 @@ How a picture is written as a file.
 | --- | --- | --- |
 | `holds?` | `'color' \| 'data' \| 'normals'` | What its numbers are. A color is written as other programs read colors: light in the float formats, sRGB in the others. The numbers of data and of normals are written as they are. A color, where it is not said. |
 | `channels?` | `1 \| 3 \| 4` | How many of its channels are written: 1 for red alone, as gray; 3 for no alpha; 4, where it is not said. |
-| `quality?` | `number` | For the lossy formats, from 0 to 1: 0.9, where it is not said. |
+| `quality?` | `number` | For the lossy formats, from 0 to 1: 0.92, where it is not said. |
 
 ## PictureFile {#picturefile}
 
