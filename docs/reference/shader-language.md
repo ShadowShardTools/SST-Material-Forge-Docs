@@ -39,19 +39,19 @@ While the code does not compile, its nodes keep running the last version that di
 | To | Read |
 | --- | --- |
 | Write a first node, step by step, with no programming needed | [Your first custom node](../tutorials/your-first-custom-node.md) |
-| Meet the whole language in short, working steps | [A tour of the language](custom-nodes/tour.md) |
-| Understand what a node is to the GPU: pixels, coordinates, resolution, precision, edges | [How a node runs](custom-nodes/how-a-node-runs.md) |
-| Look up a rule of the grammar | [Syntax](custom-nodes/syntax.md) |
-| Look up a type, a conversion or a port | [Types](custom-nodes/types.md) |
-| Look up a built-in function or an image read | [Built-in functions](custom-nodes/functions.md) |
-| Understand a message from the compiler | [Errors and warnings](custom-nodes/errors.md) |
-| Keep loops inside what a node may do, and make a node fast | [Limits and performance](custom-nodes/limits.md) |
-| Start from a complete node that already works | [Cookbook](custom-nodes/examples.md) |
-| Bring shader code you already know | [Coming from HLSL](custom-nodes/coming-from-hlsl.md) |
-| Write an effect for the 3D View instead of a node | [Writing your own effects](custom-nodes/effects.md) |
-| Write how a material takes light, or change its maps where it is shown | [Writing your own material shaders](custom-nodes/material-shaders.md) |
+| Meet the whole language in short, working steps | [A tour of the language](shader-language/tour.md) |
+| Understand what a node is to the GPU: pixels, coordinates, resolution, precision, edges | [How a node runs](shader-language/how-a-node-runs.md) |
+| Look up a rule of the grammar | [Syntax](shader-language/syntax.md) |
+| Look up a type, a conversion or a port | [Types](shader-language/types.md) |
+| Look up a built-in function or an image read | [Built-in functions](shader-language/functions.md) |
+| Understand a message from the compiler | [Errors and warnings](shader-language/errors.md) |
+| Keep loops inside what a node may do, and make a node fast | [Limits and performance](shader-language/limits.md) |
+| Start from a complete node that already works | [Cookbook](shader-language/examples.md) |
+| Bring shader code you already know | [Coming from HLSL](shader-language/coming-from-hlsl.md) |
+| Write an effect for the 3D View instead of a node | [Writing your own effects](shader-language/effects.md) |
+| Write how a material takes light, or change its maps where it is shown | [Writing your own material shaders](shader-language/material-shaders.md) |
 | Find a node's mistake when it draws the wrong thing | [Debug a custom node](../how-to/debug-a-custom-node.md) |
-| See everything on one page | [Quick reference](custom-nodes/quick-reference.md) |
+| See everything on one page | [Quick reference](shader-language/quick-reference.md) |
 
 ## Declaring a node {#declaring-a-node}
 
@@ -85,7 +85,7 @@ static const float TAU = 6.2831853;
 | `[Output(Name.Field)]` | a function taking `float2 uv` | Draws one field of a structure the node outputs. |
 | `[Field("Name")]` | a field of a structure | The name the field is shown by, and matched by. |
 
-Inputs, parameters and `static const` values are read-only. Any other global is an error: what it would hold is not clear on a GPU, where every pixel runs at once. A node that reads an input or a pass also gets the **Sampling** and **Filtering** settings every image node has, deciding what lies past the edge of an image and whether it is read smoothly. Every attribute, with its arguments and defaults, is in [Syntax](custom-nodes/syntax.md#declarations).
+Inputs, parameters and `static const` values are read-only. Any other global is an error: what it would hold is not clear on a GPU, where every pixel runs at once. A node that reads an input or a pass also gets the **Sampling** and **Filtering** settings every image node has, deciding what lies past the edge of an image and whether it is read smoothly. Every attribute, with its arguments and defaults, is in [Syntax](shader-language/syntax.md#declarations).
 
 ## Passes {#passes}
 
@@ -153,14 +153,14 @@ Wired from a **Model Bake** node baking height, ambient occlusion and curvature,
 
 The language is HLSL's, as far as a node needs it, with what a node cannot use left out. In short:
 
-- **Types**: `bool`, `int`, `uint`, `float` and their vectors (`float2`, `int3`, …), matrices `float2x2` to `float4x4`, arrays of a fixed size, `struct`s, and structures — `struct`s of `Texture2D` fields, for a node's inputs and outputs. `half` and `double` are read as `float`. See [Types](custom-nodes/types.md).
-- **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` (each case ends with `break` or `return`), `break`, `continue`, `return`, and the usual operators, including `?:`, swizzles such as `c.rgb` or `p.yx`, and writing to them: `c.rg = …`. See [Syntax](custom-nodes/syntax.md).
-- **Loops** share a budget of 4096 rounds a pixel, so a mistake cannot hang the GPU; the compiler refuses a node whose loops it can count past that, or whose loops could do more than 32768 image reads' worth of work a pixel. See [Limits and performance](custom-nodes/limits.md).
+- **Types**: `bool`, `int`, `uint`, `float` and their vectors (`float2`, `int3`, …), matrices `float2x2` to `float4x4`, arrays of a fixed size, `struct`s, and structures — `struct`s of `Texture2D` fields, for a node's inputs and outputs. `half` and `double` are read as `float`. See [Types](shader-language/types.md).
+- **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` (each case ends with `break` or `return`), `break`, `continue`, `return`, and the usual operators, including `?:`, swizzles such as `c.rgb` or `p.yx`, and writing to them: `c.rg = …`. See [Syntax](shader-language/syntax.md).
+- **Loops** share a budget of 4096 rounds a pixel, so a mistake cannot hang the GPU; the compiler refuses a node whose loops it can count past that, or whose loops could do more than 32768 image reads' worth of work a pixel. See [Limits and performance](shader-language/limits.md).
 - **Functions** of your own can take and return any type but a structure, overloads included, and can read the node's inputs and parameters. They cannot call themselves: the GPU has no recursion.
 - **Conversions** follow HLSL: a number spreads over a vector (`float3 c = 0.5;`), an `int` becomes a `float` where one is needed, and a longer vector given where a shorter is wanted keeps its first components — which is allowed, and warned about.
 - **Matrices** multiply as in HLSL: `mul(M, v)` treats `v` as a column, `mul(v, M)` as a row, and `float2x2(a, b, c, d)` fills rows first.
-- **Reading images**: `T.Sample(uv)` reads smoothly between pixels, `T.SamplePoint(uv)` reads the nearest pixel, and `T.Load(int2(x, y))` reads one pixel by its number. Positions past the edge follow the node's **Sampling** setting. See [Reading images](custom-nodes/functions.md#reading-images).
+- **Reading images**: `T.Sample(uv)` reads smoothly between pixels, `T.SamplePoint(uv)` reads the nearest pixel, and `T.Load(int2(x, y))` reads one pixel by its number. Positions past the edge follow the node's **Sampling** setting. See [Reading images](shader-language/functions.md#reading-images).
 - **Built-in values**: `Resolution` (the image's longer side in pixels), `TexelSize` (one pixel of it, as a distance in `uv`), `ImageSize` and `TexelStep` (the same along each side, for an image that is not square) and `Iteration` (the round of a repeating pass).
-- **Built-in functions**: HLSL's — `abs`, `sin`, `pow`, `lerp`, `smoothstep`, `dot`, `normalize`, `mul` and the rest — and a few of the editor's own: `luminance`, `srgbToLinear`, `linearToSrgb`, `rgbToHsv`, `hsvToRgb`, `rgbToHsl`, `hslToRgb`, `hash` and `noise`. See [Built-in functions](custom-nodes/functions.md).
+- **Built-in functions**: HLSL's — `abs`, `sin`, `pow`, `lerp`, `smoothstep`, `dot`, `normalize`, `mul` and the rest — and a few of the editor's own: `luminance`, `srgbToLinear`, `linearToSrgb`, `rgbToHsv`, `hsvToRgb`, `rgbToHsl`, `hslToRgb`, `hash` and `noise`. See [Built-in functions](shader-language/functions.md).
 
-Left out, because a node cannot use them: `ddx`, `ddy` and `fwidth` (sample one pixel away instead), `discard` and `clip` (every pixel is written), `out` and `inout` parameters, `#include` and `#define`, and the older `tex2D`. Each says so, and what to do instead, where it is written; [Coming from HLSL](custom-nodes/coming-from-hlsl.md) lists every difference.
+Left out, because a node cannot use them: `ddx`, `ddy` and `fwidth` (sample one pixel away instead), `discard` and `clip` (every pixel is written), `out` and `inout` parameters, `#include` and `#define`, and the older `tex2D`. Each says so, and what to do instead, where it is written; [Coming from HLSL](shader-language/coming-from-hlsl.md) lists every difference.

@@ -143,7 +143,7 @@ Each row's menu offers what can be made where it is, and renaming, duplicating a
 | A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
 | Materials, Subgraphs | **New** › **Material** / **Subgraph**, or **Folder** |
 | Custom Nodes, Resources and its folders | **Import files…** — files of every kind, each filed in its kind's folder — and on the desktop **Link files…** |
-| A custom node | **New** › **Custom node**, **View effect**, **Material shader** (from a [start](./custom-nodes/material-shaders.md) of your choice) or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
+| A custom node | **New** › **Custom node**, **View effect**, **Material shader** (from a [start](./shader-language/material-shaders.md) of your choice) or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
 | Several rows picked | **Delete *N* items** |
 
 Every row's menu is listed in [Right-click menus](./panels/explorer/menus.md).

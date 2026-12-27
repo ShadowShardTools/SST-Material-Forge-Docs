@@ -42,7 +42,7 @@ A source is an effect when it starts with `[Effect]` instead of `[Node]`.
 | `Over = "Picture"` | It works over the picture as shown, after tone mapping and grading, before anti-aliasing. Values run from 0 to 1, and past 1 on an HDR display. |
 | `InPlaceOf = "Bloom"` | In place of `Over`: it is drawn instead of something of the frame's own. See [In place of a pass of the view's](#in-place-of). |
 | `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
-| `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../custom-node-language.md#passes). |
+| `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../shader-language.md#passes). |
 | `[Output]` | The one function that gives what the effect leaves: a `float3` or a `float4`. |
 
 An effect takes no `[Input]`: what it reads is the frame.

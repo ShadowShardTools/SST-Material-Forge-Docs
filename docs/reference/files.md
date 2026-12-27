@@ -11,7 +11,7 @@ sidebar_position: 8
 | **Project** `.sstmfproj` | The whole workspace: every package with its materials, subgraphs, profiles, custom nodes and imported files; the scenes, render profiles and baked probes; and what the project keeps so it opens fast — models converted for drawing, every material's maps as last evaluated | **File → Save project** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) |
 | **Package** `.sstmfpkg` | One package on its own, with everything it uses, to hand to someone else or add to another project. No scenes or render profiles | Right-click a package → **Export package…**; **Save to Asset Library** |
 | **Theme pack** `.sstmftheme` | One theme: its colors, style, icons, fonts and stylesheet | **Export theme…** on the Appearance page (see [Theme the app](../how-to/theme-the-app.md#share-a-theme)) |
-| **Custom node** `.sstmfsl` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./custom-node-language.md)) |
+| **Custom node** `.sstmfsl` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./shader-language.md)) |
 | **Plugin** `.zip` | A plugin: its code and what it says of itself, for the desktop app to install | **Save as file…** or **Save to asset library** on the Plugins page (see [Write a plugin](../how-to/write-a-plugin.md#sharing)) |
 | **Settings file** `.json` | Every setting, the shortcuts and your themes — or the shortcuts alone. No project and no material | **Export all settings…** on the Backup page; **Export keys…** on the Shortcuts page (see [Backup](./settings/backup.md)) |
 

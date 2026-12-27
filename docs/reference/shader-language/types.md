@@ -1,6 +1,6 @@
 ---
 title: Types
-description: Every type of the custom node language, how values convert between them, swizzles, and how declarations become a node's ports and settings.
+description: Every type of the shader language, how values convert between them, swizzles, and how declarations become a node's ports and settings.
 sidebar_position: 4
 ---
 

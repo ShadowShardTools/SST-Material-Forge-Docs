@@ -15,7 +15,7 @@ SST Material Forge builds tileable PBR materials — base color, normal, roughne
 | [Tutorials](./tutorials/tiling-material.md) | Step-by-step lessons from a blank project to a finished result: a tiling material, wear and layering, baking from a model, lighting a scene, a node of your own, a batch run. |
 | [How-to guides](./how-to/material-settings-and-presets.md) | Short answers to one task each: presets, subgraphs, images, exporting for an engine, theming the app, recovering work… |
 | [Concepts](./concepts/ports-and-values.md) | How things work: ports and values, how a graph is evaluated, color, resolution and memory, scenes, and each family of nodes. |
-| [Reference](./reference/menus.md) | Every menu, panel, Properties editor, dialog and Settings page, the custom node language, the command line, files, keys, a glossary and an FAQ. |
+| [Reference](./reference/menus.md) | Every menu, panel, Properties editor, dialog and Settings page, the shader language, the command line, files, keys, a glossary and an FAQ. |
 | [Node reference](./nodes/index.md) | Every node on a page of its own: its ports, every setting with what it does, its default and range, pictures, tips and related nodes. |
 
 ## Where to start

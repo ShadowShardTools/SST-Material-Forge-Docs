@@ -1,6 +1,6 @@
 ---
 title: Errors and warnings
-description: Every message the custom node compiler gives, what it means and how to fix the code, with the mistakes met most often worked through.
+description: Every message the compiler gives, what it means and how to fix the code, with the mistakes met most often worked through.
 sidebar_position: 6
 ---
 

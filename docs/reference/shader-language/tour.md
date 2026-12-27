@@ -1,6 +1,6 @@
 ---
 title: A tour of the language
-description: The custom node language in twelve short steps, each a whole node that works — from one line of color to passes that repeat and structures of maps.
+description: The shader language in twelve short steps, each a whole node that works — from one line of color to passes that repeat and structures of maps.
 sidebar_position: 1
 ---
 

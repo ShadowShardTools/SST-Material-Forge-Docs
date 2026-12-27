@@ -102,7 +102,7 @@ What a file is follows from its extension. A file whose extension is not one of 
 | **Themes** | `.sstmftheme` | Made the editor's theme; never added to a project | Nothing |
 | **Plugins** | `.zip` | Installed, once you agree to what it may do; never added to a project | Nothing |
 
-An asset added to the project goes into that folder of the package of what is picked in the Explorer — or of the first package — and into the picked folder itself when that is a folder of the right kind. A notice says **Added "*name*" to the project**. The project keeps its own copy, so it opens the same where the library is different or gone. What each kind is for is explained in [Images, models and other resources](../../how-to/images-and-resources.md), [Custom node language](../custom-node-language.md) and [Theme the app](../../how-to/theme-the-app.md).
+An asset added to the project goes into that folder of the package of what is picked in the Explorer — or of the first package — and into the picked folder itself when that is a folder of the right kind. A notice says **Added "*name*" to the project**. The project keeps its own copy, so it opens the same where the library is different or gone. What each kind is for is explained in [Images, models and other resources](../../how-to/images-and-resources.md), [Writing your own nodes](../shader-language.md) and [Theme the app](../../how-to/theme-the-app.md).
 
 ### EXR and HDR files {#exr-and-hdr}
 
@@ -114,7 +114,7 @@ A package in the library is a `.sstmfpkg` file, the same file **Export package�
 
 ### Custom nodes {#custom-nodes}
 
-A custom node in the library is its source, a `.sstmfsl` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. An [effect](../custom-nodes/effects.md) or a [material shader](../custom-nodes/material-shaders.md) kept here is offered where one is chosen in Properties, under **My Library**, and copied in the same way. Built-in holds no custom nodes. A node whose source does not compile stays in the library but is not offered in the menu. See [Custom node language](../custom-node-language.md).
+A custom node in the library is its source, a `.sstmfsl` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. An [effect](../shader-language/effects.md) or a [material shader](../shader-language/material-shaders.md) kept here is offered where one is chosen in Properties, under **My Library**, and copied in the same way. Built-in holds no custom nodes. A node whose source does not compile stays in the library but is not offered in the menu. See [Writing your own nodes](../shader-language.md).
 
 ### Models {#models}
 

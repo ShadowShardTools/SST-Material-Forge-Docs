@@ -185,13 +185,13 @@ Both renderers blur through the same lens; the raster view gathers the blur at t
 
 ## Effects {#effects}
 
-Effects written for the project, drawn over what the 3D View shows (see [Writing your own effects](../custom-nodes/effects.md)). They are drawn from the top down, each over what the one before it left: those that work over the light before the camera's exposure, those that work over the picture after the look. An effect can also be [drawn in place of](../custom-nodes/effects.md#in-place-of) the ambient occlusion, the bloom or the look: the settings above for that then do nothing.
+Effects written for the project, drawn over what the 3D View shows (see [Writing your own effects](../shader-language/effects.md)). They are drawn from the top down, each over what the one before it left: those that work over the light before the camera's exposure, those that work over the picture after the look. An effect can also be [drawn in place of](../shader-language/effects.md#in-place-of) the ambient occlusion, the bloom or the look: the settings above for that then do nothing.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Add | Adds an effect after those the look has: one of the project's, or one of your library's or a plugin's, listed under its name and copied into the project. The same effect can be added twice, each with settings of its own. | — |
 | *An effect's name* | Whether it is drawn. The arrows move it earlier and later, and the bin removes it. | On |
-| WGSL | For an effect [written in WGSL](../custom-nodes/effects.md#allow-wgsl) that you have not allowed: **Allow** has it drawn, in every project on this computer. | Left out |
+| WGSL | For an effect [written in WGSL](../shader-language/effects.md#allow-wgsl) that you have not allowed: **Allow** has it drawn, in every project on this computer. | Left out |
 | *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |
 
 An effect whose code has errors draws as it last did, or not at all if it never compiled. One that needs the scene's surfaces — their depth, normals, roughness or occlusion — is left out of the Ray Traced view.

@@ -29,7 +29,7 @@ A red outline and a red dot in its thumbnail — at the end of its title with th
 - a **Missing Subgraph**: the material or subgraph it ran was deleted. Undo the deletion, or delete the node;
 - an **Input** node titled *Missing input*: its input was removed from the Inputs list;
 - a **Teleport Receive** titled *No Send chosen*: choose its **Send** in Properties;
-- a custom node whose code does not compile (see [Errors and how to fix them](../../custom-nodes/errors.md));
+- a custom node whose code does not compile (see [Errors and how to fix them](../../shader-language/errors.md));
 - the GPU ran out of memory: lower the material's Resolution (see [Reading a graph's cost](./performance.md#footer)).
 
 An **amber** dot is a warning, not a failure: the node was drawn, with something to say — an image it could not find, an input it could not read.

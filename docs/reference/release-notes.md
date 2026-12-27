@@ -18,7 +18,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 - **Subgraphs, structures and materials on one wire**, so one material can be built on another, and blended with another whole (see [Subgraphs, structures and materials on one wire](../how-to/subgraphs-and-structures.md)).
 - **Settings driven by images**, pixel by pixel (see [Driving settings with images](../how-to/driving-settings-with-images.md)).
 - **Splines, text and drawings**: curves to draw, fill, scatter along and loft; type in imported fonts; SVG drawings at any size (see [2D Splines](../concepts/node-families/splines.md) and [Text and drawings](../concepts/node-families/text-and-drawings.md)).
-- **Custom nodes** written in a language close to HLSL, edited in the Code panel and kept in the asset library (see [Writing your own nodes](./custom-node-language.md)).
+- **Custom nodes** written in a language close to HLSL, edited in the Code panel and kept in the asset library (see [Writing your own nodes](./shader-language.md)).
 - **Up to 8192 × 8192** a material, each at its own resolution and precision, large ones refined in tiles, within a fixed amount of GPU memory however many nodes a graph has (see [Resolution and GPU memory](../concepts/resolution-and-gpu-memory.md)).
 - **Organising a graph**: groups, comments, reroutes, teleports, a mini map, wire styles and a GPU cost heatmap (see [Organising a graph](../how-to/organising-a-graph.md)).
 

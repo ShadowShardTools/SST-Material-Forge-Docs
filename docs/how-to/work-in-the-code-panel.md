@@ -4,7 +4,7 @@ description: The jobs that come up while you write a custom node in the Code pan
 sidebar_position: 14
 ---
 
-The [Code panel](../reference/panels/code.md) compiles a custom node's code a moment after you stop typing, and every graph using the node shows the result. This page is the jobs that come up while you write one. For the language itself, see [Writing your own nodes](../reference/custom-node-language.md); for code that goes wrong, [Debugging a custom node](debug-a-custom-node.md).
+The [Code panel](../reference/panels/code.md) compiles a custom node's code a moment after you stop typing, and every graph using the node shows the result. This page is the jobs that come up while you write one. For the language itself, see [Writing your own nodes](../reference/shader-language.md); for code that goes wrong, [Debugging a custom node](debug-a-custom-node.md).
 
 ## Watch what it draws as you type {#watch-as-you-type}
 
@@ -33,7 +33,7 @@ The editor has no rename of its own: find and replace does it.
 
 For a name used a few times close together, several cursors are quicker: double-click it, press <kbd>Ctrl</kbd>+<kbd>D</kbd> for each next place it appears (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> for all of them), and type the new name — it goes in at every cursor. <kbd>Esc</kbd> goes back to one cursor.
 
-A setting's name, shown in Properties, is the text in its attribute (`[Param("Width", 0, 1)]`): renaming the variable after it leaves that as it was. What becomes of a setting's value when its code changes is in [How a node runs](../reference/custom-nodes/how-a-node-runs.md).
+A setting's name, shown in Properties, is the text in its attribute (`[Param("Width", 0, 1)]`): renaming the variable after it leaves that as it was. What becomes of a setting's value when its code changes is in [How a node runs](../reference/shader-language/how-a-node-runs.md).
 
 ## Keep a version to come back to {#keep-a-version}
 

@@ -67,4 +67,4 @@ A texture is lent from pass to pass once nothing needs what it held, so the memo
 | **Materials** | A smaller material resolution, or fewer lights |
 | **Ambient occlusion**, **Indirect light**, **Screen reflections** | A lower quality of that effect in the render profile |
 | **Fog** | Linear or height fog in place of volumetric |
-| An effect of your own | Fewer samples in its code (see [Writing your own effects](../custom-nodes/effects.md)) |
+| An effect of your own | Fewer samples in its code (see [Writing your own effects](../shader-language/effects.md)) |

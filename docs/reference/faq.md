@@ -54,7 +54,7 @@ A long chain of math on a height map can band in 16-bit float, the default preci
 
 ### Can I write a node of my own? {#own-node}
 
-Yes, in a short language close to HLSL; it runs on the GPU like every built-in node. See [Writing your own nodes](./custom-node-language.md).
+Yes, in a short language close to HLSL; it runs on the GPU like every built-in node. See [Writing your own nodes](./shader-language.md).
 
 ## Speed and memory {#speed-and-memory}
 

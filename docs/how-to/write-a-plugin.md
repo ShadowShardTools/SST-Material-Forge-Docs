@@ -515,7 +515,7 @@ A plugin can bring files for the editor to offer while it runs. They need no cod
 
 | Folder | What it holds |
 | --- | --- |
-| `nodes` | Custom nodes, one `.sstmfsl` file each (see [Custom node language](../reference/custom-node-language.md)). They are in the node menu under **Custom**, in a group with the plugin's name. [Effects](../reference/custom-nodes/effects.md) and [material shaders](../reference/custom-nodes/material-shaders.md) go here too: they are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin. An [effect written in WGSL](../reference/custom-nodes/effects.md#wgsl), a `.wgsl` file, goes here too, and needs the permission `wgsl` |
+| `nodes` | Custom nodes, one `.sstmfsl` file each (see [Writing your own nodes](../reference/shader-language.md)). They are in the node menu under **Custom**, in a group with the plugin's name. [Effects](../reference/shader-language/effects.md) and [material shaders](../reference/shader-language/material-shaders.md) go here too: they are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin. An [effect written in WGSL](../reference/shader-language/effects.md#wgsl), a `.wgsl` file, goes here too, and needs the permission `wgsl` |
 | `export-presets` | Presets for the **Engine** list of the Bake dialog, in `.json` files as a studio writes them (see [Preset files](../reference/studio-pipeline.md#preset-files)) |
 
 Your code can add such a node by its name, as any other: `material.nodes.add('Glow')`. An effect and a material shader go by the names of their files:

@@ -1,6 +1,6 @@
 ---
 title: Syntax
-description: The grammar of the custom node language — names, numbers, declarations, statements, operators, loops and the loop budget.
+description: The grammar of the shader language — names, numbers, declarations, statements, operators, loops and the loop budget.
 sidebar_position: 3
 ---
 
@@ -204,7 +204,7 @@ struct Maps
 [Output(Result.Occlusion)] float ResultOcclusion(float2 uv) { return Source.Occlusion.Sample(uv) * 0.5; }
 ```
 
-A `struct` of `Texture2D` fields only is a structure. A global of it marked `[Input("Label")]` is a Structure input, whose fields are read like inputs: `Source.Height.Sample(uv)`. One marked `[Output("Label")]` is a Structure output; each of its fields is drawn by exactly one function marked `[Output(Result.Field)]`, returning the field's element type, and is read by that function's name, as a pass is. A field's name in the code is its id; `[Field("…")]` gives it a name to be shown by. A structure global is never an array, a constant or given a value, and a structure is never kept in a variable or handed to a function — hand over one field, as a `Texture2D`. How a structure wired in is matched to the declared fields is in [Passes](../custom-node-language.md#passes).
+A `struct` of `Texture2D` fields only is a structure. A global of it marked `[Input("Label")]` is a Structure input, whose fields are read like inputs: `Source.Height.Sample(uv)`. One marked `[Output("Label")]` is a Structure output; each of its fields is drawn by exactly one function marked `[Output(Result.Field)]`, returning the field's element type, and is read by that function's name, as a pass is. A field's name in the code is its id; `[Field("…")]` gives it a name to be shown by. A structure global is never an array, a constant or given a value, and a structure is never kept in a variable or handed to a function — hand over one field, as a `Texture2D`. How a structure wired in is matched to the declared fields is in [Passes](../shader-language.md#passes).
 
 ## Statements {#statements}
 

@@ -32,7 +32,7 @@ Five parts of the editor say things to the Console — its [sources](./panels/co
 - **Problem** — something that went wrong, caught by the editor (see [Problems](#problems)).
 - **Notice** — a notice the editor showed you, kept after it has gone from view, with what it listed. Notices of success are **Info**.
 - **Activity** — work as it began (**Verbose**: `Saving project: started`) and as it finished, with how long it took (**Info**: `Saving project: finished in 1.3 s`). Times under a second are given to a hundredth, under a minute to a tenth, then in minutes and seconds: `2 min 5 s`.
-- **Custom node** — a custom node's compile messages, once its code has rested for a second, so typing does not fill the Console a key at a time; a project opened with a node that does not compile says so at once. A node that had messages and has none says `‹node›: compiles without problems` (see [Errors and warnings](./custom-nodes/errors.md)).
+- **Custom node** — a custom node's compile messages, once its code has rested for a second, so typing does not fill the Console a key at a time; a project opened with a node that does not compile says so at once. A node that had messages and has none says `‹node›: compiles without problems` (see [Errors and warnings](./shader-language/errors.md)).
 - **Command** — every line run from the input line and what it said (see [Console commands](./console-commands.md)).
 - **Plugin** — what the plugins running write, and what goes wrong in them, each line with the plugin's name (see [Plugins](./settings/plugins.md)).
 

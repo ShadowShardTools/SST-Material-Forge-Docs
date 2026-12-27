@@ -1,6 +1,6 @@
 ---
 title: Built-in functions
-description: Every built-in function of the custom node language, the image reads and the built-in values, with what each takes, gives and does at the edges.
+description: Every built-in function of the shader language, the image reads and the built-in values, with what each takes, gives and does at the edges.
 sidebar_position: 5
 ---
 

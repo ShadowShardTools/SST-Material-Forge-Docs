@@ -8,7 +8,7 @@ A material is a graph of nodes, and **evaluating** it is running those nodes to 
 
 ## Every node runs on the GPU {#every-node-on-the-gpu}
 
-Each node is a small program that runs on your graphics card, one pixel at a time, and gives one or more outputs: an image at the node's resolution, or something that is not an image — a curve, a matrix, a structure of several images. There is no slower path on the processor. **Text** and **SVG** are the exceptions in part: they lay out type and drawings on the processor first, then hand the result to the GPU like any other image. [Custom nodes](../reference/custom-node-language.md) are compiled for the GPU too, and run as the built-in ones do.
+Each node is a small program that runs on your graphics card, one pixel at a time, and gives one or more outputs: an image at the node's resolution, or something that is not an image — a curve, a matrix, a structure of several images. There is no slower path on the processor. **Text** and **SVG** are the exceptions in part: they lay out type and drawings on the processor first, then hand the result to the GPU like any other image. [Custom nodes](../reference/shader-language.md) are compiled for the GPU too, and run as the built-in ones do.
 
 A node runs after every node it reads. Where several orders would do, the editor picks the one that holds the fewest results at once — it finishes one branch of the graph before starting the next — so what a graph needs at a time depends on how wide it is, not on how many nodes it has.
 

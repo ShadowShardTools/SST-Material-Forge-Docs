@@ -1,6 +1,6 @@
 ---
 title: Quick reference
-description: The custom node language on one page — declarations, types, built-in values, image reads, statements, operators, functions and limits — each with a link to its full entry.
+description: The shader language on one page — declarations, types, built-in values, image reads, statements, operators, functions and limits — each with a link to its full entry.
 sidebar_position: 10
 ---
 
@@ -43,7 +43,7 @@ static const float PI = 3.14159265;                          // a constant
 }
 ```
 
-See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [Passes](../custom-node-language.md#passes) for passes, repeating passes and structures.
+See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [Passes](../shader-language.md#passes) for passes, repeating passes and structures.
 
 ## Declarations {#declarations}
 

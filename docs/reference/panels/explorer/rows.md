@@ -68,7 +68,7 @@ The rows filed in them:
 | A material | A material ball | A material's graph. Bold, in the accent color, while it is open in the graph panel you are working in | Yes | Yes | Within Materials, of any package; onto the graph, the 3D View, a model's or mesh's row, or a material field |
 | A subgraph | Two linked nodes | A graph used inside others. Marked as a material is while open | Yes | Yes | Within Subgraphs; onto the graph or a subgraph field |
 | A profile | A card of rows | A [material or subgraph profile](../../properties/profile.md) of your own | Yes | Yes | Within its own profiles folder; onto an Output's custom profile field |
-| A custom node | A function sign | A [custom node](../../custom-node-language.md), written in code | Yes | Yes | Within Custom Nodes; onto the graph |
+| A custom node | A function sign | A [custom node](../../shader-language.md), written in code | Yes | Yes | Within Custom Nodes; onto the graph |
 | An imported file | Its folder's icon — for an image whose Texture Type is **Environment**, the environment icon; **Cookie**, the spot light's | A texture, model, font, vector image, color LUT or IES profile. A link mark beside the icon while it is linked to its file on disk, in the warning color while that file is missing | Yes | Yes | Within its kind's folder; a texture or a model onto the graph, a model onto the 3D View, any of them onto a field taking its kind |
 | A folder of your own | A plain folder | What you file in it, of the kind of the folder it was made in | Yes | Yes, with all it holds | Within the folder it was made in, of any package |
 

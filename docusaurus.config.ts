@@ -156,7 +156,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      // The custom node language reads as HLSL; json, sh and python come with the defaults or are close enough.
+      // The shader language reads as HLSL; json, sh and python come with the defaults or are close enough.
       additionalLanguages: ['hlsl', 'powershell'],
     },
   } satisfies Preset.ThemeConfig,

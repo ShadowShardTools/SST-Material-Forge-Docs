@@ -45,7 +45,7 @@ const PROSE_ONLY = {
   Subgraphs:
     'This heading lists the subgraphs in your project, so what it holds is yours. See [Subgraphs and structures](../../how-to/subgraphs-and-structures.md) for how to make one and declare its inputs and outputs.',
   Custom:
-    'This heading lists the nodes your project defines in code, and those kept in your library under **My Library**, so what it holds is yours. See [Writing your own nodes](../../reference/custom-node-language.md) for how to write one and the language they are written in.',
+    'This heading lists the nodes your project defines in code, and those kept in your library under **My Library**, so what it holds is yours. See [Writing your own nodes](../../reference/shader-language.md) for how to write one and the language they are written in.',
   Material:
     'Every material ends in one **Output** node, which is part of the material rather than something added from the menu. This heading also lists the package\'s other materials, so one material can be built on another. See [Building a material](../../get-started/first-material.md).',
 };

@@ -4,7 +4,7 @@ description: The Code panel, where a custom node's code is edited and compiled a
 sidebar_position: 6
 ---
 
-The Code panel edits the code of a custom node — a node written in the editor's own language (see [Writing your own nodes](../custom-node-language.md), or start with [A tour of the language](../custom-nodes/tour.md)). A moment after you stop typing it compiles the code, and every graph using the node shows the result. Code that does not compile never breaks a graph: the node goes on running the last version that compiled, and the panel says what is wrong and where.
+The Code panel edits the code of a custom node — a node written in the editor's own language (see [Writing your own nodes](../shader-language.md), or start with [A tour of the language](../shader-language/tour.md)). A moment after you stop typing it compiles the code, and every graph using the node shows the result. Code that does not compile never breaks a graph: the node goes on running the last version that compiled, and the panel says what is wrong and where.
 
 ![A Code panel holding a custom node's code, its status line saying it compiled](/img/guide/custom-nodes/code-panel.png)
 
@@ -62,7 +62,7 @@ Where the compiler found a problem, the code is underlined — in the error colo
 
 ![A Code panel with a mistake in it: the place underlined, a marker in the gutter, and the message in a tooltip by the pointer](/img/guide/code-panel/problem-tooltip.png)
 
-The marks move with the text as you type, and are put right at the next compile. What each message means, and how to fix it, is in [Errors and warnings](../custom-nodes/errors.md).
+The marks move with the text as you type, and are put right at the next compile. What each message means, and how to fix it, is in [Errors and warnings](../shader-language/errors.md).
 
 ## Status line and problem list {#status-and-problems}
 
@@ -97,7 +97,7 @@ As you type a word, a list of the language's words that match it opens under the
 
 ![The completion list open under a half-typed word, offering smoothstep](/img/guide/code-panel/completion.png)
 
-<kbd>Up</kbd> and <kbd>Down</kbd> (or <kbd>Page Up</kbd> and <kbd>Page Down</kbd>) move through it, <kbd>Enter</kbd> or a click puts the word in, and <kbd>Esc</kbd> closes it. <kbd>Tab</kbd> does not take a word from the list: it indents, as always. The list holds the language's own words only — not the names of your settings, variables and functions, which you type out. What each function does is in [Functions](../custom-nodes/functions.md).
+<kbd>Up</kbd> and <kbd>Down</kbd> (or <kbd>Page Up</kbd> and <kbd>Page Down</kbd>) move through it, <kbd>Enter</kbd> or a click puts the word in, and <kbd>Esc</kbd> closes it. <kbd>Tab</kbd> does not take a word from the list: it indents, as always. The list holds the language's own words only — not the names of your settings, variables and functions, which you type out. What each function does is in [Functions](../shader-language/functions.md).
 
 ### Brackets and comments {#brackets-and-comments}
 
@@ -305,7 +305,7 @@ While the focus is in the code, only <kbd>Ctrl</kbd>+<kbd>S</kbd> and <kbd>Ctrl<
 
 ## What it does not have {#not-in-the-editor}
 
-The editor does not fold blocks away, wrap long lines, rename a name everywhere it is used, reformat the code beyond its indentation, or say what a word means when you point at it. The [Quick reference](../custom-nodes/quick-reference.md) and [Functions](../custom-nodes/functions.md) say what every word of the language does; **Find** with **by word** and **match case** renames a name (see [Rename a name everywhere](../../how-to/work-in-the-code-panel.md#rename-a-name)).
+The editor does not fold blocks away, wrap long lines, rename a name everywhere it is used, reformat the code beyond its indentation, or say what a word means when you point at it. The [Quick reference](../shader-language/quick-reference.md) and [Functions](../shader-language/functions.md) say what every word of the language does; **Find** with **by word** and **match case** renames a name (see [Rename a name everywhere](../../how-to/work-in-the-code-panel.md#rename-a-name)).
 
 ## Troubleshooting {#troubleshooting}
 

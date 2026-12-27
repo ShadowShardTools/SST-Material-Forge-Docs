@@ -21,7 +21,7 @@ Asked when you choose a plugin's file or folder on the [Plugins page of Settings
 | **Nothing of your project or your computer** | It can add commands and write to the Console |
 | **Read the open project** | It can read your materials, scenes and files, take pictures with your cameras, and see what you pick |
 | **Change the open project** | It can read it, make new things in it, and change, wire, set and remove what is there. What each of its commands changes is a step of undo |
-| **Draw in the 3D View with shaders the editor cannot check** | The [effects written in WGSL](../custom-nodes/effects.md#allow-wgsl) that it brings are drawn without asking you for each. One that is too slow can stop the graphics card, and the editor then has to reload |
+| **Draw in the 3D View with shaders the editor cannot check** | The [effects written in WGSL](../shader-language/effects.md#allow-wgsl) that it brings are drawn without asking you for each. One that is too slow can stop the graphics card, and the editor then has to reload |
 
 **Install and run**, or **Link and run**, installs the plugin and starts it. It runs again each time the editor starts, until you turn it off.
 

@@ -4,7 +4,7 @@ description: Write a small node of your own in the Code panel, give it settings 
 sidebar_position: 5
 ---
 
-When no node does what you need, you can write one. This tutorial writes **Soft Stripes**, a node that draws soft, tiling stripes, then uses it for the ribs of a corrugated metal sheet. It takes about fifteen minutes. No programming experience is needed beyond copying the code and changing numbers; [Writing your own nodes](../reference/custom-node-language.md) explains the language in full.
+When no node does what you need, you can write one. This tutorial writes **Soft Stripes**, a node that draws soft, tiling stripes, then uses it for the ribs of a corrugated metal sheet. It takes about fifteen minutes. No programming experience is needed beyond copying the code and changing numbers; [Writing your own nodes](../reference/shader-language.md) explains the language in full.
 
 A custom node is a short text in a language made for drawing images: it declares what the node takes and which settings it shows, then says how to work out each pixel of its output. It runs on the GPU like every other node.
 
@@ -64,7 +64,7 @@ Inside the function, `frac(t * Count)` climbs from 0 to 1 once per stripe, `d` m
 
    ![The Code panel with the semicolon missing: the next line underlined, and the error listed under the code](/img/guide/custom-nodes/code-panel-error.png)
 
-   The first, `Expected ';' here, not 'float'`, is marked at the start of the next line: that is where the compiler found something other than the `;` it expected, so a missing `;` is reported on what follows it. The second, `Nothing called d is declared here`, comes of the first — looking for the `;`, the compiler skipped the `float d = …` line — so fix the first message first (see [Errors and warnings](../reference/custom-nodes/errors.md)).
+   The first, `Expected ';' here, not 'float'`, is marked at the start of the next line: that is where the compiler found something other than the `;` it expected, so a missing `;` is reported on what follows it. The second, `Nothing called d is declared here`, comes of the first — looking for the `;`, the compiler skipped the `float d = …` line — so fix the first message first (see [Errors and warnings](../reference/shader-language/errors.md)).
 2. Put the semicolon back. The line says **Compiled** again.
 
 While the code does not compile, every node using it keeps running the last version that did, so a graph never goes black in the middle of a word.
@@ -128,10 +128,10 @@ To use the node in other projects, right-click it in the Explorer and choose **S
 
 ## What next {#what-next}
 
-- [A tour of the language](../reference/custom-nodes/tour.md) — twelve short nodes, from one line to passes that repeat, each building on the last.
-- [Writing your own nodes](../reference/custom-node-language.md#declaring-a-node) — every kind of input and setting a node can declare.
-- [Passes](../reference/custom-node-language.md#passes) — nodes that draw in several steps, such as blurs and growth, and nodes that take and give structures.
-- [The language](../reference/custom-node-language.md#the-language) — types, loops and the built-in functions, such as `hash` and `noise`.
-- [Cookbook](../reference/custom-nodes/examples.md) — complete nodes for noise, cells, warps, blurs, normals and more.
+- [A tour of the language](../reference/shader-language/tour.md) — twelve short nodes, from one line to passes that repeat, each building on the last.
+- [Writing your own nodes](../reference/shader-language.md#declaring-a-node) — every kind of input and setting a node can declare.
+- [Passes](../reference/shader-language.md#passes) — nodes that draw in several steps, such as blurs and growth, and nodes that take and give structures.
+- [The language](../reference/shader-language.md#the-language) — types, loops and the built-in functions, such as `hash` and `noise`.
+- [Cookbook](../reference/shader-language/examples.md) — complete nodes for noise, cells, warps, blurs, normals and more.
 - [Debug a custom node](../how-to/debug-a-custom-node.md) — when a node compiles but draws the wrong thing.
 - [The asset library](../how-to/asset-library.md) — keeping nodes and materials for every project.

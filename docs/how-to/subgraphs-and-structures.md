@@ -43,7 +43,7 @@ A **structure** carries several images on one wire, each a named **field**: the 
 
 Neither Split nor Combine renders anything or holds any memory: each field is read straight from the node that makes it, and a field nothing reads is not made. A structure travels through reroutes like any wire.
 
-A subgraph can take and give structures. Give an input or an output the type **Structure** and list its **Fields** in Properties, each a name and a type. Where a structure meets it, each field it declares is matched to the structure's field of the same id, else of the same name — letter case aside — and a field with no match reads as nothing. **Use the Model Bake maps** declares every map a Model Bake node bakes, by the maps' own ids, so a baked set matches field for field. Custom nodes take and give structures too (see [Passes](../reference/custom-node-language.md#passes), under [Writing your own nodes](../reference/custom-node-language.md)).
+A subgraph can take and give structures. Give an input or an output the type **Structure** and list its **Fields** in Properties, each a name and a type. Where a structure meets it, each field it declares is matched to the structure's field of the same id, else of the same name — letter case aside — and a field with no match reads as nothing. **Use the Model Bake maps** declares every map a Model Bake node bakes, by the maps' own ids, so a baked set matches field for field. Custom nodes take and give structures too (see [Passes](../reference/shader-language.md#passes), under [Writing your own nodes](../reference/shader-language.md)).
 
 ### Structures through any node {#structures-through-nodes}
 
