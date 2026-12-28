@@ -10,6 +10,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 | `width` | `number` | The picture's size in pixels: what Render Image writes, and the frame the 3D View shows. |
 | `height` | `number` |  |
 | `renderer` | `'raster' \| 'raytraced'` |  |
@@ -45,11 +46,13 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `sky` | [`SkySettings`](values.md#skysettings) | A sun and sky's settings: in use in Procedural mode. |
 | `rotation` | `number` | Turn of the map about the vertical axis, in degrees: for a sun and sky, the sun's compass direction. |
 | `fog` | [`FogSettings`](values.md#fogsettings) | The air of the scene: none, a veil by distance, or a medium thinning upward. |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 
 ## LightSettings {#lightsettings}
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 | `kind` | `'directional' \| 'point' \| 'spot' \| 'area'` |  |
 | `position` | [`Vec3`](values.md#vec3) | Where it stands, in the scene's units; a directional light's is only where its gizmo is drawn. |
 | `rotation` | [`Vec3`](values.md#vec3) | Its turn in degrees, as a camera's (Y, then X, then Z): it shines along its own −Z. |
@@ -93,6 +96,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 | `mesh` | [`SceneMesh`](values.md#scenemesh) | A built-in shape, or 'custom' for a model imported into the project. |
 | `model` | `string \| null` | The imported model shown, by id — a custom model's; null for a primitive, or a custom model with none chosen. It is shown where its file puts it and as large as the file made it — a street, a room, a chair at a chair's size — its position, turn and scale about the file's origin. |
 | `position` | [`Vec3`](values.md#vec3) | Where its middle stands, in the scene's units. |
@@ -105,6 +109,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 | `position` | [`Vec3`](values.md#vec3) | Its middle, and its size each way. |
 | `size` | [`Vec3`](values.md#vec3) |  |
 | `mode` | `'detail' \| 'exclude'` |  |
@@ -114,7 +119,12 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 
 | Name | Gives | What it is |
 | --- | --- | --- |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
 | `shape` | `'box' \| 'sphere' \| 'plane' \| 'custom'` | What it stands for. |
+| `reflects` | `'scene' \| 'texture'` | What it reflects (ReflectionSource; showsTexture). |
+| `texture` | `string \| null` | The texture it reflects, an environment's map by its id; null for none, and then it reflects nothing. |
+| `textureRotation` | `number` | The texture's turn about the world's Y, in degrees, and its values' brightness: times 2^EV, in nits — both as an environment's. |
+| `textureExposure` | `number` |  |
 | `position` | [`Vec3`](values.md#vec3) | Its middle, and its size each way along its own axes: a box's; a plane's rectangle (X, Z) and the space above it (Y). |
 | `size` | [`Vec3`](values.md#vec3) |  |
 | `radius` | `number` | A sphere's radius. |
@@ -131,6 +141,16 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `background` | `'environment' \| 'color'` | What its picture shows where no surface is, and the color, for 'color'. |
 | `backgroundColor` | [`Color`](values.md#color) |  |
 | `shadowDistance` | `number` | How far from its capture point a sun's shadows reach in its picture (scene units), as a render profile's Shadow Distance. |
+
+## SceneGroupSettings {#scenegroupsettings}
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `position` | [`Vec3`](values.md#vec3) |  |
+| `rotation` | [`Vec3`](values.md#vec3) |  |
+| `scale` | `number` |  |
+| `inGroup` | [`Entity \| null`](values.md#entity) | The group it is in; null for none. |
+| `category` | `'cameras' \| 'environments' \| 'objects' \| 'lights' \| 'probe-volumes' \| 'reflection-probes'` | The heading it is listed under while it is in no other group. It may hold things of any. |
 
 ## RenderProfileSettings {#renderprofilesettings}
 
@@ -273,6 +293,32 @@ It is a [`Copyable<ProbeVolumeSettings>`](#copyable) and has all that one has.
 
 It is a [`Copyable<ReflectionProbeSettings>`](#copyable) and has all that one has.
 
+## SceneGroupThing {#scenegroupthing}
+
+Things of a scene that move, turn and grow as one. What is in it says so by its `inGroup`: this group's id, or null for none.
+
+It is a [`Copyable<SceneGroupSettings>`](#copyable) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `prefab` | [`Prefab \| null`](#prefab) | The prefab it was placed from; null for a plain group. |
+| `makePrefab(name?: string)` | [`Prefab`](#prefab) | Makes a prefab of what is in it, and it the first placed from that. Cameras and environments are in no prefab. |
+| `applyToPrefab()` | `void` | Gives the prefab what is different here, so that every one placed has it. |
+| `resetToPrefab()` | `void` | Puts all in it back as the prefab has it. |
+| `unpack()` | `void` | Makes it a plain group, that follows the prefab no more. |
+
+## Prefab {#prefab}
+
+Things of a scene kept once, to be placed any number of times. Changed by changing one that is placed, then `applyToPrefab`.
+
+It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `holds` | [`PrefabContent \| null`](values.md#prefabcontent) | What each one placed has in it, about the prefab's own middle; null for one made in this edit. |
+| `placed` | [`SceneGroupThing[]`](#scenegroupthing) | The groups placed from it. |
+| `place(scene: Scene, settings?: Partial<SceneGroupSettings>, name?: string)` | [`SceneGroupThing`](#scenegroupthing) | Places one in a scene. What is in it can be read once the edit is done. |
+
 ## RenderProfile {#renderprofile}
 
 The look a camera is shown through: exposure, color, effects.
@@ -300,6 +346,7 @@ It is a [`Thing`](project.md#thing) and has all that one has.
 | `lights` | [`Light[]`](#light) | The lights of all its groups. |
 | `probeVolumes` | [`Things<ProbeVolumeThing, ProbeVolumeSettings>`](project.md#things) |  |
 | `reflectionProbes` | [`Things<ReflectionProbeThing, ReflectionProbeSettings>`](project.md#things) |  |
+| `groups` | [`Things<SceneGroupThing, SceneGroupSettings>`](project.md#things) | Its groups of things that move together. |
 
 ## Copyable {#copyable}
 

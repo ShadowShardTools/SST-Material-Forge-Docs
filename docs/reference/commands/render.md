@@ -38,7 +38,7 @@ Renders a scene's camera to an image, as **Render Image** does: Raster or Ray Tr
 | `--quality <percent>` | JPEG, WebP and lossy JPEG XL quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
-| `--allow-wgsl` | Draw the render profile's [effects written in WGSL](../shader-language/effects.md#allow-wgsl) that were not allowed in the editor on this computer. Only for a project you trust: one too slow can stop the graphics card. | Left out, and said |
+| `--allow-wgsl` | Draw the render profile's [render effects written in WGSL](../shader-language/render-effects.md#allow-wgsl) that were not allowed in the editor on this computer. Only for a project you trust: one too slow can stop the graphics card. | Left out, and said |
 | `--vary`, `--table` | Render once for each value or row (see [Runs driven from data](../studio-pipeline.md#runs-driven-from-data)); each file gets the values as a suffix. | |
 
 A PNG is 8 bits as the screen shows it. A 16-bit or float format keeps the picture at full precision. `--colorspace` writes it in another space, raw light too: `--raw --colorspace acescg --out shot.exr` for an ACES grade.
@@ -96,7 +96,7 @@ A square picture of each material, on a scene's models, seen by its camera: ever
 | `--size <pixels>` | The pictures' size, 64 to 2048. Several with commas between (`128,512`) picture each in turn, the size added to each file's name: `Granite_128.png`. | 512 |
 | `--out <folder>` | The folder to write them into, one PNG each, named after the material — after its Explorer path where two share a name. | The working folder |
 | `--set`, `--seed`, `--vary`, `--table` | As on `render`; with `--vary` or `--table` each run's pictures go in a folder of its own inside `--out`. | |
-| `--allow-wgsl` | Draw effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
+| `--allow-wgsl` | Draw render effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
 
 **Output.** How many thumbnails were written and where, then each file.
 
@@ -137,7 +137,7 @@ A page for each material, for a studio's wiki or a library's catalogue, written 
 | `--size <pixels>` | The pictures' size, 64 to 1024. | 256 |
 | `--set <input=value>` | An input's value for the pictures, as on `render`. | |
 | `--seed <n>` | The material's Seed for the pictures, as on `render`. | |
-| `--allow-wgsl` | Draw effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
+| `--allow-wgsl` | Draw render effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
 
 **Output.** How many pages were written and where, then the index and each page. With `--json` the `result` gives each material's page, HTML page and picture.
 
@@ -173,7 +173,7 @@ Every material, or those named, pictured on a scene's models in one grid image, 
 | `--quality <percent>` | JPEG, WebP and lossy JPEG XL quality, 1 to 100. | 92 |
 | `--set <input=value>` | A material input's value for this run only. Repeatable. | |
 | `--seed <n>` | The material's Seed for this run only, 0 to 1000: every node's Seed that is not exposed follows it. | |
-| `--allow-wgsl` | Draw effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
+| `--allow-wgsl` | Draw render effects written in WGSL that were not allowed, as on `render`. | Left out, and said |
 
 The sheet is at most 16384 pixels a side; a larger one is refused before anything is rendered, saying to give a smaller `--size` or other `--columns`.
 

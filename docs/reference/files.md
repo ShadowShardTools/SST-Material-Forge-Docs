@@ -11,7 +11,9 @@ sidebar_position: 8
 | **Project** `.sstmfproj` | The whole workspace: every package with its materials, subgraphs, profiles, custom nodes and imported files; the scenes, render profiles and baked probes; and what the project keeps so it opens fast — models converted for drawing, every material's maps as last evaluated | **File → Save project** (<kbd>Ctrl</kbd>+<kbd>S</kbd>) |
 | **Package** `.sstmfpkg` | One package on its own, with everything it uses, to hand to someone else or add to another project. No scenes or render profiles | Right-click a package → **Export package…**; **Save to Asset Library** |
 | **Theme pack** `.sstmftheme` | One theme: its colors, style, icons, fonts and stylesheet | **Export theme…** on the Appearance page (see [Theme the app](../how-to/theme-the-app.md#share-a-theme)) |
-| **Custom node** `.sstmfsl` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./shader-language.md)) |
+| **Custom node** `.sstmfcn` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./shader-language.md)) |
+| **Render effect** `.sstmfre` | One render effect's code, as plain text | Right-click a render effect → **Export effect…** (see [Writing your own render effects](./shader-language/render-effects.md)) |
+| **Material shader** `.sstmfsl` | One material shader's code, as plain text | Right-click a material shader → **Export shader…** (see [Writing your own material shaders](./shader-language/material-shaders.md)) |
 | **Plugin** `.zip` | A plugin: its code and what it says of itself, for the desktop app to install | **Save as file…** or **Save to asset library** on the Plugins page (see [Write a plugin](../how-to/write-a-plugin.md#sharing)) |
 | **Settings file** `.json` | Every setting, the shortcuts and your themes — or the shortcuts alone. No project and no material | **Export all settings…** on the Backup page; **Export keys…** on the Shortcuts page (see [Backup](./settings/backup.md)) |
 
@@ -50,9 +52,11 @@ Each year of the app is an application of its own, installed beside the one befo
 | Fonts | `.ttf`, `.otf`, `.woff`, `.woff2` | **Import files…** |
 | Color LUTs | `.cube`, a 3D table | **Import files…** |
 | Light profiles | `.ies` | **Import files…** |
-| Custom nodes | `.sstmfsl` | **Import files…** |
+| Custom nodes | `.sstmfcn` | **Import files…** |
+| Render effects | `.sstmfre` | **Import files…** |
+| Material shaders | `.sstmfsl` | **Import files…** |
 
-Each is imported with **Import files…** — on a package, its **Custom Nodes**, its **Resources** or a folder of Resources in the Explorer — or by dropping the file on the Explorer, and filed in its kind's folder by its name. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
+Each is imported with **Import files…** — on a package, its **Custom Nodes**, **Render Effects** or **Material Shaders**, its **Resources** or a folder of Resources in the Explorer — or by dropping the file on the Explorer, and filed in its kind's folder by its name. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
 
 ## Files the app writes {#files-written}
 

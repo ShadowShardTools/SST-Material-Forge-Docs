@@ -8,7 +8,7 @@ The **Explorer** lists everything the project holds, as a tree. Its **Scenes** s
 
 There is one Explorer. It starts at the left of the editor; **Window → Explorer** brings it back if it was closed, and its tab can be moved, floated or moved to a window of its own like any panel's (see [Arranging the workspace](../../../get-started/the-interface.md#arranging-the-workspace)).
 
-![The Explorer with a project open: the Scenes section above, the scene opened to its Cameras, Environments, Models, Lights, Light Probes and Reflection Probes headings and Render Profiles after it; the Packages section below, the package opened to its folders](/img/guide/explorer/explorer-overview.png)
+![The Explorer with a project open: the Scenes section above, the scene opened to its Cameras, Environments, Objects, Lights, Light Probes and Reflection Probes headings and Render Profiles after it; the Packages section below, the package opened to its folders](/img/guide/explorer/explorer-overview.png)
 
 The rest of this part of the guide covers each part in detail:
 
@@ -27,8 +27,8 @@ A project file holds both sections. Each kind of thing is explained in its own p
 
 | Section | Holds | Read about it in |
 | --- | --- | --- |
-| **Scenes** | The scenes, each with its **Cameras**, **Environments**, **Models**, **Lights** (in light groups), **Light Probes** and **Reflection Probes**; then the project's **Render Profiles** | [Scenes](../../../concepts/scenes/index.md), [Models](../../../concepts/scenes/models.md), [Cameras](../../../concepts/scenes/cameras.md), [Lights](../../../concepts/scenes/lights.md), [Environments and fog](../../../concepts/scenes/environments-and-fog.md), [Probes](../../../concepts/scenes/probes.md), [Render profiles](../../../concepts/scenes/render-profiles.md) |
-| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Profiles**, **Custom Nodes** and **Resources** folders — each listed once it holds something | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../shader-language.md) |
+| **Scenes** | The scenes, each with its **Cameras**, **Environments**, **Objects** (its models), **Lights** (in light groups), **Light Probes** and **Reflection Probes**; then the project's **Render Profiles** | [Scenes](../../../concepts/scenes/index.md), [Models](../../../concepts/scenes/models.md), [Cameras](../../../concepts/scenes/cameras.md), [Lights](../../../concepts/scenes/lights.md), [Environments and fog](../../../concepts/scenes/environments-and-fog.md), [Probes](../../../concepts/scenes/probes.md), [Render profiles](../../../concepts/scenes/render-profiles.md) |
+| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Profiles**, **Custom Nodes**, **Render Effects**, **Material Shaders** and **Resources** folders — each listed once it holds something | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../shader-language.md) |
 
 A new project has one scene, **Default Scene**, and one package, **New Package**, holding one material, **New Material**, to build in. A project may hold any number of each, and a package is the unit that travels between projects: **Export package…** writes one as a file of its own, and **Import package…** adds one to this project.
 
@@ -56,7 +56,7 @@ One thing is picked at a time across the Explorer and the 3D View: picking a row
 | An imported model (in Resources) | How its file is read ([Model import](../../properties/model-import.md)) | — |
 | Any other imported file | What it is and where it came from ([Imported file](../../properties/file.md)) | — |
 | A custom node | Nothing of its own | A Code panel opened from **Window → Code** shows its source; **Edit source** opens one of its own ([Code](../code.md)) |
-| A scene, a folder under it, or its Cameras, Environments, Models or Lights heading | Nothing of its own: a scene's settings are its things' | The 3D Views go on showing what they show: double-click a scene, or choose **Open**, to show it |
+| A scene, a folder under it, or its Cameras, Environments, Objects or Lights heading | Nothing of its own: a scene's settings are its things' | The 3D Views go on showing what they show: double-click a scene, or choose **Open**, to show it |
 | A camera, its Focus Point or Orbit Point | [Camera](../../properties/camera.md), [Focus point](../../properties/focus-point.md), [Orbit point](../../properties/orbit-point.md) | The views go on as they were: right-click the camera and choose **Look through**, or choose it at the foot of a 3D View |
 | An environment | [Environment](../../properties/environment.md) | — |
 | A model | [Model](../../properties/model.md) | Its handles in a 3D View showing its scene |
@@ -86,12 +86,13 @@ Linked files are explained in [Linked files](../../../how-to/images-and-resource
 | To | Do this |
 | --- | --- |
 | Make a material | Right-click the package, **Materials** or any material → **New** › **Material**: it opens in the graph |
+| Make a variant of a material | Right-click the material → **Create variant**: the same graph with settings of its own (see [Variants](../../../how-to/material-settings-and-presets.md#variants)) |
 | Import textures and other files | Right-click the package, **Resources** or one of its folders → **Import files…**, or drop the files from your system onto the Explorer: each is filed in its kind's folder |
 | Make an image an environment map or a cookie | Click it and set **Texture Type** in its Properties to **Environment** or **Cookie** (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)) |
-| Put a material on a model | Drag the material onto the model in the 3D View, or onto the model's row under **Models** |
+| Put a material on a model | Drag the material onto the model in the 3D View, or onto the model's row under **Objects** |
 | Use a texture, subgraph or custom node in a graph | Drag its row onto the graph |
 | Show another scene | Double-click it, or drag it onto a 3D View |
 | Add a light | Right-click the scene → **New light** → the kind |
-| Tidy a busy scene | Right-click its **Models** heading → **New folder**, then drag models onto the folder |
+| Tidy a busy scene | Right-click its **Objects** heading → **New folder**, then drag models onto the folder |
 | Delete several things at once | <kbd>Ctrl</kbd>-click or <kbd>Shift</kbd>-click them, then press <kbd>Delete</kbd> |
 | Take something back | **Edit → Undo** (<kbd>Ctrl</kbd>+<kbd>Z</kbd>): every change made in the Explorer is a step of undo |

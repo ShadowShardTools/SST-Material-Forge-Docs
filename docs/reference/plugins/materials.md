@@ -184,7 +184,7 @@ The size of a material's own images, each way, how finely each of their values i
 | `width` | `number` |  |
 | `height` | `number` |  |
 | `precision` | `'byte' \| 'half' \| 'float32'` |  |
-| `shader` | [`MaterialShader \| null`](values.md#materialshader) | Given by its id or its name; that of one your plugin brings copies it into the project. |
+| `shader` | [`ShaderChoice \| null`](values.md#shaderchoice) | Given by its id or its name; that of one your plugin brings copies it into the project. |
 
 ## Material {#material}
 
@@ -199,6 +199,9 @@ It is a [`Thing<MaterialSettings>`](project.md#thing) and has all that one has.
 | `inputValues` | [`Record<string, InputValue>`](values.md#inputvalue) | What its inputs are set to, by their ids: as a preset has it. |
 | `presets` | [`Presets`](#presets) |  |
 | `preset` | [`Preset \| null`](#preset) | The preset applied last, though inputs may have been set otherwise since; null for none. |
+| `variantOf` | [`Material \| null`](#material) | The material it is a variant of; null for one that is none. A variant has that one's nodes and inputs, and what each input is set to there, but for what is set in it: `variant.inputs[0].set({ current: … })`, or null to follow again. |
+| `variants` | [`Material[]`](#material) | The variants made of it, not those made of them. |
+| `addVariant(name: string)` | [`Material`](#material) | Makes a variant of it, in its folder. |
 | `groups` | [`Groups`](#groups) | Its groups and its comments. |
 | `comments` | [`Things<GraphNote, NoteSettings>`](project.md#things) |  |
 | `maps()` | [`Promise<MaterialMap[]>`](#materialmap) | The maps an export of it makes: those something is wired to. |

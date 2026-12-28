@@ -11,6 +11,7 @@ sidebar_position: 4
 | In the view | What it picks |
 | --- | --- |
 | Click a model | The whole model: outlined, with handles, its settings in Properties |
+| Click something in a [group](../../../concepts/scenes/index.md#groups) | The outermost group it is in, all its models outlined; click it again for the thing itself |
 | Double-click a model | The mesh of it under the pointer, with handles of its own |
 | Click a light's icon | The light, its shape handles shown on it |
 | Click a camera's icon | That camera; the one the view looks through, or stands at, is not drawn |
@@ -77,6 +78,7 @@ The **Grid** is the ground at height 0: lines a centimetre, ten centimetres, a m
 | --- | --- | --- | --- |
 | A model | Yes | Yes | Yes |
 | A mesh of a model (double-click) | Yes, from its own middle; kept as its place within the model | Yes | Yes, along its own axes |
+| A group | Yes, all it holds carried with it | Yes, about its own place | Yes, the same along every axis, whichever is dragged |
 | A light | Yes; an anchored light moves about its point | Yes; an anchored light swings about its point | — |
 | Another camera | Yes | Yes | — |
 | An orbit point | Yes, its camera carried with it | Yes, its camera turned about it, level | — |

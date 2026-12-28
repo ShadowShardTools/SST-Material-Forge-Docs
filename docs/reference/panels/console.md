@@ -4,7 +4,7 @@ description: The Console panel, control by control — its toolbar, levels, sour
 sidebar_position: 9
 ---
 
-The Console lists what the editor says as you work — problems it caught, notices it showed, work begun and finished, custom nodes' compile messages and the commands run — and its input line runs commands on the open project. This page names every part of it. How to read, filter, copy and share what it says is on [Console](../console.md); what its input line runs, on [Console commands](../console-commands.md).
+The Console lists what the editor says as you work — problems it caught, notices it showed, work begun and finished, the compile messages of custom nodes, render effects and material shaders, and the commands run — and its input line runs commands on the open project. This page names every part of it. How to read, filter, copy and share what it says is on [Console](../console.md); what its input line runs, on [Console commands](../console-commands.md).
 
 ![The Console with an error, a warning, information and verbose lines, the toolbar's level buttons counting each](/img/guide/console/console-panel.png)
 
@@ -36,8 +36,8 @@ Every line has one of four levels. The level buttons show and hide them; a line'
 
 | Level | What it means for you | Said by |
 | --- | --- | --- |
-| **Error** | Something failed: it did not happen, or did not finish. Read it, and its details | Problems the editor caught, error notices, custom nodes that do not compile, commands that failed or could not be read |
-| **Warning** | It happened, but not wholly as asked: something was left out, skipped, retried or cancelled. Worth a look | Problems the editor got past, warning notices, custom nodes' warnings, options a command left out, commands cancelled |
+| **Error** | Something failed: it did not happen, or did not finish. Read it, and its details | Problems the editor caught, error notices, code that does not compile, commands that failed or could not be read |
+| **Warning** | It happened, but not wholly as asked: something was left out, skipped, retried or cancelled. Worth a look | Problems the editor got past, warning notices, warnings about code, options a command left out, commands cancelled |
 | **Info** | News, nothing wrong: a notice, work finished with how long it took, a command typed and its result | Notices, work finished, a custom node compiling again, commands |
 | **Verbose** | Work as it began, and the fine detail of a failure — the trail that leads to a problem. Dimmed, and hidden to begin with | Work started, a failed command's stack |
 
@@ -49,6 +49,8 @@ Every line has one of four levels. The level buttons show and hide them; a line'
 | **Notice** | A notice the editor showed you, kept here after it has gone from view, with what it listed as details. A notice of success is **Info** |
 | **Activity** | Work begun — `Saving project: started`, **Verbose** — and finished, with how long it took: `Saving project: finished in 1.3 s`, **Info** |
 | **Custom node** | A custom node's compile messages, as `‹node›, line ‹line›:‹column›: ‹message›`, once its code has not changed for a second; `‹node›: compiles without problems` when a node that had messages has none |
+| **Render effect** | A render effect's compile messages, said as a custom node's are |
+| **Material shader** | A material shader's compile messages, said as a custom node's are |
 | **Command** | A line run from the input line — `> export --out maps` — then everything it says, its result last (see [Console commands](../console-commands.md)) |
 | **Plugin** | What a plugin writes, or what went wrong in it, after the plugin's name (see [Plugins](../settings/plugins.md)) |
 
@@ -73,7 +75,7 @@ A link goes to what the line is about:
 | A link to | Clicking it | Pointing at it says |
 | --- | --- | --- |
 | A material, or a node in one | Opens the material in the graph and in Properties; a node is selected and framed | **Show ‹name›** |
-| A custom node | Opens its code in a Code panel | **Show ‹name›'s source** |
+| A custom node, a render effect or a material shader | Opens its code in a Code panel | **Show ‹name›'s source** |
 | A file a command wrote or found missing | Shows it in its folder, desktop app only | **Show ‹path› in its folder** |
 
 A link to something no longer in the project — a node deleted, another project opened — is struck through and cannot be clicked: pointing at it says **‹name› is no longer in the project**. In a browser, a file's link is shown as its name only, in plain text: a browser cannot show a file in its folder, so there is nothing to click.

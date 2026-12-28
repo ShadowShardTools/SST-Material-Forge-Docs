@@ -1,6 +1,6 @@
 ---
 title: Material settings and presets
-description: Inputs a material offers, and named presets of their values.
+description: Inputs a material offers, named presets of their values, and variants — materials that share a graph and are set differently.
 sidebar_position: 1
 ---
 
@@ -28,3 +28,28 @@ In the material's Properties, its inputs appear under **Settings**, below the pr
 - A star after the name — **Worn\*** — means the settings have changed since that preset was chosen. Updating the preset keeps them and takes the star away; choosing another preset replaces them.
 - The three buttons beside the dropdown act on the chosen preset: the tick **updates** it with the current settings, the pencil **renames** it, and the bin **deletes** it. None of them apply to Default.
 - Presets and the current settings are saved with the project, so one material can carry several looks — rusted, painted, wet — without copying it. A preset changes settings only; the nodes are left as they are built.
+
+## Variants {#variants}
+
+A material has one set of settings at a time, the same wherever it is shown. To have a clean wall and a worn one in the same scene, make a **variant**: a material with no graph of its own. It names the material it is made from and keeps only what you set differently in it; the graph, and every other setting, are that material's, and follow it as it changes.
+
+1. Right-click the material in the Explorer and choose **Create variant**, then type its name. It is listed under the material, and Properties shows it.
+2. Change its **Settings** in Properties. Each one you change is the variant's own, and shows an arrow that gives it back to the material. The others change with the material.
+3. Put it on a model, a mesh or a slot as you would any material. It is baked and exported as one too.
+
+![Properties showing a variant: the material it is made from under Variant Of, and one setting of its own, with its reset arrow](/img/guide/properties/material-variant.png)
+
+| | What a variant does |
+| --- | --- |
+| Its graph | Is the graph of the material it is made from. With a variant open, the graph shows and edits that material's nodes, and every variant of it changes too; the Node View and 3D View show the variant |
+| Width, Height, Precision and Seed | Follow the material until you set them in the variant. Each has its reset |
+| Shader | Is the material's, and is changed there |
+| An input added to the material, or taken away | Is added to its variants, or taken away |
+| An input's default, or its setting in the material, changed | Changes in every variant that has not set that input |
+| A variant of a variant | Follows the variant it is made from, and through it the material |
+| Presets | A variant has presets of its own. Its **Default** has nothing set: every input as the material has it |
+| Deleting the material | Its variants become materials of their own, with a copy of the graph, looking as they did |
+| Moving the material | Its variants go with it. They stay beside it, so a variant is not dragged to another folder alone |
+| Saving a variant alone | Saved to the Asset Library by itself, it is kept as a whole material |
+
+Use a **preset** to keep several looks of one material and show one at a time, and a **variant** to show several at once. Each variant shown has maps of its own, so ten variants in a scene take as much GPU memory as ten materials: give those seen from far away a smaller size.

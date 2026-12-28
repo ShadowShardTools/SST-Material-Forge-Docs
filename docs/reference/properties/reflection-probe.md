@@ -14,10 +14,16 @@ A setting changed from a new probe's shows a reset arrow beside its name; **Name
 | --- | --- | --- |
 | Name | The probe's name, as the Explorer shows it. | Reflection Probe |
 | Shape | **Box**: a room, its reflection corrected to the box. **Sphere**: the same, corrected to a sphere. **Plane**: a floor, a mirror or water — a rectangle facing its own +Y, its picture what it reflects of the scene seen from its Capture Offset above it. **Custom**: a room of any outline — a hexagon, an L — its walls straight up, its corners dragged in the 3D View. | Box |
+| Reflects | **Scene**: what is seen from inside the probe, captured and baked. **Texture**: an environment texture of your own, as if it lay all around the probe; it is never baked. Not shown for a plane, which always reflects the scene. | Scene |
+| Texture | The environment texture it reflects: drop one from the Explorer, or pick one of the project's or the asset library's. With none, the probe reflects nothing of its own, and the models show what they would without it. Shown when Reflects is Texture. | None: reflects nothing |
+| Rotation | Turns the texture about the scene's up, in degrees, the way an environment's Rotation does. 0 to 360. Shown when Reflects is Texture. | 0 |
+| Exposure | How bright the texture is, the way an environment's Exposure is: its values times 2 to this power, in nits. −10 to 20 EV. Shown when Reflects is Texture. | 13.00 EV |
 | Edge Fade | How far in from its edge its reflection fades out to what is about it; for a plane, how far in from the rectangle's sides, and how far off the plane surfaces still take it. 0 to 100. | 0.5 |
 | Priority | Which probe wins where probes overlap: the higher; of the same, the smaller. −100 to 100. | 0 |
-| Intensity | How bright what it reflects is: 1 as it was baked. 0 to 8. | 1 |
+| Intensity | How bright what it reflects is: 1 as it was baked, or as its texture is at its Exposure. 0 to 8. | 1 |
 | Fit to Shape | Lines what it reflects up with its shape — the room it stands for, or the space above a plane — so a wall's reflection is where the wall is. Off, it is seen as far off, as an environment is. | On |
+
+![The Reflection probe section of a probe that reflects a texture: Reflects set to Texture, and under it Texture, Rotation and Exposure](/img/guide/properties/reflection-probe-texture.png)
 
 ## Transform {#transform}
 
@@ -40,6 +46,8 @@ Shown for a custom shape. In the 3D View, drag the outline's corners on its floo
 | **Add corner** | A button under the corners that adds one halfway along the last side, back to the first. Shown while there are fewer than 32. | — |
 
 ## Capture {#capture}
+
+A probe that reflects a texture captures nothing: this section is then called **Picture** and shows **Resolution** alone. The other settings, and the picture baked last, are kept for when **Reflects** is **Scene** again.
 
 | Setting | What it does | Default |
 | --- | --- | --- |

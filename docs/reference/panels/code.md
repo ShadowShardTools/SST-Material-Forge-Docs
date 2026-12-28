@@ -4,7 +4,7 @@ description: The Code panel, where a custom node's code is edited and compiled a
 sidebar_position: 6
 ---
 
-The Code panel edits the code of a custom node — a node written in the editor's own language (see [Writing your own nodes](../shader-language.md), or start with [A tour of the language](../shader-language/tour.md)). A moment after you stop typing it compiles the code, and every graph using the node shows the result. Code that does not compile never breaks a graph: the node goes on running the last version that compiled, and the panel says what is wrong and where.
+The Code panel edits the code of a custom node — a node written in the editor's own language (see [Writing your own nodes](../shader-language.md), or start with [A tour of the language](../shader-language/tour.md)). [Render effects](../shader-language/render-effects.md) and [material shaders](../shader-language/material-shaders.md) are edited in it too, and all this page says of a node goes for them: only where each is kept and used differs. A moment after you stop typing it compiles the code, and every graph using the node shows the result. Code that does not compile never breaks a graph: the node goes on running the last version that compiled, and the panel says what is wrong and where.
 
 ![A Code panel holding a custom node's code, its status line saying it compiled](/img/guide/custom-nodes/code-panel.png)
 
@@ -29,11 +29,11 @@ From top to bottom:
 
 ## Opening it {#opening-it}
 
-- Right-click a node under **Custom Nodes** in the Explorer and choose **Edit source**: a Code panel opens for that node and stays on it, whatever is picked afterwards. The first opens to the right of the graph panel, where what the code draws can be watched as you type; each one after it opens as a tab beside the other Code panels. **Edit source** on a node that already has its panel brings that panel forward rather than opening a second.
+- Right-click a custom node, a render effect or a material shader in the Explorer and choose **Edit source**: a Code panel opens for that node and stays on it, whatever is picked afterwards. The first opens to the right of the graph panel, where what the code draws can be watched as you type; each one after it opens as a tab beside the other Code panels. **Edit source** on a node that already has its panel brings that panel forward rather than opening a second.
 - A custom node's link in the [Console](./console.md) opens its code the same way.
-- **Window → Code** opens a Code panel that shows whichever custom node is picked in the Explorer, following the pick. Each use of it opens another panel.
+- **Window → Code** opens a Code panel that shows whichever custom node, render effect or material shader is picked in the Explorer, following the pick. Each use of it opens another panel.
 
-The tab is titled with the node's name, and follows it when the node is renamed. A panel that follows the pick, with no custom node picked, says *Select a node in the Custom Nodes folder to edit its source here.* A panel kept for a node that has since been deleted, or that belongs to a project no longer open, says *The node this editor showed is no longer in the project.*; it shows the node again if the deletion is undone.
+The tab is titled with the node's name, and follows it when the node is renamed. A panel that follows the pick, with no custom node picked, says *Select a custom node, render effect or material shader in the Explorer to edit its source here.* A panel kept for a node that has since been deleted, or that belongs to a project no longer open, says *What this editor showed is no longer in the project.*; it shows the node again if the deletion is undone.
 
 Double-clicking a custom node in the Explorer renames it, as it does any row; its code opens only with **Edit source**.
 
@@ -42,7 +42,7 @@ Double-clicking a custom node in the Explorer renames it, as it does any row; it
 | Button | What it does |
 | --- | --- |
 | **Save to Asset Library** | Keeps the node's code in your asset library, under the node's name, where every project offers it under **Custom › My Library** in the node menu. Once your library has a node of that name the button is **Update in Asset Library**, as in the Explorer's menu, and replaces it without asking. The message that follows says **Updated** when a node of yours was replaced, and **Saved** otherwise — a built-in node of the same name is never replaced, and stays beside yours |
-| **Export as .sstmfsl** | Writes the code as a file of its own, named after the node: the desktop app asks where, a browser downloads it |
+| **Export as .sstmfcn** | Writes the code as a file of its own, named after the node — `.sstmfre` for a render effect, `.sstmfsl` for a material shader: the desktop app asks where, a browser downloads it |
 
 Both use the code as it is in the editor, including what was typed a moment ago. The Explorer's menu on the node has both too, and **Remove from Asset Library** (see [Explorer](./explorer/menus.md#package-menus)); [Using the asset library](../../how-to/asset-library.md) says how the library is laid out.
 
@@ -186,7 +186,7 @@ The Code panel keeps its own undo history while you type: <kbd>Ctrl</kbd>+<kbd>Z
 - It lasts while the panel shows the node. Closing the panel ends it, and so does a panel that follows the pick moving to another node: opened again, the code starts with no history.
 - Code changed from outside the panel — by another Code panel on the same node — replaces what the panel shows, as one step its own undo can take back.
 
-To keep a version to come back to, export it (**Export as .sstmfsl**), or save it to your asset library under another name.
+To keep a version to come back to, export it (**Export as .sstmfcn**), or save it to your asset library under another name.
 
 ## Where the code is kept {#where-the-code-is-kept}
 
@@ -322,7 +322,7 @@ The editor does not fold blocks away, wrap long lines, rename a name everywhere 
 | The completion list does not offer my own names | It offers the language's words only |
 | What I type goes in at several places | There are several cursors — <kbd>Ctrl</kbd>-click, <kbd>Ctrl</kbd>+<kbd>D</kbd> or **All** added them. Press <kbd>Esc</kbd> to go back to one |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> types a character | Your layout's right <kbd>Alt</kbd> types characters; use the other <kbd>Alt</kbd>, or click the line |
-| The panel says *Select a node in the Custom Nodes folder…* | It follows the Explorer's pick, and no custom node is picked. Pick one, or open the node with **Edit source** |
+| The panel says *Select a custom node, render effect or material shader…* | It follows the Explorer's pick, and no custom node is picked. Pick one, or open the node with **Edit source** |
 | The panel says *The node this editor showed is no longer in the project.* | The node was deleted, or another project is open. Undo the deletion, or close the panel |
 | A message says a pass *could not be built for the GPU* | A fault in the editor's compiler, not in your code (see [When the GPU refuses it](../../how-to/debug-a-custom-node.md#gpu-refuses)) |
 

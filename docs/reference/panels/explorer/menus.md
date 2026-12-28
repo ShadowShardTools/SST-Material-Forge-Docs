@@ -21,20 +21,24 @@ What a menu offers follows from where the row is. A row that is not a folder off
 
 | Row | Entries |
 | --- | --- |
-| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**, or **Save to Asset Library as new** and **Update in Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
-| **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material or folder, then **Save to Asset Library** — and on a material **Make picture** — **Rename** and **Delete** |
+| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **Render effect**, **Material shader**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**, or **Save to Asset Library as new** and **Update in Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
+| **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material, **Create variant**; on a material or folder, then **Save to Asset Library** — and on a material **Make picture** — **Rename** and **Delete** |
 | **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **New** › **Subgraph** |
 | **Profiles** | **New** › **Material profile** or **Subgraph profile** |
 | **Material Profiles**, or a folder in it | **New** › **Material profile** or **Folder**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
 | **Subgraph Profiles**, or a folder in it | **New** › **Subgraph profile** or **Folder**; on a folder, as above |
 | A profile | **New** › **Material profile** or **Subgraph profile** (as its folder) or **Folder**, **Save to Asset Library**, **Rename**, **Duplicate**, **Delete** |
-| **Custom Nodes**, or a folder in it | **New** › **Custom node**, **View effect**, **Material shader** or **Folder**, **Open Asset Library folder** (desktop app), **Import files…**, **Link files…** (desktop app); on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
-| A custom node | What Custom Nodes offers, then **Edit source**, **Export node…**, **Save to Asset Library** — or, once it is kept there, **Update in Asset Library** and **Remove from Asset Library** — then **Rename**, **Delete** |
+| **Custom Nodes**, or a folder in it | **New** › **Custom node** or **Folder**, **Open Asset Library folder** (desktop app), **Import files…**, **Link files…** (desktop app); on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| **Render Effects**, or a folder in it | As Custom Nodes, with **New** › **Render effect** |
+| **Material Shaders**, or a folder in it | As Custom Nodes, with **New** › **Material shader**, then what to start from |
+| A custom node, a render effect or a material shader | What its folder offers, then **Edit source**, **Export node…** (**Export effect…**, **Export shader…**), **Save to Asset Library** — or, once it is kept there, **Update in Asset Library** and **Remove from Asset Library** — then **Rename**, **Delete** |
+| **Prefabs**, or a folder in it | **New** › **Folder**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
+| A prefab | **Place in scene** while a 3D View shows one; **New** › **Folder**; **Save to Asset Library**; **Rename**, **Delete** |
 | **Resources** | **Import files…** and, in the desktop app, **Link files…** — files of every kind, each filed in its own folder |
 | **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** or **IES Profiles**, or a folder in one | **New** › **Folder**; **Import files…** and, in the desktop app, **Link files…**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
 | An imported file | **New** › **Folder**, **Import files…** and **Link files…** as its folder offers them; then **Save to Asset Library**; in the desktop app **Link to file**, or **Keep file in project** for a linked one; then **Rename**, **Delete** |
 
-![The right-click menu of a material: New, Save to Asset Library, Make picture, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
+![The right-click menu of a material: New, Create variant, Save to Asset Library, Make picture, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
 
 ### What each entry does {#package-entries}
 
@@ -42,7 +46,9 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | --- | --- |
 | **Export package…** | Writes the package as a file of its own (`.sstmfpkg`), with everything it uses, to hand to someone or use in another project (see [Saving, opening and exporting](../../../how-to/saving-and-exporting.md)) |
 | **Import package…** | Asks for a package file and adds it to the project as another package |
-| **Save to Asset Library** | Keeps a copy in your [Asset Library](../asset-library.md) for other projects. An imported file is kept as its file; a package, a material, a subgraph, a profile or a folder of your own is kept as a package, with everything it uses; a material, subgraph or profile that uses nothing else is listed there as itself. Not offered on a package's own folders. On something that is in the library already it says **Save to Asset Library as new**, beside **Update in Asset Library** |
+| **Save to Asset Library** | Keeps a copy in your [Asset Library](../asset-library.md) for other projects. An imported file is kept as its file; a package, a material, a subgraph, a profile, a prefab or a folder of your own is kept as a package, with everything it uses; a material, subgraph, profile or prefab that uses nothing else is listed there as itself. Not offered on a package's own folders. On something that is in the library already it says **Save to Asset Library as new**, beside **Update in Asset Library** |
+| **Create variant** | Makes a [variant](../../../how-to/material-settings-and-presets.md#variants) of the material, listed under it and ready to name: the same graph, set differently in what you set in it |
+| **Place in scene** | Places the prefab in the scene the 3D View shows, picks it and frames it (see [Prefabs](../../../concepts/scenes/index.md#prefabs)) |
 | **Make picture** | Pictures the material on a sphere, for the windows that choose a material and for the Asset Library once it is saved there (see [Pictures of materials](../../../how-to/asset-library.md#pictures)). Choose it again after changing the material |
 | **New** | A submenu of everything that can be made where you right-clicked, each described below |
 | **Material** / **Subgraph** | A new graph, **New Material** or **New Subgraph** (numbered if the name is taken), holding only its Output node, opened in the graph panel at once. Not named at once: double-click it or press <kbd>F2</kbd> to name it |
@@ -50,12 +56,14 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Custom node** | A new custom node, **New Node**: a small working node to start from. Not named at once. Right-click it for **Edit source** to write it |
 | **Open Asset Library folder** | Shows the Asset Library's folder in your system's file browser (desktop app) |
 | **Edit source** | Opens the node's code in a [Code](../code.md) panel of its own |
-| **Export node…** | Writes the node's code as a `.sstmfsl` file |
+| **Export node…** | Writes the node's code as a `.sstmfcn` file |
+| **Export effect…** | Writes the render effect's code as a `.sstmfre` file |
+| **Export shader…** | Writes the material shader's code as a `.sstmfsl` file |
 | **Update in Asset Library** | Saves the row in place of the asset it came from, or was saved as, which keeps its folder, tags and notes. Asks first where that was changed in the library since. Offered where the asset is there, not as one of a set, in a library that can be changed |
 | **Update from Asset Library** | Makes the row, and all it uses, as the library now has it. Offered where the library has a newer version, which the row's note, *newer in library*, says too. One step of undo (see [Update what came from the library](../../../how-to/asset-library.md#newer)) |
 | **Update in Asset Library** / **Remove from Asset Library**, on a custom node | A custom node kept in the Asset Library is kept by its name: **Update** writes this node's code over it, **Remove** takes it out of the library. The node in the project stays |
-| **Import files…** | Asks for files of any kind the editor reads — images, models, fonts, SVG drawings, `.cube` LUTs, `.ies` profiles and custom nodes (`.sstmfsl`) — and imports each as what its name says it is, kept inside the project: into the folder right-clicked when that is a folder for its kind (or a folder of yours in one), else into its kind's folder of the same package. Every image comes in as a texture (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)). A file of no kind the editor imports, or a package, is left out and a notice says so. However many you choose, of however many kinds, the import is one step of undo (see [Images and resources](../../../how-to/images-and-resources.md#environment-maps-and-fonts)) |
-| **Link files…** | As **Import files…**, but each file is linked to where it is on disk instead of kept in the project (desktop app; see [Linked files](../../../how-to/images-and-resources.md#linked-files)). A custom node is text kept in the project, so a `.sstmfsl` chosen here is imported as usual |
+| **Import files…** | Asks for files of any kind the editor reads — images, models, fonts, SVG drawings, `.cube` LUTs, `.ies` profiles, custom nodes (`.sstmfcn`), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) — and imports each as what its name says it is, kept inside the project: into the folder right-clicked when that is a folder for its kind (or a folder of yours in one), else into its kind's folder of the same package. Every image comes in as a texture (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)). A file of no kind the editor imports, or a package, is left out and a notice says so. However many you choose, of however many kinds, the import is one step of undo (see [Images and resources](../../../how-to/images-and-resources.md#environment-maps-and-fonts)) |
+| **Link files…** | As **Import files…**, but each file is linked to where it is on disk instead of kept in the project (desktop app; see [Linked files](../../../how-to/images-and-resources.md#linked-files)). A custom node, a render effect and a material shader are text kept in the project, so one chosen here is imported as usual |
 | **Link to file** / **Keep file in project** | Links an imported file to its file on disk, or puts its file back inside the project. Offered only where the editor knows where the file is |
 | **Folder** | A folder of your own, **New Folder**, inside the folder right-clicked (or the one holding the row), named at once. Not offered on a package, Profiles or Resources: folders go inside their folders |
 | **Rename** | Opens the row's name to type |
@@ -67,25 +75,28 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | Row | Entries |
 | --- | --- |
 | A scene | **Open** — or **Stop using in 3D View** while it is shown; **New camera**, **New environment**, **New model** ▸, **New light** ▸; **Rename**, **Duplicate**, **Reset**; **Delete** (greyed out on the project's last scene) |
-| **Cameras** | **New camera**, **New folder** |
+| **Cameras** | **New camera**, **New group**, **New folder** |
 | A camera | **Look through**, **Move to view**, **Render image…**; **Rename**, **Duplicate**; **Delete** (greyed out on the scene's last camera); **Move to folder** ▸ while Cameras has folders |
 | **Focus Point** | **Move to the model’s middle** |
 | **Orbit Point** | **Move to model** ▸, listing the scene's models (greyed out while it has none) |
-| **Environments** | **New environment**, **New folder** |
+| **Environments** | **New environment**, **New group**, **New folder** |
 | An environment | **New environment**; **Rename**, **Duplicate**; **Delete** (greyed out on the scene's last); **Move to folder** ▸ while Environments has folders |
-| **Models** | **New model** ▸, **New folder** |
-| A model | **New model** ▸; **Rename**, **Duplicate**; **Delete**; **Move to folder** ▸ while Models has folders |
+| A group | **New group** (inside it), **Place prefab** ▸, **Ungroup**; for one placed from a prefab, **Select prefab**, **Apply to prefab**, **Reset to prefab**, **Unpack prefab**; **Rename**, **Duplicate**; **Delete**; then as for a thing in a group (below) |
+| **Objects** | **New model** ▸, **Place prefab** ▸, **New group**, **New folder** |
+| A model | **New model** ▸; **Rename**, **Duplicate**; **Delete**; **Move to folder** ▸ while Objects has folders |
 | A mesh | **Select model** |
-| **Lights** | **New light group**, **New light** ▸ |
+| **Lights** | **New light group**, **New light** ▸, **New group** |
 | A light group | **New light** ▸ (into this group), **New light group**; **Rename**, **Duplicate**; **Delete** |
 | A light | **New light** ▸ (into its group), **Move to** ▸ another light group (greyed out while there is no other); **Rename**, **Duplicate**; **Delete** |
-| **Light Probes** | **New probe volume**; **Bake light probes**; **New folder** |
+| **Light Probes** | **New probe volume**; **Bake light probes**, **New group**; **New folder** |
 | A probe volume | **New probe volume**; **Rename**, **Duplicate**; **Delete**; **Move to folder** ▸ while Light Probes has folders |
-| **Reflection Probes** | **New reflection probe**; **Bake reflection probes**; **New folder** |
+| **Reflection Probes** | **New reflection probe**; **Bake reflection probes**, **New group**; **New folder** |
 | A reflection probe | **New reflection probe**; **Rename**, **Duplicate**; **Delete**; **Move to folder** ▸ while Reflection Probes has folders |
-| A scene folder | **New folder** (inside it); **Rename**, **Delete** |
+| A scene folder | **Place prefab** ▸ in Objects; **New group** and **New folder**, inside it; **Rename**, **Delete** |
 | **Render Profiles** | **New render profile** |
 | A render profile | **New render profile**; **Rename**, **Duplicate**; **Delete** |
+
+The menus of a model, a camera, an environment, a light, a probe volume, a reflection probe and a group also have **Group**, **Create prefab** where a prefab can hold it, **Move to group** ▸ while the scene has another group it can go into, and **Take out of group** while it is in one. **Place prefab** is there while the project has a prefab.
 
 ![The right-click menu of a scene shown in the 3D View: Stop using in 3D View, New camera, New environment, New model, New light, Rename, Duplicate, Reset and Delete](/img/guide/explorer/explorer-scene-menu.png)
 
@@ -100,6 +111,17 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **New model** ▸ | **Custom** — a model whose imported model you choose in its Properties ([Model](../../properties/model.md)) — or **Primitives** ▸ **Sphere**, **Cube**, **Plane**, **Cylinder** or **Torus Knot**. Picked and named at once |
 | **New light** ▸ | A **Directional**, **Point**, **Spot** or **Area** light, picked and named at once. From a scene or the Lights heading it goes into the light group the camera in use is lit by alone, or else the first group; from a group or a light, into that group. A scene with no group is given one |
 | **New light group** | An empty light group, picked and named at once |
+| **New group** | An empty [group](../../../concepts/scenes/index.md#groups) at the scene's middle — in another group, where that one stands — picked and named at once |
+| **Group** | A new group around the thing, or around all those picked, at the middle of them, picked and named at once. In the group or the folder they were all in, if they were in one |
+| **Ungroup** | Takes the group apart: what it held stays where it stands, in the group that one was in, if any |
+| **Create prefab** | Makes a [prefab](../../../concepts/scenes/index.md#prefabs) of the thing, the group or all those picked, in the package of what is picked in Packages. They are the first one placed from it. Not offered for cameras and environments alone, nor for a group that is of a prefab already |
+| **Place prefab** ▸ | Places the chosen prefab there, picks it and frames it |
+| **Select prefab** | Picks the prefab it was placed from, in Packages |
+| **Apply to prefab** | Gives the prefab everything that is different in this one, so every one placed has it. Greyed out while nothing is, or where the prefab would come to hold itself |
+| **Reset to prefab** | Puts this one back as the prefab has it. Greyed out while nothing is different |
+| **Unpack prefab** | Makes it a plain group, which follows the prefab no more |
+| **Move to group** ▸ | Puts the thing in the chosen group, out of its own. It stays where it stands |
+| **Take out of group** | Takes the thing out of its group. It stays where it stands |
 | **New probe volume** / **New reflection probe** | One more, picked and named at once (see [Probes](../../../concepts/scenes/probes.md)) |
 | **Bake light probes** / **Bake reflection probes** | Bakes the scene's probes now |
 | **New render profile** | A render profile at the defaults, picked and named at once |
@@ -113,12 +135,12 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Move to folder** ▸ | Files the thing in the chosen folder of its heading, or under **None** — the heading itself. The folder it is in now is greyed out |
 | **New folder** | A folder, **New Folder**, under the heading or inside the folder right-clicked, named at once (see [Folders](../../../concepts/scenes/index.md#folders)) |
 | **Rename** | Opens the row's name to type |
-| **Duplicate** | A copy beside the original, picked and named at once. A light group is copied with its lights. A duplicated scene keeps its folders and is shown at once in the 3D View last worked in, but is not named at once |
-| **Reset** | Puts the scene back as a new one starts: one model (keeping the first model's material), one camera at the defaults (keeping the name of the camera in use), one environment at the defaults (keeping the first one's name), the starting lights, and no folders. Its name stays. One step of undo |
-| **Delete** | Deletes the row. A light group goes with its lights, and a camera lit by it alone is then lit by every light of the scene. A scene folder goes alone: what it held moves up into the folder it was in, or its heading. A scene shown in a 3D View is replaced there by its neighbour |
+| **Duplicate** | A copy beside the original, picked and named at once. A light group is copied with its lights, a group with all it holds. A duplicated scene keeps its folders and is shown at once in the 3D View last worked in, but is not named at once |
+| **Reset** | Puts the scene back as a new one starts: one model (keeping the first model's material), one camera at the defaults (keeping the name of the camera in use), one environment at the defaults (keeping the first one's name), the starting lights, and no folders or groups. Its name stays. One step of undo |
+| **Delete** | Deletes the row. A group goes with all it holds; a light group goes with its lights, and a camera lit by it alone is then lit by every light of the scene. A scene folder goes alone: what it held moves up into the folder it was in, or its heading. A scene shown in a 3D View is replaced there by its neighbour |
 
 ## Several rows picked {#several-rows}
 
-Right-clicking one of several rows picked opens one menu for all of them, with a single entry: **Delete *N* items**, where *N* counts those that can be deleted — a row inside a picked folder goes with its folder and is not counted again. When none of them can be deleted, the entry reads **Delete** and is greyed out. See [Picking several rows](./organising.md#picking-several-rows).
+Right-clicking one of several rows picked opens one menu for all of them: **Group**, where a group can hold one of them, which puts those it can hold in a new one, **Create prefab**, where a prefab can hold one of them, and **Delete *N* items**, where *N* counts those that can be deleted — a row inside a picked folder goes with its folder and is not counted again. When none of them can be deleted, the entry reads **Delete** and is greyed out. See [Picking several rows](./organising.md#picking-several-rows).
 
 ![Two materials picked together, their shared right-click menu offering Delete 2 items](/img/guide/explorer/explorer-multiselect.png)

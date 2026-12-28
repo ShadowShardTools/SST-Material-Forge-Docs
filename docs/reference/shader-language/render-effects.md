@@ -1,10 +1,10 @@
 ---
-title: Writing your own effects
-description: Effects written in code that rework what the 3D View shows — what they read of the frame and the camera, what they work over or stand in for, their passes and limits, and how a render profile draws with them.
+title: Writing your own render effects
+description: Render effects, written in code, that rework what the 3D View shows — what they read of the frame and the camera, what they work over or stand in for, their passes and limits, and how a render profile draws with them.
 sidebar_position: 11
 ---
 
-An effect is code that reworks the picture the 3D View draws: an outline around the model, a glow, a look no setting gives. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. What differs is what it is for: a node draws an image in a graph, an effect is drawn over every frame of the cameras that use it.
+A render effect is code that reworks the picture the 3D View draws: an outline around the model, a glow, a look no setting gives. It is written in the same language as a custom node and edited in the same **Code** panel. What differs is what it is for: a node draws an image in a graph, an effect is drawn over every frame of the cameras that use it. Effects are kept in the package's **Render Effects** folder, and one saved as a file is a `.sstmfre` file.
 
 ```hlsl effect
 [Effect("Edge Tint", Over = "Picture", Description = "Colors the picture toward its edges.")]
@@ -21,19 +21,19 @@ An effect is code that reworks the picture the 3D View draws: an outline around 
 
 ## Making an effect {#making-an-effect}
 
-1. Right-click **Custom Nodes** in the Explorer and choose **New** › **View effect**. A working effect, **New Effect**, is added. Right-click it and choose **Edit source** to open its code.
-2. Open a render profile of your own — click it under **Render Profiles** in the Explorer — and, under **Effects** in Properties, choose the effect in **Add**. Every camera shown through that look now draws with it.
+1. Right-click **Render Effects** in the Explorer — or, while there is none, the package — and choose **New** › **Render effect**. A working effect, **New Effect**, is added. Right-click it and choose **Edit source** to open its code.
+2. Open a render profile of your own — click it under **Render Profiles** in the Explorer — and, under **Render effects** in Properties, choose the effect in **Add**. Every camera shown through that look now draws with it.
 3. Edit the code. Each pause in typing compiles it again, and the 3D View shows the result. While it does not compile, the last version that did keeps drawing.
 
-The settings the code declares appear under the effect's name in the render profile, so one effect can be set differently in two looks. Effects are drawn from the top of the list down, each over what the one before it left. See [Effects](../properties/render-profile.md#effects) for the rows.
+The settings the code declares appear under the effect's name in the render profile, so one effect can be set differently in two looks. Effects are drawn from the top of the list down, each over what the one before it left. See [Render effects](../properties/render-profile.md#effects) for the rows.
 
-**Add** also lists the effects of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the project's **Custom Nodes** folder, so the project looks the same on any machine.
+**Add** also lists the effects of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the package's **Render Effects** folder, so the project looks the same on any machine.
 
 A camera render and the command line draw the same effects as the 3D View. While the view shades plain — **Wireframe**, **Solid** or **Debug** — none are drawn.
 
 ## What an effect declares {#declaring}
 
-A source is an effect when it starts with `[Effect]` instead of `[Node]`.
+A render effect's source starts with `[Effect]`, where a node's starts with `[Node]`.
 
 | Part | What it says |
 | --- | --- |
@@ -233,7 +233,7 @@ A loop that ends on what an image holds has no bound the compiler can count, so 
 
 WGSL is the graphics card's own language. An effect can be written in it where this language does not reach: work done in a compute shader, a count or a list that all the pixels add to, a picture written out of order. Most effects need none of that and are shorter, checked and safe as above.
 
-The source is a WGSL module whose first comment is the effect's head. The head is written as the declarations above are: `[Effect]`, then the settings, then any `[Memory]`. Each `@compute` and `@fragment` function after it is one pass, drawn in the order they are written, and the last one gives what the effect leaves. This one stretches the picture from its darkest to its brightest pixel:
+The source is a WGSL module, in a `.sstmfre` file as any other effect, whose first comment is the effect's head. The head is written as the declarations above are: `[Effect]`, then the settings, then any `[Memory]`. Each `@compute` and `@fragment` function after it is one pass, drawn in the order they are written, and the last one gives what the effect leaves. This one stretches the picture from its darkest to its brightest pixel:
 
 ```hlsl effect
 /*

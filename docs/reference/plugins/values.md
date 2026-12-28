@@ -202,13 +202,13 @@ An input shown while `input`, a Boolean (0 off, 1 on) or an Enum (a choice's ind
 | `width` | `number` |  |
 | `height` | `number` |  |
 
-## MaterialShader {#materialshader}
+## ShaderChoice {#shaderchoice}
 
 The shader a material is lit by, and what is set of its settings, by id; one left out is as the source starts it.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `id` | `string` | The custom node file it is written in, by id. |
+| `id` | `string` | The material shader it is, by id. |
 | `settings` | [`Readonly<Record<string, ParameterValue>>`](#parametervalue) |  |
 
 ## CookieChannel {#cookiechannel}
@@ -226,6 +226,14 @@ type SvgBox = readonly [x: number, y: number, width: number, height: number];
 ```
 
 A box in a drawing's own units: left, top, width, height.
+
+## Entity {#entity}
+
+```text
+type Entity = string;
+```
+
+What a thing in the world is known by: the id it is saved with.
 
 ## CameraView {#cameraview}
 
@@ -357,7 +365,7 @@ An effect a render profile draws with: a source of the project's headed [Effect]
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `shader` | `string` | The custom node file it is written in, by id. |
+| `shader` | `string` | The render effect it is, by id. |
 | `enabled` | `boolean` |  |
 | `settings` | [`Readonly<Record<string, EffectSettingValue>>`](#effectsettingvalue) | What is set of its settings, by id; one left out is as the source starts it. |
 
@@ -368,6 +376,18 @@ type TraceLightPaths = EffectQuality | 'custom';
 ```
 
 How far Ray Traced follows light: a quality, or the counts set one by one.
+
+## PrefabContent {#prefabcontent}
+
+What a prefab is: things kept once in the project, to be placed in its scenes any number of times. They stand in a space of the prefab's own, about its middle, and a thing in no group of the prefab's is in none. A group placed from another prefab names that one, as it would in a scene. Cameras are not held: a scene always has one of its own, set to its environments and its light groups. Nor are environments, which light a whole scene.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `groups` | [`readonly SceneGroup[]`](#scenegroup) |  |
+| `models` | [`readonly SceneModel[]`](#scenemodel) |  |
+| `lights` | [`readonly SceneLight[]`](#scenelight) |  |
+| `volumes` | [`readonly ProbeVolume[]`](#probevolume) |  |
+| `probes` | [`readonly ReflectionProbe[]`](#reflectionprobe) |  |
 
 ## Gradient {#gradient}
 
@@ -429,6 +449,132 @@ type EffectSettingValue = number | boolean | string | Color;
 
 A value one of an effect's settings holds: what its source declares it as, a number, a switch, a choice or a color.
 
+## SceneGroup {#scenegroup}
+
+Things of a scene that move, turn and grow as one. They keep places of their own in the scene, as things in no group do; a group that is moved carries them along, and one of them moved alone stays in it. An environment stands nowhere, so it is in a group to be kept with the rest, and is as it was wherever that goes.
+
+It is a [`GroupPlace`](#groupplace) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+| `category` | `'cameras' \| 'environments' \| 'objects' \| 'lights' \| 'probe-volumes' \| 'reflection-probes'` | The heading it is listed under while it is in no other group. It may hold things of any. |
+| `prefab?` | [`Entity`](#entity) | The prefab it was placed from, and follows; none for a group of the user's own making. |
+
+## SceneModel {#scenemodel}
+
+One of a scene's models: what a material is shown on — a built-in shape, or a model imported into the project — and where it stands and how it is turned. Its meshes each have their own place about where the file put them, their own materials, light layers and probes (`meshes`, by key), over what every mesh of it starts with (`allMeshes`). A scene holds any number, drawn together in the 3D View; a new scene starts with one.
+
+It is a [`Groupable`](#groupable) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+| `mesh` | [`SceneMesh`](#scenemesh) | A built-in shape, or 'custom' for a model imported into the project. |
+| `model` | `string \| null` | The imported model shown, by id — a custom model's; null for a primitive, or a custom model with none chosen. It is shown where its file puts it and as large as the file made it — a street, a room, a chair at a chair's size — its position, turn and scale about the file's origin. |
+| `position` | [`Vec3`](#vec3) | Where its middle stands, in the scene's units. |
+| `rotation` | [`Vec3`](#vec3) | Its turn about X, then Y, then Z, in degrees. |
+| `scale` | [`Vec3`](#vec3) | How large it is along its own X, Y and Z: 1 as its shape is made. Scaled first, then turned, then placed. |
+| `allMeshes` | [`MeshSurface`](#meshsurface) | What every mesh of it is dressed in where it sets nothing of its own. |
+| `meshes` | [`Readonly<Record<string, MeshOwn>>`](#meshown) | Each mesh's own, by key; a mesh with none is as `allMeshes`, where the file put it. |
+
+## SceneLight {#scenelight}
+
+It is a [`Groupable`](#groupable) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+| `kind` | `'directional' \| 'point' \| 'spot' \| 'area'` |  |
+| `position` | [`Vec3`](#vec3) | Where it stands, in the scene's units; a directional light's is only where its gizmo is drawn. |
+| `rotation` | [`Vec3`](#vec3) | Its turn in degrees, as a camera's (Y, then X, then Z): it shines along its own −Z. |
+| `intensity` | `number` | How bright, in `unit`. |
+| `unit` | `'lux' \| 'lumen' \| 'candela' \| 'nits'` |  |
+| `temperature` | `number` | Its color as a temperature, in kelvin. |
+| `tint` | [`Color`](#color) | A filter over its temperature's color: white lets it all through. |
+| `castShadows` | `boolean` |  |
+| `angularDiameter` | `number` | A directional light's size in the sky, in degrees across (the sun's is about 0.53): how soft its shadows are. |
+| `radius` | `number` | A point or spot light's size (scene units): how soft its shadows and highlights are; 0 for a point. A disc's or tube's radius. |
+| `spotShape` | `'cone' \| 'pyramid' \| 'box'` | What a spot shines into. |
+| `spotAngle` | `number` | A cone's or pyramid's angle, in degrees across (a pyramid's across its width), and how much of a spot is at full strength, 0 to 100 percent. |
+| `innerShare` | `number` |  |
+| `aspect` | `number` | A pyramid's width over its height: 1 square, 2 twice as wide as it is high. |
+| `shape` | `'rectangle' \| 'disc' \| 'tube'` | An area light's shape, and its size (scene units): a rectangle's width and height, a tube's length (width); a box spot's width and height. |
+| `width` | `number` |  |
+| `height` | `number` |  |
+| `cookie` | `string \| null` | A texture of the project's the light is shaped by (spot, directional, rectangle); null for none. |
+| `cookieSize` | `number` | How large one tile of a directional light's cookie is, in the scene's units. |
+| `ies` | `string \| null` | An IES profile of the project's the light spreads by (point, spot); null for none. |
+| `environmentProjection` | `boolean` | A directional light standing for the environment map's own light, its way taken from it (Environment Projection). |
+| `range` | `number` | How far a point's, spot's or area light's light reaches (scene units): it fades smoothly to nothing there, as real-time lights commonly do, so the shape it is drawn as ends where its light does — and the raster view finds which lights reach a part of the screen by it. A directional light has none. |
+| `lightLayers` | `number` | The scene's light layers it lights: the models on any of them; a bit a layer. |
+| `shadowLayers` | `number` | The layers whose models cast its shadow: the rest let its light through. |
+| `shadowDarkness` | `number` | How dark its shadow falls, 0 (none) to 1 (all of its light kept out). |
+| `shadowTint` | [`Color`](#color) | The color its shadow is: what of its light the shadowed part keeps, black for none. |
+| `shadowDepthBias` | `number` | How far its shadow test keeps clear of the surface it falls on, times the editor's own amount — a texel and a half of its map (Depth Bias), and a texel or so off the surface, more where it turns from the light (Normal Bias): raise them where a surface shadows itself in stripes (acne), lower them where a shadow comes away from what casts it (peter-panning). 1 for each as it was before the settings were. |
+| `shadowNormalBias` | `number` |  |
+| `shadowResolution` | `number` | How large its shadow map is in the atlas, in texels across; 0 for as its importance gives it (Auto). |
+| `contactShadows` | `boolean` | Contact shadows (the render profile's SS-Shadows) from this light: on its own, without a shadow map, where it casts none. |
+| `shadowFadeDistance` | `number` | How far from the camera its shadows are drawn (scene units): they fade out over the last tenth of it; 0 for all the way. |
+| `diffuseAmount` | `number` | How much of its light a surface's diffuse and its gloss take, 0 to 1: a light that gives no highlight, or only one. |
+| `specularAmount` | `number` |  |
+| `fogAmount` | `number` | How brightly it lights volumetric fog, times its light, and how dark its shadows fall in it, 0 to 1. |
+| `fogShadowDarkness` | `number` |  |
+| `barnDoorAngle` | `number` | A rectangle's barn doors: four flaps on its edges, `barnDoorLength` long (scene units), turned `barnDoorAngle` degrees from the way it shines — 90 lies them open, flat with its face, so they hold back nothing. |
+| `barnDoorLength` | `number` |  |
+| `anchor?` | [`LightAnchor`](#lightanchor) | The point it is anchored to, where it is: its orbit, elevation, roll and distance about the point, which give it its position and rotation; none where it is placed by them alone. |
+| `origin?` | [`SceneOrigin`](#sceneorigin) | Where it was copied from, where it is a copy of a model file's light. |
+
+## ProbeVolume {#probevolume}
+
+A box of the scene's (world-aligned, scene units) where the probes are placed as it asks.
+
+It is a [`Groupable`](#groupable) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+| `position` | [`Vec3`](#vec3) | Its middle, and its size each way. |
+| `size` | [`Vec3`](#vec3) |  |
+| `mode` | `'detail' \| 'exclude'` |  |
+| `spacing` | `number` | A Detail volume's spacing (scene units): its probes no farther apart than this. |
+
+## ReflectionProbe {#reflectionprobe}
+
+A box of the scene's (world-aligned, scene units) whose reflections a cube captured at its middle stands for.
+
+It is a [`Groupable`](#groupable) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `id` | `string` |  |
+| `name` | `string` |  |
+| `shape` | `'box' \| 'sphere' \| 'plane' \| 'custom'` | What it stands for. |
+| `reflects` | `'scene' \| 'texture'` | What it reflects (ReflectionSource; showsTexture). |
+| `texture` | `string \| null` | The texture it reflects, an environment's map by its id; null for none, and then it reflects nothing. |
+| `textureRotation` | `number` | The texture's turn about the world's Y, in degrees, and its values' brightness: times 2^EV, in nits — both as an environment's. |
+| `textureExposure` | `number` |  |
+| `position` | [`Vec3`](#vec3) | Its middle, and its size each way along its own axes: a box's; a plane's rectangle (X, Z) and the space above it (Y). |
+| `size` | [`Vec3`](#vec3) |  |
+| `radius` | `number` | A sphere's radius. |
+| `outline` | [`readonly OutlinePoint[]`](#outlinepoint) | A custom shape's outline: its corners in turn, either way round, about its middle — its walls between them, straight up and down as far as half its Size's Y each way. Kept whatever its shape, for a return to it. |
+| `captureOffset` | [`Vec3`](#vec3) | Where its picture is captured from, from its middle, along its own axes: away from a table or a pillar the middle falls in, the box or sphere it reads by staying where it is. A plane's is above it: where it is seen from best. |
+| `rotation` | [`Vec3`](#vec3) | Its box's turn about X, then Y, then Z, in degrees, as a model's: a room not lined up with the scene's axes. |
+| `priority` | `number` | Which wins where boxes overlap: the higher; of the same, the smaller box. A corridor's probe over the room's it runs through, say. |
+| `edgeFade` | `number` | How far in from its sides it fades out to what is about it (scene units). |
+| `resolution` | `64 \| 128 \| 256 \| 512 \| 1024 \| 2048 \| 4096` | Its cube's faces' size, in texels. |
+| `intensity` | `number` | How bright what it reflects is, times. |
+| `fitToShape` | `boolean` | Whether what it reflects is corrected to the box — the room it stands for — or taken as far off, as an environment is. |
+| `near` | `number` | The capture's clipping planes: nothing nearer than `near` or past `far` is in its picture (scene units). |
+| `far` | `number` |  |
+| `background` | `'environment' \| 'color'` | What its picture shows where no surface is, and the color, for 'color'. |
+| `backgroundColor` | [`Color`](#color) |  |
+| `shadowDistance` | `number` | How far from its capture point a sun's shadows reach in its picture (scene units), as a render profile's Shadow Distance. |
+
 ## GradientStop {#gradientstop}
 
 One color of a gradient at a position in [0, 1].
@@ -460,6 +606,35 @@ One control point of a spline, in output UV with **y down** — the frame the sh
 | `height?` | `number` | How high the curve stands where it passes through this point, for the nodes that read a height off it (2D Spline Render's Height output). One is full height; absent means one. |
 | `in?` | [`BezierHandle`](#bezierhandle) | Bézier handles, as offsets from the point: where the curve arrives from (`in`) and leaves towards (`out`). Read only by the Bézier interpolation; absent, the point is given smooth handles worked out from its neighbours, so switching to Bézier keeps the curve's shape until a handle is dragged. |
 | `out?` | [`BezierHandle`](#bezierhandle) |  |
+
+## GroupPlace {#groupplace}
+
+Where a group stands, how it is turned — about X, then Y, then Z, in degrees, as a model — and how large it is, the same each way.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `position` | [`Vec3`](#vec3) |  |
+| `rotation` | [`Vec3`](#vec3) |  |
+| `scale` | `number` |  |
+
+## Groupable {#groupable}
+
+A thing that can be put in a group: a model, a camera, an environment, a light, a probe volume, a reflection probe, or another group.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `inGroup` | [`Entity \| null`](#entity) | The group it is in; null for none. |
+| `prefabThing?` | [`Entity`](#entity) | The thing of a prefab that this is there, in a group placed from that prefab. |
+
+## SceneOrigin {#sceneorigin}
+
+Where a scene's camera, light or light group came from, where it is a copy of one of a model file's (the model's Scene settings: Import cameras, Import lights): the imported model (`model`, its resource id), the scene's model it was placed with (`sceneModel`), and which of the file's it is (`source`: `camera:<n>`, `light:<n>`, or `lights` for the group its lights went into). Adding them again replaces the copies of the same origin rather than adding more. Saved with the thing only where it has one: an older version of the editor reads the thing and lets its origin go, and adding them again then adds copies beside it.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `model` | `string` |  |
+| `sceneModel` | `string` |  |
+| `source` | `string` |  |
 
 ## BezierHandle {#bezierhandle}
 

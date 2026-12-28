@@ -155,15 +155,41 @@ It is a [`ImportedFile<IesProfileSettings>`](#importedfile) and has all that one
 | `peak` | `number` | Its brightest intensity, in candela, and all its light, in lumens. |
 | `lumens` | `number` |  |
 
-## CustomNode {#customnode}
+## CodeSettings {#codesettings}
 
-A custom node, material shader or effect written in the project.
-
-It is a [`Thing<{ source: string; }>`](project.md#thing) and has all that one has.
+What something written in code is set to.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `source` | `string` | Can be set. Its text. Changed, it is compiled anew, and every node made of it with it: the editor's Console says what is wrong with it. |
+| `source` | `string` |  |
+
+## Code {#code}
+
+Something written in code in the project.
+
+It is a [`Thing<CodeSettings>`](project.md#thing) and has all that one has.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `source` | `string` | Can be set. Its text. Changed, it is compiled anew, and all that uses it shows it: the editor's Console says what is wrong with it. |
+
+## CustomNode {#customnode}
+
+A custom node, which materials and subgraphs have nodes of.
+
+It is a [`Code`](#code) and has all that one has.
+
+## RenderEffect {#rendereffect}
+
+A render effect, which render profiles draw with: its source starts with `[Effect]`.
+
+It is a [`Code`](#code) and has all that one has.
+
+## MaterialShader {#materialshader}
+
+A material shader, which a material is lit by: its source starts with `[Shader]`.
+
+It is a [`Code`](#code) and has all that one has.
 
 ## ProfileInputSettings {#profileinputsettings}
 

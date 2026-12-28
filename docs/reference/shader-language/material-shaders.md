@@ -4,7 +4,7 @@ description: Shaders written in code that change a material’s maps where it is
 sidebar_position: 12
 ---
 
-A material shader is code that says how a surface looks under a light: in steps like a drawing, soft like cloth, or in colors no real surface has. It can also change the material's maps by where the surface is and how it is turned, as snow lies on whatever faces up. It is written in the same language as a custom node, kept in the same **Custom Nodes** folders and edited in the same **Code** panel. A material's nodes still make its maps, and can make [maps for the shader alone](#channels); the shader takes them and the scene's lights, and gives the light that reaches the eye. It works in both the **Raster** and the **Ray Traced** view.
+A material shader is code that says how a surface looks under a light: in steps like a drawing, soft like cloth, or in colors no real surface has. It can also change the material's maps by where the surface is and how it is turned, as snow lies on whatever faces up. It is written in the same language as a custom node and edited in the same **Code** panel. Shaders are kept in the package's **Material Shaders** folder, and one saved as a file is a `.sstmfsl` file. A material's nodes still make its maps, and can make [maps for the shader alone](#channels); the shader takes them and the scene's lights, and gives the light that reaches the eye. It works in both the **Raster** and the **Ray Traced** view.
 
 ```hlsl shader
 [Shader("Stepped Light", Description = "Takes light in steps, like a drawing.")]
@@ -23,7 +23,7 @@ static const float PI = 3.14159265;
 
 ## Making a material shader {#making-a-material-shader}
 
-1. Right-click **Custom Nodes** in the Explorer and choose **New** › **Material shader**, then what to start from. A working shader is added under that name. Right-click it and choose **Edit source** to open its code.
+1. Right-click **Material Shaders** in the Explorer — or, while there is none, the package — and choose **New** › **Material shader**, then what to start from. A working shader is added under that name. Right-click it and choose **Edit source** to open its code.
 2. Click a material in the Explorer and, under **Shader** in its Properties, choose the shader. The material is lit by it wherever it is shown. See [Shader](../properties/material.md#shader) for the rows.
 3. Give the scene a light, if it has none: a shader is asked about the lights under **Lights** in the Explorer, not about the environment (see [What stays as it is](#what-stays)).
 4. Edit the code. Each pause in typing compiles it again, and the 3D View shows the result. While it does not compile, the last version that did keeps lighting the material.
@@ -35,13 +35,13 @@ static const float PI = 3.14159265;
 | **Two-layer paint** | Metal flakes whose color turns with the angle, under a smooth clear coat with a highlight of its own. |
 | **Snow** | Snow on whatever faces up. Its `[Surface]` function changes the maps, and the material's own shading lights them. |
 
-The **Shader** row also lists the material shaders of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the project's **Custom Nodes** folder, so the project opens the same on any machine.
+The **Shader** row also lists the material shaders of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the package's **Material Shaders** folder, so the project opens the same on any machine.
 
 The settings the code declares appear under the shader in the material's Properties, so two materials can use one shader and be set apart. Changing one compiles nothing.
 
 ## What a shader declares {#declaring}
 
-A source is a material shader when it starts with `[Shader]` instead of `[Node]`.
+A material shader's source starts with `[Shader]`, where a node's starts with `[Node]`.
 
 | Part | What it says |
 | --- | --- |

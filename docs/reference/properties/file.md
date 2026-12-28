@@ -137,7 +137,7 @@ On the **About** tab, where several files are picked together ([Several files at
 
 ## Used by {#users}
 
-On the **About** tab, of any imported file and of an imported model. Everything in the project that uses the file, so you know what pressing **Apply**, or removing the file, changes: each material, subgraph, material profile, custom node or model that names it — a material through a Constant, a node's setting or one of its inputs — each part of a scene — a model placed, an environment, a light, a camera — named with its scene, and each render profile. A font is used wherever its family is named, as a Text node's **Font** names one. The list follows the project as it changes.
+On the **About** tab, of any imported file and of an imported model. Everything in the project that uses the file, so you know what pressing **Apply**, or removing the file, changes: each material, subgraph, material profile, custom node, render effect, material shader or model that names it — a material through a Constant, a node's setting or one of its inputs — each part of a scene — a model placed, an environment, a light, a camera — named with its scene, and each render profile. A font is used wherever its family is named, as a Text node's **Font** names one. The list follows the project as it changes.
 
 | Row | What it shows |
 | --- | --- |

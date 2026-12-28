@@ -4,7 +4,7 @@ description: Custom nodes written in code — making, importing and sharing them
 sidebar_position: 4
 ---
 
-When no node does what you need, write one. A custom node is a short piece of code in a language close to HLSL: it says what the node takes, what controls it shows and how each pixel of its output is worked out. It runs on the GPU like every other node, and its file is plain text with the extension `.sstmfsl`.
+When no node does what you need, write one. A custom node is a short piece of code in a language close to HLSL: it says what the node takes, what controls it shows and how each pixel of its output is worked out. It runs on the GPU like every other node, and its file is plain text with the extension `.sstmfcn`.
 
 ```hlsl shot=hub-ripple feed="Source=bricks"
 [Node("Ripple", Category = "Distort", Description = "Rings spreading from a point.")]
@@ -30,7 +30,7 @@ When no node does what you need, write one. A custom node is a short piece of co
 
 While the code does not compile, its nodes keep running the last version that did, so a graph does not go black in the middle of a word. A node whose code has never compiled shows its first error instead of an image.
 
-- **Import files…** (right-click **Custom Nodes**, or the package) adds `.sstmfsl` files to the package; **Export node…** (right-click the node) writes one. A file that does not compile is imported all the same, to be fixed in the editor.
+- **Import files…** (right-click **Custom Nodes**, or the package) adds `.sstmfcn` files to the package; **Export node…** (right-click the node) writes one. A file that does not compile is imported all the same, to be fixed in the editor.
 - **Save to Asset Library** keeps a node in your asset library (see [The asset library](../how-to/asset-library.md)). Its nodes, in whatever folder, are offered in every project under **Custom** in the node menu (a search there says **Custom › My Library**); using one copies it into the project, so a project always carries the nodes it uses and opens the same on another computer.
 - A node's code is saved with the project. The Code panel keeps its own undo while you type; deleting a node's code from the Explorer leaves the nodes using it in place, saying their code is gone, until you undo.
 
@@ -48,7 +48,7 @@ While the code does not compile, its nodes keep running the last version that di
 | Keep loops inside what a node may do, and make a node fast | [Limits and performance](shader-language/limits.md) |
 | Start from a complete node that already works | [Cookbook](shader-language/examples.md) |
 | Bring shader code you already know | [Coming from HLSL](shader-language/coming-from-hlsl.md) |
-| Write an effect for the 3D View instead of a node | [Writing your own effects](shader-language/effects.md) |
+| Write an effect for the 3D View's picture instead of a node | [Writing your own render effects](shader-language/render-effects.md) |
 | Write how a material takes light, or change its maps where it is shown | [Writing your own material shaders](shader-language/material-shaders.md) |
 | Find a node's mistake when it draws the wrong thing | [Debug a custom node](../how-to/debug-a-custom-node.md) |
 | See everything on one page | [Quick reference](shader-language/quick-reference.md) |

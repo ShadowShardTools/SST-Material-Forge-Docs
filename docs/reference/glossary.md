@@ -18,7 +18,7 @@ sidebar_position: 10
 - **Color data** — A map that is a color, held as sRGB and decoded to light for shading, such as Base Color and Emission. See [Color](../concepts/color.md#color-and-non-color-data).
 - **Color LUT** — A color table from a grading tool, a `.cube` file, applied by a render profile after tone mapping. See [Color LUTs](../concepts/color.md#color-luts).
 - **Constant** — A node that gives one value everywhere, of any type, from a boolean to a color, a gradient, a text, a font, a vector image or a model. See [Node categories](../concepts/node-categories.md).
-- **Custom node** — A node you write in code, a `.sstmfsl` file, which runs on the GPU like every other. See [Writing your own nodes](./shader-language.md).
+- **Custom node** — A node you write in code, a `.sstmfcn` file, which runs on the GPU like every other. See [Writing your own nodes](./shader-language.md).
 - **Custom output** — An output a material declares on its Output node, baked and saved beside its channels but not shaded. See [Material profiles](../concepts/material-profiles.md#profiles-of-your-own).
 
 ## D–H {#d-h}
@@ -34,6 +34,7 @@ sidebar_position: 10
 - **Forge** — The editor itself: where materials are built from nodes and used in scenes. See [Forge](../get-started/the-interface.md#forge).
 - **Gizmos** — What the 3D View and Node View draw over their picture to work by — handles, axes, grid — never in a render. See [Gizmos](../concepts/scenes/shading-and-gizmos.md#gizmos).
 - **Graph** — The nodes and wires a material or subgraph is built from, and the panel that shows them. See [Key ideas](../get-started/key-ideas.md#graphs-and-nodes).
+- **Group** (of a scene) — Models, cameras, lights, probes and other groups that move, turn and scale as one. See [Groups](../concepts/scenes/index.md#groups).
 - **Height** — A grayscale map of how high each point of the surface stands, which displaces a model and makes normals and masks. A channel of the Output.
 - **High poly** — The detailed model whose detail a Model Bake writes into maps. See [Baking maps from models](../how-to/baking-from-models/index.md#the-models).
 
@@ -83,7 +84,7 @@ sidebar_position: 10
 - **Sampling** — What a node finds past the edge of an image it reads: the image repeated, or a border. See [Working in coordinates](../concepts/node-families/coordinates-and-sampling.md).
 - **Scene** — Models, environments, lights and cameras under a name, saved with the project. See [Scenes](../concepts/scenes/index.md).
 - **Setting** — A value of one node, set in its Properties; a plug beside it shows a port to set it from a wire. See [Driving settings with images](../how-to/driving-settings-with-images.md).
-- **Shader language** — The language custom nodes, effects and material shaders are written in, close to HLSL, in `.sstmfsl` files. See [Writing your own nodes](./shader-language.md#the-language).
+- **Shader language** — The language custom nodes (`.sstmfcn` files), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) are written in, close to HLSL. See [Writing your own nodes](./shader-language.md#the-language).
 - **Simple PBR** — The built-in profile for a lit surface with the usual channels. See [Material profiles](../concepts/material-profiles.md#built-in-profiles).
 - **Structure** — Several images on one deep cyan wire, each a named **field**, such as a Model Bake's maps. See [Structures](../how-to/subgraphs-and-structures.md#structures).
 - **Subgraph** — A piece of a graph used as one node in other graphs. See [Subgraphs](../how-to/subgraphs-and-structures.md#subgraphs).

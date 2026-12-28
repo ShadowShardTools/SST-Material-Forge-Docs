@@ -75,10 +75,10 @@ A node is named by the name its `--add-node` or script step gave it, by its id, 
 | `--connect <Material/Node.Output=Node.Input>` | Wires an output to an input, as dragging a wire does: a wire already into that input is replaced. A wire the editor would refuse is refused, with the reason. | Repeatable |
 | `--disconnect <Material/Node.Port>` | Takes away the wire into an input, or every wire from an output. | Repeatable |
 | `--remove-node <Material/Node>` | Removes a node and its wires. The Output is never removed. | Repeatable |
-| `--default <Material/Input=value>` | An input's default, read as `--set` reads a value. | Repeatable |
+| `--default <Material/Input=value>` | An input's default, read as `--set` reads a value. For a [variant](../../how-to/material-settings-and-presets.md#variants), what the variant sets the input to. | Repeatable |
 | `--setting <Material/Node.Setting=value>` | A node's setting: the node by the name `--add-node` gave it, its id, or its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. A number past the setting's range is held to it, as typing it is, and the command says so. | Repeatable |
 | `--rename <Path=Name>` | Renames a material, folder, package or any resource. A path is its place in the Explorer: `Package/Folder/Name`. | Repeatable |
-| `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile or custom node. | Repeatable |
+| `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile, custom node, render effect or material shader. | Repeatable |
 | `--into <Package/Folder>` | The folder `--add` puts files in. | Left out: each kind's folder of the first package |
 | `--assign <Scene/Model/Slot=Material>` | Puts a material on a slot of a model in a scene, as the model's Materials panel does. | Repeatable |
 | `--save` | Save the project in place. | |
@@ -127,7 +127,7 @@ A file may also be a list of steps alone, its first step choosing the material. 
 | `{ "set": { "Gamma": 1.4 }, "on": "Levels" }` | Sets a node's settings, held to their ranges as typing them is. | |
 | `{ "expose": "Opacity", "on": "Blend" }` | Shows a setting, or a list of them, as an input on the node, for an image to drive it. | `"exposed": false` hides it again |
 | `{ "input": "Wetness", "type": "Float" }` | Adds an input to the material: its type is one the Inputs panel offers (Float, Vector 3, Color, Enum, Texture…). | `"default"`; `"min"` and `"max"`, a slider's range; `"options"`, an Enum's choices |
-| `{ "default": "Wetness", "value": 0.5 }` | Sets an input's default. | |
+| `{ "default": "Wetness", "value": 0.5 }` | Sets an input's default; in a variant, what the variant sets it to. A variant takes no other step: its graph is changed in the material it is made from. | |
 | `{ "move": "blur", "at": [120, 40] }` | Moves a node. | |
 
 Values are read as `--set` reads them: a number, `true` or `false`, a choice by its name, a color as `"#rrggbb"`, text, or a list of numbers (`[1, 0.5, 0]`) for a vector. A key a step does not take, or a step that says two things, stops the script before anything is changed by it; a step that cannot be done — a node or port no step named, a wire the editor would refuse — stops it there, saying which step and why, and the project is not saved. Either ends with exit code 2, as a name the project lacks does in any command.

@@ -95,6 +95,8 @@ The 3D View's keys — <kbd>W</kbd>, <kbd>E</kbd> and <kbd>R</kbd> for the tools
 | A material from the [Asset Library](../asset-library.md) | Copied into the project, then put on the model as one from the Explorer is |
 | A model from the Explorer's Resources | Added to the scene at its real size, picked, and framed once its shape is in, with its file's cameras and lights where its import settings bring them |
 | A model from the [Asset Library](../asset-library.md) | Copied into the project, then added as above |
+| A prefab from the Explorer | Placed in the scene, picked and framed (see [Prefabs](../../../concepts/scenes/index.md#prefabs)) |
+| A prefab from the [Asset Library](../asset-library.md) | Copied into the project with all it uses, then placed as above |
 | Model files from your system | Imported into the project; the first of them is then added as above |
 | A scene from the Explorer | This view shows it |
 

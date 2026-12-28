@@ -15,5 +15,5 @@ Properties shows them under the scene's name. A setting changed from its default
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Baking | **Automatic**: the probes baked in the background whenever the scene changes. **Manual**: the probes baked last kept through changes until **Bake now**. | Manual |
-| Status | *No probes* while the scene has none, *Not baked*, how many are baked — *2 of 3 baked* — or what the baker is doing while it bakes. | — |
-| Bake | **Bake now** bakes every probe now, for the scene as it is (with Automatic, again, though they bake by themselves as the scene changes). Refused, with a notice, while the materials are held after **Restore without materials** (see [Recovering work](../../how-to/recover-work.md)). | — |
+| Status | *No probes* while the scene has none, *Not baked*, how many are baked — *2 of 3 baked*, of those that reflect the scene — *Nothing to bake: textures only* where every probe reflects a texture, or what the baker is doing while it bakes. | — |
+| Bake | **Bake now** bakes every probe that reflects the scene now, for the scene as it is (with Automatic, again, though they bake by themselves as the scene changes). Refused, with a notice, while the materials are held after **Restore without materials** (see [Recovering work](../../how-to/recover-work.md)). | — |

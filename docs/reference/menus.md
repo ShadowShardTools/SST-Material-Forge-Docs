@@ -140,12 +140,14 @@ Each row's menu offers what can be made where it is, and renaming, duplicating a
 | A light | **New light**, **Move to** a light group, **Rename**, **Duplicate**, **Delete** |
 | Light Probes, Reflection Probes | A new volume or probe, **Bake light probes** / **Bake reflection probes** |
 | **Packages** heading | **New package**, **Import package…** |
-| A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
+| A package | **New** with what its folders hold (**Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **Render effect**, **Material shader**); **Import files…**, and on the desktop **Link files…**; **Export package…**, **Import package…**, **Save to Asset Library**; **Rename**, **Delete** |
 | Materials, Subgraphs | **New** › **Material** / **Subgraph**, or **Folder** |
-| A material | The same, then **Save to Asset Library** and **Make picture**, **Rename**, **Delete** |
+| A material | The same, and **Create variant**, then **Save to Asset Library** and **Make picture**, **Rename**, **Delete** |
 | What came from the Asset Library | Its own, with **Update in Asset Library**, **Save to Asset Library as new**, and **Update from Asset Library** where the library has a newer version |
-| Custom Nodes, Resources and its folders | **Import files…** — files of every kind, each filed in its kind's folder — and on the desktop **Link files…** |
-| A custom node | **New** › **Custom node**, **View effect**, **Material shader** (from a [start](./shader-language/material-shaders.md) of your choice) or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
+| Custom Nodes, Render Effects, Material Shaders, Resources and its folders | **Import files…** — files of every kind, each filed in its kind's folder — and on the desktop **Link files…** |
+| A custom node | **New** › **Custom node** or **Folder**, **Edit source**, **Export node…**, **Save to Asset Library** |
+| A render effect | **New** › **Render effect** or **Folder**, **Edit source**, **Export effect…**, **Save to Asset Library** |
+| A material shader | **New** › **Material shader** (from a [start](./shader-language/material-shaders.md) of your choice) or **Folder**, **Edit source**, **Export shader…**, **Save to Asset Library** |
 | Several rows picked | **Delete *N* items** |
 
 Every row's menu is listed in [Right-click menus](./panels/explorer/menus.md).

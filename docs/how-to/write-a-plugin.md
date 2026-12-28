@@ -36,7 +36,7 @@ Make a folder with two files in it. The first, `plugin.json`, says what the plug
 | `editor` | The first version of the editor it works in, such as `"2027.1"`: an older one says so and does not run it. Left out, any will do |
 | `waits` | `true` for a plugin that adds only commands, tools and importers: it starts when one of them is first used, not with the editor, so it costs nothing until then (see [Waiting](#waiting)) |
 | `main` | The file it starts in. Left out, it is `main.ts` |
-| `permissions` | What it needs beyond adding commands, each with why. Whoever installs it reads your words, so say what it is for. `read-project`: to read the open project. `change-project`: to change it, and read it. `wgsl`: to bring effects written in WGSL (see [Nodes, effects and presets](#brings)) |
+| `permissions` | What it needs beyond adding commands, each with why. Whoever installs it reads your words, so say what it is for. `read-project`: to read the open project. `change-project`: to change it, and read it. `wgsl`: to bring render effects written in WGSL (see [Nodes, effects and presets](#brings)) |
 
 ## The code {#code}
 
@@ -87,9 +87,9 @@ A plugin has a copy of the project, kept up to date as the project changes. So r
 | `project.openMaterial` | The material or subgraph that is open, or `null` |
 | `project.materials`, `project.subgraphs` | All there are, whatever folder they are in |
 | `project.textures`, `project.vectorImages`, `project.fonts`, `project.modelFiles`, `project.luts`, `project.iesProfiles` | The imported files. Their `settings` are their import settings |
-| `project.customNodes`, `project.profiles` | A custom node has its `source`; a profile its `target`, the `inputs` and `outputs` it adds, and in its `settings` the `parent` it is under |
+| `project.customNodes`, `project.renderEffects`, `project.materialShaders`, `project.profiles` | A custom node, a render effect and a material shader each have their `source`; a profile its `target`, the `inputs` and `outputs` it adds, and in its `settings` the `parent` it is under |
 | `project.packages` | The packages, each with its `folders`; a folder has `folders`, `materials` and `subgraphs`, and `contents`, which is everything in it |
-| `project.openScene`, `project.scenes` | A scene has `cameras`, `environments`, `models`, `lightGroups`, `lights`, `probeVolumes` and `reflectionProbes` |
+| `project.openScene`, `project.scenes` | A scene has `cameras`, `environments`, `models`, `lightGroups`, `lights`, `probeVolumes`, `reflectionProbes` and `groups`. A model, camera, light, probe volume, reflection probe or group is put in a group by its setting `inGroup`: the group's `id`, or `null` for none |
 | `project.renderProfiles` | The render profiles |
 | `project.picked` | What is picked in the Explorer or a 3D View |
 | `project.pickedNodes` | The nodes picked in the open material |
@@ -98,7 +98,7 @@ Everything there is has a `name`, a `kind`, an `id` that stays the same, and `se
 
 An imported file has its type as `mime`, and `linked` and `missing`; a texture its `width` and `height`, a font its `family`, a model file its `format`, a LUT its `size`, an IES profile its `peak` and `lumens`. A plugin is not told where on the disk a file is.
 
-A material has `path`, `nodes`, `inputs`, `presets`, `groups` and `comments`, the `preset` applied last, and its size and precision in its `settings`: `width`, `height`, `precision` and `shader`, which is `null` where its own profile lights it. A node has `type`, its place `at`, the settings it shows as inputs (`exposed`), and its ports:
+A material has `path`, `nodes`, `inputs`, `presets`, `groups` and `comments`, the `preset` applied last, and its size and precision in its `settings`: `width`, `height`, `precision` and `shader`, which is `null` where its own profile lights it. Its `variantOf` is the material it is a [variant](./material-settings-and-presets.md#variants) of, or `null`, and its `variants` are those made from it. A variant's nodes, wires and inputs can be read, and are changed in the material it is made from; an input's `settings.current` is the variant's own. A node has `type`, its place `at`, the settings it shows as inputs (`exposed`), and its ports:
 
 - `node.output('Name').to` is the inputs an output is wired to, and `node.input('Name').from` the output an input is wired to. A port goes by the name it shows; `output()` with no name is the first.
 - `material.nodes.ofType('Blur')` is the nodes of a type, by the name the node menu gives it.
@@ -139,6 +139,7 @@ The user undoes an edit as one step, by the name you give it. All the edits of o
 | Give a material an input | `material.inputs.add('Amount', { type: 'float' })`; `material.nodes.addInput(input)` adds the node that reads it. Its `settings.value` is its default, `settings.current` what the material sets it to |
 | Save a preset | `material.presets.add('Wet')` keeps what the inputs are set to now. `preset.settings.inputs` is what it holds: a value for each input, by the input's `id` |
 | Apply a preset | `preset.apply()` sets the inputs to what it holds, and any it does not name to their defaults |
+| Make a variant | `material.addVariant('Worn')`, then `variant.inputs.find(({ name }) => name === 'Wear')?.set({ current: 0.9 })`. `current: null` follows the material again |
 | Make a profile | `project.addProfile('Terrain', { parent: 'openpbr' })`, then `profile.outputs.add('Wetness', { type: 'float' })`. One under `'subgraph'` can have `inputs` too |
 
 The function you give `edit` runs at once and cannot wait for anything. `edit` itself gives a promise, kept once the editor has done it: write `await edit(…)`, or return it from your command as above, so that what goes wrong is told.
@@ -515,10 +516,10 @@ A plugin can bring files for the editor to offer while it runs. They need no cod
 
 | Folder | What it holds |
 | --- | --- |
-| `nodes` | Custom nodes, one `.sstmfsl` file each (see [Writing your own nodes](../reference/shader-language.md)). They are in the node menu under **Custom**, in a group with the plugin's name. [Effects](../reference/shader-language/effects.md) and [material shaders](../reference/shader-language/material-shaders.md) go here too: they are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin. An [effect written in WGSL](../reference/shader-language/effects.md#wgsl), a `.wgsl` file, goes here too, and needs the permission `wgsl` |
+| `code` | What is written in the editor's own language, a file for each: custom nodes in `.sstmfcn` files, [render effects](../reference/shader-language/render-effects.md) in `.sstmfre` files and [material shaders](../reference/shader-language/material-shaders.md) in `.sstmfsl` files. Nodes are in the node menu under **Custom**, in a group with the plugin's name; effects and shaders are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, so the project opens without the plugin. A render effect [written in WGSL](../reference/shader-language/render-effects.md#wgsl) can be a `.wgsl` file here, and needs the permission `wgsl` |
 | `export-presets` | Presets for the **Engine** list of the Bake dialog, in `.json` files as a studio writes them (see [Preset files](../reference/studio-pipeline.md#preset-files)) |
 
-Your code can add such a node by its name, as any other: `material.nodes.add('Glow')`. An effect and a material shader go by the names of their files:
+Your code can add such a node by its name, as any other: `material.nodes.add('Glow')`. A render effect and a material shader go by the names of their files:
 
 ```ts
 command('Foggy steps', () =>

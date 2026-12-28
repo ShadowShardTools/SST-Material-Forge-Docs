@@ -17,7 +17,10 @@ The kinds of things the Explorer lists, and what each is.
 | `'material'` | [`Material`](materials.md#material) |  |
 | `'subgraph'` | [`Material`](materials.md#material) |  |
 | `'custom node'` | [`CustomNode`](files.md#customnode) |  |
+| `'render effect'` | [`RenderEffect`](files.md#rendereffect) |  |
+| `'material shader'` | [`MaterialShader`](files.md#materialshader) |  |
 | `'profile'` | [`Profile`](files.md#profile) |  |
+| `'prefab'` | [`Prefab`](scenes.md#prefab) |  |
 | `'texture'` | [`Texture`](files.md#texture) |  |
 | `'vector image'` | [`VectorImage`](files.md#vectorimage) |  |
 | `'font'` | [`Font`](files.md#font) |  |
@@ -32,6 +35,7 @@ The kinds of things the Explorer lists, and what each is.
 | `'light'` | [`Light`](scenes.md#light) |  |
 | `'probe volume'` | [`ProbeVolumeThing`](scenes.md#probevolumething) |  |
 | `'reflection probe'` | [`ReflectionProbeThing`](scenes.md#reflectionprobething) |  |
+| `'scene group'` | [`SceneGroupThing`](scenes.md#scenegroupthing) |  |
 | `'render profile'` | [`RenderProfile`](scenes.md#renderprofile) |  |
 
 ## MenuThings {#menuthings}
@@ -67,7 +71,7 @@ Anything of the project.
 | Name | Gives | What it is |
 | --- | --- | --- |
 | `id` | `string` |  |
-| `kind` | `'project' \| 'package' \| 'folder' \| 'material' \| 'subgraph' \| 'custom node' \| 'profile' \| 'texture' \| 'vector image' \| 'font' \| 'model file' \| 'lut' \| 'ies profile' \| 'node' \| 'wire' \| 'input' \| 'group' \| 'comment' \| 'preset' \| 'profile input' \| 'profile output' \| 'scene' \| 'camera' \| 'environment' \| 'model' \| 'light group' \| 'light' \| 'probe volume' \| 'reflection probe' \| 'render profile' \| 'scene folder'` |  |
+| `kind` | `'project' \| 'package' \| 'folder' \| 'material' \| 'subgraph' \| 'custom node' \| 'render effect' \| 'material shader' \| 'profile' \| 'prefab' \| 'texture' \| 'vector image' \| 'font' \| 'model file' \| 'lut' \| 'ies profile' \| 'node' \| 'wire' \| 'input' \| 'group' \| 'comment' \| 'preset' \| 'profile input' \| 'profile output' \| 'scene' \| 'camera' \| 'environment' \| 'model' \| 'light group' \| 'light' \| 'probe volume' \| 'reflection probe' \| 'render profile' \| 'scene folder' \| 'scene group'` |  |
 | `exists` | `boolean` | Whether it is still there. |
 | `name` | `string` | Can be set. |
 | `settings` | [`Settings`](values.md#settings) | What is set of it, under the names the project's file has for them. Set one to change it. |
@@ -104,15 +108,20 @@ The open project.
 | `luts` | [`Lut[]`](files.md#lut) |  |
 | `iesProfiles` | [`IesProfile[]`](files.md#iesprofile) |  |
 | `customNodes` | [`CustomNode[]`](files.md#customnode) |  |
+| `renderEffects` | [`RenderEffect[]`](files.md#rendereffect) |  |
+| `materialShaders` | [`MaterialShader[]`](files.md#materialshader) |  |
 | `profiles` | [`Profile[]`](files.md#profile) |  |
+| `prefabs` | [`Prefab[]`](scenes.md#prefab) |  |
 | `scenes` | [`Scene[]`](scenes.md#scene) |  |
 | `renderProfiles` | [`Things<RenderProfile, RenderProfile['settings']>`](#things) |  |
 | `openMaterial` | [`Material \| null`](materials.md#material) | The material or subgraph the user has open; null with none. |
 | `openScene` | [`Scene`](scenes.md#scene) | The scene a new 3D View shows. A project always has one. |
 | `addMaterial(name: string, into?: Folder \| null)` | [`Material`](materials.md#material) | Makes a material: in a folder, or where the Explorer would put one. |
 | `addProfile(name: string, settings?: Partial<ProfileSettings> & { target?: 'material' \| 'subgraph'; }, into?: Folder \| null)` | [`Profile`](files.md#profile) | Makes a profile, for materials unless `target` or the parent says otherwise. It adds nothing until given `outputs`. |
-| `addCustomNode(name: string, source: string, into?: Folder \| null)` | [`CustomNode`](files.md#customnode) | Makes a custom node, material shader or effect of its source; its name is what the Explorer calls it. |
-| `importFile(name: string, bytes: Uint8Array, into?: Folder \| null)` | [`Promise<ImportedFile \| CustomNode>`](files.md#importedfile) | Imports a file, as one dropped on the Explorer is: its name says what it is, so give it its ending. It goes in `into` or in its kind's own folder, as a step of undo of its own. |
+| `addCustomNode(name: string, source: string, into?: Folder \| null)` | [`CustomNode`](files.md#customnode) | Makes a custom node of its source; its name is what the Explorer calls it. |
+| `addRenderEffect(name: string, source: string, into?: Folder \| null)` | [`RenderEffect`](files.md#rendereffect) | Makes a render effect of its source, for a render profile's `effects`. |
+| `addMaterialShader(name: string, source: string, into?: Folder \| null)` | [`MaterialShader`](files.md#materialshader) | Makes a material shader of its source, for a material's `shader`. |
+| `importFile(name: string, bytes: Uint8Array, into?: Folder \| null)` | [`Promise<ImportedFile \| Code>`](files.md#importedfile) | Imports a file, as one dropped on the Explorer is: its name says what it is, so give it its ending. It goes in `into` or in its kind's own folder, as a step of undo of its own. |
 | `addTexture(name: string, picture: Picture, into?: Folder \| null)` | [`Promise<Texture>`](files.md#texture) | Adds pixels as a texture: bytes are kept as a PNG, floats as an OpenEXR file. |
 | `addModelFile(name: string, model: PlainModel, into?: Folder \| null)` | [`Promise<ModelFile>`](files.md#modelfile) | Adds a model file of these vertices and triangles; a scene's `models` show it. |
 | `pickedNodes` | [`GraphNode[]`](materials.md#graphnode) | The nodes picked in the open material. |

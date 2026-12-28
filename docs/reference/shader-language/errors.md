@@ -425,13 +425,22 @@ See [Limits](limits.md#loop-budget) for how loops are counted, and the [worked e
 | `The loops here do the work of up to ‹n› image reads a pixel, past the 32768 a node may do in all; shorten them, or do less each round` | The rounds fit, but what they do in all is past the work limit. Read fewer pixels a round, or fewer rounds. |
 | `A round of the loops here does the work of up to ‹n› image reads, and a loop whose bound is not known before it runs may run all 4096 rounds: past the 32768 a pixel may do. Give it a bound the compiler can count, or do less each round` | A `while`, `do` or uncounted `for` with too much in each round. Turn it into a `for` up to a number, a constant or a setting. |
 
-## Effects {#effects}
+## What a source is {#kinds}
 
-Said only of a source headed `[Effect]` (see [Writing your own effects](effects.md)).
+The folder a source is in says what it is, and so does the ending of its file. Its heading has to agree; a node may have none.
 
 | Message | What it means and what to do |
 | --- | --- |
-| `A source is a [Node] or an [Effect], not both` | Keep the one it is: a node is used in graphs, an effect in render profiles. |
+| `A render effect starts with [Effect], which this source does not` / `A material shader starts with [Shader], which this source does not` | Head the source so, or, if it is a node, make a custom node and put the code in that. |
+| `A source that starts with [Effect] is a render effect, not a custom node: it belongs in a .sstmfre file` | The same is said of a material shader in Custom Nodes. Make one of the kind it is, with **New** in the Explorer, and put the code in that; for a file, change its ending and import it again. |
+
+## Render effects {#effects}
+
+Said only of a source headed `[Effect]` (see [Writing your own render effects](render-effects.md)).
+
+| Message | What it means and what to do |
+| --- | --- |
+| `A source is a [Node] or an [Effect], not both` | Keep the one it is: a node is used in graphs, a render effect in render profiles. |
 | `An effect takes no inputs: it reads the frame, as Frame.Color, Frame.Depth and Frame.Normal` | Remove the `[Input]` and read `Frame` instead. |
 | `An effect needs one [Output] function, giving what it leaves in the frame’s place` | Mark the function that gives the result `[Output]`. |
 | `An effect has one [Output], and ‹name› is it; make ‹name› a [Pass]` | A frame is one image: the steps before it are passes. |

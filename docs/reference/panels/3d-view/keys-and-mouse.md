@@ -74,6 +74,7 @@ These cannot be changed:
 | Gesture | Free camera | Orbit camera |
 | --- | --- | --- |
 | Click | Picks the model, or the light or camera icon, under the pointer; click empty space to let go | The same |
+| Click something in a group | Picks the group; click again for the thing itself | The same |
 | Double-click a model | Picks the mesh of it under the pointer | The same |
 | Drag a handle | Moves, rotates or scales what is picked (<kbd>Ctrl</kbd> snaps) | The same |
 | Right-drag | Looks about from where it stands | Turns about the orbit point |

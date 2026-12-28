@@ -114,7 +114,7 @@ A tiling material repeats with no visible seam. Every node used here tiles on it
 
     *You see:* the image three times across and three times down. Look along the lines where the copies meet: the bricks and their grain run straight on across them. If a joint doubles or a brick is cut in half at a copy's edge, check that **Rows** is even.
 2. Select **Height to Normal** and **Height to AO** in turn and look at their copies too. A Surface node left at Repeat reads across the edge into the next copy, so its edges match.
-3. To see it repeat on a model, open the sphere's row under the scene's **Models** in the Explorer, click its mesh, and set **Tiling** under **Material slots** to **2** and **2**.
+3. To see it repeat on a model, open the sphere's row under the scene's **Objects** in the Explorer, click its mesh, and set **Tiling** under **Material slots** to **2** and **2**.
 
     *You see:* twice as many, smaller bricks on the sphere, with no seam.
 

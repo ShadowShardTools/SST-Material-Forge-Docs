@@ -17,6 +17,7 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | A row of the Inputs panel, or an Input node that reads one | The input: its name, type and default | [Graph input](./graph-input.md) |
 | A material or subgraph in the Explorer, or nothing in the graph | Its resolution and precision, and for the one open, its presets and settings | [Material](./material.md) |
 | A material profile or subgraph profile in the Explorer | Its parent and what it adds | [Profile](./profile.md) |
+| A prefab in the Explorer | What it holds and how often it is placed | [Prefab](./prefab.md) |
 | An imported model in the Explorer's Resources | How its file is read: the import settings | [Model import](./model-import.md) |
 | Any other imported file: an image (a texture, an environment map or a cookie), a vector image, a font, a color LUT, an IES profile | What the file is and where it came from | [Imported file](./file.md) |
 | A model of a scene, in the Explorer or the 3D View | Where it stands and what it shows | [Model](./model.md) |
@@ -27,6 +28,8 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | The **Render Profiles** heading under Scenes | Every look, with the cameras shown through each | [Render profiles](./render-profiles.md) |
 | A render profile under Scenes | The look the view is shown through | [Render profile](./render-profile.md) |
 | An environment of a scene | Its map, intensity and fog | [Environment](./environment.md) |
+| A group of a scene | Where it stands, its turn and its scale, which move all it holds | [Group](./group.md) |
+| A prefab placed in a scene, or a thing in it | As a group or that thing, and what is different from the prefab | [Prefab](./prefab.md#placed) |
 | A light | Its transform, emission, shape and shadows | [Light](./light.md) |
 | A light group | The cameras it alone lights, its lights and the scene's light layers | [Light group](./light-group.md) |
 | A scene's light probes | How the probes are placed and baked | [Light probes](./light-probes.md) |
@@ -56,6 +59,7 @@ Graph and resources:
 - [Graph input](./graph-input.md) — an input of a material or subgraph.
 - [Material](./material.md) — a material or subgraph: resolution, precision, presets and settings.
 - [Profile](./profile.md) — a material profile or subgraph profile.
+- [Prefab](./prefab.md) — a set of things placed in scenes any number of times.
 - [Model import](./model-import.md) — an imported model's import settings.
 - [Imported file](./file.md) — an image (texture, environment map or cookie), vector image, font, color LUT or IES profile.
 
@@ -65,6 +69,7 @@ Scenes:
 - [Camera](./camera.md), [Focus point](./focus-point.md) and [Orbit point](./orbit-point.md)
 - [Render profiles](./render-profiles.md) and [Render profile](./render-profile.md)
 - [Environment](./environment.md)
+- [Group](./group.md)
 - [Light](./light.md) and [Light group](./light-group.md)
 - [Light probes](./light-probes.md) and [Probe volume](./probe-volume.md)
 - [Reflection probes](./reflection-probes.md) and [Reflection probe](./reflection-probe.md)

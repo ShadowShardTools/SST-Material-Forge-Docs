@@ -10,7 +10,7 @@ sidebar_position: 7
 - **The AppImage does not start, saying AppImages require FUSE** (Linux) — install your distribution's `libfuse2` package (on some it is called `libfuse2t64`), or start it with `--appimage-extract-and-run`.
 - **"Your graphics card is not being used"** — the only GPU on offer is a software renderer, the processor imitating a graphics card. **Continue anyway** works, very slowly; fixing the driver is the real cure.
 - **"Your GPU is not drawing correctly"** — the editor draws a small test image when it starts, and it came back wrong. This is a driver fault; update the driver. If only compute shaders fail the test, the editor starts anyway, says so, and uses a slower way of drawing.
-- **"The GPU stopped responding"** — the graphics driver reset. Your work is saved; reload the editor and choose **Restore**. If the message names an effect written in WGSL, that effect may be the cause: it is left out until you [allow it again](./shader-language/effects.md#allow-wgsl).
+- **"The GPU stopped responding"** — the graphics driver reset. Your work is saved; reload the editor and choose **Restore**. If the message names a render effect written in WGSL, that effect may be the cause: it is left out until you [allow it again](./shader-language/render-effects.md#allow-wgsl).
 - **"Something went wrong"** — the editor hit an unexpected error. Your work is saved; reload and restore it. **Copy error details** copies information for a bug report.
 - **A node shows a red badge** — it could not be evaluated. Select it; the Properties panel shows the reason.
 - **A node has a dashed outline and says it was made by a newer version** — see [Nodes made by a newer version](#nodes-made-by-a-newer-version).
