@@ -28,7 +28,8 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `view` | [`CameraView \| null`](values.md#cameraview) | Where it stands and looks; null for where a camera starts. |
 | `focusPoint` | [`Vec3`](values.md#vec3) | The point depth of field focuses on, in the scene's units, where its render profile focuses on a point: the picture is sharp at its distance along the view. The model's middle to begin with. |
 | `environmentId` | `string` | Which of its scene's environments lights its picture, by id; the scene's first where it names none. |
-| `lightGroupId` | `string \| null` | Which of its scene's lights light it besides: `'all'` for every one, a light group's by the group's id, or null for none. One that names a group gone is lit by all. |
+| `litBy` | `'group' \| 'none' \| 'all'` | Which of its scene's lights light it besides: every one, one light group's alone, or none. |
+| `lightGroupId` | `string \| null` | The light group that alone lights it while `litBy` is `'group'`, by id, and kept while it is not; null until one is chosen, when every light lights it. |
 | `background` | [`CameraBackground`](values.md#camerabackground) | What it shows behind the model. |
 
 ## EnvironmentSettings {#environmentsettings}

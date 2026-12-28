@@ -10,7 +10,7 @@ A light group keeps some of a scene's lights together, so that a camera can be l
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Name | The group's name, as the Explorer and the cameras' **Light Group** field show it. | Light Group |
+| Name | The group's name, as the Explorer and the **Light Group** fields of cameras and lights show it. | Light Group |
 
 ## Cameras {#cameras}
 
@@ -18,7 +18,7 @@ One row for each of the scene's cameras, named after it.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| *Camera name* | Whether the camera is lit by this group's lights alone. Cleared, it is lit by every light of the scene. The same as choosing the group in the camera's own **Light Group** row, where **None** can be chosen too (see [Camera](./camera.md#light-and-background)). | Off |
+| *Camera name* | Whether the camera is lit by this group's lights alone. Cleared, it is lit by every light of the scene. The same as setting the camera's own **Lights** to **Light Group** and putting this group in the field below it (see [Camera](./camera.md#light-and-background)). | Off |
 
 ## Lights {#lights}
 

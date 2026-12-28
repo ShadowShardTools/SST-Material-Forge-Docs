@@ -13,7 +13,7 @@ Find what you see; each entry says why it happens and what to do.
 - **Nothing is in front of the camera.** The footer's counts say whether the scene has anything: 0 triangles is an empty scene — drop a model on the view. Otherwise press <kbd>Home</kbd> to frame everything.
 - **The camera is inside a model, or too close.** Press <kbd>Home</kbd>. A model nearer than the camera's **Near Clip** is not drawn: lower it in the camera's Properties.
 - **The background is near black.** A camera's **Background** is a near-black **Color** to begin with: what you see may be the background, with the models elsewhere. Set it to **Environment** to see the environment behind them.
-- **There is no light.** A camera lit by **None** for its light group and an environment set very low shows black models. Check the camera's **Environment** and **Light Group**, and the environment's intensity.
+- **There is no light.** A camera with its **Lights** set to **None** and an environment set very low shows black models. Check the camera's **Environment** and **Lights**, and the environment's intensity.
 - **The exposure is far off.** With a render profile set to **Manual** exposure, a high **EV100** makes a dim scene black. Try **Automatic**, or the **Default** look (see [Exposure](../../properties/render-profile.md#exposure)).
 - **A debug channel is black.** **Emission**, **Height** and the OpenPBR channels are black where the material has none of them: that is the value, not a fault.
 - **The editor has no graphics card to draw with.** It needs WebGPU; see [Requirements](../../../get-started/requirements.md).

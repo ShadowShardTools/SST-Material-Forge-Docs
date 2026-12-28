@@ -26,7 +26,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | A scene | A 3D View | That view shows the scene |
 | A render profile | A camera's **Render Profile** field | The camera is shown through it |
 | An environment | A camera's **Environment** field | The camera is lit by it |
-| A light group | A camera's **Light Group** field | The camera is lit by its lights alone |
+| A light group | A camera's **Light Group** field, there while its **Lights** is **Light Group** | The camera is lit by its lights alone |
 | A light group | A light's **Light Group** field | Moves the light into that group |
 | A material, subgraph, profile, custom node or imported file | A folder in the [Asset Library](../asset-library.md#drag-and-drop), or its empty space | Saved there, as **Save to Asset Library** in its [menu](./menus.md) saves it at the top |
 | A model (under a scene) | An orbit point's **From Model** field, or a light's anchor model field | Sets the field |

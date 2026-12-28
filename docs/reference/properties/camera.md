@@ -46,9 +46,12 @@ Shown for a Free camera, before its other settings. Typed, the camera moves ther
 
 ## Light and background {#light-and-background}
 
+![The Light and background section of a camera lit by one light group: Lights set to Light Group, and the field holding the group under it](/img/guide/properties/camera-light-group.png)
+
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Environment | Which of the scene's [environments](./environment.md) lights the camera's picture: drop one from under the scene in the Explorer, or pick one. Another scene's is refused. | The scene's first |
-| Light Group | Which of the scene's lights light it besides its environment. **All**: every light, whichever [light groups](./light-group.md) they are in. A group's name: that group's lights alone, the same as ticking the camera in the group's **Cameras**; a group can be dropped here from the Explorer too, and another scene's is refused. **None**: the environment alone. | All |
+| Lights | Which of the scene's lights light it besides its environment. **All**: every light, whichever [light groups](./light-group.md) they are in. **Light Group**: the lights of one group alone, put in the field below. **None**: the environment alone. | All |
+| Light Group | The group whose lights alone light it: drop one from under the scene in the Explorer, or pick one. The same as ticking the camera in the group's **Cameras**. Another scene's is refused. While the field is empty, every light of the scene lights the camera. Shown when Lights is Light Group, set in under it; switched to All or None and back, it is the group last put here. | None |
 | Background | What is shown behind the models: **Environment**, as it lights them, or **Color**. | Color |
 | Color | The background color, shown exactly as picked whatever the render profile does to the light, with an opacity: below full, a rendered image keeps its alpha where the format has one (PNG, TGA, TIFF, WebP, JPEG XL, OpenEXR). Shown when Background is Color, set in under it; switched to Environment and back, it is the color last picked. | Near black, opaque |
