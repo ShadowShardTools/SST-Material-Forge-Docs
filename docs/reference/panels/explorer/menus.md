@@ -21,8 +21,8 @@ What a menu offers follows from where the row is. A row that is not a folder off
 
 | Row | Entries |
 | --- | --- |
-| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
-| **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material or folder, then **Save to Asset Library**, **Rename** and **Delete** |
+| A package | **New** with everything its own folders hold, each filed in its folder — **Material**, **Subgraph**, **Material profile**, **Subgraph profile**, **Custom node**, **View effect**, **Material shader**; then **Import files…**, and **Link files…** in the desktop app, each file filed in its kind's folder; then **Export package…**, **Import package…**, **Save to Asset Library**, or **Save to Asset Library as new** and **Update in Asset Library**; then **Rename**, **Delete**. A package lists its own folders only once they hold something, so this is where the first of each kind is made |
+| **Materials**, a material, or a folder of your own in Materials | **New** › **Material** or **Folder**; on a material or folder, then **Save to Asset Library** — and on a material **Make picture** — **Rename** and **Delete** |
 | **Subgraphs**, a subgraph, or a folder in Subgraphs | As Materials, with **New** › **Subgraph** |
 | **Profiles** | **New** › **Material profile** or **Subgraph profile** |
 | **Material Profiles**, or a folder in it | **New** › **Material profile** or **Folder**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
@@ -34,7 +34,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** or **IES Profiles**, or a folder in one | **New** › **Folder**; **Import files…** and, in the desktop app, **Link files…**; on a folder, then **Save to Asset Library**, **Rename**, **Delete** |
 | An imported file | **New** › **Folder**, **Import files…** and **Link files…** as its folder offers them; then **Save to Asset Library**; in the desktop app **Link to file**, or **Keep file in project** for a linked one; then **Rename**, **Delete** |
 
-![The right-click menu of a material: New, Save to Asset Library, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
+![The right-click menu of a material: New, Save to Asset Library, Make picture, Rename and Delete](/img/guide/explorer/explorer-package-menu.png)
 
 ### What each entry does {#package-entries}
 
@@ -42,7 +42,8 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | --- | --- |
 | **Export package…** | Writes the package as a file of its own (`.sstmfpkg`), with everything it uses, to hand to someone or use in another project (see [Saving, opening and exporting](../../../how-to/saving-and-exporting.md)) |
 | **Import package…** | Asks for a package file and adds it to the project as another package |
-| **Save to Asset Library** | Keeps a copy in your [Asset Library](../asset-library.md) for other projects. An imported file is kept as its file; a package, a material, a subgraph, a profile or a folder of your own is kept as a package, with everything it uses. Not offered on a package's own folders |
+| **Save to Asset Library** | Keeps a copy in your [Asset Library](../asset-library.md) for other projects. An imported file is kept as its file; a package, a material, a subgraph, a profile or a folder of your own is kept as a package, with everything it uses; a material, subgraph or profile that uses nothing else is listed there as itself. Not offered on a package's own folders. On something that is in the library already it says **Save to Asset Library as new**, beside **Update in Asset Library** |
+| **Make picture** | Pictures the material on a sphere, for the windows that choose a material and for the Asset Library once it is saved there (see [Pictures of materials](../../../how-to/asset-library.md#pictures)). Choose it again after changing the material |
 | **New** | A submenu of everything that can be made where you right-clicked, each described below |
 | **Material** / **Subgraph** | A new graph, **New Material** or **New Subgraph** (numbered if the name is taken), holding only its Output node, opened in the graph panel at once. Not named at once: double-click it or press <kbd>F2</kbd> to name it |
 | **Material profile** / **Subgraph profile** | A profile of your own, filed in **Material Profiles** or **Subgraph Profiles** — or the folder of yours you asked in — and named at once (see [Profile](../../properties/profile.md)) |
@@ -50,7 +51,9 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **Open Asset Library folder** | Shows the Asset Library's folder in your system's file browser (desktop app) |
 | **Edit source** | Opens the node's code in a [Code](../code.md) panel of its own |
 | **Export node…** | Writes the node's code as a `.sstmfsl` file |
-| **Update in Asset Library** / **Remove from Asset Library** | A custom node kept in the Asset Library is kept by its name: **Update** writes this node's code over it, **Remove** takes it out of the library. The node in the project stays |
+| **Update in Asset Library** | Saves the row in place of the asset it came from, or was saved as, which keeps its folder, tags and notes. Asks first where that was changed in the library since. Offered where the asset is there, not as one of a set, in a library that can be changed |
+| **Update from Asset Library** | Makes the row, and all it uses, as the library now has it. Offered where the library has a newer version, which the row's note, *newer in library*, says too. One step of undo (see [Update what came from the library](../../../how-to/asset-library.md#newer)) |
+| **Update in Asset Library** / **Remove from Asset Library**, on a custom node | A custom node kept in the Asset Library is kept by its name: **Update** writes this node's code over it, **Remove** takes it out of the library. The node in the project stays |
 | **Import files…** | Asks for files of any kind the editor reads — images, models, fonts, SVG drawings, `.cube` LUTs, `.ies` profiles and custom nodes (`.sstmfsl`) — and imports each as what its name says it is, kept inside the project: into the folder right-clicked when that is a folder for its kind (or a folder of yours in one), else into its kind's folder of the same package. Every image comes in as a texture (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)). A file of no kind the editor imports, or a package, is left out and a notice says so. However many you choose, of however many kinds, the import is one step of undo (see [Images and resources](../../../how-to/images-and-resources.md#environment-maps-and-fonts)) |
 | **Link files…** | As **Import files…**, but each file is linked to where it is on disk instead of kept in the project (desktop app; see [Linked files](../../../how-to/images-and-resources.md#linked-files)). A custom node is text kept in the project, so a `.sstmfsl` chosen here is imported as usual |
 | **Link to file** / **Keep file in project** | Links an imported file to its file on disk, or puts its file back inside the project. Offered only where the editor knows where the file is |
@@ -65,7 +68,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | --- | --- |
 | A scene | **Open** — or **Stop using in 3D View** while it is shown; **New camera**, **New environment**, **New model** ▸, **New light** ▸; **Rename**, **Duplicate**, **Reset**; **Delete** (greyed out on the project's last scene) |
 | **Cameras** | **New camera**, **New folder** |
-| A camera | **Render image…**; **Rename**, **Duplicate**; **Delete** (greyed out on the scene's last camera); **Move to folder** ▸ while Cameras has folders |
+| A camera | **Look through**, **Move to view**, **Render image…**; **Rename**, **Duplicate**; **Delete** (greyed out on the scene's last camera); **Move to folder** ▸ while Cameras has folders |
 | **Focus Point** | **Move to the model’s middle** |
 | **Orbit Point** | **Move to model** ▸, listing the scene's models (greyed out while it has none) |
 | **Environments** | **New environment**, **New folder** |
@@ -92,7 +95,7 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | --- | --- |
 | **Open** | Shows the scene in the 3D View last worked in, and picks it. Double-clicking the scene does the same |
 | **Stop using in 3D View** | The 3D View goes back to its own settings, showing no scene of the project |
-| **New camera** | A camera at the default view, picked and named at once; the 3D View last worked in looks through it |
+| **New camera** | A camera standing where the 3D View last worked in does, where that shows the scene — else where the camera in use does — picked and named at once. The view goes on as it was |
 | **New environment** | An environment at the defaults, picked and named at once |
 | **New model** ▸ | **Custom** — a model whose imported model you choose in its Properties ([Model](../../properties/model.md)) — or **Primitives** ▸ **Sphere**, **Cube**, **Plane**, **Cylinder** or **Torus Knot**. Picked and named at once |
 | **New light** ▸ | A **Directional**, **Point**, **Spot** or **Area** light, picked and named at once. From a scene or the Lights heading it goes into the light group the camera in use is lit by alone, or else the first group; from a group or a light, into that group. A scene with no group is given one |
@@ -100,6 +103,8 @@ What a menu offers follows from where the row is. A row that is not a folder off
 | **New probe volume** / **New reflection probe** | One more, picked and named at once (see [Probes](../../../concepts/scenes/probes.md)) |
 | **Bake light probes** / **Bake reflection probes** | Bakes the scene's probes now |
 | **New render profile** | A render profile at the defaults, picked and named at once |
+| **Look through** | The 3D View last worked in shows the scene through the camera (see [Looking through a camera](../../../concepts/scenes/cameras.md#looking-through)) |
+| **Move to view** | Moves the camera to where the 3D View last worked in stands. Greyed out where that view shows another scene, or the camera stands there already |
 | **Render image…** | Renders the camera's picture to a file (see [Render image](../../dialogs/render-image.md)) |
 | **Move to the model’s middle** | Puts the camera's focus point back at its default place |
 | **Move to model** ▸ | Moves the orbit point to the chosen model, the camera carried with it and turned as it was |

@@ -88,6 +88,9 @@ These hold only while the 3D View is the panel you are working in. The handle co
 | Look from the left (−X) | <kbd>Ctrl</kbd>+<kbd>3</kbd> |
 | Look from above (+Y) | <kbd>7</kbd> |
 | Look from below (−Y) | <kbd>Ctrl</kbd>+<kbd>7</kbd> |
+| Look through the picked camera, or the one in use, and back | <kbd>0</kbd> |
+| Lock the camera looked through to the view, or let go of it | <kbd>L</kbd> |
+| Move the picked camera, or the one in use, to where the view stands | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> |
 | Switch between Raster and Ray Traced | <kbd>T</kbd> |
 | Show or hide the selection wireframe | <kbd>Shift</kbd>+<kbd>W</kbd> |
 | Choose the X handle: move along, rotate about or scale along X | <kbd>X</kbd> |

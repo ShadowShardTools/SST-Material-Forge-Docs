@@ -13,7 +13,7 @@ sidebar_position: 4
 | Click a model | The whole model: outlined, with handles, its settings in Properties |
 | Double-click a model | The mesh of it under the pointer, with handles of its own |
 | Click a light's icon | The light, its shape handles shown on it |
-| Click a camera's icon | That camera — another of the scene's: the one the view looks through is not drawn |
+| Click a camera's icon | That camera; the one the view looks through, or stands at, is not drawn |
 | Click empty space | Lets go of what is picked |
 | <kbd>Esc</kbd> | Lets go of what is picked (first it cancels a keyboard nudge under way) |
 
@@ -33,7 +33,7 @@ The **Gizmos** button on the view's bar has two halves. Its left half, *Show giz
 | **Grid** | The ground at height 0 (see [The grid](#the-grid)) | On |
 | **Selection outline** | The picked model's silhouette | On |
 | **Selection wireframe** | The picked model's edges facing the view; <kbd>Shift</kbd>+<kbd>W</kbd> shows or hides it | Off |
-| **Cameras** | The scene's other cameras: where each stands, and its view drawn out as far as **Range** says, with a mark over its top. Click one to pick it | On |
+| **Cameras** | The scene's cameras: where each stands, and its view drawn out as far as **Range** says, with a mark over its top. Click one to pick it | On |
 | **Range** | Under Cameras: how far each camera's view is drawn out from it, in the scene's units, 0.1 to 50 | 1.5 |
 | **Lights** | The lights the camera is lit by, all of the scene's or one light group's: an icon where each stands, a directional light's way, a spot's cone, pyramid or box drawn out to its range, an area light's face or tube with a line out to its range. Click one to pick it | On |
 | **Light probes** | The scene's probe volumes, a box each in its mode's color; while the **Light Probes** heading or a volume is picked, its baked probes as dots in their light — a probe inside a model, which is not used, as a red cross | On |
@@ -83,7 +83,7 @@ The **Grid** is the ground at height 0: lines a centimetre, ten centimetres, a m
 | A probe volume | Yes, with **Light probes** shown | — (it stays lined up with the scene's axes) | — |
 | A reflection probe | Yes, with **Reflection probes** shown | Yes | Its own shape handles instead (see [Reflection probes](#reflection-probe-handles)) |
 
-The camera the view looks through has no handles: turn the view instead. For its orbit point, a drag lands as you let go, as the view would otherwise move under the pointer.
+The camera the view looks through has no handles: turn the view with **Lock camera to view** on instead. For its orbit point, a drag lands as you let go, as the view would otherwise move under the pointer.
 
 ### From the keyboard {#keyboard-handles}
 

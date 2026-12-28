@@ -4,7 +4,7 @@ description: How the 3D View draws its picture — Raster in real time or Ray Tr
 sidebar_position: 3
 ---
 
-In **Rendered** shading the 3D View draws the scene with its camera's **Renderer**: **Raster**, drawn whole in real time, or **Ray Traced**, light followed as it bounces and gathered sample by sample. The renderer is the camera's, set in its Properties (see [Camera](../../properties/camera.md#rendering)); <kbd>T</kbd> switches the camera of the view you are working in between the two. Every view looking through that camera follows. The other shading modes are always drawn by Raster (see [Shading](./shading.md)).
+In **Rendered** shading the 3D View draws the scene with its camera's **Renderer**: **Raster**, drawn whole in real time, or **Ray Traced**, light followed as it bounces and gathered sample by sample. The renderer is the camera's: the view's own is set under **View camera** on the bar, a scene's camera's in its Properties (see [Camera](../../properties/camera.md#rendering)); <kbd>T</kbd> switches the camera of the view you are working in between the two. Every view looking through that camera follows. The other shading modes are always drawn by Raster (see [Shading](./shading.md)).
 
 ![Raster: the scene drawn in real time, its light from the render profile's realtime lighting](/img/guide/3d-view/renderer-raster.png)
 

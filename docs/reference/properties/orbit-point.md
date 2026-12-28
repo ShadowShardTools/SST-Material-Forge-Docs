@@ -4,7 +4,7 @@ description: Placing the point an orbiting camera turns about, with its angle di
 sidebar_position: 23
 ---
 
-An Orbit camera turns about a point in the 3D View, its orbit point: the camera looks at it from its turn and distance about it. The point is listed under the camera in the Explorer while the camera's **Mode** is **Orbit** (see [Camera](./camera.md)); click it to place it here, or drag its handles in the 3D View while looking through the camera. Moving the point carries the camera with it, turned and as far off as it was. Every change is a step of undo: changes to the same setting in quick succession — a number typed, a dial dragged — are one step, and a view pressed is a step of its own. See [Cameras](../../concepts/scenes/cameras.md#angle).
+An Orbit camera turns about a point in the 3D View, its orbit point: the camera looks at it from its turn and distance about it. The point is listed under the camera in the Explorer while the camera's **Mode** is **Orbit** (see [Camera](./camera.md)); click it to place it here, or drag its handles in the 3D View. Moving the point carries the camera with it, turned and as far off as it was. Every change is a step of undo: changes to the same setting in quick succession — a number typed, a dial dragged — are one step, and a view pressed is a step of its own. See [Cameras](../../concepts/scenes/cameras.md#angle).
 
 Properties shows it under the camera's name. Its rows have no reset arrows. The **Transform** heading's hover says whether a 3D View looks through the camera.
 

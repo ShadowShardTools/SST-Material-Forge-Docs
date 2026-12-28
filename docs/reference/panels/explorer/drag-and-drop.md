@@ -28,6 +28,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | An environment | A camera's **Environment** field | The camera is lit by it |
 | A light group | A camera's **Light Group** field | The camera is lit by its lights alone |
 | A light group | A light's **Light Group** field | Moves the light into that group |
+| A material, subgraph, profile, custom node or imported file | A folder in the [Asset Library](../asset-library.md#drag-and-drop), or its empty space | Saved there, as **Save to Asset Library** in its [menu](./menus.md) saves it at the top |
 | A model (under a scene) | An orbit point's **From Model** field, or a light's anchor model field | Sets the field |
 
 Several rows picked are dragged together only within the Explorer: dropped anywhere else, only the row you pressed is used.
@@ -44,7 +45,7 @@ A row dragged onto another lands above it, below it or inside it, by where over 
 
 | Dragged from | Dropped on | What happens |
 | --- | --- | --- |
-| An asset in the [Asset Library](../asset-library.md#drag-and-drop) | A row in Packages | It is copied into the project: a file into the folder you drop it on, where that is a folder of its kind, or else into its kind's folder of that package's Resources; a custom node into that package's Custom Nodes; a package as a package of its own |
+| An asset in the [Asset Library](../asset-library.md#drag-and-drop) | A row in Packages | It is copied into the project: a file into the folder you drop it on, where that is a folder of its kind, or else into its kind's folder of that package's Resources; a custom node into that package's Custom Nodes; a material, subgraph or profile into that package, or the folder of its kind you drop it on, with all it uses; a package as a package of its own. What the project has already is not copied again, and a notice says so |
 | Files from your system | A row in Packages | Each is imported as what its name says it is — an image as a texture, a `.glb` as a model, a `.ttf` as a font — into the folder you drop it on where that is a folder of its kind, or else into its kind's folder of the package you drop it in. In the desktop app it is linked to its file on disk when **Link imported files** is on in Settings › Editor |
 
 A frame around the row shows where it goes. Files of a kind the editor does not import — a package, a theme, anything else — are left out, and a notice names them: open a package with **Import package…** instead. Files and assets cannot be dropped in Scenes; drop a model file on the 3D View to import it and add it to the scene at once.

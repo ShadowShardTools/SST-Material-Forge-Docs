@@ -4,16 +4,16 @@ description: Every setting of a camera in Properties, its picture size, renderer
 sidebar_position: 21
 ---
 
-A camera is a way of looking at a scene, with the picture it takes. Each 3D View looks through one of its scene's cameras, chosen at the foot of the view; click a camera under its scene's **Cameras** heading in the Explorer to set it up here. Every change is a step of undo — changes to the same setting in quick succession, a slider dragged or a number typed, are one step — and a 3D View looking through it follows them at once.
+A camera is a way of looking at a scene, with the picture it takes. A 3D View shows its scene through a camera of its own until you have it look through one of the scene's (see [Looking through a camera](../../concepts/scenes/cameras.md#looking-through)); click a camera under its scene's **Cameras** heading in the Explorer to set it up here. Every change is a step of undo — changes to the same setting in quick succession, a slider dragged or a number typed, are one step — and a 3D View looking through it follows them at once.
 
 ![Properties showing a camera: its name and Camera at the head, then Transform, the Camera section with Size and Field of View, and Rendering](/img/guide/properties/camera.png) See [Cameras](../../concepts/scenes/cameras.md) for how cameras are moved and used.
 
-The rows above the first heading are the editor's **Camera** section, after **Transform** for a Free camera. A setting changed from its default — the Default column below — shows a reset arrow beside its name; **Name** has none. A new camera starts as the camera in use is set, so it may show reset arrows from the start. The **Camera** heading's hover says whether a 3D View looks through the camera. **Render image…**, at the foot of the editor, renders the camera's picture at its size and saves it to a file.
+The rows above the first heading are the editor's **Camera** section, after **Transform** for a Free camera. A setting changed from its default — the Default column below — shows a reset arrow beside its name; **Name** has none. A new camera starts as the camera in use is set, so it may show reset arrows from the start. The **Camera** heading's hover says whether a 3D View looks through the camera. At the foot of the editor, **Render image…** renders the camera's picture at its size and saves it to a file, **Look through** shows the scene through the camera in the 3D View last worked in, and **Move to view** brings the camera to where that view stands.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Name | The camera's name, as the Explorer and the 3D View's footer show it. | Camera |
-| Size | The picture's size in pixels: what Render image writes, and the frame the 3D View shows. **HD — 1280×720**, **Full HD — 1920×1080**, **QHD — 2560×1440**, **4K UHD — 3840×2160**, **Square 1K — 1024×1024**, **Square 2K — 2048×2048**, **Portrait Full HD — 1080×1920**, or **Custom**. Custom stays chosen while the panel shows the camera, even when the size typed matches one of the others. | Full HD — 1920×1080 |
+| Size | The picture's size in pixels: what Render image writes, and the frame a 3D View looking through it shows. **HD — 1280×720**, **Full HD — 1920×1080**, **QHD — 2560×1440**, **4K UHD — 3840×2160**, **Square 1K — 1024×1024**, **Square 2K — 2048×2048**, **Portrait Full HD — 1080×1920**, or **Custom**. Custom stays chosen while the panel shows the camera, even when the size typed matches one of the others. | Full HD — 1920×1080 |
 | Width | The picture's width in pixels. 16 to 8192. Shown when Size is Custom, set in under it. | 1920 |
 | Height | The picture's height in pixels. 16 to 8192. Shown when Size is Custom, set in under it. | 1080 |
 | Field of View | The angle of view, top to bottom: narrow as a long lens's, wide as a wide one's. 0.1° to 179.9°. | 42° |
@@ -24,7 +24,7 @@ The rows above the first heading are the editor's **Camera** section, after **Tr
 
 ## Transform {#transform}
 
-Shown for a Free camera, before its other settings. Typed, the camera moves there, looking as far ahead as it did; flown in the 3D View, the fields follow once it comes to rest. An Orbit camera is placed by its [orbit point](./orbit-point.md) instead.
+Shown for a Free camera, before its other settings. Typed, the camera moves there, looking as far ahead as it did; flown in the 3D View, locked to it, the fields follow once it comes to rest. An Orbit camera is placed by its [orbit point](./orbit-point.md) instead.
 
 | Setting | What it does | Default |
 | --- | --- | --- |

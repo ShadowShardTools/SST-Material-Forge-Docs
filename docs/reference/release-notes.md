@@ -24,7 +24,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 
 ### Scenes and rendering {#scenes-and-rendering}
 
-- **Scenes** of models, environments, lights and cameras, each 3D View showing a scene of its own, kept in order with folders (see [Scenes](../concepts/scenes/index.md)).
+- **Scenes** of models, environments, lights and cameras, each 3D View showing a scene of its own, kept in order with folders (see [Scenes](../concepts/scenes/index.md)). A 3D View has a camera of its own to look about with, and looks through any of the scene's, locked to it to place it (see [Cameras](../concepts/scenes/cameras.md)).
 - **Imported models** — glTF, OBJ, FBX and STL, up to 10 million triangles each — with their meshes, material slots, import settings and levels of detail (see [Models and meshes](../concepts/scenes/models.md) and [Model import settings](../concepts/scenes/model-import-settings.md)).
 - **Raster and Ray Traced** renderers, the ray tracer with adaptive sampling and denoising (see [The interface](../get-started/the-interface.md#the-panels)).
 - **Lights in physical units**, with IES profiles, cookies and light groups, and **environments** with fog (see [Lights](../concepts/scenes/lights.md) and [Environments and fog](../concepts/scenes/environments-and-fog.md)).

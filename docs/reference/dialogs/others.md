@@ -59,7 +59,8 @@ In a browser, leaving the page with unsaved changes brings up the browser's own 
 
 A field that holds one thing of a kind — a material, a subgraph, a profile, a render profile, a texture, a model, a LUT, an IES profile, an environment map, a light's cookie, a camera's environment, a light's light group — has a round button that opens a window to choose it in, titled for the kind: **Select material**, **Select environment**, **Select cookie**, and so on. An environment map's window lists only images whose **Texture Type** is **Environment**, beside the built-in maps, and a cookie's only those of type **Cookie**; one chosen from the **Asset Library** tab comes in as that type (see [Texture Type](../../how-to/images-and-resources.md#texture-type)).
 
-- **Project** and **Asset Library** tabs, where the library holds that kind: the project's own, and the library's, which are copied into the project once chosen.
+- **Project** and **Asset Library** tabs, where the library holds that kind: the project's own, and the library's, which are copied into the project once chosen — a material, subgraph or profile with what it uses, and not the package it is in; one the project has already is used as it is.
+- Each thing by its picture. A material has one once it was [made](../../how-to/asset-library.md#pictures).
 - A search box, a view size slider from **List** to **Extra large tiles**, and how many are shown.
 - **None** first, where the field may be empty, saying what none means there.
 - Below, what the one selected is, line by line, and where it is.
@@ -69,4 +70,4 @@ Dragging the thing onto the field from the Explorer does the same as choosing it
 
 ## Asset library delete {#asset-library-delete}
 
-**Delete *name*?** — asked before a folder or an asset is deleted from the asset library, with **Delete** and **Cancel**. A folder goes with everything in it. On the desktop it goes to the system's trash, the Recycle Bin on Windows, where it can be restored; in a browser it cannot be undone. Projects that use it keep their own copy.
+**Delete *name*?** — or **Delete 3 items?** — asked before folders or assets are deleted from the asset library, with **Delete** and **Cancel**. A folder goes with everything in it. On the desktop it goes to the system's trash, the Recycle Bin on Windows, where it can be restored; in a browser it cannot be undone. Projects that use it keep their own copy.

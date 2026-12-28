@@ -45,6 +45,9 @@ In the 3D View, while it is the panel you are working in (every key and gesture 
 | <kbd>Enter</kbd> | Finish nudging |
 | <kbd>Escape</kbd> | Put back what a handle nudged; with none chosen, let go of what is picked |
 | <kbd>Delete</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> | Delete or duplicate what is picked |
+| <kbd>0</kbd> | Look through the picked camera, or the one in use, and back |
+| <kbd>L</kbd> | Lock the camera looked through to the view, or let go of it |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> | Move the picked camera, or the one in use, to where the view stands |
 | <kbd>T</kbd> | Switch between Raster and Ray Traced |
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the selection wireframe |
 | Right-drag, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>Q</kbd> <kbd>E</kbd> | Look about and fly (while the right button is held) |

@@ -25,8 +25,8 @@ sstmf library remove <file|folder> [--library <folder>] [options]
 | `--materials` | `list`: also the materials each package file holds. | |
 | `--built-in` | `list`: also what the application ships with. | |
 
-- **list** prints the library's folder, then a line a file: its path in the library, its kind and its size, and with `--materials` the materials of each package file under it.
-- **add** keeps a file of a kind the library holds — a texture (an EXR or HDR environment map among them), model, vector image and so on — or, from a project, its materials and packages as package files, as **Save to Asset Library** in the Explorer keeps them. A file's import settings file beside it (`Bricks.png.sstmfimport`, see [What the folder holds](../../how-to/asset-libraries-on-disk.md#folder)) is kept beside it in the library too. What the application ships with cannot be added to.
+- **list** prints the library's folder, then a line a file: its path in the library, its kind and its size, and with `--materials` the materials of each package file under it. With `--json`, each file also has the tags written about it. Only the library in use is listed, not the [others](../settings/editor.md#other-libraries) shown beside it in the editor: name one of those with `--library`. When the folder cannot be reached, or holds more than can be listed, a warning says so.
+- **add** keeps a file of a kind the library holds — a texture (an EXR or HDR environment map among them), model, vector image and so on — or, from a project, its materials and packages as package files, as **Save to Asset Library** in the Explorer keeps them. The files with its import settings and its tags and notes beside it (`Bricks.png.sstmfimport` and `Bricks.png.sstmfnotes`, see [What the folder holds](../../how-to/asset-libraries-on-disk.md#folder)) are kept beside it in the library too. What the application ships with cannot be added to.
 - **remove** takes a file or folder out, to the system's recycle bin where it has one.
 
 `--library` and `SSTMF_LIBRARY` point one run at another library; neither ever changes the library the editor uses.

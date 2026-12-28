@@ -23,7 +23,10 @@ These work while the 3D View is the panel you are working in — the one you las
 | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Look from the left (−X) | |
 | <kbd>7</kbd> | Look from above (+Y) | |
 | <kbd>Ctrl</kbd>+<kbd>7</kbd> | Look from below (−Y) | |
-| <kbd>T</kbd> | Switch between Raster and Ray Traced | The renderer of the camera the view looks through: every view looking through it follows |
+| <kbd>0</kbd> | Look through the picked camera, or the one in use, and back | See [Looking through a camera](./navigation.md#looking-through) |
+| <kbd>L</kbd> | Lock the camera looked through to the view, or let go of it | Locked, moving the view moves the camera |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> | Move the picked camera, or the one in use, to where the view stands | |
+| <kbd>T</kbd> | Switch between Raster and Ray Traced | The renderer of the view's own camera, or of the scene's camera it looks through: every view looking through that one follows |
 | <kbd>Shift</kbd>+<kbd>W</kbd> | Show or hide the selection wireframe | The **Selection wireframe** gizmo: the picked model's edges. The Wireframe shading is a button of the bar |
 
 ### What is picked {#what-is-picked}

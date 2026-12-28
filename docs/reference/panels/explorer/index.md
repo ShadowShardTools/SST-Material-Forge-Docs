@@ -57,7 +57,7 @@ One thing is picked at a time across the Explorer and the 3D View: picking a row
 | Any other imported file | What it is and where it came from ([Imported file](../../properties/file.md)) | — |
 | A custom node | Nothing of its own | A Code panel opened from **Window → Code** shows its source; **Edit source** opens one of its own ([Code](../code.md)) |
 | A scene, a folder under it, or its Cameras, Environments, Models or Lights heading | Nothing of its own: a scene's settings are its things' | The 3D Views go on showing what they show: double-click a scene, or choose **Open**, to show it |
-| A camera, its Focus Point or Orbit Point | [Camera](../../properties/camera.md), [Focus point](../../properties/focus-point.md), [Orbit point](../../properties/orbit-point.md) | The views go on looking through their own cameras: choose one at the foot of a 3D View |
+| A camera, its Focus Point or Orbit Point | [Camera](../../properties/camera.md), [Focus point](../../properties/focus-point.md), [Orbit point](../../properties/orbit-point.md) | The views go on as they were: right-click the camera and choose **Look through**, or choose it at the foot of a 3D View |
 | An environment | [Environment](../../properties/environment.md) | — |
 | A model | [Model](../../properties/model.md) | Its handles in a 3D View showing its scene |
 | A mesh, under its model | [Mesh](../../properties/mesh.md) | Its handles in a 3D View showing its scene |

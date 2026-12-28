@@ -104,7 +104,7 @@ Only models, and the icons of lights and other cameras, are picked by clicking i
 ### No handles show on what I picked {#no-handles}
 
 - **The Scale tool on something with no scale.** Lights, cameras and probe volumes have none: press <kbd>W</kbd> or <kbd>E</kbd>.
-- **The camera you look through** has no handles: turn the view instead.
+- **The camera you look through** has no handles: turn on **Lock camera to view** and turn the view instead, or press <kbd>0</kbd> to go back to the view's own camera and drag it from there.
 - **A probe volume with Rotate**, or **Light probes** hidden: a volume only moves, and only while its gizmo is shown. Reflection probes need **Reflection probes** shown.
 - **It is behind the camera.** Press <kbd>F</kbd> to frame it.
 

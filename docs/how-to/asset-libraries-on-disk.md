@@ -1,6 +1,6 @@
 ---
 title: Asset libraries on disk and shared
-description: Where the asset library is kept, what its folder holds, moving it, using one library on several computers or across a team, passing assets on, and large libraries.
+description: Where the asset library is kept, what its folder holds, moving it, using one library on several computers or across a team, showing a studio's library beside your own, passing assets on, and large libraries.
 sidebar_position: 6.5
 ---
 
@@ -17,13 +17,17 @@ The empty space of a folder in the panel offers **Show in folder**, which opens 
 
 ## What the folder holds {#folder}
 
-- **Your files, as they are.** What you keep from the editor is an ordinary file — a `.png`, a `.glb`, a `.sstmfpkg` package, a `.sstmfsl` custom node, a `.sstmftheme` theme, a `.zip` plugin — in the folder you kept it in. Files you put there with a file manager, a script or a sync service are assets as well, whatever folders they are in: what a file is follows from its extension (see [Kinds of asset](../reference/panels/asset-library.md#kinds)).
+- **Your files, as they are.** What you keep from the editor is an ordinary file — a `.png`, a `.glb`, a `.sstmfpkg` package, a `.sstmfsl` custom node, a `.sstmftheme` theme, a `.zip` plugin — in the folder you kept it in. Files you put there with a file manager, a script or a sync service are assets as well, whatever folders they are in: what a file is follows from its extension, and a `.zip` is an asset only when it holds a plugin (see [Kinds of asset](../reference/panels/asset-library.md#kinds)).
 - **Import settings travel with their file.** An image, model, vector image, font or IES profile saved to the library from a project has its import settings beside it, in a small file of the same name and `.sstmfimport` (`Bricks.png.sstmfimport`), which the library does not list. Renamed, moved, copied or deleted in the editor, the settings file goes with its file. Doing the same with a file manager, take both. Delete the settings file and the asset comes in as **Settings → Import** says.
+- **Notes travel with their file too.** The tags, author, license, source and notes you write about an asset are in a small file beside it, of the same name and `.sstmfnotes` (`Bricks.png.sstmfnotes`), made once there is something to say. It goes where its file goes, as the settings file does. Which assets you starred, used last and search for is not in the library but with your own settings, so a shared library is not starred for everyone.
+- **Pictures made of materials** are in a small file beside their package, of the same name and `.sstmfpictures` (`Stone.sstmfpkg.sstmfpictures`), made by **Make picture** in the panel. It goes where its package goes; deleted, the materials show their icons, or the pictures their package was saved with.
 - **Folder colors travel with the folder.** A folder's color is kept in a small hidden file inside it, `.folder.json`, so a folder copied or synced elsewhere keeps its color.
-- **Nothing else is written there.** Thumbnails are kept in the application's own data, not the library's folder, so the folder holds only what you put in it. A file being written is written beside its place and renamed over it when whole, so a library file is never left half written; a leftover from a write cut short is cleared away the next time the folder is read.
-- **What is not listed.** Names starting with a dot, names with characters Windows refuses (`< > : " \ | ? *`) and names longer than 120 characters are left out, so a library synced between Windows, macOS and Linux shows the same files on each. Folders deeper than eight levels are not read into, and the library is read up to 5000 files and folders.
-- **Size.** A library file up to 512 MB can be read — to add it to a project or picture it — and one up to 1 GB written. On the desktop a package is written into the library a file at a time, never held whole in memory.
-- **When changes are seen.** The editor reads the folder when the panel is shown and whenever its window comes back to the front, so files added outside appear as you return to the editor. A theme or a plugin kept from the Settings window shows at once.
+- **Nothing else is written there.** Thumbnails of other files are kept in the application's own data, not the library's folder, so the folder holds only what you put in it. A file being written is written beside its place and renamed over it when whole, so a library file is never left half written; a leftover from a write cut short is cleared away the next time the folder is read.
+- **What is not listed.** Names starting with a dot, names with characters Windows refuses (`< > : " \ | ? *`) and names longer than 120 characters are left out, so a library synced between Windows, macOS and Linux shows the same files on each. Folders deeper than eight levels are not read into, and the library is read up to 20,000 files and folders, those nearest its top first. When something is left out for either reason, the panel says so.
+- **Size.** On the desktop a package may be of any size: it is written into the library, and read from it, a file at a time, never held whole in memory. Any other file may be up to 1 GB.
+- **Nothing is written over.** A file saved from the editor never replaces another one unless you chose to replace it: one of the same name is numbered, and where something the panel does not list has the name already, the editor says so.
+- **A folder that is not there.** When the folder you chose cannot be reached — its drive unplugged, a network folder not connected — the panel says so, and nothing is saved until it is back. The folder is not made anew somewhere else.
+- **When changes are seen.** While the Asset Library is shown, the editor follows the library's folders, and shows what is added, changed or taken away in them a moment after it happens. It also reads them whenever its window comes back to the front, for network drives that do not tell of changes. A folder that was not there is looked for every half a minute. With the panel closed no folder is held open, so a drive with a library on it can be taken out.
 
 ## Built-in {#built-in}
 
@@ -47,15 +51,27 @@ Every window of the editor reads the folder chosen. The choice is kept by the ap
 
 ## Share a library with a team {#team}
 
-- **A shared folder.** Everyone points **Change…** at the same folder on a network drive or a shared sync folder. Each person's editor sees what the others add as its window comes back to the front.
-- **Agree who changes what.** The editor does not lock the library: two people renaming or moving the same item at once can trip each other up. Folders per person or per project, and one person who tidies the shared folders, keep it simple.
+- **A shared folder.** Everyone points **Change…** at the same folder on a network drive or a shared sync folder. Each person's editor shows what the others add as they add it.
+- **A shared library beside your own.** Or keep your own library where it is and show the studio's beside it: **Settings → Editor → Asset Library → Add another library…** (see [Other libraries](#other-libraries)).
+- **Agree who changes what.** The editor does not lock the library: two people renaming or moving the same item at once can trip each other up. Folders per person or per project, and one person who tidies the shared folders, keep it simple. Where only a few change it, the others add it as another library, which is read-only unless they say otherwise.
+- **Say where things come from.** Write an asset's **License**, **Source** and **Author** in its [details](../reference/panels/asset-library.md#notes): everyone who uses the library reads them, and finds assets by them.
 - **Deleting on a network folder.** A deleted item goes to the system's trash where there is one; a network folder may have none. Keep a backup of a shared library as you would of any shared files.
 - **Build machines and scripts.** The command line can use a library for one run without changing the editor's: `--library <folder>` or the `SSTMF_LIBRARY` environment variable, with `sstmf library list`, `add` and `remove` (see [Asset library from the command line](../reference/commands/library.md)).
 - **Projects stay whole.** Because a project takes its own copy of every asset it uses, a project made from the shared library opens the same for someone who has never seen that library.
 
+## Several libraries at once {#other-libraries}
+
+On the desktop, other libraries can be shown beside your own: a studio's on a shared drive, a client's, a collection on an external disk. **Settings → Editor → Asset Library → Add another library…** asks for its folder; it is then a section of the folder list, under a name you can change (see [Other libraries](../reference/settings/editor.md#other-libraries)).
+
+- **Read-only to begin with.** Its assets are used, starred and copied, and nothing in it can be changed by mistake. Untick **Read-only** to rename, tag, import and delete in it as in your own.
+- **Between libraries, things are copied.** Dragging an asset from one library to a folder of another, or **Copy to My Library**, leaves the first as it was. Tags, notes and import settings are copied with it.
+- **Everything in the editor sees them.** The custom nodes of another library are in the node menu under its name, and its textures, models and packages are under **Asset Library** where a file, material or profile is chosen.
+- **Each is read on its own.** A library whose drive is not connected says so when you open it, and holds up none of the others.
+- **They are yours to show.** Which libraries are shown is kept on this computer. Taking one off the list leaves its files as they are. A library cannot be inside another, nor hold it.
+
 ## Pass single assets on {#pass-on}
 
-Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with the Asset Library's own **Import files**, or by dropping it on their Asset Library — or brought straight into a project with **Import files…** in the Explorer. Send its `.sstmfimport` file with it to pass its import settings on: brought into the Asset Library together, they are kept together. From a project:
+Any library file can be sent on its own — **Show in folder** finds it — and kept by whoever receives it with the Asset Library's own **Import files**, or by dropping it on their Asset Library — or brought straight into a project with **Import files…** in the Explorer. Send its `.sstmfimport` and `.sstmfnotes` files with it to pass its import settings and notes on: brought into the Asset Library together, they are kept together. From a project:
 
 | To pass on | Use |
 | --- | --- |
@@ -78,11 +94,11 @@ Linking a project's file to a file on disk, so that it follows changes there, is
 
 ## Large libraries {#large-libraries}
 
-- **Thumbnails** are drawn one at a time, the first time each item is shown, and kept between runs: the first visit to a folder of large EXRs or models takes a moment, the next none. Images are decoded and models drawn away from the editor, which goes on working meanwhile.
+- **Thumbnails** are drawn one at a time, for the items in sight, and kept between runs: the first visit to a folder of large EXRs or models takes a moment, the next none. Images are decoded and models drawn away from the editor, which goes on working meanwhile.
 - **Models** too large to read for a picture are never read for one (see [Thumbnails](../reference/panels/asset-library.md#thumbnails)): a library of large source scenes costs nothing to browse.
-- **Packages** are looked into — to offer their materials, subgraphs and profiles in the fields that choose one — two at a time, away from the editor, and only once each until the file changes.
-- **The listing** is read again each time the editor's window comes to the front. A library of thousands of files on a slow network drive takes a moment each time; keep source files you do not use in the editor — layered image files, scans before cleanup — outside the library.
-- **Limits.** Eight levels of folders, 5000 files and folders, 512 MB a file read (see [What the folder holds](#folder)).
+- **Packages** are looked into — to offer their materials, subgraphs and profiles in the fields that choose one — two at a time, away from the editor, and only once each until the file changes. On the desktop only the list of what a package holds is read, not the textures and models in it.
+- **The listing** is read again when something in the library changes, and each time the editor's window comes to the front. A library of thousands of files on a slow network drive takes a moment each time; keep source files you do not use in the editor — layered image files, scans before cleanup — outside the library.
+- **Limits.** Eight levels of folders, 20,000 files and folders, 1 GB a file other than a package (see [What the folder holds](#folder)).
 
 ## In a browser {#browser}
 

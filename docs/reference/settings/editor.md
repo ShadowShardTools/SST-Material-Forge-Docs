@@ -1,6 +1,6 @@
 ---
 title: Editor
-description: Every setting on the Editor page — the graph, GPU memory, saving evaluated materials, imported files, the asset library's folder, the studio preset file and recovery autosave — with its default, its choices, and when to change it.
+description: Every setting on the Editor page — the graph, GPU memory, saving evaluated materials, imported files, the asset library's folder, other libraries, the studio preset file and recovery autosave — with its default, its choices, and when to change it.
 sidebar_position: 2
 ---
 
@@ -8,7 +8,7 @@ How the editor behaves while you build: the graph's look and behavior, how much 
 
 ![The Settings window on its Editor page: the Graph, Performance, Imported files, Asset Library, Export and Recovery sections](/img/guide/settings/editor.png)
 
-Every setting here applies the moment you change it, in every open window — none waits for a restart. **Reset page…** at the top puts every setting on the page back to its default, after asking; it leaves the asset library's folder and the studio preset file as they are (see [Putting settings back](index.md#reset)).
+Every setting here applies the moment you change it, in every open window — none waits for a restart. **Reset page…** at the top puts every setting on the page back to its default, after asking; it leaves the asset library's folder, the other libraries and the studio preset file as they are (see [Putting settings back](index.md#reset)).
 
 | Setting | Default | Section |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Every setting here applies the moment you change it, in every open window — no
 | [Save evaluated materials in projects](#save-evaluated-materials-in-projects) | On | Performance |
 | [Link imported files](#link-imported-files) | Off | Imported files (desktop app) |
 | [Folder](#library-folder) | The editor's own library folder | Asset Library (desktop app) |
+| [Other libraries](#other-libraries) | None | Asset Library (desktop app) |
 | [Preset file](#preset-file) | None | Export (desktop app) |
 | [Autosave for recovery](#autosave-for-recovery) | Every minute | Recovery |
 
@@ -176,6 +177,22 @@ Under it:
 A line under the buttons says how the last change went, or why it could not be made.
 
 **When to change it:** keep the library on a larger drive, or in a folder a sync service keeps, to share it between your computers. **Reset page…** never moves it.
+
+### Other libraries {#other-libraries}
+
+Libraries shown beside your own in the Asset Library, such as a studio's on a shared drive (see [Several libraries at once](../../how-to/asset-libraries-on-disk.md#other-libraries)). **Add another library…** asks for the folder; one that is your own library, or is inside another shown already, is refused. Each has:
+
+| Row or button | What it does |
+| --- | --- |
+| **Other library** | What it is called in the Asset Library: the folder's own name to begin with, up to 60 characters |
+| **Folder** | Where it is; rest the pointer on it to read a long path. To move one, remove it from the list and add the new folder |
+| **Read-only** | Ticked, its assets are used and copied, and nothing in it is changed from this computer's editor. Untick it to import, rename, tag and delete in it as in your own |
+| **Remove from the list** | No longer shows it. Its files stay where they are |
+
+- **Default:** none; one just added is read-only.
+- **Applies:** at once, in every window.
+
+**When to change it:** show a studio's library here rather than choosing it as your **Folder** when you want your own assets kept apart from it.
 
 ## Export {#export}
 

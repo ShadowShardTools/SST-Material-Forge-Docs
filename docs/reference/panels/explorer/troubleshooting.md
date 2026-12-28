@@ -76,7 +76,7 @@ Its file is being read for its meshes, the first time its row is opened. A large
 
 ## The 3D View did not change when I clicked a scene or a camera {#view-did-not-change}
 
-A click picks, for its settings in Properties; it does not change what a view shows. Double-click a scene, or choose **Open**, to show it in the 3D View last worked in, or drag it onto a view. The camera a 3D View looks through is chosen at the foot of the view.
+A click picks, for its settings in Properties; it does not change what a view shows. Double-click a scene, or choose **Open**, to show it in the 3D View last worked in, or drag it onto a view. To see through a camera, right-click it and choose **Look through**, or choose it at the foot of the view.
 
 ## Something picked in the 3D View is not highlighted in the Explorer {#not-highlighted}
 

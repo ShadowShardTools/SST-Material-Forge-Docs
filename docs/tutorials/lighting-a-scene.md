@@ -67,8 +67,8 @@ A sky lights everything evenly. A light of your own picks out the subject.
 
 ## Frame it with a camera {#frame-it-with-a-camera}
 
-1. Right-click the scene's **Cameras** heading and choose **New camera**. Name it `Hero`.
-2. At the foot of the 3D View, choose **Hero** in the **Camera** list, so the view looks through it.
+1. Right-click the scene's **Cameras** heading and choose **New camera**. Name it `Hero`. It stands where the view does.
+2. At the foot of the 3D View, choose **Hero** in the **Camera** list, so the view looks through it, and press the lock beside the list — **Lock camera to view** — so that moving the view moves Hero.
 3. In Hero's Properties set:
 
     | Setting | Value | Why |
@@ -88,7 +88,7 @@ A sky lights everything evenly. A light of your own picks out the subject.
     *You see:* light followed as it bounces: the models shadow and reflect one another and pick up the brick floor's color. The picture starts grainy and clears over a few seconds while nothing moves, its samples counted at the right of the view's foot. While you turn the view it is drawn raster, and the trace takes over as soon as you stop.
 2. Set **Render Samples** to **2048**. The view keeps gathering its **Preview Samples** (1024); a render gathers the Render Samples.
 
-<kbd>T</kbd> in the 3D View switches between Raster and Ray Traced, for a quick comparison.
+<kbd>T</kbd> in the 3D View switches Hero, while you look through it, between Raster and Ray Traced, for a quick comparison.
 
 ## Render an image {#render-an-image}
 
