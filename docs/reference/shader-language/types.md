@@ -57,9 +57,9 @@ float2 offsets[4];
 static const int3 STEPS[2] = { int3(1, 0, 0), int3(0, 1, 0) };
 ```
 
-An array has one dimension and a fixed size: a whole number written out, or a whole-number constant, of 1 or more. Its elements can be of any type but a texture, a structure or another array — an array of `struct`s is fine. Elements count from 0, by an `int` or `uint` index. An index known before the node runs — written out, a constant, or worked out from them — outside the array is an error; **an index only known as the node runs is not checked**, so keep it inside the array.
+An array has a fixed size: a whole number written out, or a whole-number constant, of 1 or more. Its elements can be of any type but a texture or a structure. An array of arrays has a size for each, `float grid[2][3]`: two rows of three, read `grid[row][column]`, up to six deep. Elements count from 0, by an `int` or `uint` index. An index known before the node runs — written out, a constant, or worked out from them — outside the array is an error; **an index only known as the node runs is not checked**, so keep it inside the array.
 
-A list in braces sets an array where it is declared, with exactly as many values as the array holds. One array can be assigned to another of the same type whole — the same length and the same element type: an `int[2]` is not converted to a `float[2]`, so copy it an element at a time. An array cannot be a function's parameter or result, nor a field of a `struct`; a function can read a constant array by its name.
+A list in braces sets an array where it is declared, with exactly as many values as the array holds. One of arrays has a list for each, `{ { 1, 2, 3 }, { 4, 5, 6 } }`, or all the values in a row. One array can be assigned to another of the same type whole — the same length and the same element type: an `int[2]` is not converted to a `float[2]`, so copy it an element at a time. An array can be a field of a `struct` and a function's parameter, its size written after the name — `float sum(float values[4])` — but not a function's result. A function can read a constant array by its name.
 
 ## Structs {#structs}
 

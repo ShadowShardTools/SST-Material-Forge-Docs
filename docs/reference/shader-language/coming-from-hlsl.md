@@ -42,8 +42,11 @@ What changed on the way:
 - **Operators**, with HLSL's precedence; `%` on floats keeps the sign of what is divided, as `fmod` does.
 - **Numbers**: suffixes `f`, `h`, `u`, `l`; hex `0xFF`; a leading `0` meaning octal (`017` is 15, with a warning); whole-number arithmetic written out worked out exactly, wrapping in 32 bits; a shift by 32 or more written out using the count's low 5 bits (with a warning).
 - **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` with `case` and `default`, `break`, `continue`, `return`. Hints such as `[unroll]`, `[loop]` and `[branch]` before a statement are allowed, and the GPU's own compiler decides.
-- **Functions**: overloads, `void` functions, `in` before a parameter, `static const` tables and `struct`s handed in and returned.
-- **Built-in functions**: `abs`, `saturate`, `lerp`, `smoothstep`, `step`, `frac`, `fmod`, `dot`, `cross`, `normalize`, `reflect`, `refract`, `mul`, `transpose`, `determinant`, the trigonometry, the powers, `asuint`, `countbits` and the rest (see [Built-in functions](functions.md)).
+- **`#if`**, `#ifdef`, `#ifndef`, `#elif`, `#else` and `#endif`, asking of [keywords](keywords.md).
+- **`#define`**, with and without values, `#undef`, and **`#include`** of [shared code](sharing-code.md) in the project.
+- **Functions**: overloads, `void` functions, `in`, `out` and `inout` before a parameter, `static const` tables, `struct`s handed in and returned.
+- **Arrays**: of any value type, in a `struct`, as a parameter, and of arrays (`float a[2][3]`).
+- **Built-in functions**: `abs`, `saturate`, `lerp`, `smoothstep`, `step`, `frac`, `fmod`, `dot`, `cross`, `normalize`, `reflect`, `refract`, `mul`, `transpose`, `determinant`, the trigonometry with `sincos`, `modf`, the powers, `asuint`, `countbits` and the rest (see [Built-in functions](functions.md)).
 
 ## What a node does differently {#differences}
 
@@ -70,14 +73,13 @@ What changed on the way:
 | --- | --- |
 | `SamplerState`, `tex2D(s, uv)`, `.Sample(s, uv)` | `T.Sample(uv)`. For an exact, unblended read, `T.SamplePoint(uv)` or `T.Load(int2(x, y))`. |
 | `cbuffer`, `uniform`, global variables | `[Param]`, `[Color]`, `[Toggle]` or `[Option]` settings, and `static const` values. |
-| `#define` | A `static const` for a value, a function for a macro. |
-| `#include` | Paste the functions into the node. A node is one file. |
-| `out` and `inout` parameters | Return a `struct` with a field for each value. |
-| `sincos(x, s, c)` | `float s = sin(x); float c = cos(x);` — see [Not available](functions.md#not-available) for the rest. |
+| `#` and `##` in a `#define` | Write the name out. |
+| Shader variants: `multi_compile`, `shader_feature` | A [keyword](keywords.md), `[Keyword("Rim Light")] bool RimLight = false;`, and `#if RimLight`. |
+| `#include` of a file by its path | [Shared code](sharing-code.md) in the project, included by its name: import the file as `.sstmfsc`. |
 | `ddx`, `ddy`, `fwidth` | Read the image one pixel away: `T.Sample(uv + float2(TexelSize, 0)) - T.Sample(uv)`. |
 | `discard`, `clip` | Return the value the pixel should have: 0, or the input as it was. Every pixel of a node is written. |
 | Recursion | A loop, keeping what each round needs in variables. |
-| `float a[2][2]`, an array in a `struct`, an array parameter | A one-dimensional array indexed `a[row * 2 + column]`, a matrix, or `static const` tables read by name inside the function. |
+| An array as a function's result | An `out` array, or a `struct` that holds the array. |
 | `int3x3` and other whole-number matrices | A float matrix, or an array of `int3`. |
 | `Texture3D`, `TextureCube`, `RWTexture2D` | Only `Texture2D` inputs exist. Write outputs by returning values. |
 | `typedef`, methods in a `struct`, `namespace`, templates | Functions taking the `struct`. |
@@ -85,19 +87,10 @@ What changed on the way:
 A function the language does not have is an error naming the call, `There is no function called ‹name›`: write it as a function of your own, which may take the same name.
 
 ```hlsl part
-// sincos, as a function: a struct gives back both values.
-struct SinCos
+// faceforward, as a function of your own.
+float3 faceforward(float3 n, float3 i, float3 ng)
 {
-    float s;
-    float c;
-};
-
-SinCos sinCos(float x)
-{
-    SinCos result;
-    result.s = sin(x);
-    result.c = cos(x);
-    return result;
+    return dot(ng, i) < 0 ? n : -n;
 }
 ```
 

@@ -175,6 +175,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `lut` | `string` | A color table (an imported `.cube` file, a LutResource) applied to the picture as shown — after tone mapping, as grading tools export them — by id; empty for none. |
 | `lutAmount` | `number` | How much of the table's look: 0 none, 1 all of it. |
 | `effects` | [`readonly ProfileEffect[]`](values.md#profileeffect) | The effects written for the project, in the order they are drawn. |
+| `keywords` | [`KeywordValues`](values.md#keywordvalues) | The global keywords of the project's render effects and material shaders, by name; one left out is as its source starts it. |
 | `bloom` | `number` | How much of the light is spread into the glow around bright things: 0 none. Energy is kept, not added. |
 | `bloomThreshold` | `number` | Light below this (after exposure) does not glow; 0 lets all light glow, as a lens does. |
 | `bloomSpread` | `number` | How wide the glow spreads: 0 tight, 1 wide. |

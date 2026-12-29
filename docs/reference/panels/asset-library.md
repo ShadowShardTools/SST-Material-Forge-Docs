@@ -4,7 +4,7 @@ description: The Asset Library panel — its folder list, favorites and saved se
 sidebar_position: 7
 ---
 
-The Asset Library panel browses your asset library: the packages, the materials, subgraphs, profiles and prefabs in them, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, render effects, material shaders, themes and plugins you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
+The Asset Library panel browses your asset library: the packages, the materials, subgraphs, profiles and prefabs in them, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, render effects, material shaders, shared code, themes and plugins you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
 
 This page describes every part of the panel. For the tasks — finding an asset and using it, keeping things in the library, organising it — see [The asset library](../../how-to/asset-library.md); for where the library is kept on disk and how to share one, see [Asset libraries on disk and shared](../../how-to/asset-libraries-on-disk.md).
 
@@ -57,7 +57,7 @@ These three are yours alone, kept on this computer with your settings and not in
 | **Up one folder** | Goes up to the folder the shown one is in. Shown only inside a folder |
 | The folder path | The section's name, then each folder down to the one shown: click one to go back to it. At the top of a section it is empty |
 | **Search assets** | Shows the assets that have every word typed in their name, tags or notes, from the folder shown and every folder inside it (see [Search and kind](#search-and-kind)) |
-| **Kind** | **All kinds**, or one: **Packages**, **Materials**, **Subgraphs**, **Profiles**, **Prefabs**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes), **Render Effects**, **Material Shaders**, **Themes** or **Plugins** |
+| **Kind** | **All kinds**, or one: **Packages**, **Materials**, **Subgraphs**, **Profiles**, **Prefabs**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes), **Render Effects**, **Material Shaders**, **Shared Code**, **Visual Render Effects**, **Themes** or **Plugins** |
 | **View size** | A slider with five stops: **List**, **Small tiles**, **Medium tiles**, **Large tiles**, **Extra large tiles** (see [Views](#views)) |
 | **Save this search** | Keeps what is searched for as a row of the folder list (see [Saved searches](#favorites)). Greyed out while nothing is searched for |
 | **Sort by** | A menu with the order of the assets: **Name**, **Date** (the newest first), **Size** (the largest first) or **Kind**, and **Reversed** for the other way round. Folders stay first, by name, and **Recently used** keeps its own order |
@@ -82,7 +82,7 @@ Typing in **Search assets**, or choosing a kind, turns the folder shown into a s
 
 ## Folders and items {#folders-and-items}
 
-The folder's own folders come first, by name, then its assets, in the order chosen under **Sort by**. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Material**, **Subgraph**, **Profile**, **Prefab**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node**, **Render Effect**, **Material Shader**, **Theme** or **Plugin**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
+The folder's own folders come first, by name, then its assets, in the order chosen under **Sort by**. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Material**, **Subgraph**, **Profile**, **Prefab**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node**, **Render Effect**, **Material Shader**, **Shared Code**, **Visual Render Effect**, **Theme** or **Plugin**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
 
 Click an item to pick it, or step to it with the arrow keys. Double-click a folder, or press <kbd>Enter</kbd> on it, to open it; double-click an asset to use it (see [Kinds of asset](#kinds)). A [package](#packages) of several things opens as a folder does.
 
@@ -124,7 +124,7 @@ A large picture of the asset, and what its file says of itself: its kind, file n
 
 ### Contents {#contents}
 
-Of a package: the names of the materials, subgraphs, profiles, prefabs, custom nodes, render effects, material shaders, textures and other files it holds. Nothing is added to the project to find out.
+Of a package: the names of the materials, subgraphs, profiles, prefabs, custom nodes, render effects, material shaders, shared code, textures and other files it holds. Nothing is added to the project to find out.
 
 ### Import settings {#import-settings}
 
@@ -169,6 +169,8 @@ What a file is follows from its extension. A file whose extension is not one of 
 | **Nodes** | `.sstmfcn` | Copied into **Custom Nodes** | The custom node itself |
 | **Render Effects** | `.sstmfre` | Copied into **Render Effects** | The render effect itself |
 | **Material Shaders** | `.sstmfsl` | Copied into **Material Shaders** | The material shader itself |
+| **Shared Code** | `.sstmfsc` | Copied into **Shared Code** | Added to the project only |
+| **Visual Render Effects** | `.sstmfvre` | Copied into **Render Effects** | Added to the project only |
 | **Themes** | `.sstmftheme` | Made the editor's theme; never added to a project | Nothing |
 | **Plugins** | `.zip` | Installed, once you agree to what it may do; never added to a project | Nothing |
 
@@ -180,7 +182,7 @@ An `.exr` or `.hdr` file is a **texture** by its name, as any image is: a height
 
 ### Packages {#packages}
 
-A package in the library is a `.sstmfpkg` file, the same file **Export package…** writes in the Explorer: materials, subgraphs, profiles, prefabs, custom nodes, render effects, material shaders and the files they use.
+A package in the library is a `.sstmfpkg` file, the same file **Export package…** writes in the Explorer: materials, subgraphs, profiles, prefabs, custom nodes, render effects, material shaders, shared code and the files they use.
 
 - **A package** is a tile of its own that opens like a folder: double-click it, press <kbd>Enter</kbd> on it, or choose **Open** in its menu, and its materials, subgraphs, profiles and prefabs are shown. Each is an asset: added alone, it brings what it uses and nothing else of the package. **Add to project** on the package itself adds the whole of it, as a package beside the project's.
 - **A material saved on its own that uses nothing else** — worked out by its own nodes alone, with no texture or other file, subgraph, custom node or profile of yours — is a `.sstmfpkg` file as well, but is listed as what it is: its tile says **Material**, and is renamed, moved and deleted like any file. One that does use something is a **Package**, with the material and what it uses in it. The same goes for a subgraph, a profile or a prefab. A material that comes to use a texture later becomes a package when you update it in the library, and the other way round.
@@ -191,7 +193,7 @@ A project can be brought up to date with a package or material that changed in t
 
 ### Custom nodes, render effects and material shaders {#custom-nodes}
 
-A custom node in the library is its source, a `.sstmfcn` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. A [render effect](../shader-language/render-effects.md), a `.sstmfre` file, or a [material shader](../shader-language/material-shaders.md), a `.sstmfsl` file, kept here is offered where one is chosen in Properties, under **My Library**, and copied in the same way. Built-in holds none of the three. A node whose source does not compile stays in the library but is not offered in the menu. See [Writing your own nodes](../shader-language.md).
+A custom node in the library is its source, a `.sstmfcn` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. A [render effect](../shader-language/render-effects.md), a `.sstmfre` file, or a [material shader](../shader-language/material-shaders.md), a `.sstmfsl` file, kept here is offered where one is chosen in Properties, under **My Library**, and copied in the same way. An effect [built from nodes](../shader-language/visual-graphs.md), a `.sstmfvre` file, is not offered there: add it to the project from here first. Whichever of them includes [shared code](../shader-language/sharing-code.md) brings it from the library, a `.sstmfsc` file, into the project's **Shared Code**, where the project has none of the name. Built-in holds none of these. A node whose source does not compile stays in the library but is not offered in the menu. See [Writing your own nodes](../shader-language.md).
 
 ### Models {#models}
 
@@ -221,7 +223,7 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | Color LUT | Every hue across and light to dark down, through the table: what it does to color |
 | IES profile | The light the fixture throws on a wall behind it, from near the top, aimed down |
 | Theme | The editor drawn small in its colors |
-| Custom node, render effect, material shader, plugin | Its icon, always |
+| Custom node, render effect, material shader, shared code, visual render effect, plugin | Its icon, always |
 
 - **Pictures of materials are made when you ask.** Materials are never worked out in the background: **Make picture** makes one, and keeps it beside the package in the library, so everyone who shares the library sees it.
 - **Drawn once, kept.** Pictures are drawn one at a time, in the background, for the items you are looking at: scroll on, and those scrolled past wait until you come back to them. A folder of large EXRs takes a moment the first time and none after. They are kept between runs, outside the library's folder, by the file's path, size and time: a file changed on disk is pictured again, and one renamed or moved in the panel keeps its picture. Pictures not shown for two months are cleared away, and drawn again if they are needed. The environment maps that ship with the application come with their pictures.

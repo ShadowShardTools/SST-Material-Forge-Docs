@@ -78,7 +78,7 @@ A node is named by the name its `--add-node` or script step gave it, by its id, 
 | `--default <Material/Input=value>` | An input's default, read as `--set` reads a value. For a [variant](../../how-to/material-settings-and-presets.md#variants), what the variant sets the input to. | Repeatable |
 | `--setting <Material/Node.Setting=value>` | A node's setting: the node by the name `--add-node` gave it, its id, or its type's name where it is the material's only one; the setting by its name. A number, `true` or `false`, a choice, a color (`#rrggbb`) or text. A number past the setting's range is held to it, as typing it is, and the command says so. | Repeatable |
 | `--rename <Path=Name>` | Renames a material, folder, package or any resource. A path is its place in the Explorer: `Package/Folder/Name`. | Repeatable |
-| `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile, custom node, render effect or material shader. | Repeatable |
+| `--add <file>` | Adds a file as a resource: a texture, model, vector image, LUT, IES profile, custom node, render effect, material shader or shared code. | Repeatable |
 | `--into <Package/Folder>` | The folder `--add` puts files in. | Left out: each kind's folder of the first package |
 | `--assign <Scene/Model/Slot=Material>` | Puts a material on a slot of a model in a scene, as the model's Materials panel does. | Repeatable |
 | `--save` | Save the project in place. | |

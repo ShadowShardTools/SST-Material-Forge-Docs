@@ -16,6 +16,7 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | A node made by a newer version, which this one does not know | What it is and what is kept of it | [Node made by a newer version](./newer-node.md) |
 | A row of the Inputs panel, or an Input node that reads one | The input: its name, type and default | [Graph input](./graph-input.md) |
 | A material or subgraph in the Explorer, or nothing in the graph | Its resolution and precision, and for the one open, its presets and settings | [Material](./material.md) |
+| A render effect built from nodes, or nothing in its graph | How many nodes it has, what is wrong with it, and its code | [Visual effects](./visual.md) |
 | A material profile or subgraph profile in the Explorer | Its parent and what it adds | [Profile](./profile.md) |
 | A prefab in the Explorer | What it holds and how often it is placed | [Prefab](./prefab.md) |
 | An imported model in the Explorer's Resources | How its file is read: the import settings | [Model import](./model-import.md) |

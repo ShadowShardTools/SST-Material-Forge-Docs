@@ -191,6 +191,12 @@ A material shader, which a material is lit by: its source starts with `[Shader]`
 
 It is a [`Code`](#code) and has all that one has.
 
+## SharedCode {#sharedcode}
+
+Code the others can include, by its name: `#include "Noise"`.
+
+It is a [`Code`](#code) and has all that one has.
+
 ## ProfileInputSettings {#profileinputsettings}
 
 What a profile's input declares: as a material's own does.
@@ -204,6 +210,7 @@ What a profile's input declares: as a material's own does.
 | `min?` | `number` |  |
 | `max?` | `number` |  |
 | `intMode?` | `true` | Float, vector and matrix inputs: whole numbers only — the value rounded, and a Float carried on the integer wire. Absent is not. |
+| `keyword?` | `'own' \| 'global'` | Boolean and Enum inputs of a visual graph: a keyword, which the code is compiled again for with only what is chosen in it — `own`, set wherever the effect is used, or `global`, set by the render profile for every source with a keyword of its name. Absent is a value the code reads as it runs. |
 | `profile?` | `string` | Material and Subgraph inputs: the profile a material or subgraph must have, or be under, to be chosen — what the input gives, and for a subgraph takes, is that profile's. |
 | `fields?` | [`readonly CustomOutput[]`](values.md#customoutput) | Structure inputs: the fields the subgraph takes, each declared as an output is. What is wired to it gives each the field of the same id, else of the same name; one it lacks reads as nothing. |
 | `description?` | `string` | What the setting is for: its hover text in the material's Settings, and on the port of a node using the subgraph. |

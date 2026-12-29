@@ -28,6 +28,8 @@ At the top, the graph's name and whether it is a **Material** or a **Subgraph**.
 | **Text** | **Text**, **Font** | the same |
 | Whole things, at the foot | **Material**, **Subgraph**, **Model**, **Button** | **Material**, **Subgraph**, **Structure**, **Model**, **Button** |
 
+A [render effect built from nodes](../../shader-language/visual-graphs.md#inputs) offers **Boolean**, **Float**, **Enum**, the vectors and **Color**.
+
 The new input is named *In* (*In 2*, *In 3* … where the name is taken) and picked, so Properties shows its settings: its name, its default, its range and the rest (see [Graph input](../../properties/graph-input.md)). With no inputs and no groups, the list says *None yet*.
 
 ## Using an input in the graph {#using}

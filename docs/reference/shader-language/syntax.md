@@ -25,7 +25,9 @@ Spaces, tabs and line breaks separate words and are otherwise ignored. Comments 
 - `//` to the end of the line.
 - `/*` to the next `*/`, across lines. They do not nest: the first `*/` ends the comment. One never closed is an error.
 
-A line starting with a preprocessor directive (`#define`, `#include`, `#if`…) is an error: use a `static const` for a value and a function for a piece of code.
+### Lines that start with `#` {#directives}
+
+`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else` and `#endif`, each on a line of its own, leave out code by how the source's [keywords](keywords.md) are set. A `\` at the end of a line carries it on to the next. Any other `#` line is an error: use a `static const` for a value and a function for a piece of code.
 
 ### Names {#names}
 
@@ -81,10 +83,10 @@ Attributes come first, before `static`, `const` or the type. An attribute the la
 | `Surface` | the function of a material shader that [changes the maps](material-shaders.md#surface) before they are lit | — |
 | `Category`, `Description` | any declaration, or on its own | The text |
 | `Input` | a `Texture2D` global, or a structure global | Label; `Default =` |
-| `Param` | a `float`, `int`, `uint` or `float2`–`float4` global | Label, minimum, maximum; `Min =`, `Max =`, `Step =`, `Group =` |
-| `Color` | a `float3` or `float4` global | Label; `Group =` |
-| `Toggle` | a `bool` global | Label; `Group =` |
-| `Option` | an `int` global | Label, then two or more choices; `Group =` |
+| `Param` | a `float`, `int`, `uint` or `float2`–`float4` global | Label, minimum, maximum; `Min =`, `Max =`, `Step =`, `Group =`, `Hidden =` |
+| `Color` | a `float3` or `float4` global | Label; `Group =`, `Hidden =` |
+| `Toggle` | a `bool` global | Label; `Group =`, `Hidden =` |
+| `Option` | an `int` global | Label, then two or more choices; `Group =`, `Hidden =` |
 | `Output` | a function taking `float2 uv`, or a structure global | Label, or a structure's field: `Output(Wear.Edges)` |
 | `Pass` | a function taking `float2 uv` | `Repeat =`, `From =` |
 | `Field` | a field of a structure | The name it is shown by |
@@ -105,7 +107,7 @@ An input is a `Texture2D` global: `Texture2D<float>` gives a grayscale port, `<f
 
 ### Settings {#settings}
 
-A global marked `[Param]`, `[Color]`, `[Toggle]` or `[Option]` is a setting: a control in the node's Properties, read by the code as a value it cannot change. The value after `=` is the starting value; it must be a number written out, a `static const` declared above, or arithmetic on those — or, for a vector or color, a constructor of such numbers (`float3(1, 0.5, 0)`) or one number for every component.
+A global marked `[Param]`, `[Color]`, `[Toggle]`, `[Option]` or `[Keyword]` is a setting: a control in the node's Properties, read by the code as a value it cannot change. The value after `=` is the starting value; it must be a number written out, a `static const` declared above, or arithmetic on those — or, for a vector or color, a constructor of such numbers (`float3(1, 0.5, 0)`) or one number for every component.
 
 | Attribute | Type | Control | Left out |
 | --- | --- | --- | --- |
@@ -115,9 +117,12 @@ A global marked `[Param]`, `[Color]`, `[Toggle]` or `[Option]` is a setting: a c
 | `[Color("Label")]` | `float3`, `float4` | A color picker; a `float4` adds a *Label Alpha* slider from 0 to 1. | White, alpha 1. |
 | `[Toggle("Label")]` | `bool` | A checkbox. | Off. |
 | `[Option("Label", "First", "Second", …)]` | `int` | A dropdown. The code reads the chosen one's place, from 0. | The first choice. |
+| `[Keyword("Label")]` | `bool` | A checkbox the source is compiled again for, so that `#if` can leave code out (see [Keywords](keywords.md)). | Off. |
+| `[Keyword("Label", "First", "Second", …)]` | `int` | A dropdown, likewise. | The first choice. |
 
 - `Min =` and `Max =` can stand in for the second and third arguments of `[Param]`. A range whose maximum is not above its minimum is an error.
 - `Group = "Heading"` lists the setting under that heading in Properties; a vector's sliders go there too.
+- `Hidden = true` keeps the setting out of Properties: the code reads its value, and changing that in the code builds nothing for the graphics card again.
 - An `[Option]` needs at least two choices; a starting value past them is held to the last.
 - A setting is held to its range whatever sets it: dragging, typing, or an input wired to it (any setting can be exposed and set by a material's input — see [Material settings and presets](../../how-to/material-settings-and-presets.md)). Loops counted against a setting's maximum rely on that (see [The loop budget](limits.md#loop-budget)).
 
@@ -146,7 +151,7 @@ struct Gradient
 };
 ```
 
-A `struct` groups values under one name. Fields can be numbers, vectors, matrices and other structs — not textures, and not arrays; several fields of one type can share a line. The `;` after the closing brace is optional. Declare a struct above the code that uses it. A struct is used like any type: in variables, as a parameter or result of a function, and in other structs (see [Structs](types.md#structs)).
+A `struct` groups values under one name. Fields can be numbers, vectors, matrices, arrays and other structs — not textures; several fields of one type can share a line. The `;` after the closing brace is optional. Declare a struct above the code that uses it. A struct is used like any type: in variables, as a parameter or result of a function, and in other structs (see [Structs](types.md#structs)).
 
 A `struct` whose fields are all `Texture2D` is a different thing, a structure: several images on one wire, for a node's inputs and outputs only. See [Structures](#structures), below.
 
@@ -160,11 +165,35 @@ float tap(Texture2D<float> map, float2 uv, float2 offset) { return map.Sample(uv
 
 A function is a return type, a name, parameters in parentheses and a body in braces.
 
-- **Parameters** are values the function gets its own copy of, which it may change. `in` before one is allowed and changes nothing; `out` and `inout` are errors — return a `struct` to give back more than one value. An HLSL semantic after a parameter or after the parentheses (`: TEXCOORD0`, `: SV_Target`) is allowed and ignored. `()` and `(void)` both mean no parameters.
-- **Types**: a function takes and returns any type but a structure and an array; a function that gives nothing back returns `void`, and is called as a statement on its own. A function reads a constant array by its name, so a table of values needs no handing over; a local array is handed over an element at a time. A `Texture2D` parameter is handed an input, a pass or a structure's field of exactly its element type — a `Texture2D<float>` parameter takes a grayscale image, not an RGBA one — and reads it as they are read; a function cannot return one.
+- **Parameters** are values the function gets its own copy of, which it may change. `in` before one is allowed and changes nothing. With `out` or `inout` before it, what the function sets it to is set for the caller too (see [Parameters that are set](#out)). An HLSL semantic after a parameter or after the parentheses (`: TEXCOORD0`, `: SV_Target`) is allowed and ignored. `()` and `(void)` both mean no parameters.
+- **Types**: a function takes any type but a structure, and returns any but a structure and an array; a function that gives nothing back returns `void`, and is called as a statement on its own. A function reads a constant array by its name, so a table of values needs no handing over. A `Texture2D` parameter is handed an input, a pass or a structure's field of exactly its element type — a `Texture2D<float>` parameter takes a grayscale image, not an RGBA one — and reads it as they are read; a function cannot return one.
 - **Every function returns a value**, unless it is `void`. A function that can reach its end without a `return` is an error, so end it with one (a `return` inside a loop, or in an `if` without an `else`, does not count).
 - **Overloads**: several functions can share a name if their parameters differ. A call picks the one its arguments fit best (see [Calls](#calls)).
 - **No recursion**: a function that calls itself, directly or through others, is an error.
+- **Names**: a function cannot have the name of a type, `half` among them, as calling it would make a value of the type. One with the name of a built-in function is used in its place.
+
+#### Parameters that are set {#out}
+
+```hlsl part
+void toPolar(float2 p, out float angle, out float radius)
+{
+    angle = atan2(p.y, p.x);
+    radius = length(p);
+}
+
+float spiral(float2 uv)
+{
+    float angle, radius;
+    toPolar(uv - 0.5, angle, radius);
+    return sin(angle + radius * 40);
+}
+```
+
+- **`out`** starts at zero in the function, whatever the variable held; **`inout`** starts as the variable was.
+- What is given for one is something that can be assigned to: a variable, a `struct`'s field, an array's element, a component or a swizzle (`c.rg`). Another kind of number is converted on the way in and on the way out.
+- One variable cannot be given to two such parameters of one call.
+- In the condition of an `if` or a loop, only a whole variable of exactly the parameter's type can be given. For anything else, make the call in a statement before.
+- The built-in `sincos` and `modf` set what they are given the same way.
 - **What a function reads**: the node's inputs, settings, constants, the passes above the pass that calls it, and the built-in values — by name, like a pass does.
 - A function of yours with the name of a built-in function is used in its place; one with a type's name (`float3`) is not, as that is a constructor.
 
@@ -217,7 +246,7 @@ int2 cell = int2(floor(uv * 8));
 float kernel[3] = { 0.25, 0.5, 0.25 };
 ```
 
-A declaration gives a type, then one or more names, each with an optional array size and an optional starting value. A variable with no starting value starts at zero. `const` makes it read-only, and then it needs a value. `static` on a local variable is accepted and ignored: a local starts afresh each time. Lists in braces set an array or a `struct` where it is declared, and nowhere else.
+A declaration gives a type, then one or more names, each with optional array sizes and an optional starting value. A variable with no starting value starts at zero. `const` makes it read-only, and then it needs a value. `static` on a local variable is accepted and ignored: a local starts afresh each time. Lists in braces set an array or a `struct` where it is declared, and nowhere else.
 
 A name lasts to the end of the block it is declared in. A block can hide a name from outside it, but cannot declare one name twice; a function's parameters and the names at the top of its body are one block. A texture or a structure cannot be kept in a variable.
 
@@ -367,13 +396,12 @@ A `float` fits an `int` and a `uint` equally well: `pick((int)uv.x)` says which.
 
 Each of these is an error (see [Errors and warnings](errors.md)); [Coming from HLSL](coming-from-hlsl.md) says what to write instead of each.
 
-- `#define`, `#include` and every other preprocessor line.
+- Every line that starts with `#` but `#if` and its kin, `#define`, `#undef` and `#include`; and `#` and `##` in a `#define`.
 - `discard` and `clip()`: every pixel of a node is written.
 - `ddx`, `ddy` and `fwidth`: read the image one pixel away instead.
-- `out` and `inout` parameters: return a `struct`.
 - `tex2D` and sampler objects: read a `Texture2D` with `.Sample(uv)`, which takes only the position.
 - Global variables other than inputs, settings and constants.
 - Recursion.
-- Arrays of arrays, arrays in a `struct`, arrays as a function's parameter or result, and arrays with no size. Each but the result has a message saying what to write instead (see [Reading the code](errors.md#reading-the-code)); an array as a function's result is read as a mistake of grammar, `Expected a name here, not '['`.
+- Arrays as a function's result, and arrays with no size. Hand the function an `out` array instead, or return a `struct` that holds one; a missing size has a message saying what to write (see [Reading the code](errors.md#reading-the-code)).
 - Matrices of whole numbers or `bool`s, such as `int3x3`: matrices hold floats.
 - Texture types other than `Texture2D`, and image methods other than the four in [Reading images](functions.md#reading-images).

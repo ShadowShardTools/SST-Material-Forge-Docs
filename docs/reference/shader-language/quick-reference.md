@@ -55,9 +55,14 @@ See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [P
 | `[Color("Label")] float3 Name = float3(…);` | A color; `float4` with alpha |
 | `[Toggle("Label")] bool Name = false;` | A checkbox |
 | `[Option("Label", "A", "B", …)] int Name = 0;` | A dropdown; the value is the choice's place from 0 |
+| `[Keyword("Label")] bool Name = false;` | A checkbox the source is [compiled again for](keywords.md); `[Keyword("Label", "A", "B")] int` for a dropdown; `Global = true` to set it in the render profile |
+| `#if Name` … `#elif Name == "B"` … `#else` … `#endif` | Leaves code, settings and passes out by keyword |
+| `#include "Name"` | Puts [shared code](sharing-code.md) of the project there |
+| `#define NAME value`, `#define NAME(x) …`, `#undef NAME` | A name that stands for something |
 | `static const type NAME = value;` | A constant, worked out before the node runs |
 | `[Output("Label")] floatN Name(float2 uv)` | An output port |
 | `[Output("Label")] MyStructure Name;` with `[Output(Name.Field)] floatN F(float2 uv)` | A Structure output, a function for each field |
+| `type name(type a, out type b, inout type c) { … }` | A function; what it sets `b` and `c` to is [set for its caller](syntax.md#out) |
 | `[Pass] floatN Name(float2 uv)` | A pass, read as `Name.Sample(uv)` by what comes below it |
 | `[Pass(Repeat = n, From = Earlier)] floatN Name(float2 uv)` | A pass drawn `n` times, reading its own last round |
 
@@ -68,7 +73,7 @@ See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [P
 | `bool`, `int`, `uint`, `float` | One value; `int` and `uint` 32-bit whole numbers, `float` a 32-bit float |
 | `float2`–`float4`, `int2`–`int4`, `uint2`–`uint4`, `bool2`–`bool4` | Vectors: `.xyzw` or `.rgba`, `v[i]` |
 | `float2x2`–`float4x4` | Float matrices, rows first: `M[row][column]`, `mul(M, v)` |
-| `float name[n]` | One-dimensional arrays of any value type |
+| `float name[n]`, `float name[n][m]` | Arrays of any value type, and arrays of those |
 | `struct Name { … };` | Fields of values; a struct of `Texture2D` fields only is a structure |
 | `Texture2D<float>`–`Texture2D<float4>` | Images: inputs, passes, fields, and function parameters |
 

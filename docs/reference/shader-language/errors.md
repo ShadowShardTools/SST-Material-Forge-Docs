@@ -185,7 +185,28 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | Message | What it means and what to do |
 | --- | --- |
 | `This comment is never closed with */` | A `/*` comment runs to the end of the file. Close it. |
-| `Preprocessor directives (#define, #include…) are not supported; use static const values and functions` | Lines starting with `#` have no meaning. Make a value a `static const` and a macro a function. |
+| `There is no #‹word›; did you mean #‹word›?` / `There is no #‹word›: a line that starts with # is one of ‹words›` | A `#` line other than `#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, `#define`, `#undef` and `#include`. In an effect written in WGSL there are only the first six, and the message says so. |
+| `This #if is never closed with #endif` | Close it, on a line of its own. |
+| `There is no #if above for this ‹#elif or #else›` / `There is no #if above for this #endif to close` | An `#if` was taken away, or closed too early. |
+| `This follows the #else of its #if, which is the last of its branches` | Put `#elif` before `#else`; there is one `#else` at most. |
+| `This asks nothing: write what it is to hold for after it, as in #if RimLight` | The condition stands on the line of the `#if`. |
+| `This asks of one name: #ifdef RimLight` | `#ifdef` takes a name alone; write a longer condition with `#if`. |
+| `‹name› is no keyword or #define above this line; did you mean ‹name›?` | A `#if` asks of [keywords](keywords.md) and of names [defined](sharing-code.md#define) above it. A setting or a constant is not known until later. |
+| `‹name› has no choice called "‹text›": it has ‹names›` | A choice is asked for by the name it was declared with. |
+| `A choice's name stands beside its keyword: Quality == "High"` | Text in a condition is only ever a keyword's choice. |
+| `A #if takes keywords, numbers, defined(Name), and ! && \|\| == != < > <= >= + - *` / `A #if has no ‹name›(); …` | Everything else, function calls included, is for the code itself. |
+| `Expected the end of the line here, not '‹text›'` | Something follows the condition that is no part of it. |
+| `An #include names shared code in quotes: #include "Noise"` | One name in quotes, and nothing after it on the line. |
+| `There is no shared code called ‹name› in the project; did you mean ‹name›?` | The name is the one the Explorer shows, in any package of the project. Make it, import it, or fix the name. |
+| `In ‹name›, line ‹n›: ‹message›` | A mistake in [shared code](sharing-code.md) that this source includes, told at the `#include`. Mend it there. |
+| `Shared code has no [‹heading›]: the source that includes it says what it makes` | Take the `[Node]`, `[Effect]` or `[Shader]` away. |
+| `A #define gives a name something to stand for: …` / `‹name›( is followed by the names of what it takes, each once, and a closing parenthesis: …` | See [Names that stand for something](sharing-code.md#define). |
+| `A # in a #define, which would join words or make text of them, is not part of the language` | Write the name out. |
+| `‹name› is defined already, as something else; #undef ‹name› first` | A name stands for one thing at a time. |
+| `‹name› is a keyword, which is what it is set to; define another name` | A keyword's value is the user's to choose. |
+| `‹name› takes ‹n› values, and is given ‹n›` | A name defined with values is given as many each time. |
+| `This comes to more than ‹n› words once the names defined are written out` | Names that stand for others which stand for others grow fast. Make one of them a function. |
+| `This takes one name: #undef SAMPLES` | `#undef` takes a name alone. |
 | `This text is never closed with "` | Text in quotes must close on its line. |
 | `Unexpected character '‹c›'` | A character the language has no use for, such as `@` or `$`. |
 | `'‹text›' is not a number` | Letters run on after a number, as in `12abc` or `1.5x`. Put a space or an operator between, or fix the suffix (`f`, `h`, `u`, `l`). |
@@ -199,7 +220,6 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | `Expected a value here, not '‹token›'` / `The file ends in the middle of an expression` | An expression is unfinished, as in `x = 1 + ;`. Also a list in braces given to a variable already declared: `a = { 1, 2 };`. |
 | `Expected 'while' after the do loop's body` | A `do { … }` needs its `while (…);`. |
 | `Expected 'case' or 'default' here` | Code inside a `switch` before its first `case`. |
-| `'out' parameters are not supported; return a struct to give back more than one value` | Also said of `inout`. Return a `struct` holding the values. |
 | `discard has no meaning here: every pixel of a node is written; return the value it should have` | Return a value instead — `0` for nothing. |
 | `++ changes a variable, so it goes on a line of its own (x++;) rather than inside an expression` | Also `--`. Write `x++;` on its own, then use `x`. A `++` after a name inside an expression gives `Expected ';' here, not '++'`. |
 | `This is nested more than 256 levels deep` | Brackets, blocks or operators nested past 256 levels: split the expression or the function. |
@@ -211,25 +231,22 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | `‹name› would take ‹n› bytes, and the GPU keeps a value of at most 32768 in a function (8192 floats, 2048 float4): make it smaller` | A variable, a parameter or what a function returns — an array, or a `struct` — too large to keep. A `float3` takes the room of a `float4`. |
 | `This array takes ‹n› bytes, and the GPU reads one by an index worked out as it runs only up to 32768 (8192 floats, 2048 float4): make it smaller` | A `static const` array of that size is read by indexes written out (`T[7]`), not by one a pixel works out (`T[i]`). |
 | `This node is too large or too deeply built to read` / `This node could not be read: ‹reason›` | The file is too large or too deeply built to check. Split long expressions into variables and functions. |
-| `Arrays of arrays are not supported; use one array of all the elements, ‹name›[rows * columns], read as ‹name›[row * columns + column]` | `float a[2][3];`: an array holds numbers, vectors, matrices or `struct`s, not arrays. Keep the rows one after another in one array, as the message shows. |
-| `A struct cannot hold an array; give it a field for each element, or a vector (float4) for up to 4 numbers` | An array as a field of a `struct`. |
-| `A function cannot take an array; pass it the elements it needs, or make the array a static const it reads` | An array as a parameter. A function can read a `static const` array declared above it. |
+| `Arrays go at most 6 deep, one inside another` | `float a[2][2][2][2][2][2][2];` has a size too many. |
+| `An array holds numbers, vectors, matrices and structs, not ‹type›` | Images cannot be kept in an array: declare one input for each. |
 | `An array’s size is written between its brackets: ‹name›[‹n›] for the ‹n› values given` / `An array’s size is written between its brackets, like ‹name›[4]` | `float a[] = { … }`: write the size, the number of values in the list. |
 
-These shapes of array are left out of the language (see [Left out](syntax.md#left-out)); the name is still declared, so its uses say nothing more.
-
-```hlsl body error="Arrays of arrays are not supported; use one array of all the elements, grid[rows * columns], read as grid[row * columns + column]"
-float grid[2][3];
-grid[1][2] = uv.x;
+```hlsl body error="An array’s size is written between its brackets: weights[3] for the 3 values given"
+float weights[] = { 0.25, 0.5, 0.25 };
+float middle = weights[1];
 ```
 
-The fix: `float grid[6];`, and `grid[1 * 3 + 2] = uv.x;`.
+The fix: `float weights[3] = { 0.25, 0.5, 0.25 };`.
 
 ## Declarations {#declarations}
 
 | Message | What it means and what to do |
 | --- | --- |
-| `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle] or [Option], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
+| `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle], [Option] or [Keyword], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
 | `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`, in an effect `Frame`, and in a material shader `Surface` and `Light`). |
 | `An [Input] is a Texture2D of float, float2, float3 or float4: Texture2D<float4> Source;` | `[Input]` goes on a texture (or a structure). |
 | `A Texture2D holds float, float2, float3 or float4` | `Texture2D<int>` and the like: images hold floats. |
@@ -239,11 +256,17 @@ The fix: `float grid[6];`, and `grid[1 * 3 + 2] = uv.x;`.
 | `There is no attribute called ‹name›; did you mean ‹name›?` | A misspelt attribute, such as `[Ouput("Out")]`. Without a near one, the message lists the attributes there are: `[numthreads]` and the like have no meaning in a node. |
 | `[‹attribute›] has no ‹name› =; did you mean ‹name› =?` / `[‹attribute›] has no ‹name› =: it takes ‹names›` / `[‹attribute›] has no ‹name› =: it takes no named arguments` | A named argument the attribute does not take, such as `Stpe =` for `Step =` (see [Attributes](syntax.md#attributes)). |
 | `[Option("Label", "First", "Second", …)] needs at least two choices` | Add choices after the label. |
+| `What a keyword starts as is written out: true, false, or the number of a choice` | A keyword is known before anything else is, constants included. |
+| `‹name› is Global, which a render profile sets; a custom node is drawn for no render profile, so its keywords are its own` | Take `Global = true` away. |
+| `‹name› is there for some render profiles only, as ‹name› is Global; a channel is an output of the material’s, which is the same for all of them` | Move the `[Channel]` out of the `#if`, or make the keyword the material's own. |
+| `A custom node’s keywords can be set in 64 ways together at most, and these can in ‹n›: use a [Toggle] or an [Option] for what leaves nothing out` | See [What they cost](keywords.md#cost). |
+| `‹name› is of one kind with some keywords and of another with others; give each a name of its own` | An input, an output or a setting declared in two branches of an `#if` is the same one, so it is of one type in both. |
 | `The range ‹min›…‹max› is empty: the maximum must be above the minimum` | Swap or fix the `[Param]` range. A vector setting has one range for all its components, held to the same rule. |
 | `A parameter’s starting value is a number written out` | A setting's value after `=` must be known before the node runs: a number, a constant above it, or arithmetic on them. |
 | `Expected numbers written out here, like ‹example›` | A vector setting's, color's or input `Default`'s value must be numbers: one number for every component, or a constructor of as many numbers as it has — `float2(1, 0.5)`, `float3(1, 0.5, 0)` or `float4(1, 0.5, 0, 1)`, as the message shows. An input's `Default` takes one number or a `float4`, so its message says `like 0.5 or float4(1, 0.5, 0, 1)`. |
 | `Expected a number written out here` | A `[Param]` minimum, maximum or `Step` must be a number or a constant. |
 | `Expected text in quotes here` | A label, a choice, a category or a description must be text in quotes. |
+| `‹name› is a type, so a function cannot be named it` | `half`, `float2` and the others: calling it would make a value of the type. Give the function another name. |
 | `‹name› is const, so it needs a value where it is declared` | Give the constant a value with `=`. |
 | `A static const is worked out before the node runs, so it cannot read an input or a parameter` | Compute the value inside the function that needs it instead. |
 | `A static const can only use numbers, other static consts and built-in functions` | A constant cannot call a function of yours. |

@@ -11,6 +11,8 @@ Find what you see, then what to try. The [Node View](index.md) page explains eac
 | It says | Why, and what to do |
 | --- | --- |
 | *Select a node to preview its output* | Nothing is selected in the graph being worked on. Click a node — or pin the view to one, so it stays (see [Pinning](index.md#pinning)) |
+| *This node has no picture: pick another, or none for the whole effect* | The node only passes on what it is given, in a graph of a visual render effect. Select the node before it, or click the empty canvas to see the whole effect (see [The pictures on the nodes](../../shader-language/visual-graphs.md#pictures)) |
+| Nothing, for a node of a visual render effect | The node has an error, so it cannot be drawn: point at its red dot in the graph for what is wrong |
 | *Materials are held: nothing is evaluated until Show materials* | The project was restored with its materials held, after a crash. Lower the heavy material's resolution or remove what brought the editor down, then **Show materials** in the bar across the editor (see [Recovering work](../../../how-to/recover-work.md)) |
 | *The node this view was pinned to is no longer in the project.* | The pinned node was deleted. Undo brings it back; **Unpin and follow the selection** lets the view follow the selection again |
 | A message in red | The node failed, and this is why: the same as its red badge in the graph and its Properties. A node *made by a newer version* — or *fed by* one — cannot be evaluated in this version: open the project in the version that made it (see [Nodes made by a newer version](../../troubleshooting.md#nodes-made-by-a-newer-version)) |

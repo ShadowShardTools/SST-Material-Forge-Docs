@@ -12,7 +12,7 @@ These commands find what is wrong, or what changed, and say it in their exit cod
 sstmf check <project> [--evaluate] [--rules <file>] [--report <file>] [--preset-file <file>] [options]
 ```
 
-Opens a project and says everything the editor would warn of: linked files and textures that are missing, custom nodes, render effects and material shaders that do not compile, models that cannot be read, what the project would open without, and the nodes a newer version made that it keeps but cannot evaluate (`Not evaluated: …`). `--evaluate` evaluates every material too; `--rules` holds the project to a studio's rules.
+Opens a project and says everything the editor would warn of: linked files and textures that are missing, custom nodes, render effects, material shaders and shared code that do not compile, models that cannot be read, what the project would open without, and the nodes a newer version made that it keeps but cannot evaluate (`Not evaluated: …`). `--evaluate` evaluates every material too; `--rules` holds the project to a studio's rules.
 
 | Option | | Left out |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Opens a project and says everything the editor would warn of: linked files and t
 | `--report <file>` | Also write a JUnit XML report: a test case named *Opens and evaluates* for the editor's own checks, and one for each rule. | No report |
 | `--preset-file <file>` | A studio's export presets, for rules that name a preset's maps. | `SSTMF_PRESET_FILE` |
 
-**Output.** Each problem on the error stream, as `error:` or `warning:` — `Missing file: <name> (<path>)`, a custom node's, render effect's or material shader's line and message, a material that failed to evaluate, a rule broken — then one line: `No problems found.`, or how many errors and warnings.
+**Output.** Each problem on the error stream, as `error:` or `warning:` — `Missing file: <name> (<path>)`, a custom node's, render effect's, material shader's or shared code's line and message, a material that failed to evaluate, a rule broken — then one line: `No problems found.`, or how many errors and warnings.
 
 **Exit codes.** 0 when it found no errors (warnings do not fail it); 1 when it found any; 2 for a rules file it cannot read, said with where the mistake is.
 

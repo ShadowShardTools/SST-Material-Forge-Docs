@@ -29,6 +29,8 @@ What a view does around its passes comes first, where it had anything to do:
 | **Ray tracing** | In the ray-traced view: the picture's next samples |
 | **Everything else** | Work of the frame outside every pass, such as the grid and the handles |
 
+**Light for node pictures**, **Exposed light for node pictures** and **Picture for node pictures** are small copies made for the [pictures on the nodes](../shader-language/visual-graphs.md#pictures) of a visual render effect. They are drawn only while such pictures are on screen.
+
 Which passes follow depends on the view, the scene and its [render profile](../properties/render-profile.md). The ray-traced view traces its light in one go and has only the passes after it: depth of field, exposure, bloom, tone mapping and the like.
 
 ## Passes that did not draw {#left-out}

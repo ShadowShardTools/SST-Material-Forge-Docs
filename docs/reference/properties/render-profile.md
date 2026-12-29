@@ -195,3 +195,7 @@ Both renderers blur through the same lens; the raster view gathers the blur at t
 | *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |
 
 An effect whose code has errors draws as it last did, or not at all if it never compiled. One that needs the scene's surfaces — their depth, normals, roughness or occlusion — is left out of the Ray Traced view.
+
+## Keywords {#keywords}
+
+The [global keywords](../shader-language/keywords.md#global) of the project's render effects and material shaders, such as one **Quality** for all of them. Each is set once here for everything the profile draws that has a keyword of its name. A change builds the shaders for it, which takes a moment the first time. The section shows once a source of the project declares one.

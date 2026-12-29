@@ -55,6 +55,7 @@ float tilt = degrees(asin(0.5));               // 30
 | `asin(x)`, `acos(x)` | `floatN` | Not defined outside −1…1. |
 | `atan(x)` | `floatN` | From −π/2 to π/2. |
 | `atan2(y, x)` | `floatN` | The angle of the point (`x`, `y`), from −π to π. Note the order: `y` first. |
+| `sincos(x, s, c)` | nothing | Sets `s` to `sin(x)` and `c` to `cos(x)`, two variables or [parts of them](syntax.md#out). Not inside a condition. |
 | `sinh(x)`, `cosh(x)`, `tanh(x)` | `floatN` | Hyperbolic. |
 | `radians(degrees)`, `degrees(radians)` | `floatN` | Converts an angle. |
 
@@ -94,6 +95,7 @@ float wrapped = fmod(uv.x - 0.5, 0.25);        // keeps the sign of uv.x - 0.5
 | `floor(x)`, `ceil(x)` | `floatN` | The whole number below or above. |
 | `round(x)` | `floatN` | The nearest whole number; exactly half way, the even one: `round(2.5)` is 2, `round(3.5)` is 4. |
 | `trunc(x)` | `floatN` | Cut toward zero: `trunc(-1.7)` is −1. |
+| `modf(x, whole)` | `floatN` | What is left of `x` once it is cut toward zero, and sets `whole` to the rest: of −1.7, −0.7 and −1. Not inside a condition. |
 | `frac(x)` | `floatN` | `x - floor(x)`, from 0 to just under 1: `frac(-0.25)` is 0.75. |
 | `fmod(x, y)` | `floatN` | The remainder of `x / y`, with the sign of `x`: `fmod(-1, 3)` is −1. Not defined for `y` of 0. |
 | `abs(x)` | `numberN` | |
@@ -306,9 +308,8 @@ A type's name called as a function builds a value of it: `float3(uv, 1)`, `int2(
 | `tex2D` | `T.Sample(uv)`. |
 | `GetDimensions`, `Gather` and other methods | `ImageSize` and `TexelStep` give the size of the image being drawn; read pixels one by one with `Load` or `SamplePoint`. |
 
-Other HLSL functions — `sincos`, `modf`, `frexp`, `ldexp`, `fma`, `isinf`, `isfinite`, `faceforward`, `firstbithigh`, `firstbitlow` and the rest not listed above — are not built in, and a call to one is an error unless you write it yourself:
+Other HLSL functions — `frexp`, `ldexp`, `fma`, `isinf`, `isfinite`, `faceforward`, `firstbithigh`, `firstbitlow` and the rest not listed above — are not built in, and a call to one is an error unless you write it yourself:
 
 ```hlsl part
-float2 sincosPair(float a) { return float2(sin(a), cos(a)); }
 float3 faceforward(float3 n, float3 i, float3 ng) { return dot(ng, i) < 0 ? n : -n; }
 ```

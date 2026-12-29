@@ -242,7 +242,7 @@ Slope slopeAt(float2 uv) {
 
 ![Downhill, fed a noise: smooth patches of color, each hue a direction](/img/guide/custom-nodes/tour-structs.png)
 
-- A `struct` groups values under one name. It is how a function gives back more than one value: there are no `out` parameters.
+- A `struct` groups values under one name. It is one way for a function to give back more than one value; [`out` parameters](syntax.md#out) are the other.
 - A variable with no starting value starts at zero, so `Slope s;` is all zeros until its fields are set.
 - An output returning a `float3` gives an RGB port.
 

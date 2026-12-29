@@ -19,6 +19,7 @@ The kinds of things the Explorer lists, and what each is.
 | `'custom node'` | [`CustomNode`](files.md#customnode) |  |
 | `'render effect'` | [`RenderEffect`](files.md#rendereffect) |  |
 | `'material shader'` | [`MaterialShader`](files.md#materialshader) |  |
+| `'shared code'` | [`SharedCode`](files.md#sharedcode) |  |
 | `'profile'` | [`Profile`](files.md#profile) |  |
 | `'prefab'` | [`Prefab`](scenes.md#prefab) |  |
 | `'texture'` | [`Texture`](files.md#texture) |  |
@@ -71,7 +72,7 @@ Anything of the project.
 | Name | Gives | What it is |
 | --- | --- | --- |
 | `id` | `string` |  |
-| `kind` | `'project' \| 'package' \| 'folder' \| 'material' \| 'subgraph' \| 'custom node' \| 'render effect' \| 'material shader' \| 'profile' \| 'prefab' \| 'texture' \| 'vector image' \| 'font' \| 'model file' \| 'lut' \| 'ies profile' \| 'node' \| 'wire' \| 'input' \| 'group' \| 'comment' \| 'preset' \| 'profile input' \| 'profile output' \| 'scene' \| 'camera' \| 'environment' \| 'model' \| 'light group' \| 'light' \| 'probe volume' \| 'reflection probe' \| 'render profile' \| 'scene folder' \| 'scene group'` |  |
+| `kind` | `'project' \| 'package' \| 'folder' \| 'material' \| 'subgraph' \| 'custom node' \| 'render effect' \| 'material shader' \| 'shared code' \| 'profile' \| 'prefab' \| 'texture' \| 'vector image' \| 'font' \| 'model file' \| 'lut' \| 'ies profile' \| 'node' \| 'wire' \| 'input' \| 'group' \| 'comment' \| 'preset' \| 'profile input' \| 'profile output' \| 'scene' \| 'camera' \| 'environment' \| 'model' \| 'light group' \| 'light' \| 'probe volume' \| 'reflection probe' \| 'render profile' \| 'scene folder' \| 'scene group'` |  |
 | `exists` | `boolean` | Whether it is still there. |
 | `name` | `string` | Can be set. |
 | `settings` | [`Settings`](values.md#settings) | What is set of it, under the names the project's file has for them. Set one to change it. |
@@ -110,6 +111,7 @@ The open project.
 | `customNodes` | [`CustomNode[]`](files.md#customnode) |  |
 | `renderEffects` | [`RenderEffect[]`](files.md#rendereffect) |  |
 | `materialShaders` | [`MaterialShader[]`](files.md#materialshader) |  |
+| `sharedCode` | [`SharedCode[]`](files.md#sharedcode) |  |
 | `profiles` | [`Profile[]`](files.md#profile) |  |
 | `prefabs` | [`Prefab[]`](scenes.md#prefab) |  |
 | `scenes` | [`Scene[]`](scenes.md#scene) |  |
@@ -121,6 +123,7 @@ The open project.
 | `addCustomNode(name: string, source: string, into?: Folder \| null)` | [`CustomNode`](files.md#customnode) | Makes a custom node of its source; its name is what the Explorer calls it. |
 | `addRenderEffect(name: string, source: string, into?: Folder \| null)` | [`RenderEffect`](files.md#rendereffect) | Makes a render effect of its source, for a render profile's `effects`. |
 | `addMaterialShader(name: string, source: string, into?: Folder \| null)` | [`MaterialShader`](files.md#materialshader) | Makes a material shader of its source, for a material's `shader`. |
+| `addSharedCode(name: string, source: string, into?: Folder \| null)` | [`SharedCode`](files.md#sharedcode) | Makes shared code of its source, for the others' to include by its name. |
 | `importFile(name: string, bytes: Uint8Array, into?: Folder \| null)` | [`Promise<ImportedFile \| Code>`](files.md#importedfile) | Imports a file, as one dropped on the Explorer is: its name says what it is, so give it its ending. It goes in `into` or in its kind's own folder, as a step of undo of its own. |
 | `addTexture(name: string, picture: Picture, into?: Folder \| null)` | [`Promise<Texture>`](files.md#texture) | Adds pixels as a texture: bytes are kept as a PNG, floats as an OpenEXR file. |
 | `addModelFile(name: string, model: PlainModel, into?: Folder \| null)` | [`Promise<ModelFile>`](files.md#modelfile) | Adds a model file of these vertices and triangles; a scene's `models` show it. |

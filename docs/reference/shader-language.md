@@ -51,6 +51,7 @@ While the code does not compile, its nodes keep running the last version that di
 | Write an effect for the 3D View's picture instead of a node | [Writing your own render effects](shader-language/render-effects.md) |
 | Write how a material takes light, or change its maps where it is shown | [Writing your own material shaders](shader-language/material-shaders.md) |
 | Find a node's mistake when it draws the wrong thing | [Debug a custom node](../how-to/debug-a-custom-node.md) |
+| Use one function in many nodes, effects and shaders | [Sharing code](shader-language/sharing-code.md) |
 | See everything on one page | [Quick reference](shader-language/quick-reference.md) |
 
 ## Declaring a node {#declaring-a-node}
@@ -156,11 +157,13 @@ The language is HLSL's, as far as a node needs it, with what a node cannot use l
 - **Types**: `bool`, `int`, `uint`, `float` and their vectors (`float2`, `int3`, …), matrices `float2x2` to `float4x4`, arrays of a fixed size, `struct`s, and structures — `struct`s of `Texture2D` fields, for a node's inputs and outputs. `half` and `double` are read as `float`. See [Types](shader-language/types.md).
 - **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` (each case ends with `break` or `return`), `break`, `continue`, `return`, and the usual operators, including `?:`, swizzles such as `c.rgb` or `p.yx`, and writing to them: `c.rg = …`. See [Syntax](shader-language/syntax.md).
 - **Loops** share a budget of 4096 rounds a pixel, so a mistake cannot hang the GPU; the compiler refuses a node whose loops it can count past that, or whose loops could do more than 32768 image reads' worth of work a pixel. See [Limits and performance](shader-language/limits.md).
-- **Functions** of your own can take and return any type but a structure, overloads included, and can read the node's inputs and parameters. They cannot call themselves: the GPU has no recursion.
+- **Functions** of your own can take any type but a structure, overloads and `out` parameters included, and can read the node's inputs and parameters. They cannot call themselves: the GPU has no recursion.
 - **Conversions** follow HLSL: a number spreads over a vector (`float3 c = 0.5;`), an `int` becomes a `float` where one is needed, and a longer vector given where a shorter is wanted keeps its first components — which is allowed, and warned about.
 - **Matrices** multiply as in HLSL: `mul(M, v)` treats `v` as a column, `mul(v, M)` as a row, and `float2x2(a, b, c, d)` fills rows first.
 - **Reading images**: `T.Sample(uv)` reads smoothly between pixels, `T.SamplePoint(uv)` reads the nearest pixel, and `T.Load(int2(x, y))` reads one pixel by its number. Positions past the edge follow the node's **Sampling** setting. See [Reading images](shader-language/functions.md#reading-images).
 - **Built-in values**: `Resolution` (the image's longer side in pixels), `TexelSize` (one pixel of it, as a distance in `uv`), `ImageSize` and `TexelStep` (the same along each side, for an image that is not square) and `Iteration` (the round of a repeating pass).
 - **Built-in functions**: HLSL's — `abs`, `sin`, `pow`, `lerp`, `smoothstep`, `dot`, `normalize`, `mul` and the rest — and a few of the editor's own: `luminance`, `srgbToLinear`, `linearToSrgb`, `rgbToHsv`, `hsvToRgb`, `rgbToHsl`, `hslToRgb`, `hash` and `noise`. See [Built-in functions](shader-language/functions.md).
+- **Keywords** and `#if`: features that can be switched off whole, with their settings and passes. See [Keywords](shader-language/keywords.md).
+- **`#include`** and `#define`: code kept in one place and used by many sources. See [Sharing code](shader-language/sharing-code.md).
 
-Left out, because a node cannot use them: `ddx`, `ddy` and `fwidth` (sample one pixel away instead), `discard` and `clip` (every pixel is written), `out` and `inout` parameters, `#include` and `#define`, and the older `tex2D`. Each says so, and what to do instead, where it is written; [Coming from HLSL](shader-language/coming-from-hlsl.md) lists every difference.
+Left out, because a node cannot use them: `ddx`, `ddy` and `fwidth` (sample one pixel away instead), `discard` and `clip` (every pixel is written), and the older `tex2D`. Each says so, and what to do instead, where it is written; [Coming from HLSL](shader-language/coming-from-hlsl.md) lists every difference.

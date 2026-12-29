@@ -4,7 +4,7 @@ description: Render effects, written in code, that rework what the 3D View shows
 sidebar_position: 11
 ---
 
-A render effect is code that reworks the picture the 3D View draws: an outline around the model, a glow, a look no setting gives. It is written in the same language as a custom node and edited in the same **Code** panel. What differs is what it is for: a node draws an image in a graph, an effect is drawn over every frame of the cameras that use it. Effects are kept in the package's **Render Effects** folder, and one saved as a file is a `.sstmfre` file.
+A render effect is code that reworks the picture the 3D View draws: an outline around the model, a glow, a look no setting gives. It is written in the same language as a custom node and edited in the same **Code** panel. What differs is what it is for: a node draws an image in a graph, an effect is drawn over every frame of the cameras that use it. Effects are kept in the package's **Render Effects** folder, and one saved as a file is a `.sstmfre` file. An effect can also be [built from nodes](./visual-graphs.md), without writing any code.
 
 ```hlsl effect
 [Effect("Edge Tint", Over = "Picture", Description = "Colors the picture toward its edges.")]
@@ -42,6 +42,7 @@ A render effect's source starts with `[Effect]`, where a node's starts with `[No
 | `Over = "Picture"` | It works over the picture as shown, after tone mapping and grading, before anti-aliasing. Values run from 0 to 1, and past 1 on an HDR display. |
 | `InPlaceOf = "Bloom"` | In place of `Over`: it is drawn instead of something of the frame's own. See [In place of a pass of the view's](#in-place-of). |
 | `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
+| `[Keyword]` | A setting it is compiled again for, so that `#if` can leave out what is switched off (see [Keywords](keywords.md)). |
 | `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../shader-language.md#passes). |
 | `[Output]` | The one function that gives what the effect leaves: a `float3` or a `float4`. |
 
@@ -268,7 +269,7 @@ These names are declared for you; declare none of them, and no `@group` or `@bin
 
 | Name | What it is |
 | --- | --- |
-| `settings` | The settings of the head by their names: `settings.Amount`. A toggle is a `u32`, 0 or 1; an option an `i32`, its place in the list. |
+| `settings` | The settings of the head by their names: `settings.Amount`. A toggle is a `u32`, 0 or 1; an option an `i32`, its place in the list. A [keyword](keywords.md) is not here but a `const` of its own name, a `bool` or an `i32`. |
 | `frameColor`, `frameDepth`, `frameNormal`, `frameRoughness`, `frameOcclusion`, `framePrevious` | What `Frame` holds, as `texture_2d<f32>`. Read `frameDepth` with `textureLoad`: it cannot be sampled. |
 | `frameView` | The camera and the time: `frameView.cameraPosition`, `cameraForward`, `cameraRight`, `cameraUp`, `cameraSlope`, `time` and `frameIndex`. |
 | `frameSampler` | A sampler that blends neighboring pixels, for `textureSampleLevel`. |

@@ -47,6 +47,7 @@ A material shader's source starts with `[Shader]`, where a node's starts with `[
 | --- | --- |
 | `[Shader("Name", Description = "…")]` | That this is a material shader. Without a name it is called whatever its entry in the Explorer is. |
 | `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
+| `[Keyword]` | A setting it is compiled again for, so that `#if` can leave out what is switched off (see [Keywords](keywords.md)). |
 | `[Channel]` | A map of the shader's own, filled by the material's nodes. See [Channels of its own](#channels). |
 | `[Light]` | A function that gives what a light adds: a `float3`, taking nothing. |
 | `[Ambient]` | A function that gives what share of the light from all round the surface sends on. It goes with a `[Light]` one. See [The light from all round](#ambient). |

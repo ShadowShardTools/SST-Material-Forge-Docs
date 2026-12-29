@@ -230,6 +230,7 @@ Each node category's color, as the node menu lists them: on its nodes in the gra
 
 | Color | Variable |
 | --- | --- |
+| Frame | `--cat-frame`: what a visual render effect reads of the frame, and its output |
 | 2D Noise | `--cat-2d-noise` |
 | Patterns | `--cat-patterns` |
 | 2D Splines | `--cat-2d-splines` |

@@ -84,7 +84,9 @@ sidebar_position: 10
 - **Sampling** — What a node finds past the edge of an image it reads: the image repeated, or a border. See [Working in coordinates](../concepts/node-families/coordinates-and-sampling.md).
 - **Scene** — Models, environments, lights and cameras under a name, saved with the project. See [Scenes](../concepts/scenes/index.md).
 - **Setting** — A value of one node, set in its Properties; a plug beside it shows a port to set it from a wire. See [Driving settings with images](../how-to/driving-settings-with-images.md).
-- **Shader language** — The language custom nodes (`.sstmfcn` files), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) are written in, close to HLSL. See [Writing your own nodes](./shader-language.md#the-language).
+- **Shared code** — Functions and values that custom nodes, render effects and material shaders use by `#include`, kept in one place. See [Sharing code](./shader-language/sharing-code.md).
+- **Shader language** — The language custom nodes (`.sstmfcn` files), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) are written in, and the code they share (`.sstmfsc`), close to HLSL. See [Writing your own nodes](./shader-language.md#the-language).
+- **Visual render effect** — A render effect built from nodes instead of written in code. See [Building effects from nodes](./shader-language/visual-graphs.md).
 - **Simple PBR** — The built-in profile for a lit surface with the usual channels. See [Material profiles](../concepts/material-profiles.md#built-in-profiles).
 - **Structure** — Several images on one deep cyan wire, each a named **field**, such as a Model Bake's maps. See [Structures](../how-to/subgraphs-and-structures.md#structures).
 - **Subgraph** — A piece of a graph used as one node in other graphs. See [Subgraphs](../how-to/subgraphs-and-structures.md#subgraphs).

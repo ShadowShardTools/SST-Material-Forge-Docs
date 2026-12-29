@@ -369,6 +369,14 @@ An effect a render profile draws with: a source of the project's headed [Effect]
 | `enabled` | `boolean` |  |
 | `settings` | [`Readonly<Record<string, EffectSettingValue>>`](#effectsettingvalue) | What is set of its settings, by id; one left out is as the source starts it. |
 
+## KeywordValues {#keywordvalues}
+
+```text
+type KeywordValues = Readonly<Record<string, number>>;
+```
+
+What the keywords of a source are set to, by name: a choice by its place, a bool as 1 or 0. One left out is as it starts.
+
 ## TraceLightPaths {#tracelightpaths}
 
 ```text

@@ -22,6 +22,8 @@ A graph is nodes joined by wires. This page reads a node part by part, then its 
 | Heat strip | With the GPU cost heatmap on, a colored strip under the title with the node's GPU time, *842µs* or *3.18ms* (see [Reading a graph's cost](./performance.md#heatmap)) |
 | Buttons | A **Model Bake** node has its **Bake** button on it (**Cancel** while it bakes), and its header says how its maps stand: a percentage while baking, *Waiting…* behind another bake, *Failed*, *Out of date* or *Not baked* — point at it for more |
 
+A node of a [visual render effect](../../shader-language/visual-graphs.md#pictures) has a live picture under its ports instead of a thumbnail and a format. The arrow at the end of its title, **Hide picture** or **Show picture**, folds it away and back; a right-click on selected nodes offers **Hide pictures** and **Show pictures** for all of them.
+
 With thumbnails set to **None**, nodes show neither thumbnail nor format; a failed node keeps its red outline and its dot moves to the end of its title, to point at for why. An amber dot goes there too.
 
 A node whose ports are named by its settings — a **Structure Split** with a field for each map, a **Structure Combine** — lists twelve at a time. Turn the wheel over the list for the rest; the wires to the rows scrolled out of sight end at the list's edge.

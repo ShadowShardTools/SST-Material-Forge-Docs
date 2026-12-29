@@ -51,6 +51,7 @@ What the view shows depends on the node it shows:
 | A **Model Bake** node | Its maps, as a structure, with its tools panel down the right (see [Model Bake](structures-and-bakes.md#model-bake)) |
 | A node that failed, with nothing drawn before | Why it failed, in red, as its badge in the graph says |
 | A node made by a newer version, or one it feeds | *Made by a newer version of SST Material Forge: open the project there to use it*, or *Fed by a node made by a newer version…* (see [Node made by a newer version](../../properties/newer-node.md)) |
+| A node of a [visual render effect](../../shader-language/visual-graphs.md) | What it gives, drawn live over the 3D View's picture, with no resolution to choose and nothing to save. With no node selected, the whole effect. A node without a picture, such as a reroute, says *This node has no picture: pick another, or none for the whole effect* |
 | Nothing selected | *Select a node to preview its output*, and the footer says **No selection** |
 | A node of a graph whose materials are held | *Materials are held: nothing is evaluated until Show materials* — after a recovery that held them (see [Recovering work](../../../how-to/recover-work.md)) |
 | A pinned node since deleted | *The node this view was pinned to is no longer in the project.*, with **Unpin and follow the selection** |

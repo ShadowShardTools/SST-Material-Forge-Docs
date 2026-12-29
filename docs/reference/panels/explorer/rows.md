@@ -56,6 +56,7 @@ Every package has the same folders, made with it, which cannot be renamed, moved
 | **Custom Nodes** | A window with code brackets, in the custom-node color | Custom nodes, and folders of them | No | No | — |
 | **Render Effects** | A picture with a spark, in the effects color | Render effects, and folders of them | No | No | — |
 | **Material Shaders** | A ball shaded in bands, in the surface color | Material shaders, and folders of them | No | No | — |
+| **Shared Code** | Two sheets with code brackets, in the math color | [Shared code](../../shader-language/sharing-code.md), and folders of it | No | No | — |
 | **Prefabs** | A cube in a six-sided frame, in the transform color | [Prefabs](../../../concepts/scenes/index.md#prefabs), and folders of them | No | No | — |
 | **Resources** | A picture and a cube, in the input color | One folder for each kind of imported file — nothing is filed in Resources itself | No | No | — |
 | **Textures** | A picture | Images — textures, and those whose Texture Type makes them environment maps or cookies — for Constants of type Texture, image fields, scene environments and lights | No | No | — |

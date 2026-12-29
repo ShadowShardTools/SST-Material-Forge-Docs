@@ -14,6 +14,8 @@ sidebar_position: 8
 | **Custom node** `.sstmfcn` | One custom node's code, as plain text | Right-click a custom node → **Export node…** (see [Writing your own nodes](./shader-language.md)) |
 | **Render effect** `.sstmfre` | One render effect's code, as plain text | Right-click a render effect → **Export effect…** (see [Writing your own render effects](./shader-language/render-effects.md)) |
 | **Material shader** `.sstmfsl` | One material shader's code, as plain text | Right-click a material shader → **Export shader…** (see [Writing your own material shaders](./shader-language/material-shaders.md)) |
+| **Shared code** `.sstmfsc` | Code that custom nodes, effects and shaders include, as plain text | Right-click it → **Export code…** (see [Sharing code](./shader-language/sharing-code.md)) |
+| **Visual render effect** `.sstmfvre` | The graph of one built from nodes | Right-click it → **Export effect…** (see [Building effects from nodes](./shader-language/visual-graphs.md)) |
 | **Plugin** `.zip` | A plugin: its code and what it says of itself, for the desktop app to install | **Save as file…** or **Save to asset library** on the Plugins page (see [Write a plugin](../how-to/write-a-plugin.md#sharing)) |
 | **Settings file** `.json` | Every setting, the shortcuts and your themes — or the shortcuts alone. No project and no material | **Export all settings…** on the Backup page; **Export keys…** on the Shortcuts page (see [Backup](./settings/backup.md)) |
 
@@ -53,10 +55,11 @@ Each year of the app is an application of its own, installed beside the one befo
 | Color LUTs | `.cube`, a 3D table | **Import files…** |
 | Light profiles | `.ies` | **Import files…** |
 | Custom nodes | `.sstmfcn` | **Import files…** |
-| Render effects | `.sstmfre` | **Import files…** |
+| Render effects | `.sstmfre`, `.sstmfvre` | **Import files…** |
 | Material shaders | `.sstmfsl` | **Import files…** |
+| Shared code | `.sstmfsc` | **Import files…** |
 
-Each is imported with **Import files…** — on a package, its **Custom Nodes**, **Render Effects** or **Material Shaders**, its **Resources** or a folder of Resources in the Explorer — or by dropping the file on the Explorer, and filed in its kind's folder by its name. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
+Each is imported with **Import files…** — on a package, its **Custom Nodes**, **Render Effects**, **Material Shaders** or **Shared Code**, its **Resources** or a folder of Resources in the Explorer — or by dropping the file on the Explorer, and filed in its kind's folder by its name. See [Images and resources](../how-to/images-and-resources.md) for what each keeps and refuses.
 
 ## Files the app writes {#files-written}
 

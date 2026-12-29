@@ -71,7 +71,7 @@ After `Caught by:` comes the stack, where there is one: the trail of the editor'
 The four level buttons and the source list together decide which lines are shown; the search narrows them further.
 
 - **Errors**, **Warnings**, **Info** and **Verbose** each show or hide their level. The count on each is of the whole Console — whatever the source list and the search hide — with a line said again counted once.
-- The source list shows **All sources**, or one alone. It lists only the sources there are lines from, in the order Problem, Notice, Activity, Custom node, Render effect, Material shader, Command, Plugin; one you chose stays listed after **Clear**.
+- The source list shows **All sources**, or one alone. It lists only the sources there are lines from, in the order Problem, Notice, Activity, Custom node, Render effect, Material shader, Shared code, Command, Plugin; one you chose stays listed after **Clear**.
 
 Filters only hide: a hidden line is still kept, counted and copied once shown again. When every line is hidden, the list says **No entry matches the filter.**
 
