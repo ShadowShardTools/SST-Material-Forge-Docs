@@ -59,7 +59,7 @@ Shown for an image of Texture Type **Environment**.
 
 ## Cookie {#cookie}
 
-Shown for an image of Texture Type **Cookie**.
+Shown for an image of Texture Type **Cookie**. A light reads it as large as the image is, up to 2048 × 2048, or its **Max Size** where that is smaller, and within the room the scene it lights gives its cookies (its [Cookie atlas](./scene.md#cookie-atlas)).
 
 | Row | What it does |
 | --- | --- |

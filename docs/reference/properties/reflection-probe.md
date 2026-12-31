@@ -51,7 +51,7 @@ A probe that reflects a texture captures nothing: this section is then called **
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Resolution | Each face of its cube (a plane's one picture), in texels: **64 × 64** up to **4096 × 4096**, each choice with about the GPU memory it takes in brackets after it. Larger shows sharper reflections, bakes longer and takes more memory. | 128 × 128 |
+| Resolution | Each face of its cube (a plane's one picture), in texels: **64 × 64** up to **4096 × 4096**, each choice with about the GPU memory it takes in brackets after it. Larger shows sharper reflections, bakes longer and takes more memory. A 3D View shows it smaller where all the scene's probes do not fit the memory the scene gives them: see [Reflection probe atlas](./scene.md#reflection-probe-atlas). | 128 × 128 |
 | Capture Offset | Where its picture is captured from, from its middle along its own axes: away from a table or a pillar there. For a plane, where its picture is seen from above it, where it is looked at from most. −1000 to 1000 each. | 0, 0, 0; a probe made a plane while its offset's Y is 0 or below is raised to half its Size's Y above it (at least 0.5) |
 | Near Clip | Nothing nearer its capture point than this is in its picture. 0.001 up to 100, and at most half the Far Clip. Not shown for a plane. | 0.05 |
 | Far Clip | Nothing farther from its capture point than this is in its picture. 1 to 100,000, at least twice the Near Clip. | 1000 |

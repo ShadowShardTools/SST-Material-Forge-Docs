@@ -1,7 +1,7 @@
 ---
 title: Panels and drawings
 description: "What a panel, a section in Properties and a drawing over a view are written with."
-sidebar_position: 6
+sidebar_position: 7
 ---
 
 What `panel`, `inProperties` and `drawOver` hand to the function that writes them. [Write a plugin](../../how-to/write-a-plugin.md) says how to use it.

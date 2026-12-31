@@ -20,7 +20,7 @@ It cannot see what another pixel's call is working out, nor leave anything for i
 - **There are no global variables.** A variable outside a function would be shared by four million calls at once. Globals are inputs, settings and constants only, and all three are read-only.
 - **A pixel's neighbours are read, not shared.** To use what lies around a pixel, read the image there: `Source.Sample(uv + float2(TexelSize, 0))`. To use what the node itself worked out around it, draw that into a [pass](syntax.md#passes-and-outputs) first and read the pass.
 - **There is no recursion**, and loops have a budget (see [Limits and performance](limits.md)): the GPU has no stack to recurse on, and a loop that never ended would stop every program using it.
-- **Every pixel is written.** There is no `discard`: return the value the pixel should have.
+- **Every pixel is written.** There is no `discard`: return the value the pixel should have. (A [material shader](material-shaders.md#holes) has one, to cut holes in a surface.)
 
 ## Coordinates {#coordinates}
 

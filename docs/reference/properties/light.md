@@ -92,7 +92,7 @@ The rows shown while Cast Shadows is on are set in under it. A shadow that falls
 | --- | --- | --- |
 | Cast Shadows | Whether the light casts shadows from a shadow map. | On |
 | Shadow Layers | The light layers whose models cast the light's shadow; models on none of them let its light through. Shown when Cast Shadows is on. | All |
-| Resolution | How large the light's shadow map is: **Auto**, by its importance among the shadowed lights, or **Low (256)**, **Medium (512)**, **High (1024)** or **Ultra (2048)**. A point light's six faces, or a sun's cascades, share it. Shown when Cast Shadows is on. | Auto |
+| Resolution | How large the light's shadow map is: **Auto**, by its importance among the shadowed lights, or **Low (256)**, **Medium (512)**, **High (1024)**, **Ultra (2048)**, **Extreme (4096)** or **Maximum (8192)**. A point light's six faces, or a sun's cascades, share it. It is given less where the scene's [Shadow atlas](./scene.md#shadow-atlas) has no room for it. Shown when Cast Shadows is on. | Auto |
 | Darkness | How dark its shadow falls: 0% none, 100% all of its light kept out. Shown when Cast Shadows is on. | 100% |
 | Tint | The color the shadow is: what of the light the shadowed part keeps. Black keeps none. Shown when Cast Shadows is on. | Black |
 | Depth Bias | How far the shadow test keeps clear of the surface, times the editor's own amount: raise it where a surface shadows itself in stripes, lower it where a shadow comes away from what casts it. 0× to 10×. Shown when Cast Shadows is on. | 1× |
@@ -107,6 +107,6 @@ Titled **Cookie**, **IES** or **Cookie and IES** by what the light can take: a c
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Cookie | An image the light is shaped by: a spot throws it, a directional light tiles it across the scene, a rectangle shows it as the image it gives off. It takes an image whose **Texture Type** is **Cookie**, set in the image's Properties (see [Imported file](./file.md#texture)): drop one from the Explorer onto the field, or pick one — the field's window lists only those. | None |
+| Cookie | An image the light is shaped by: a spot throws it, a directional light tiles it across the scene, a rectangle shows it as the image it gives off. It takes an image whose **Texture Type** is **Cookie**, set in the image's Properties (see [Imported file](./file.md#texture)): drop one from the Explorer onto the field, or pick one — the field's window lists only those. How sharp it is follows the image's size (see [Cookie](./file.md#cookie)). | None |
 | Size | How large one tile of a directional light's cookie is. 0.1 to 100. Shown for a directional light with a cookie, set in under it. | 10 |
 | IES Profile | An IES profile the light spreads by, as a real fixture's measurements have it; its intensity is still set under Emission. The field's hover says the lumens the profile measured and its brightest candela. | None |

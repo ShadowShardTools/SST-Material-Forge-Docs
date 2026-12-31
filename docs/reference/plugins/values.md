@@ -1,7 +1,7 @@
 ---
 title: Values
 description: "The smaller values settings are made of: points, colors, choices and the parts of larger settings."
-sidebar_position: 7
+sidebar_position: 8
 ---
 
 What the settings on the pages before this one are made of. [Write a plugin](../../how-to/write-a-plugin.md) says how to use it.
@@ -183,6 +183,8 @@ An output an author declares: a name, a type and a slot on the graph's Output no
 | `type` | `'boolean' \| 'float' \| 'vector2' \| 'vector3' \| 'vector4' \| 'matrix2' \| 'matrix3' \| 'matrix4' \| 'enum' \| 'color' \| 'texture' \| 'spline' \| 'text' \| 'svg' \| 'font' \| 'gradient' \| 'material' \| 'subgraph' \| 'model' \| 'button' \| 'structure'` |  |
 | `intMode?` | `true` | Whole numbers only, for the types with an Int mode; a Float so is an integer port. |
 | `fields?` | [`readonly CustomOutput[]`](#customoutput) | A Structure output's fields, each declared as an output is; none for any other type. |
+| `shaderMap?` | [`ShaderMapOutput`](#shadermapoutput) | Which of its material shader's maps it fills, where the shader of the material's profile declares it. |
+| `holds?` | `'color' \| 'normal' \| 'tangent' \| 'data'` | What that map holds, as its shader says: how a file it is written to is kept. Values as they are, where it says nothing. |
 
 ## InputCondition {#inputcondition}
 
@@ -202,14 +204,13 @@ An input shown while `input`, a Boolean (0 off, 1 on) or an Enum (a choice's ind
 | `width` | `number` |  |
 | `height` | `number` |  |
 
-## ShaderChoice {#shaderchoice}
+## ShaderSettings {#shadersettings}
 
-The shader a material is lit by, and what is set of its settings, by id; one left out is as the source starts it.
+```text
+type ShaderSettings = Readonly<Record<string, ParameterValue>>;
+```
 
-| Name | Gives | What it is |
-| --- | --- | --- |
-| `id` | `string` | The material shader it is, by id. |
-| `settings` | [`Readonly<Record<string, ParameterValue>>`](#parametervalue) |  |
+What a render effect or a material shader is set to, by setting; one left out is as its source starts it.
 
 ## CookieChannel {#cookiechannel}
 
@@ -385,6 +386,28 @@ type TraceLightPaths = EffectQuality | 'custom';
 
 How far Ray Traced follows light: a quality, or the counts set one by one.
 
+## FireflyClamp {#fireflyclamp}
+
+```text
+type FireflyClamp = EffectQuality | 'off';
+```
+
+How bright one bounce of ray traced light may come back: held to a quality's limit — the lowest first, as the qualities come — or, last, not held at all.
+
+## ViewMapLimitChoice {#viewmaplimitchoice}
+
+```text
+type ViewMapLimitChoice = 'auto' | number;
+```
+
+A scene's map limit: `'auto'`, or a size a side.
+
+## ReflectionAtlasChoice {#reflectionatlaschoice}
+
+```text
+type ReflectionAtlasChoice = keyof typeof REFLECTION_ATLAS_LIMITS;
+```
+
 ## PrefabContent {#prefabcontent}
 
 What a prefab is: things kept once in the project, to be placed in its scenes any number of times. They stand in a space of the prefab's own, about its middle, and a thing in no group of the prefab's is in none. A group placed from another prefab names that one, as it would in a scene. Cameras are not held: a scene always has one of its own, set to its environments and its light groups. Nor are environments, which light a whole scene.
@@ -429,6 +452,17 @@ Several curves drawn in one node, as the Path tool of a drawing program makes th
 | --- | --- | --- |
 | `paths` | [`readonly Spline[]`](#spline) |  |
 
+## ShaderMapOutput {#shadermapoutput}
+
+An output of a material's as one of its shader's maps.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `place` | [`ShaderMap`](#shadermap) |  |
+| `unwired` | `readonly number[]` | What the map is with nothing wired to it, RGBA. |
+| `standsFor?` | `string` | The standard channel its shader says it is, by id. |
+| `shownWhen?` | [`readonly ShaderSettingIs[]`](#shadersettingis) | The settings of the shader it is there for, while each is set so. |
+
 ## SlotLook {#slotlook}
 
 What a slot sets of its look itself; the rest is its model's.
@@ -452,10 +486,10 @@ Two numbers along a model's texture coordinates: U across, V up.
 ## EffectSettingValue {#effectsettingvalue}
 
 ```text
-type EffectSettingValue = number | boolean | string | Color;
+type EffectSettingValue = number | boolean | string | Color | Gradient | ToneCurves;
 ```
 
-A value one of an effect's settings holds: what its source declares it as, a number, a switch, a choice or a color.
+A value one of an effect's settings holds: what its source declares it as, a number, a switch, a choice, a color, a gradient or a curve.
 
 ## SceneGroup {#scenegroup}
 
@@ -614,6 +648,22 @@ One control point of a spline, in output UV with **y down** — the frame the sh
 | `height?` | `number` | How high the curve stands where it passes through this point, for the nodes that read a height off it (2D Spline Render's Height output). One is full height; absent means one. |
 | `in?` | [`BezierHandle`](#bezierhandle) | Bézier handles, as offsets from the point: where the curve arrives from (`in`) and leaves towards (`out`). Read only by the Bézier interpolation; absent, the point is given smooth handles worked out from its neighbours, so switching to Bézier keeps the curve's shape until a handle is dragged. |
 | `out?` | [`BezierHandle`](#bezierhandle) |  |
+
+## ShaderMap {#shadermap}
+
+```text
+type ShaderMap = `shaderColor${number}` | `shaderVector${number}` | `shaderValue${number}`;
+```
+
+## ShaderSettingIs {#shadersettingis}
+
+A setting of a shader that holds one of `values`, as text; `start` is what it holds where the material does not set it.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `setting` | `string` |  |
+| `values` | `readonly string[]` |  |
+| `start` | `string` |  |
 
 ## GroupPlace {#groupplace}
 

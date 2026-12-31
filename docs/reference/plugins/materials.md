@@ -178,14 +178,14 @@ It is a [`Things<Preset, PresetSettings>`](project.md#things) and has all that o
 
 ## MaterialSettings {#materialsettings}
 
-The size of a material's own images, each way, how finely each of their values is held, and what lights it: null for its shading model's own way.
+The size of a material's own images, each way, how finely each of their values is held, and what it sets of the material shader of its profile.
 
 | Name | Gives | What it is |
 | --- | --- | --- |
 | `width` | `number` |  |
 | `height` | `number` |  |
 | `precision` | `'byte' \| 'half' \| 'float32'` |  |
-| `shader` | [`ShaderChoice \| null`](values.md#shaderchoice) | Given by its id or its name; that of one your plugin brings copies it into the project. |
+| `shaderSettings` | [`ShaderSettings \| null`](values.md#shadersettings) | The value of each setting of the shader's, by its id; null for a material whose profile is of none. |
 
 ## Material {#material}
 

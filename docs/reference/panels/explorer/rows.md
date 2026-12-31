@@ -50,11 +50,12 @@ Every package has the same folders, made with it, which cannot be renamed, moved
 | A package | A box | Everything below. Moved only among the packages | Yes | Yes, with all it holds | Above or below another package |
 | **Materials** | A material ball, in the material color | Materials and folders of them | No | No | — |
 | **Subgraphs** | Two linked nodes, in the subgraph color | Subgraphs and folders of them | No | No | — |
+| **Shader Subgraphs** | Two linked nodes under a spark, in the subgraph color | [Shader subgraphs](../../../how-to/subgraphs-and-structures.md#shader-subgraphs), the pieces render effects built from nodes are made of, and folders of them | No | No | — |
 | **Profiles** | A card of rows, in the channel color | **Material Profiles** and **Subgraph Profiles** only — nothing is filed in Profiles itself | No | No | — |
 | **Material Profiles** | A card of rows, in the channel color | Profiles for materials, and folders of them | No | No | — |
 | **Subgraph Profiles** | A card of rows, in the subgraph color | Profiles for subgraphs, and folders of them | No | No | — |
 | **Custom Nodes** | A window with code brackets, in the custom-node color | Custom nodes, and folders of them | No | No | — |
-| **Render Effects** | A picture with a spark, in the effects color | Render effects, and folders of them | No | No | — |
+| **Render Effects** | A picture with a spark, in the effects color | Render effects, written in code or built from nodes, and folders of them | No | No | — |
 | **Material Shaders** | A ball shaded in bands, in the surface color | Material shaders, and folders of them | No | No | — |
 | **Shared Code** | Two sheets with code brackets, in the math color | [Shared code](../../shader-language/sharing-code.md), and folders of it | No | No | — |
 | **Prefabs** | A cube in a six-sided frame, in the transform color | [Prefabs](../../../concepts/scenes/index.md#prefabs), and folders of them | No | No | — |
@@ -72,10 +73,12 @@ The rows filed in them:
 | --- | --- | --- | --- | --- | --- |
 | A material | A material ball | A material's graph. Bold, in the accent color, while it is open in the graph panel you are working in | Yes | Yes | Within Materials, of any package; onto the graph, the 3D View, a model's or mesh's row, or a material field |
 | A subgraph | Two linked nodes | A graph used inside others. Marked as a material is while open | Yes | Yes | Within Subgraphs; onto the graph or a subgraph field |
+| A shader subgraph | Two linked nodes under a spark | A piece of render effects built from nodes, used in them as a node. Marked as a material is while open | Yes | Yes | Within Shader Subgraphs; onto the graph of a render effect built from nodes, or of another shader subgraph |
 | A profile | A card of rows | A [material or subgraph profile](../../properties/profile.md) of your own | Yes | Yes | Within its own profiles folder; onto an Output's custom profile field |
 | A custom node | A window with code brackets | A [custom node](../../shader-language.md), written in code | Yes | Yes | Within Custom Nodes; onto the graph |
 | A render effect | A picture with a spark | A [render effect](../../shader-language/render-effects.md), written in code, which render profiles draw with | Yes | Yes | Within Render Effects |
-| A material shader | A ball shaded in bands | A [material shader](../../shader-language/material-shaders.md), written in code, which materials are lit by | Yes | Yes | Within Material Shaders |
+| A render effect built from nodes | Two nodes joined by a wire, under a spark | A [visual render effect](../../shader-language/visual-graphs.md), which render profiles draw with as one written in code. Marked as a material is while open | Yes | Yes | Within Render Effects |
+| A material shader | A ball shaded in bands | A [material shader](../../shader-language/material-shaders.md), written in code, which draws the materials of a profile | Yes | Yes | Within Material Shaders |
 | A prefab | A cube in a six-sided frame | A set of things [placed in scenes](../../../concepts/scenes/index.md#prefabs) any number of times | Yes | Yes; those placed stay as they are | Within Prefabs, of any package; onto the 3D View, or a scene's **Objects**, a folder of it or a group |
 | An imported file | Its folder's icon — for an image whose Texture Type is **Environment**, the environment icon; **Cookie**, the spot light's | A texture, model, font, vector image, color LUT or IES profile. A link mark beside the icon while it is linked to its file on disk, in the warning color while that file is missing | Yes | Yes | Within its kind's folder; a texture or a model onto the graph, a model onto the 3D View, any of them onto a field taking its kind |
 | A folder of your own | A plain folder | What you file in it, of the kind of the folder it was made in | Yes | Yes, with all it holds | Within the folder it was made in, of any package |

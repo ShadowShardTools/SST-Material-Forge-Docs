@@ -1,7 +1,7 @@
 ---
 title: Scenes
 description: "Scenes with their cameras, environments, models, lights and probes, and every setting of each."
-sidebar_position: 5
+sidebar_position: 6
 ---
 
 What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-a-plugin.md) says how to use it.
@@ -244,7 +244,7 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `traceLightPaths` | [`TraceLightPaths`](values.md#tracelightpaths) | How far Ray Traced follows light, in one: a quality sets the bounces of each kind, glass's crossings and the walk under the skin together; Custom takes the counts below and Subsurface Depth as set. |
 | `traceTransmissionQuality` | `'low' \| 'medium' \| 'high'` | How far light is followed inside glass: its internal reflections, and its walk through a medium that scatters. |
 | `traceSubsurfaceQuality` | `'low' \| 'medium' \| 'high'` | How far light is followed through the subsurface (OpenPBR's random walk), and how long the walk keeps the medium's own phase. |
-| `traceClampQuality` | `'low' \| 'medium' \| 'high'` | How bright one bounce of ray traced light may come back before it is held down: fireflies against caustics and highlights. |
+| `traceClampQuality` | [`FireflyClamp`](values.md#fireflyclamp) | How bright one bounce of ray traced light may come back before it is held down: fireflies against caustics and highlights. Off holds none down. |
 | `traceMaxBounces` | `number` | Bounces a ray traced path may take in all: off surfaces, through glass, off the fog's particles. |
 | `traceDiffuseBounces` | `number` | ... of them diffuse — diffuse, fuzz, subsurface — and glossy — the gloss, the coat, a metal. |
 | `traceGlossyBounces` | `number` |  |
@@ -253,6 +253,20 @@ What the Scenes list of the Explorer holds. [Write a plugin](../../how-to/write-
 | `multisampling` | `boolean` | Whether each pixel's edges are found from four samples (4× multisampling) as the picture is drawn. |
 | `renderScale` | `number` | How many times larger than the view the raster picture is drawn, then filtered down to it: supersampling. |
 | `lodBias` | `number` | LOD bias: how many times larger each model's size on screen is taken as its level of detail is chosen (render/lod) — above 1 the finer levels are kept further off, below 1 the coarser ones come sooner. Per profile, so a camera's Render Image can draw finer than the 3D View's working look. 1: as each model's screen sizes say. |
+
+## SceneSettings {#scenesettings}
+
+How the 3D Views, and the renders of its cameras, draw a scene; no export or bake changes by them.
+
+| Name | Gives | What it is |
+| --- | --- | --- |
+| `mapLimit` | [`ViewMapLimitChoice`](values.md#viewmaplimitchoice) | The largest size its 3D Views show a material's maps at: `'auto'`, what the GPU it is open on is given, or 2048, 4096 or 8192. Larger maps are averaged down for the view alone. |
+| `streamMaps` | `boolean` | Whether its 3D Views show each material's maps at the size the picture needs, smaller far away; off, at the material's own size. |
+| `compressMaps` | `boolean` | Whether its 3D Views hold a material's maps block-compressed once it has not changed for a moment, on a GPU that can. |
+| `shadowAtlas` | `'256x256' \| '512x256' \| '512x512' \| '1024x512' \| '1024x1024' \| '2048x1024' \| '2048x2048' \| '4096x2048' \| '4096x4096' \| '8192x4096' \| '8192x8192'` | How large the texture all its shadow maps share is, in the Raster view: width by height. A smaller one takes less GPU memory and gives coarser shadows. |
+| `cookieAtlas` | `'256x256' \| '512x256' \| '512x512' \| '1024x512' \| '1024x1024' \| '2048x1024' \| '2048x2048' \| '4096x2048' \| '4096x4096' \| '8192x4096' \| '8192x8192'` | The most room its lights' cookies may take in the texture they share, width by height: where they do not fit, the largest are shown smaller. |
+| `reflectionAtlas` | [`ReflectionAtlasChoice`](values.md#reflectionatlaschoice) | The most GPU memory its reflection probes' pictures may take in a 3D View, in megabytes; `'none'` for no limit. |
+| `occlusionCulling` | `boolean` | Whether its Raster cameras, and its reflection probes' captures, leave out what is hidden behind other models. |
 
 ## RenderAsked {#renderasked}
 
@@ -336,7 +350,9 @@ It is a [`Copyable<AnySettings>`](#copyable) and has all that one has.
 
 ## Scene {#scene}
 
-It is a [`Thing`](project.md#thing) and has all that one has.
+A scene: what is in it, and — its `settings` — how the 3D Views draw it.
+
+It is a [`Thing<SceneSettings>`](project.md#thing) and has all that one has.
 
 | Name | Gives | What it is |
 | --- | --- | --- |

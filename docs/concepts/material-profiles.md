@@ -30,6 +30,10 @@ An output is not shaded. It is baked and saved beside the material's channels, u
 
 A material's profile goes with it into an exported package, and so do the profiles above it.
 
+## Profiles of a material shader {#of-a-shader}
+
+A profile under **Custom**, in place of Flat Color, Simple PBR or OpenPBR, is of a [material shader](../reference/shader-language/material-shaders.md) you choose on it: code that draws its materials, and that says which maps they have. The Output of a material of the profile then has an input for each of those maps and no other channel. It is how a drawn, layered or see-through look of your own is made, with as few or as many maps as it needs. See [Profile](../reference/properties/profile.md#shader).
+
 ## Where profiles matter {#where-profiles-matter}
 
 - **Material inputs** take only materials of the profile they ask for, or of a profile under it (see [Material settings and presets](../how-to/material-settings-and-presets.md)).

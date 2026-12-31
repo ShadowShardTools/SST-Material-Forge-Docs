@@ -44,7 +44,9 @@ What changed on the way:
 - **Statements**: `if`/`else`, `for`, `while`, `do … while`, `switch` with `case` and `default`, `break`, `continue`, `return`. Hints such as `[unroll]`, `[loop]` and `[branch]` before a statement are allowed, and the GPU's own compiler decides.
 - **`#if`**, `#ifdef`, `#ifndef`, `#elif`, `#else` and `#endif`, asking of [keywords](keywords.md).
 - **`#define`**, with and without values, `#undef`, and **`#include`** of [shared code](sharing-code.md) in the project.
-- **Functions**: overloads, `void` functions, `in`, `out` and `inout` before a parameter, `static const` tables, `struct`s handed in and returned.
+- **`enum`** and `enum class`, **`namespace`** and `using namespace`, **`typedef`**, and **`#error`**.
+- **Templates** of functions and of `struct`s, for types and whole numbers (see [Templates](syntax.md#templates)); and functions in a `struct`, `static` ones too.
+- **Functions**: overloads, parameters with a default, `void` functions, `in`, `out` and `inout` before a parameter, `static const` tables, `struct`s handed in and returned.
 - **Arrays**: of any value type, in a `struct`, as a parameter, and of arrays (`float a[2][3]`).
 - **Built-in functions**: `abs`, `saturate`, `lerp`, `smoothstep`, `step`, `frac`, `fmod`, `dot`, `cross`, `normalize`, `reflect`, `refract`, `mul`, `transpose`, `determinant`, the trigonometry with `sincos`, `modf`, the powers, `asuint`, `countbits` and the rest (see [Built-in functions](functions.md)).
 
@@ -53,6 +55,7 @@ What changed on the way:
 | In HLSL | In a node |
 | --- | --- |
 | The shader draws into a render target of any size | A node draws images at the size the graph asks for: square, or wider or taller in a material that is not. `ImageSize` is that size in pixels and `TexelStep` one pixel along each side, in `uv` units; `Resolution` and `TexelSize` are the longer side's (see [Resolution](how-a-node-runs.md#resolution)). |
+| A vertex shader hands its results on to a pixel shader | A material shader's [`[Vertex]`](material-shaders.md#vertex) function moves a vertex, and its `[Fragment]` function reads the point of the mesh as it then stands, as `Point`: the place, the normal and the texture coordinates need no handing on. For numbers of your own, the one [gives a `struct` and the other takes it](material-shaders.md#handing-on), with `nointerpolation` and `noperspective` as you know them. |
 | Coordinates come from the vertex shader | `uv` runs from 0 to 1 across and down, from the top-left corner, at pixel centers: `(x + 0.5) / ImageSize` (see [Coordinates](how-a-node-runs.md#coordinates)). |
 | A sampler decides wrapping and filtering | The node's **Sampling** and **Filtering** settings do, for every read of its inputs. |
 | `.GetDimensions(w, h)` | `ImageSize`, for the image being drawn. Inputs are read in `uv`, so their size does not matter; `.Load` counts the pixels of the image read. |
@@ -71,28 +74,83 @@ What changed on the way:
 
 | Left out | Write instead |
 | --- | --- |
-| `SamplerState`, `tex2D(s, uv)`, `.Sample(s, uv)` | `T.Sample(uv)`. For an exact, unblended read, `T.SamplePoint(uv)` or `T.Load(int2(x, y))`. |
+| `SamplerState`, `tex2D(s, uv)`, `.Sample(s, uv)` | `T.Sample(uv)`. For an exact, unblended read, `T.SamplePoint(uv)` or `T.Load(int2(x, y))`. A material shader's texture says how it is read where it is declared: `Edges = "Hold"`, `Filter = "Point"`. |
+| `SamplerComparisonState`, `.SampleCmp(s, uv, value)` | `T.SampleCmp(uv, value)`: how much of it is `value` or more. |
 | `cbuffer`, `uniform`, global variables | `[Param]`, `[Color]`, `[Toggle]` or `[Option]` settings, and `static const` values. |
 | `#` and `##` in a `#define` | Write the name out. |
 | Shader variants: `multi_compile`, `shader_feature` | A [keyword](keywords.md), `[Keyword("Rim Light")] bool RimLight = false;`, and `#if RimLight`. |
 | `#include` of a file by its path | [Shared code](sharing-code.md) in the project, included by its name: import the file as `.sstmfsc`. |
-| `ddx`, `ddy`, `fwidth` | Read the image one pixel away: `T.Sample(uv + float2(TexelSize, 0)) - T.Sample(uv)`. |
-| `discard`, `clip` | Return the value the pixel should have: 0, or the input as it was. Every pixel of a node is written. |
+| `ddx`, `ddy`, `fwidth` | Read the image one pixel away: `T.Sample(uv + float2(TexelSize, 0)) - T.Sample(uv)`. A material shader [has them](material-shaders.md#slopes). |
+| `discard`, `clip` | Return the value the pixel should have: 0, or the input as it was. Every pixel of a node is written. In a material shader they [cut the surface away](material-shaders.md#holes). |
+| Inheritance between `struct`s, operators of your own | A field that is the other `struct`, and a function with a name. |
 | Recursion | A loop, keeping what each round needs in variables. |
 | An array as a function's result | An `out` array, or a `struct` that holds the array. |
 | `int3x3` and other whole-number matrices | A float matrix, or an array of `int3`. |
-| `Texture3D`, `TextureCube`, `RWTexture2D` | Only `Texture2D` inputs exist. Write outputs by returning values. |
-| `typedef`, methods in a `struct`, `namespace`, templates | Functions taking the `struct`. |
+| `Texture2DArray`, `Texture3D`, `TextureCube` | A [material shader](material-shaders.md#texture-shapes) has them, each made of one picture of the project. A node's inputs are each a `Texture2D`. |
+| `RWTexture2D` | Write outputs by returning values. A material shader keeps a picture in a [buffer](material-shaders.md#buffers), row by row. |
+| `TraceRay`, `RayQuery` | [`traceRay(start, way)`](material-shaders.md#rays) in a material shader: it meets all of the scene, and says where. |
+| `RWStructuredBuffer`, `Interlocked` and `Wave` functions | A [material shader](material-shaders.md#keeping) and a [render effect](render-effects.md#keeping) have them. |
+| `AppendStructuredBuffer`, `ConsumeStructuredBuffer`, `.IncrementCounter()` | A buffer of one `int`, and `InterlockedAdd(Next[0], 1, place)` for the next place. |
+| `ByteAddressBuffer` | A buffer of `uint`, with `asfloat` and `asuint`. |
+| `[numthreads(8, 8, 1)]`, `SV_DispatchThreadID`, `Dispatch` | `[Compute(Count = int2(256, 256))] void Fill(int2 at)`: say how many places there are in all, and the view runs it, in groups of its own choosing. |
+| `groupshared`, `GroupMemoryBarrierWithGroupSync` | A buffer, and a second `[Compute]` function: each waits for the one above it to end. |
 
 A function the language does not have is an error naming the call, `There is no function called ‹name›`: write it as a function of your own, which may take the same name.
 
 ```hlsl part
-// faceforward, as a function of your own.
-float3 faceforward(float3 n, float3 i, float3 ng)
+// lit, as a function of your own.
+float4 lit(float facing, float shine, float power)
 {
-    return dot(ng, i) < 0 ? n : -n;
+    return float4(1, max(facing, 0), facing > 0 && shine > 0 ? pow(shine, power) : 0, 1);
 }
 ```
+
+## The states a pass is drawn by {#pass-states}
+
+What an engine sets beside its HLSL, a pass of a material shader says in [its heading](material-shaders.md#heading). In the table, *source* is what the pass returns and *behind* the picture it is drawn over.
+
+| The blend factors: source × … + behind × … | Write |
+| --- | --- |
+| One, Zero | `Blend = "Opaque"` |
+| Source alpha, one minus source alpha | `Blend = "Alpha"` |
+| One, one minus source alpha | `Blend = "Premultiplied"` |
+| Source alpha, one | `Blend = "Add"` |
+| One, one | `Blend = "Add"`, with an opacity of 1 |
+| One minus behind's color, one; or one, one minus source color | `Blend = "Screen"` |
+| Behind's color, zero; or zero, source color | `Blend = "Multiply"` |
+| Behind's color, source color | `Blend = "Multiply"`, returning the color twice as bright |
+| Zero, one minus source color; or zero, source alpha | `Blend = "Multiply"`, returning `1 - color`, or the opacity as a gray |
+
+| Another state | Write |
+| --- | --- |
+| A color write mask | `Writes = "RG"`, or `"None"` |
+| `SV_Depth`, `SV_DepthGreaterEqual` | [`Point.Position = …;`](material-shaders.md#own-depth) in the `[Fragment]`, where the surface is in the world. It can be farther than the mesh, not nearer. |
+| Alpha to coverage | `Blend = "Dither"` |
+| The scene's color, read in the shader | [`lightBehind(-Point.ToCamera, 0)`](material-shaders.md#behind) |
+| The scene's depth, and its normals | [`Behind.Distance`, `Behind.Position`; `Behind.Normal`](material-shaders.md#behind) |
+| Culling back faces, front faces, none | `Sides = "Front"`, `"Back"`, `"Both"` |
+| A depth test that passes behind things, or always | `Depth = "Hidden"`, `"Always"` |
+| Depth writing on for a see-through surface | `Hides = true` |
+| A stencil write: always, replace | `Marks = "Window"` |
+| A stencil test: equal; not equal | `Where = "Window"`; `Except = "Window"` |
+| A pass for the shadow map | A pass of `Shadow = "Only"` |
+| A depth bias | Move the vertices toward the eye: `Vertex.Position += normalize(Camera.Position - Vertex.Position) * 0.002;` |
+| A render queue, or an order by hand | Nothing: see-through surfaces are laid in the order they stand in at each pixel, however their triangles overlap. |
+| Blending by the least, the most, or a subtraction | Nothing does these: light that comes by many ways, as in the Ray Traced view, is only ever added up. A dark mark is a `"Multiply"`. |
+
+## The stages between vertices and pixels {#stages}
+
+There is no function of its own for each. A pass says in its heading how many triangles it makes, and its `[Vertex]` function shapes them, knowing [the whole triangle](material-shaders.md#triangles).
+
+| The stage | Write |
+| --- | --- |
+| Hull: how finely a patch is split | `Subdivide = 3`, and `Smooth = true` for a rounded one. It is the same all over the mesh, however near it is. |
+| Domain: where a new vertex goes | The `[Vertex]` function, which is asked for every vertex there is after the split. |
+| Geometry: triangles made of a triangle | `Copies = 12`, and in the `[Vertex]` function `Vertex.Copy` and `Vertex.Corner` for `Append`, `Triangle.Positions` for the triangle taken in. |
+| `RestartStrip`, or a triangle not appended | Nothing for the first, as each copy is a triangle alone. For the second, put its corners at one place. |
+| `SV_PrimitiveID`, `SV_GSInstanceID`, `SV_InstanceID` | `Triangle.Index`, `Vertex.Copy`; `Object.Index` for the model. |
+| A quad for each point | `Copies = 2`, put about `Triangle.Middle`: two triangles that share an edge. |
+| Mesh: triangles made of nothing | `Copies` of the triangles of a mesh, which need keep nothing of where it is. |
 
 ## Pitfalls {#pitfalls}
 

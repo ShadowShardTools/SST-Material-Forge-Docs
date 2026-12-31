@@ -16,11 +16,12 @@ Properties shows one thing at a time: the one picked last, wherever it was picke
 | A node made by a newer version, which this one does not know | What it is and what is kept of it | [Node made by a newer version](./newer-node.md) |
 | A row of the Inputs panel, or an Input node that reads one | The input: its name, type and default | [Graph input](./graph-input.md) |
 | A material or subgraph in the Explorer, or nothing in the graph | Its resolution and precision, and for the one open, its presets and settings | [Material](./material.md) |
-| A render effect built from nodes, or nothing in its graph | How many nodes it has, what is wrong with it, and its code | [Visual effects](./visual.md) |
+| A render effect built from nodes or a shader subgraph, or nothing in its graph | How many nodes it has, what is wrong with it, and its code | [Visual effects](./visual.md) |
 | A material profile or subgraph profile in the Explorer | Its parent and what it adds | [Profile](./profile.md) |
 | A prefab in the Explorer | What it holds and how often it is placed | [Prefab](./prefab.md) |
 | An imported model in the Explorer's Resources | How its file is read: the import settings | [Model import](./model-import.md) |
 | Any other imported file: an image (a texture, an environment map or a cookie), a vector image, a font, a color LUT, an IES profile | What the file is and where it came from | [Imported file](./file.md) |
+| A scene in the Explorer, or its Cameras, Environments, Objects or Lights heading | Its name, and how the 3D Views draw it: map limit, atlases, occlusion culling | [Scene](./scene.md) |
 | A model of a scene, in the Explorer or the 3D View | Where it stands and what it shows | [Model](./model.md) |
 | A mesh of a model, under it in the Explorer or by a double-click in the 3D View | Its own place, light layers and material slots | [Mesh](./mesh.md) |
 | A camera | Its transform, rendering and background | [Camera](./camera.md) |
@@ -57,8 +58,9 @@ Graph and resources:
 
 - [Node](./node.md) — a node's settings, its map ports, a graph's outputs, teleports and the Model Bake node.
 - [Node made by a newer version](./newer-node.md) — a node this version does not know, kept as it was saved.
-- [Graph input](./graph-input.md) — an input of a material or subgraph.
+- [Graph input](./graph-input.md) — an input of a material or subgraph, of a render effect built from nodes or of a shader subgraph.
 - [Material](./material.md) — a material or subgraph: resolution, precision, presets and settings.
+- [Visual effects](./visual.md) — a render effect built from nodes, or a shader subgraph: its graph and its code.
 - [Profile](./profile.md) — a material profile or subgraph profile.
 - [Prefab](./prefab.md) — a set of things placed in scenes any number of times.
 - [Model import](./model-import.md) — an imported model's import settings.
@@ -66,6 +68,7 @@ Graph and resources:
 
 Scenes:
 
+- [Scene](./scene.md) — a scene's name, and how the 3D Views draw it: its map limit, its atlases and occlusion culling.
 - [Model](./model.md) and [Mesh](./mesh.md)
 - [Camera](./camera.md), [Focus point](./focus-point.md) and [Orbit point](./orbit-point.md)
 - [Render profiles](./render-profiles.md) and [Render profile](./render-profile.md)

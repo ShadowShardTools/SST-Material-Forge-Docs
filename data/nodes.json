@@ -2,6 +2,7 @@
   "version": "2027.0.0b",
   "categories": [
     "Frame",
+    "Passes",
     "2D Noise",
     "Patterns",
     "2D Splines",

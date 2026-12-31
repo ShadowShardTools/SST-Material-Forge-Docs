@@ -28,7 +28,7 @@ A project file holds both sections. Each kind of thing is explained in its own p
 | Section | Holds | Read about it in |
 | --- | --- | --- |
 | **Scenes** | The scenes, each with its **Cameras**, **Environments**, **Objects** (its models), **Lights** (in light groups), **Light Probes** and **Reflection Probes**; then the project's **Render Profiles** | [Scenes](../../../concepts/scenes/index.md), [Models](../../../concepts/scenes/models.md), [Cameras](../../../concepts/scenes/cameras.md), [Lights](../../../concepts/scenes/lights.md), [Environments and fog](../../../concepts/scenes/environments-and-fog.md), [Probes](../../../concepts/scenes/probes.md), [Render profiles](../../../concepts/scenes/render-profiles.md) |
-| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Profiles**, **Custom Nodes**, **Render Effects**, **Material Shaders**, **Shared Code** and **Resources** folders — each listed once it holds something | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../shader-language.md) |
+| **Packages** | The packages, each with its own **Materials**, **Subgraphs**, **Shader Subgraphs**, **Profiles**, **Custom Nodes**, **Render Effects**, **Material Shaders**, **Shared Code**, **Prefabs** and **Resources** folders — each listed once it holds something | [Materials, subgraphs and packages](../../../get-started/key-ideas.md#materials-and-subgraphs), [Images and resources](../../../how-to/images-and-resources.md), [Writing your own nodes](../../shader-language.md) |
 
 A new project has one scene, **Default Scene**, and one package, **New Package**, holding one material, **New Material**, to build in. A project may hold any number of each, and a package is the unit that travels between projects: **Export package…** writes one as a file of its own, and **Import package…** adds one to this project.
 
@@ -52,11 +52,12 @@ One thing is picked at a time across the Explorer and the 3D View: picking a row
 | You pick | Properties shows | And elsewhere |
 | --- | --- | --- |
 | A material or subgraph | Its resolution, precision, presets and settings ([Material](../../properties/material.md)) | It opens in the graph panel you are working in |
+| A render effect built from nodes, or a shader subgraph | How many nodes it has, what is wrong with it, and its code ([Visual effects](../../properties/visual.md)) | It opens in the graph panel you are working in |
 | A material profile or subgraph profile | Its parent and what it adds ([Profile](../../properties/profile.md)) | — |
 | An imported model (in Resources) | How its file is read ([Model import](../../properties/model-import.md)) | — |
 | Any other imported file | What it is and where it came from ([Imported file](../../properties/file.md)) | — |
 | A custom node | Nothing of its own | A Code panel opened from **Window → Code** shows its source; **Edit source** opens one of its own ([Code](../code.md)) |
-| A scene, a folder under it, or its Cameras, Environments, Objects or Lights heading | Nothing of its own: a scene's settings are its things' | The 3D Views go on showing what they show: double-click a scene, or choose **Open**, to show it |
+| A scene, a folder under it, or its Cameras, Environments, Objects or Lights heading | [Scene](../../properties/scene.md): its name, and how the 3D Views draw it — its map limit, its atlases, occlusion culling | The 3D Views go on showing what they show: double-click a scene, or choose **Open**, to show it |
 | A camera, its Focus Point or Orbit Point | [Camera](../../properties/camera.md), [Focus point](../../properties/focus-point.md), [Orbit point](../../properties/orbit-point.md) | The views go on as they were: right-click the camera and choose **Look through**, or choose it at the foot of a 3D View |
 | An environment | [Environment](../../properties/environment.md) | — |
 | A model | [Model](../../properties/model.md) | Its handles in a 3D View showing its scene |
@@ -72,7 +73,7 @@ It works the other way too: a model, light or camera picked in the 3D View is sh
 
 | Mark | Where | Means |
 | --- | --- | --- |
-| Name in the accent color, bold | A material or subgraph | The graph open in the graph panel you are working in |
+| Name in the accent color, bold | A material, a subgraph, a render effect built from nodes or a shader subgraph | The graph open in the graph panel you are working in |
 | Name in the accent color, bold | A scene | An open 3D View shows it |
 | Name in the accent color, bold | A camera | An open 3D View looks through it |
 | Row highlighted | Any row | Picked; several rows highlighted are [picked together](./organising.md#picking-several-rows) |
@@ -89,6 +90,7 @@ Linked files are explained in [Linked files](../../../how-to/images-and-resource
 | Make a variant of a material | Right-click the material → **Create variant**: the same graph with settings of its own (see [Variants](../../../how-to/material-settings-and-presets.md#variants)) |
 | Import textures and other files | Right-click the package, **Resources** or one of its folders → **Import files…**, or drop the files from your system onto the Explorer: each is filed in its kind's folder |
 | Make an image an environment map or a cookie | Click it and set **Texture Type** in its Properties to **Environment** or **Cookie** (see [Texture Type](../../../how-to/images-and-resources.md#texture-type)) |
+| Hand one material, subgraph or profile to someone | Right-click it → **Export material…**, **Export subgraph…** or **Export profile…**: a file of its own, or a package where it uses anything else (see [One thing in a file of its own](../../files.md#one-thing)) |
 | Put a material on a model | Drag the material onto the model in the 3D View, or onto the model's row under **Objects** |
 | Use a texture, subgraph or custom node in a graph | Drag its row onto the graph |
 | Show another scene | Double-click it, or drag it onto a 3D View |

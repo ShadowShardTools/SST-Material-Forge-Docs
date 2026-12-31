@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ![The Settings window: the search box and the list of pages on the left, the Editor page open on the right](/img/guide/settings/window.png)
 
-Settings are the editor's, not a project's: they belong to this machine, and apply to every project you open on it. Whatever you change applies at once, in every open window — there is nothing to save and nothing to restart. To find your way:
+Settings are the editor's, not a project's: they belong to this machine, and apply to every project you open on it. How the 3D Views draw a scene — its map limit, its atlases, occlusion culling — is not here: it is each scene's own, saved with the project, shown in Properties when you click the scene in the Explorer (see [Scene](../properties/scene.md)). Whatever you change applies at once, in every open window — there is nothing to save and nothing to restart. To find your way:
 
 - **Looking for one setting?** Type a word from its name, or what it is about, in **Search settings…** (<kbd>Ctrl</kbd>+<kbd>F</kbd>): see [Searching](#search). [All settings at a glance](#at-a-glance) lists them all.
 - **Setting up a machine?** [Recommended settings](../../how-to/settings-for-your-machine.md) suggests settings for a laptop, a large card, 8k work, or easier reading.
@@ -16,12 +16,11 @@ Settings are the editor's, not a project's: they belong to this machine, and app
 
 ## The pages {#pages}
 
-The list down the left of the window holds eight pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
+The list down the left of the window holds seven pages, in this order. Click one to open it; with the list focused, <kbd>↑</kbd> and <kbd>↓</kbd> step from page to page, and <kbd>Home</kbd> and <kbd>End</kbd> go to the first and the last. Settings opens again on the page you last used, until you close the editor.
 
 | Page | What it holds |
 | --- | --- |
-| [Editor](editor.md) | The graph's look and behavior, GPU memory, saving evaluated materials, imported files, the asset library's folder, the studio preset file and recovery autosave. |
-| [3D View](3d-view.md) | The largest size the 3D View shows maps at, and occlusion culling. |
+| [Editor](editor.md) | The graph's look and behavior, GPU memory, saving evaluated materials, the asset library's folder, the studio preset file and recovery autosave. |
 | [Appearance](appearance.md) | The theme: its colors, style, icons, fonts and stylesheet, and theme files. |
 | [Display](display.md) | HDR output, and how bright this machine's display is. |
 | [Import](import.md) | The import settings each kind of file starts with as it is imported. |
@@ -45,12 +44,9 @@ Every setting the window holds apart from the theme's colors, style and parts (s
 | [GPU memory for node outputs](editor.md#gpu-memory-for-node-outputs) | Editor › Performance | Auto | At once |
 | [Lower resolution while dragging](editor.md#lower-resolution-while-dragging) | Editor › Performance | On | At once |
 | [Save evaluated materials in projects](editor.md#save-evaluated-materials-in-projects) | Editor › Performance | On | At the next save and the next project opened |
-| [Link imported files](editor.md#link-imported-files) | Editor › Imported files | Off | To files imported from then on (desktop app) |
 | [Folder](editor.md#library-folder) | Editor › Asset Library | The editor's own library folder | At once (desktop app) |
 | [Preset file](editor.md#preset-file) | Editor › Export | None | When the Export dialog next opens (desktop app) |
 | [Autosave for recovery](editor.md#autosave-for-recovery) | Editor › Recovery | Every minute | At once |
-| [Map limit](3d-view.md#map-limit) | 3D View › Maps | Auto | At once |
-| [Occlusion culling](3d-view.md#occlusion-culling) | 3D View › Performance | On | At once |
 | [Theme](appearance.md#theme-in-use) | Appearance › Theme | Dark | At once, in every window |
 | [HDR output](display.md#hdr-output) | Display › HDR | On | At once, on an HDR display |
 | [Peak brightness](display.md#peak-brightness) | Display › HDR | 1000 nits | At once |
@@ -88,7 +84,6 @@ While you search, the results take the place of the page: each with its page and
 Nothing in Settings asks for a restart. Every change is kept the moment it is made and reaches every open window of the editor — and every other copy of the editor running — at once. A few apply to what happens next rather than to what is already there:
 
 - **Save evaluated materials in projects** changes what the next save writes, and how the next project opened is shown.
-- **Link imported files** applies to files imported from then on; files already imported keep their own choice, set in their Properties.
 - The **Import** page's settings apply to files imported from then on; files already imported keep their own import settings.
 - **Snap to grid** places nodes moved from then on; nodes already placed stay put.
 - **Preset file** is read when the Export dialog next opens; **Read again** reads a file changed outside the editor.
@@ -104,7 +99,7 @@ Settings has no undo. Each way back to a default says what it puts back:
 | Control | Where | What it does |
 | --- | --- | --- |
 | Reset arrow beside a row's name | Every page | Shown while that row is away from its default; puts back just that row. On the Appearance page it takes the theme's own value away, so the row follows the palette or the editor's own style again. On the Shortcuts page it puts back that command's default key. |
-| **Reset page…** | The head of the Editor, 3D View and Display pages | Puts back every setting on the page, after asking — "Put the 3 changed settings on this page back to their defaults?" — with **Reset them** (**Reset it** for one) and **Cancel**. Greyed out while every setting on the page is at its default. It leaves the asset library's folder and the studio preset file alone, as they have no default of their own here. |
+| **Reset page…** | The head of the Editor, Display and Import pages | Puts back every setting on the page, after asking — "Put the 3 changed settings on this page back to their defaults?" — with **Reset them** (**Reset it** for one) and **Cancel**. Greyed out while every setting on the page is at its default. It leaves the asset library's folder and the studio preset file alone, as they have no default of their own here. |
 | **Reset all to defaults** | The head of the Shortcuts page | Puts every command back to its default key, at once. |
 | **Reset all shortcuts** | Backup, under **Start again** | The same, from the Backup page. |
 

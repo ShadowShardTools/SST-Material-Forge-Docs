@@ -28,6 +28,14 @@ On the **About** tab. What the file comes to, read with the settings applied. Ev
 | Mesh Checks | What is wrong with the meshes, one line each — damaged faces left out (faces the file names at a vertex it has not got, or part of a triangle where its corners do not come in threes: the rest of the model is read, and the import says how many), triangles of no area, vertices with invalid numbers, triangles without UVs (projected), flipped UV triangles, overlapping UV islands — or *No problems found*; *Checking…* while the checks are made. Rest the pointer on a line for what it means. |
 | From the File | Shown when the checks were made from the shape the project keeps, as the file was not read this session. **Check again** reads the file for what only it knows: its smoothing groups and the tangents it brings. |
 
+## Made by a plugin {#making}
+
+A model that a plugin makes by settings of its own, such as a staircase by its number of steps, has those settings first on the **Model** tab, under the name of what makes it. They are the file's: change one, and every scene that shows the model shows it made again. A model placed in a scene has them in its Properties too, and changes the same file. For a second one with other settings, right-click the model in the Explorer and choose **Duplicate**.
+
+A change is made at once, with no **Apply**, and all of one drag is one step of undo. **Make again** makes the model with the same settings, which only matters after its plugin was updated: nothing is made again by itself.
+
+The project keeps the shape that was made, so it opens and shows the model without the plugin. The settings are then listed, but cannot be changed until the plugin runs. A new model of this kind is added from **New** on a package, on its Models folder, or from **New model** on a scene.
+
 ## Scale {#scale}
 
 How large the model stands and which way is up. Units and scale only change its size, so applying them shows at once.

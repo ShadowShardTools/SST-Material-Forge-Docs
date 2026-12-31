@@ -1,12 +1,12 @@
 ---
 title: Editor
-description: Every setting on the Editor page — the graph, GPU memory, saving evaluated materials, imported files, the asset library's folder, other libraries, the studio preset file and recovery autosave — with its default, its choices, and when to change it.
+description: Every setting on the Editor page — the graph, GPU memory, saving evaluated materials, the asset library's folder, other libraries, the studio preset file and recovery autosave — with its default, its choices, and when to change it.
 sidebar_position: 2
 ---
 
 How the editor behaves while you build: the graph's look and behavior, how much of the graphics card it may use, what goes into a project file, where the asset library lives and how often unsaved work is copied for recovery. These are the editor's own, kept on this machine; each material keeps its own settings and presets (see [Material settings and presets](../../how-to/material-settings-and-presets.md)).
 
-![The Settings window on its Editor page: the Graph, Performance, Imported files, Asset Library, Export and Recovery sections](/img/guide/settings/editor.png)
+![The Settings window on its Editor page: the Graph, Performance, Asset Library, Export and Recovery sections](/img/guide/settings/editor.png)
 
 Every setting here applies the moment you change it, in every open window — none waits for a restart. **Reset page…** at the top puts every setting on the page back to its default, after asking; it leaves the asset library's folder, the other libraries and the studio preset file as they are (see [Putting settings back](index.md#reset)).
 
@@ -22,7 +22,6 @@ Every setting here applies the moment you change it, in every open window — no
 | [GPU memory for node outputs](#gpu-memory-for-node-outputs) | Auto | Performance |
 | [Lower resolution while dragging](#lower-resolution-while-dragging) | On | Performance |
 | [Save evaluated materials in projects](#save-evaluated-materials-in-projects) | On | Performance |
-| [Link imported files](#link-imported-files) | Off | Imported files (desktop app) |
 | [Folder](#library-folder) | The editor's own library folder | Asset Library (desktop app) |
 | [Other libraries](#other-libraries) | None | Asset Library (desktop app) |
 | [Preset file](#preset-file) | None | Export (desktop app) |
@@ -140,20 +139,7 @@ Keeps every material as it was last evaluated in the project's own file, and now
 
 Each material is kept with smaller copies of its maps, from a quarter of its size down to 64 × 64 — about a twelfth more — so the 3D View shows a material far away without reading its full maps.
 
-**When to change it:** turn it off to make project files smaller — for sharing, or for version control — at the cost of a slower open, as every material shown is evaluated again. Turn it back on and save to keep them again. Off, while [Stream 3D View maps](3d-view.md#stream-3d-view-maps) is on, the maps of materials you are not editing are still kept in memory, never in the file, so they can be shown at the size the 3D Views need.
-
-## Imported files {#imports}
-
-Shown in the desktop app only: a browser is never told where a file is on disk.
-
-### Link imported files {#link-imported-files}
-
-A file imported from disk is linked to it: the project keeps where the file is rather than the file itself, and reads it again by itself whenever it changes there (see [Linked files](../../how-to/images-and-resources.md#linked-files)).
-
-- **Control:** checkbox. **Default:** off — imported files are kept in the project.
-- **Applies:** to files imported from then on. Each file can be linked or kept in its own Properties, whatever this says.
-
-**When to change it:** turn it on when textures and models are edited in other applications while you work, so the project follows them. Leave it off for a project that must open anywhere on its own: a linked file that is missing on another machine is kept as missing.
+**When to change it:** turn it off to make project files smaller — for sharing, or for version control — at the cost of a slower open, as every material shown is evaluated again. Turn it back on and save to keep them again. Off, while some scene of the project has [Stream maps](../properties/scene.md#stream-maps) on, the maps of materials you are not editing are still kept in memory, never in the file, so they can be shown at the size the 3D Views need.
 
 ## Asset Library {#library}
 

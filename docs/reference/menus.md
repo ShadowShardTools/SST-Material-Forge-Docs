@@ -72,6 +72,7 @@ These act on the selected nodes, groups and comments of the graph, each as one s
 | --- | --- | --- |
 | **Frame all** | <kbd>F</kbd> | Fits the whole graph in its panel |
 | **Frame selection** | <kbd>Shift</kbd>+<kbd>F</kbd> | Fits the selected nodes |
+| **Find broken pixels** | | Looks through the open graph's nodes for values that are no number or infinite, and selects the node that first puts one out (see [Finding broken pixels](./panels/3d-view/shading.md#broken-pixels-in-a-graph)) |
 
 In the 3D View <kbd>F</kbd> frames what is picked there instead (see [3D View keys](./panels/3d-view/keys-and-mouse.md#keys)).
 

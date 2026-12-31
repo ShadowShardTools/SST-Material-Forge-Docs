@@ -12,7 +12,7 @@ These commands find what is wrong, or what changed, and say it in their exit cod
 sstmf check <project> [--evaluate] [--rules <file>] [--report <file>] [--preset-file <file>] [options]
 ```
 
-Opens a project and says everything the editor would warn of: linked files and textures that are missing, custom nodes, render effects, material shaders and shared code that do not compile, models that cannot be read, what the project would open without, and the nodes a newer version made that it keeps but cannot evaluate (`Not evaluated: …`). `--evaluate` evaluates every material too; `--rules` holds the project to a studio's rules.
+Opens a project and says everything the editor would warn of: linked files and textures that are missing, custom nodes, render effects, material shaders and shared code that do not compile, what is wrong with the render effects built from nodes and the shader subgraphs, models that cannot be read, what the project would open without, and the nodes a newer version made that it keeps but cannot evaluate (`Not evaluated: …`). `--evaluate` evaluates every material too; `--rules` holds the project to a studio's rules.
 
 | Option | | Left out |
 | --- | --- | --- |

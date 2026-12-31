@@ -31,9 +31,10 @@ From top to bottom:
 
 - Right-click a custom node, a render effect, a material shader or shared code in the Explorer and choose **Edit source**: a Code panel opens for that node and stays on it, whatever is picked afterwards. The first opens to the right of the graph panel, where what the code draws can be watched as you type; each one after it opens as a tab beside the other Code panels. **Edit source** on a node that already has its panel brings that panel forward rather than opening a second.
 - A custom node's link in the [Console](./console.md) opens its code the same way.
-- **Window → Code** opens a Code panel that shows whichever custom node, render effect, material shader or shared code is picked in the Explorer, following the pick. Each use of it opens another panel.
+- **Edit Code**, in the Properties of a [Code node](../shader-language/visual-graphs.md#code) of a render effect built from nodes, opens that node's source. Its panel has no buttons in its header: the code is part of the graph, and is saved, copied and undone with it.
+- **Window → Code** opens a Code panel that shows whichever custom node, render effect, material shader or shared code is picked in the Explorer, or the Code node selected in the graph, following the pick. Each use of it opens another panel.
 
-The tab is titled with the node's name, and follows it when the node is renamed. A panel that follows the pick, with no custom node picked, says *Select a custom node, render effect, material shader or shared code in the Explorer to edit its source here.* A panel kept for a node that has since been deleted, or that belongs to a project no longer open, says *What this editor showed is no longer in the project.*; it shows the node again if the deletion is undone.
+The tab is titled with the node's name, and follows it when the node is renamed. A panel that follows the pick, with no custom node picked, says *Select a custom node, render effect, material shader or shared code in the Explorer, or a Code node in a graph, to edit its source here.* A panel kept for a node that has since been deleted, or that belongs to a project no longer open, says *What this editor showed is no longer in the project.*; it shows the node again if the deletion is undone.
 
 Double-clicking a custom node in the Explorer renames it, as it does any row; its code opens only with **Edit source**.
 
@@ -41,10 +42,11 @@ Double-clicking a custom node in the Explorer renames it, as it does any row; it
 
 | Button | What it does |
 | --- | --- |
+| **Show generated code** | Shows what the source becomes for the GPU, in place of it (see [Generated code](#generated-code)). There once the source has compiled |
 | **Save to Asset Library** | Keeps the node's code in your asset library, under the node's name, where every project offers it under **Custom › My Library** in the node menu. Once your library has a node of that name the button is **Update in Asset Library**, as in the Explorer's menu, and replaces it without asking. The message that follows says **Updated** when a node of yours was replaced, and **Saved** otherwise — a built-in node of the same name is never replaced, and stays beside yours |
-| **Export as .sstmfcn** | Writes the code as a file of its own, named after the node — `.sstmfre` for a render effect, `.sstmfsl` for a material shader, `.sstmfsc` for shared code: the desktop app asks where, a browser downloads it |
+| **Export as .sstmfmcn** | Writes the code as a file of its own, named after the node — `.sstmfre` for a render effect, `.sstmfsl` for a material shader, `.sstmfsc` for shared code: the desktop app asks where, a browser downloads it |
 
-Both use the code as it is in the editor, including what was typed a moment ago. The Explorer's menu on the node has both too, and **Remove from Asset Library** (see [Explorer](./explorer/menus.md#package-menus)); [Using the asset library](../../how-to/asset-library.md) says how the library is laid out.
+The last two use the code as it is in the editor, including what was typed a moment ago. The Explorer's menu on the node has both too, and **Remove from Asset Library** (see [Explorer](./explorer/menus.md#package-menus)); [Using the asset library](../../how-to/asset-library.md) says how the library is laid out.
 
 The tab's own menu (right-click the tab) has what every panel's has: **Move to new window**, **Float**, **Maximize**, **Close** and **Close others** (see [Tabs](../menus.md#tabs)).
 
@@ -75,8 +77,14 @@ The line under the code says how the last compile went, in the theme's colors fo
 | **Compiled with *N* warnings — *N* passes, *N* outputs** | It compiled, and the node runs it, but the compiler has warnings, listed below. A warning is usually a mistake worth fixing |
 | ***N* errors — the node keeps running the last version that compiled** | It does not compile. Every node using it keeps the last version that did, so nothing goes black in the middle of a word |
 | ***N* errors — the node cannot run until they are fixed** | It does not compile, and no version of it has since the project was opened: its nodes show the first error in place of an image |
+| **Not checked in full yet: nothing the effect draws reads this node** | A [Code node](../shader-language/visual-graphs.md#code) only: wire it to the effect's output to have it compiled. Mistakes in how it is written are shown already |
+| **Nothing is wrong here; another node keeps the effect from compiling** | A Code node only: look for the node with a red outline |
 
 Under it, the problem list gives each error and warning of the last compile, in the order the compiler found them: its line and column (in the error or warning color), then the message. Click one — or reach it with <kbd>Tab</kbd> and press <kbd>Enter</kbd> — to go there: the editor scrolls to the place, selects what the message is about and takes the focus, so you can type the fix straight away. Fix the first message first: a mistake often causes others after it.
+
+### Work {#work}
+
+Beside the status, **Work, in image reads** says the most each pass and function can do each time it is run — once a pixel, for most — counted as so many reads of an image. Loops count for every turn they can take, and what is only in one branch of an `if` counts as if it were taken. It is for comparing: a change that takes a pass from 400 to 40 makes it that much lighter. What the compiler allows at most is in [Limits](../shader-language/limits.md).
 
 ![The Code panel with a semicolon missing: the next line underlined, the status line counting two errors, and both listed under the code](/img/guide/custom-nodes/code-panel-error.png)
 
@@ -93,11 +101,22 @@ The list is as tall as it needs, up to about a third of the panel, and scrolls p
 
 ### Completion {#completion}
 
-As you type a word, a list of the language's words that match it opens under the cursor: keywords, types, the attributes (marked *attribute*), the values every pass can read (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`), the image reads (`Sample`, `SampleLevel`, `SamplePoint`, `Load`) and every built-in function. Words that begin with what you typed come first, then words that hold its letters in the same order. <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens the list where you are without typing.
+As you type a word, a list of the language's words that match it opens under the cursor: keywords, types, the attributes (marked *attribute*), the values every pass can read (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`), the image reads (`Sample`, `SamplePoint`, `Load`, `Gather` and the rest) and every built-in function. Words that begin with what you typed come first, then words that hold its letters in the same order. <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens the list where you are without typing.
 
 ![The completion list open under a half-typed word, offering smoothstep](/img/guide/code-panel/completion.png)
 
-<kbd>Up</kbd> and <kbd>Down</kbd> (or <kbd>Page Up</kbd> and <kbd>Page Down</kbd>) move through it, <kbd>Enter</kbd> or a click puts the word in, and <kbd>Esc</kbd> closes it. <kbd>Tab</kbd> does not take a word from the list: it indents, as always. The list holds the language's own words only — not the names of your settings, variables and functions, which you type out. What each function does is in [Functions](../shader-language/functions.md).
+<kbd>Up</kbd> and <kbd>Down</kbd> (or <kbd>Page Up</kbd> and <kbd>Page Down</kbd>) move through it, <kbd>Enter</kbd> or a click puts the word in, and <kbd>Esc</kbd> closes it. <kbd>Tab</kbd> does not take a word from the list: it indents, as always. What each function does is in [Functions](../shader-language/functions.md).
+
+The names of your own are in the list too: your settings, functions, structs and constants, the variables declared above the cursor in the function you are in, and what shared code brings in with `#include`. After a point — `Point.`, a texture, a struct of yours — the list holds only what that has. Nothing is offered inside a comment or between quotes.
+
+### What a word means {#what-a-word-means}
+
+Point at a word and wait a moment:
+
+- **One of your own names** shows how it is declared, and the comment written above it or at the end of its line. **Go to line…** takes the cursor there; a name from shared code says which, and **Go to it in…** opens that shared code in a Code panel.
+- **One of the language's** — a function, a value such as `Point.Normal`, an attribute, a setting in an attribute's brackets — shows what this guide says of it. **Read more** opens the page.
+
+<kbd>F12</kbd> goes from the name at the cursor to where it is declared, without the pointer. <kbd>Ctrl</kbd>+<kbd>U</kbd> takes the cursor back to where it was, when that is in the same source.
 
 ### Brackets and comments {#brackets-and-comments}
 
@@ -186,7 +205,7 @@ The Code panel keeps its own undo history while you type: <kbd>Ctrl</kbd>+<kbd>Z
 - It lasts while the panel shows the node. Closing the panel ends it, and so does a panel that follows the pick moving to another node: opened again, the code starts with no history.
 - Code changed from outside the panel — by another Code panel on the same node — replaces what the panel shows, as one step its own undo can take back.
 
-To keep a version to come back to, export it (**Export as .sstmfcn**), or save it to your asset library under another name.
+To keep a version to come back to, export it (**Export as .sstmfmcn**), or save it to your asset library under another name.
 
 ## Where the code is kept {#where-the-code-is-kept}
 
@@ -204,6 +223,12 @@ To keep a version to come back to, export it (**Export as .sstmfcn**), or save i
 - **Move to new window** in the tab's menu puts the panel in a window of its own — on a second screen, say, with the graph and the 3D View full size on the first. It edits, compiles and takes its keys there as it does docked (see [Separate windows](../../get-started/the-interface.md#separate-windows)).
 - **Maximize** in the tab's menu gives the panel the whole window for a long node. <kbd>Shift</kbd>+<kbd>Space</kbd> does it too, but only with the focus outside the code: in the code it types a space.
 
+## Generated code {#generated-code}
+
+The compiler turns a source into WGSL, the language the GPU is given. **Show generated code** in the header shows it, to read and copy but not to change: a source of several passes, or a shader, has a list above the code to choose the part from. It follows the source: each compile that succeeds replaces it. **Show the source** goes back, with the cursor and the undo as they were.
+
+Most code is written without ever looking here. It answers what a macro became, or what a loop was turned into, and helps when the GPU refuses what the compiler let through (see [When the GPU refuses it](../../how-to/debug-a-custom-node.md#gpu-refuses)).
+
 ## Keys {#keys}
 
 These hold while the focus is in the code. They are the same on Windows and Linux, but where a row says otherwise; they are named as on a US keyboard, and a key named by its character is wherever your layout types it. On a layout whose right <kbd>Alt</kbd> types characters, <kbd>Ctrl</kbd>+<kbd>Alt</kbd> keys may type a character instead.
@@ -220,6 +245,7 @@ These hold while the focus is in the code. They are the same on Windows and Linu
 | <kbd>Home</kbd> / <kbd>End</kbd> | The start (first the text's start, then the line's) or the end of the line |
 | <kbd>Ctrl</kbd>+<kbd>Home</kbd> / <kbd>Ctrl</kbd>+<kbd>End</kbd> | The start or the end of the code |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd> with `\` | The bracket matching the one beside the cursor |
+| <kbd>F12</kbd> | Where the name at the cursor is declared (see [What a word means](#what-a-word-means)) |
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | Go to a line (see [Go to a line](#go-to-line)) |
 
 <kbd>Shift</kbd> with any key that moves the cursor selects as it moves.

@@ -13,7 +13,16 @@ The first section, **Profile**, names it and sets what it is under:
 | Row | What it does | Choices |
 | --- | --- | --- |
 | Name | The profile's name, kept when you press <kbd>Enter</kbd> or leave the field. | |
-| Parent | The profile it is under: a material or subgraph of this profile has everything the profiles above it give too. A material profile goes under Flat Color, Simple PBR, OpenPBR or another material profile of yours; a subgraph profile under Subgraph or another subgraph profile. Neither the profile itself nor one under it is offered. A parent no longer in the project shows as *Missing profile*. | the built-in profiles of its kind, then your own |
+| Parent | The profile it is under: a material or subgraph of this profile has everything the profiles above it give too. A material profile goes under Flat Color, Simple PBR, OpenPBR, **Custom** or another material profile of yours; a subgraph profile under Subgraph or another subgraph profile. Neither the profile itself nor one under it is offered. A parent no longer in the project shows as *Missing profile*. | the built-in profiles of its kind, then your own |
+| Shader | Shown while Parent is **Custom**: the [material shader](../shader-language/material-shaders.md) that draws every material of the profile, and says which maps they have. Drop one on the field from the Explorer or the Asset Library, or pick one. See [Of a material shader](#shader). | the material shaders of the project, then those of your library and of the plugins you run |
+
+## Of a material shader {#shader}
+
+A material profile whose parent is **Custom** is of a material shader: written in code, it draws the materials itself. The profile then has an output for each map the shader declares, in its order, and none of the channels of the built-in profiles. Those outputs are the shader's to name and type, so here they can only be read; edit the shader's code, and they follow at once, as do the materials of the profile. Outputs of your own can be added after them, which the shader does not read.
+
+Choose another shader, and an output of the same name stays what it was, with its wires. With no shader chosen, the profile has no outputs but its own and its materials draw nothing.
+
+Profiles can be put under this one like any other: they have its shader and its outputs, and add their own.
 
 ## Inputs {#inputs}
 

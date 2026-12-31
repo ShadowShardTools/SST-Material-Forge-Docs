@@ -68,18 +68,27 @@ A setting away from the node's default shows the reset arrow beside its name: pr
 
 ## Outputs {#outputs}
 
-A material's **Output** node, and a subgraph's Output node, declare outputs of their own beside their slots; this section, last in the node's Properties, names and types them. The slots themselves are added and wired on the node. It is titled **Custom Outputs** for a material, whose outputs are baked and saved beside its channels, and **Outputs** for a subgraph, whose outputs are ports on every node that uses it. With none, it says how to add one.
+A material's **Output** node, and a subgraph's Output node, declare outputs of their own beside their slots; this section, last in the node's Properties, names and types them. The slots themselves are added and wired on the node. It is titled **Custom Outputs** for a material, whose outputs are baked and saved beside its channels, and **Outputs** for a subgraph, whose outputs are ports on every node that uses it. A [shader subgraph](../../how-to/subgraphs-and-structures.md#shader-subgraphs)'s Output node has **Outputs** too. With none, it says how to add one.
 
 | Part | What it does |
 | --- | --- |
 | Name | The output's name, up to 32 characters. |
-| Type | What it carries. A material's: Float, Vector 2, Vector 3, Vector 4. A subgraph's: Boolean, Float, Vector 2–4, Matrix 2x2, 3x3 and 4x4, Spline, Structure. |
-| Int | A subgraph's Float, vector and matrix outputs only: whole numbers only. A Float in Int mode is an integer port; a vector or matrix keeps its port type, its values whole. |
+| Type | What it carries. A material's: Float, Vector 2, Vector 3, Vector 4. A subgraph's: Boolean, Float, Vector 2–4, Matrix 2x2, 3x3 and 4x4, Spline, Structure. A shader subgraph's: Boolean, Float, Vector 2–4. |
+| Int | A subgraph's Float, vector and matrix outputs, and a shader subgraph's Float and vector outputs: whole numbers only. A Float in Int mode is an integer port; a vector or matrix keeps its port type, its values whole. |
 | Remove | Removes the output. |
 | Fields | A Structure output only: the fields it gives, each a name of up to 32 characters, a type — Float, Vector 2, Vector 3, Vector 4 or Boolean — and an **Int** box for Float and the vectors. **Add field** adds *Field N*, a Vector 3, up to 256; **Use the Model Bake maps** replaces the fields with every map a Model Bake node bakes, matched by the maps' own ids. See [Structures](../../how-to/subgraphs-and-structures.md#structures). |
 | **Add output** | Adds another output. |
 
-An output the material's or subgraph's profile gives is named and typed by the profile: its name, type and fields cannot be changed here and it cannot be removed (see [Profile](./profile.md)). Nor can those of an output that fills a [channel of the material's shader](../shader-language/material-shaders.md#channels), while the material has that shader.
+An output the material's or subgraph's profile gives is named and typed by the profile: its name, type and fields cannot be changed here and it cannot be removed (see [Profile](./profile.md)). So are the [maps of a material shader](../shader-language/material-shaders.md#maps), on a material whose profile is of one.
+
+## Code {#code}
+
+A **Code** node of a [render effect built from nodes](../shader-language/visual-graphs.md#code) is a function written by hand.
+
+| Row | What it does |
+| --- | --- |
+| Function | The last function in the node's source, which is the node: its arguments are the inputs, and what it gives are the outputs. |
+| **Edit Code** | Opens the source in a [Code panel](../panels/code.md), or brings forward the one that has it. |
 
 ## Teleport {#teleport}
 

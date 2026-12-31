@@ -162,6 +162,14 @@ ownFile(path: string): Promise<NamedFile>;
 
 A file of the plugin's own folder, by its path there: `await ownFile('stamps/leaf.png')`.
 
+## modelMaker() {#modelmaker}
+
+```text
+modelMaker<Of extends Settings>(name: string, settings: Of, make: MakeModel<Of>, more?: MakerMore): ModelMaker<Of>;
+```
+
+Adds a kind of model with settings of its own: `modelMaker('Crate', { size: { value: 1, min: 0.1, max: 4 } }, ({ size }) => shapes.box(size).bevelled(0.02))`. The user adds one from the **New** menus of the Explorer and changes its settings in Properties, and `make` is run for each change. The project keeps the model it gave beside the settings: it is not run as a project opens, and the project shows the model without the plugin too.
+
 ## importer() {#importer}
 
 ```text

@@ -41,6 +41,10 @@ An **amber** dot is a warning, not a failure: the node was drawn, with something
 - A **Constant** shows its value as a number and a color as a swatch: that is its picture.
 - A node fed nothing gives what its unwired inputs default to.
 
+## A node gives out pixels that are no number {#broken-pixels}
+
+A division by an input that can be zero, or a root or a logarithm of one that can be negative, leaves pixels that hold no number, and every node after it carries them on: black specks in the 3D View, a map that will not blur. In the menu bar choose **View → Find broken pixels**. The graph's nodes are evaluated once more and looked through, the node that first puts out such a value is selected and brought into view, and a notice names its output and how many of its pixels are broken. **No broken pixels in** the material means no node puts one out. See [Finding broken pixels](../3d-view/shading.md#broken-pixels-in-a-graph).
+
 ## A thumbnail stays empty, or nothing updates {#nothing-updates}
 
 | Symptom | Cause |
@@ -54,6 +58,7 @@ An **amber** dot is a warning, not a failure: the node was drawn, with something
 ## The node menu does not offer a node {#node-not-in-menu}
 
 - It is a node only a subgraph can hold, and a material is open.
+- It is of the other kind of graph. Materials and their subgraphs have nodes of their own, and render effects built from nodes and shader subgraphs have theirs: a shader subgraph is offered only in those, and a material's subgraph never there. Dropped or pasted in the wrong kind, a node is left out: *A node was not added*.
 - It is the graph being edited, or a graph that uses it: no graph can run inside itself.
 - It is from your asset library and the project already has a copy: it is listed once, as the project's.
 - Search by its name or by what it does: a match on a tag shows the tag, *#albedo*. Browse **Window → Nodes** to see every node with pictures.
@@ -95,7 +100,7 @@ Undo takes back the newest step of the graph being edited — the one in the Gra
 
 ## I cannot open a subgraph from its node {#open-a-subgraph}
 
-A subgraph or material used as a node is opened from the Explorer: click it there, and it opens in an empty Graph panel or the one you used last. **Window → New graph panel** first keeps the graph that uses it in sight beside it.
+A subgraph, a material or a shader subgraph used as a node is opened from the Explorer: click it there, and it opens in an empty Graph panel or the one you used last. **Window → New graph panel** first keeps the graph that uses it in sight beside it.
 
 ## I am lost in a large graph {#lost}
 

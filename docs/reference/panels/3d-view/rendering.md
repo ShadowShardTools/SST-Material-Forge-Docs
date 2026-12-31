@@ -41,7 +41,7 @@ The Rendered picture renders light as it is, in physical units, and the camera's
 
 On an HDR display, **Settings → Display → HDR output** lets highlights shine brighter than white, with the **Luma preserving** tone mapper or **None** (see [Display](../../settings/display.md)). A capture or a render stays as a standard picture.
 
-The maps a material shows in the view are at most the **Map limit** of **Settings → 3D View** across — a material keeps its own resolution, and its exports and bakes use it (see [3D View settings](../../settings/3d-view.md)).
+The maps a material shows in the view are at most the **Map limit** of the scene shown across — a material keeps its own resolution, and its exports and bakes use it (see [Scene](../../properties/scene.md#map-limit)).
 
 ## Probes and the view {#probes}
 
@@ -56,8 +56,8 @@ What the view costs grows with what it draws and how:
 | Triangles (the footer's count) | Every frame, in every mode; tessellation multiplies them | Lower a material's tessellation; give heavy models levels of detail and lower the profile's **LOD Bias** (see [Levels of detail](../../../concepts/scenes/model-import-settings.md#levels-of-detail)) |
 | Rendered with Raster | Shadows of every light, the profile's realtime lighting, anti-aliasing, supersampling | Set the profile's effects to **Low**, turn **Supersampling** off, or use a lighter built-in look while you work |
 | Ray Traced | The whole graphics card while it gathers | Lower **Preview Samples**, keep **Adaptive Sampling** on, move less: it traces only while still |
-| Map size | Graphics memory for each material's maps | A lower **Map limit** under **Settings → 3D View** |
-| Models hidden behind others | Drawn for nothing | Keep **Occlusion culling** on under **Settings → 3D View** |
+| Map size | Graphics memory for each material's maps | A lower **Map limit** for the scene: click it in the Explorer (see [Scene](../../properties/scene.md#map-limit)) |
+| Models hidden behind others | Drawn for nothing | Keep the scene's **Occlusion culling** on (see [Scene](../../properties/scene.md#occlusion-culling)) |
 | Several 3D Views | Each draws its own picture | Close views you are not looking at, or switch them to Solid |
 
 **Solid** and **Wireframe** shading skip lights, shadows and effects altogether, and ask the least of the materials: a good place to arrange a heavy scene.

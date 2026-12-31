@@ -18,7 +18,7 @@ sidebar_position: 10
 - **Color data** — A map that is a color, held as sRGB and decoded to light for shading, such as Base Color and Emission. See [Color](../concepts/color.md#color-and-non-color-data).
 - **Color LUT** — A color table from a grading tool, a `.cube` file, applied by a render profile after tone mapping. See [Color LUTs](../concepts/color.md#color-luts).
 - **Constant** — A node that gives one value everywhere, of any type, from a boolean to a color, a gradient, a text, a font, a vector image or a model. See [Node categories](../concepts/node-categories.md).
-- **Custom node** — A node you write in code, a `.sstmfcn` file, which runs on the GPU like every other. See [Writing your own nodes](./shader-language.md).
+- **Custom node** — A node you write in code, a `.sstmfmcn` file, which runs on the GPU like every other. See [Writing your own nodes](./shader-language.md).
 - **Custom output** — An output a material declares on its Output node, baked and saved beside its channels but not shaded. See [Material profiles](../concepts/material-profiles.md#profiles-of-your-own).
 
 ## D–H {#d-h}
@@ -47,7 +47,8 @@ sidebar_position: 10
 - **LOD** — Level of detail: a coarser shape of a model that Raster draws in its place as it grows small on screen. See [Levels of detail](../concepts/scenes/model-import-settings.md#levels-of-detail).
 - **Low poly** — The light model a Model Bake lays its maps out on, by its texture coordinates. See [Baking maps from models](../how-to/baking-from-models/index.md#the-models).
 - **Map** — An image a node outputs and a wire carries; a material's maps are what its Output's channels receive. See [Graphs and evaluation](../concepts/graphs-and-evaluation.md#inputs-settings-and-maps).
-- **Map limit** — The largest size the 3D View shows a material's maps at; the material itself keeps its own resolution. See [3D View settings](./settings/3d-view.md).
+- **Compressed map** — A copy of a material's map the 3D View holds in a block format, about an eighth the memory of the map as made; the Node View, exports and renders never use one. A scene's **Compress maps** turns it on and off. See [Scene](./properties/scene.md#compress-maps).
+- **Map limit** — The largest size the 3D Views showing a scene show a material's maps at, set for each scene; the material itself keeps its own resolution. See [Scene](./properties/scene.md#map-limit).
 - **Material** — A graph that ends in an Output node and gives the maps of a surface. See [Key ideas](../get-started/key-ideas.md#the-output-node).
 - **Material profile** — What a material gives: the channels of a built-in profile, and any outputs a profile of your own adds. See [Material profiles](../concepts/material-profiles.md).
 - **Material slot** — The polygons of a model that share one material, by the material name its file gave them; a material dropped on a slot goes on them. See [Meshes](../concepts/scenes/models.md#meshes).
@@ -63,7 +64,7 @@ sidebar_position: 10
 - **Normal map** — A map of which way the surface faces at each point, which shades detail the shape does not have. Written for OpenGL or DirectX. See [Normal maps](../how-to/export-for-an-engine.md#normal-maps).
 - **OpenPBR** — The built-in profile for the OpenPBR Surface standard: a surface in layers, with coat, fuzz, thin film, transmission and subsurface. See [Material profiles](../concepts/material-profiles.md#built-in-profiles).
 - **Output node** — The node every material ends in; its slots are the material's channels. See [Key ideas](../get-started/key-ideas.md#the-output-node).
-- **Package** — A group of materials, subgraphs, profiles, custom nodes and resources, saved with the project or on its own as a `.sstmfpkg`. See [Files](./files.md#own-files).
+- **Package** — A group of materials, subgraphs, profiles, custom nodes and resources, saved with the project or on its own as a `.sstmfpkg`. One material, subgraph or profile that uses nothing else is saved as a file of its own instead. See [Files](./files.md#own-files).
 - **Padding** — How far a baked map is spread past the edges of its UV islands, so filtering does not pull in the background. See [Padding mode](../how-to/baking-from-models/bake-settings.md#padding-mode).
 - **Pin** — Keeping a Node View or Properties on one node while you select others. See [Pinning](../get-started/the-interface.md#pinning).
 - **Port** — Where a wire joins a node: outputs on the right, inputs on the left, colored by what they carry. See [Ports and values](../concepts/ports-and-values.md#port-colors).
@@ -85,11 +86,12 @@ sidebar_position: 10
 - **Scene** — Models, environments, lights and cameras under a name, saved with the project. See [Scenes](../concepts/scenes/index.md).
 - **Setting** — A value of one node, set in its Properties; a plug beside it shows a port to set it from a wire. See [Driving settings with images](../how-to/driving-settings-with-images.md).
 - **Shared code** — Functions and values that custom nodes, render effects and material shaders use by `#include`, kept in one place. See [Sharing code](./shader-language/sharing-code.md).
-- **Shader language** — The language custom nodes (`.sstmfcn` files), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) are written in, and the code they share (`.sstmfsc`), close to HLSL. See [Writing your own nodes](./shader-language.md#the-language).
+- **Shader language** — The language custom nodes (`.sstmfmcn` files), render effects (`.sstmfre`) and material shaders (`.sstmfsl`) are written in, and the code they share (`.sstmfsc`), close to HLSL. See [Writing your own nodes](./shader-language.md#the-language).
+- **Shader subgraph** — A piece of render effects built from nodes, used in them as one node. Never used in a material. See [Shader subgraphs](../how-to/subgraphs-and-structures.md#shader-subgraphs).
 - **Visual render effect** — A render effect built from nodes instead of written in code. See [Building effects from nodes](./shader-language/visual-graphs.md).
 - **Simple PBR** — The built-in profile for a lit surface with the usual channels. See [Material profiles](../concepts/material-profiles.md#built-in-profiles).
 - **Structure** — Several images on one deep cyan wire, each a named **field**, such as a Model Bake's maps. See [Structures](../how-to/subgraphs-and-structures.md#structures).
-- **Subgraph** — A piece of a graph used as one node in other graphs. See [Subgraphs](../how-to/subgraphs-and-structures.md#subgraphs).
+- **Subgraph** — A piece of a material's graph used as one node in other graphs. See [Subgraphs](../how-to/subgraphs-and-structures.md#subgraphs).
 - **Subgraph profile** — An interface of inputs and outputs that several subgraphs share. See [Material settings and presets](../how-to/material-settings-and-presets.md).
 
 ## T–W {#t-w}

@@ -36,6 +36,7 @@ A node whose ports are named by its settings — a **Structure Split** with a fi
 | **Reroute** | A small pill on a wire, with one port each side: a bend that carries whatever runs through it. Drag it to move it; <kbd>Delete</kbd> removes it and keeps the wire (see [Reroutes](../../../how-to/organising-a-graph.md#reroutes)) |
 | **Teleport Send** / **Teleport Receive** | Say *Send ⟶* or *⟶ Receive* under the Send's name; a Receive with no Send says *No Send chosen*. Select either end and the other is outlined across the graph, the link between them dashed (see [Teleports](../../../how-to/organising-a-graph.md#teleports)) |
 | **Missing Subgraph** | A material or subgraph used here was deleted. The node stays where it was, with its wires, and fails until it is deleted or the graph brought back with undo |
+| **Missing Shader Subgraph** | In a render effect built from nodes: a [shader subgraph](../../../how-to/subgraphs-and-structures.md#shader-subgraphs) used here was deleted. The node stays, with its wires, and gives 0 until it is deleted or the subgraph brought back with undo |
 
 ## Ports {#ports}
 
@@ -73,6 +74,8 @@ A port and its wires are colored by what they carry: bright for images, pale for
 | Deep cyan | Structure | Several images on one wire, each a named field | Structure ports, and the image inputs of a node run for each field (see [Structures through any node](../../../how-to/subgraphs-and-structures.md#structures-through-nodes)) |
 | Magenta | Material | A whole material: every channel of its mode and its profile's outputs | Material ports only |
 | Dark green | Subgraph | A whole subgraph, chosen for a Subgraph input | Subgraph ports only |
+| Olive | Buffer | Numbers a [render effect made of nodes](../../shader-language/visual-graphs.md#buffers) keeps from frame to frame | Buffer ports only |
+| Orange | Write | Something done to a buffer, or a Compute that is done | Write ports only |
 
 More on what values a port carries — negative, above 1 — is in [Ports and values](../../../concepts/ports-and-values.md).
 

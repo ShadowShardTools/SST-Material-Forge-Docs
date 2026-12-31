@@ -1,7 +1,7 @@
 ---
 title: Keywords
 description: Settings a shader is built again for — declaring them, leaving code out with #if, setting them for one material or for a whole render profile, and what they cost.
-sidebar_position: 13
+sidebar_position: 14
 ---
 
 A setting such as `[Toggle]` is read as the shader runs: both sides of an `if` are in the shader, and whatever they need — passes, images, settings — is there whichever side is taken. A **keyword** is a setting the source is compiled again for. `#if` leaves out what the keyword does not ask for, so a feature that is switched off costs nothing: its code is not in the shader, its passes are not drawn, and its settings are gone from Properties.
@@ -76,7 +76,7 @@ A condition asks of keywords, of names given a number by `#define`, and of whole
 
 ### Where it cannot stand {#if-limits}
 
-- A `[Channel]` of a material shader cannot be under a global keyword: a channel is an output of the material's, which is one and the same for every render profile.
+- A `[Map]` of a material shader cannot be under a keyword: it is an output of every material of the shader's profile, however each sets its keywords. Declare it outside, and read it inside.
 - In an effect written in [WGSL](./render-effects.md#wgsl), `#if` works both in the head and in the code after it, and each line that starts with `#` must be one of the lines above: there is no `#include` and no `#define`. A keyword is a `const` of the module there, by its own name and not in `settings`.
 
 ## Setting them {#setting}

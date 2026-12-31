@@ -12,7 +12,7 @@ Down the left of the canvas, the **Inputs** list holds the graph's own inputs. A
 
 The double arrow by the graph's name, **Hide inputs**, slides the list away; the handle it leaves at the canvas's edge, **Show inputs**, brings it back. It is shown or hidden in every Graph panel at once, and **Settings → Editor → Show the Inputs panel** sets the same. With the list shown, a mini map in a left corner sits beside it.
 
-At the top, the graph's name and whether it is a **Material** or a **Subgraph**. A material's list ends with a reminder: *A material’s inputs are its settings: change them in its Properties — pick it in the Explorer — and presets remember them.*
+At the top, the graph's name and whether it is a **Material** or a **Subgraph**. A material's list ends with a reminder: *A material’s inputs are its settings: change them in its Properties — pick it in the Explorer — and presets remember them.* A [render effect built from nodes](../../shader-language/visual-graphs.md#inputs) and a [shader subgraph](../../../how-to/subgraphs-and-structures.md#shader-subgraphs) have the list too, with fewer kinds of input and a reminder of their own; under it are their passes and buffers, and the handle reads **Show inputs and passes**.
 
 ## Adding an input {#adding}
 

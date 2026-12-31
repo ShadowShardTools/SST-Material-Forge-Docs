@@ -82,7 +82,7 @@ Import the model into a package's Resources with **Import files…**, or drop th
 
 ### Why does the 3D View look different from my exported maps? {#view-differs-from-maps}
 
-The 3D View shows a material lit, through its camera's render profile — exposure, grading and tone mapping — none of which goes into exported maps. It may also show the maps smaller than they are, up to its **Map limit**. See [Color](../concepts/color.md#light-in-the-3d-view) and [3D View settings](./settings/3d-view.md).
+The 3D View shows a material lit, through its camera's render profile — exposure, grading and tone mapping — none of which goes into exported maps. It may also show the maps smaller than they are, up to its scene's **Map limit**. See [Color](../concepts/color.md#light-in-the-3d-view) and [Scene](./properties/scene.md#map-limit).
 
 ## Exporting {#exporting}
 

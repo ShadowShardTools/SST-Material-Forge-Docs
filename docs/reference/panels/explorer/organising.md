@@ -8,9 +8,9 @@ The Explorer is where a project is kept in order. Everything here is a step of u
 
 ## Packages {#packages}
 
-A project holds any number of packages. Keep things that belong together — a set of materials, the subgraphs and textures they use — in one package, and it can be exported as a file of its own (**Export package…**), saved to the [Asset Library](../asset-library.md) whole, and added to another project (**Import package…**). A package can be renamed, moved above or below another package by dragging, and deleted with everything in it.
+A project holds any number of packages. Keep things that belong together — a set of materials, the subgraphs and textures they use — in one package, and it can be exported as a file of its own (**Export package…**), saved to the [Asset Library](../asset-library.md) whole, and added to another project (**Import package…**). One material, subgraph or profile travels alone too, as a [file of its own](../../files.md#one-thing). A package can be renamed, moved above or below another package by dragging, and deleted with everything in it.
 
-Every package has its own folders, made with it and given back to a package read from a file that lacks them: **Materials**, **Subgraphs**, **Profiles** (holding **Material Profiles** and **Subgraph Profiles**), **Custom Nodes**, **Render Effects**, **Material Shaders**, **Shared Code** and **Resources** (holding **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** and **IES Profiles**). They cannot be renamed, moved or deleted, and each holds only its own kind: a material lives in Materials, an image in Textures. Profiles and Resources hold only their folders.
+Every package has its own folders, made with it and given back to a package read from a file that lacks them: **Materials**, **Subgraphs**, **Shader Subgraphs**, **Profiles** (holding **Material Profiles** and **Subgraph Profiles**), **Custom Nodes**, **Render Effects**, **Material Shaders**, **Shared Code**, **Prefabs** and **Resources** (holding **Textures**, **Models**, **Fonts**, **Vector Images**, **Color LUTs** and **IES Profiles**). They cannot be renamed, moved or deleted, and each holds only its own kind: a material lives in Materials, an image in Textures. Profiles and Resources hold only their folders.
 
 A thing can be moved anywhere within its own kind's folder, of this package or another: drag a material from one package's Materials into another's. It can never go into another kind's folder, nor loose in a package.
 
@@ -39,7 +39,7 @@ Drag a row onto another to move it. Where it lands depends on where over the row
 | You drag | It can go |
 | --- | --- |
 | A package | Above or below another package |
-| A material, subgraph, profile, custom node, prefab or imported file | Anywhere in its own kind's folder — beside a row there, or into a folder of yours in it — in any package |
+| A material, subgraph, shader subgraph, profile, custom node, prefab or imported file | Anywhere in its own kind's folder — beside a row there, or into a folder of yours in it — in any package |
 | A material with [variants](../../../how-to/material-settings-and-presets.md#variants) | As any material, and its variants go with it. A variant stays with the material it is made from |
 | A folder of your own in a package | Within the folder of the package it was made in, or the same folder of another package; never into itself |
 | A camera, environment, model, probe volume or reflection probe | Onto a folder of its own heading to file it there; beside a row, into that row's folder; onto its heading, out of every folder. Only within its own scene |
@@ -69,6 +69,7 @@ Pick a row and press <kbd>Delete</kbd>, click the **Delete** bin on the Explorer
 | --- | --- | --- |
 | A package, or a folder of your own in one | Everything in it | — |
 | A material, subgraph, profile, custom node or imported file | Itself | A material's variants, which become materials of their own |
+| A shader subgraph | Itself | The nodes that used it, each a **Missing Shader Subgraph** that gives 0 until the deletion is undone |
 | A prefab | Itself | Those placed in scenes stay as they are, and can be unpacked |
 | A scene | Everything in it; a 3D View showing it shows its neighbour | The project's last scene cannot be deleted |
 | A camera or environment | Itself | A scene's last camera and last environment cannot be deleted |

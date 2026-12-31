@@ -187,7 +187,7 @@ It is a [`Code`](#code) and has all that one has.
 
 ## MaterialShader {#materialshader}
 
-A material shader, which a material is lit by: its source starts with `[Shader]`.
+A material shader, which the materials of a profile are drawn by: its source starts with `[Shader]`.
 
 It is a [`Code`](#code) and has all that one has.
 
@@ -196,6 +196,12 @@ It is a [`Code`](#code) and has all that one has.
 Code the others can include, by its name: `#include "Noise"`.
 
 It is a [`Code`](#code) and has all that one has.
+
+## ShaderSubgraph {#shadersubgraph}
+
+A shader subgraph: a piece of render effects built from nodes, which have nodes of it. It is built in the editor's graph: a plugin can list it, name it and remove it.
+
+It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one has.
 
 ## ProfileInputSettings {#profileinputsettings}
 
@@ -238,7 +244,8 @@ It is a [`Thing<ProfileOutputSettings>`](project.md#thing) and has all that one 
 
 | Name | Gives | What it is |
 | --- | --- | --- |
-| `parent` | `string` | The id of the profile it is under: a built-in one's — `flat-color`, `simple-pbr`, `openpbr` or `subgraph` — or another's of the project. |
+| `parent` | `string` | The id of the profile it is under: a built-in one's — `flat-color`, `simple-pbr`, `openpbr`, `shader` or `subgraph` — or another's of the project. |
+| `shader` | `string \| null` | Of one under `shader`: the material shader that draws its materials, whose maps are among its outputs. Given by its id or its name; that of one your plugin brings is copied into the project. |
 
 ## Profile {#profile}
 
@@ -263,6 +270,7 @@ It is a [`Thing<Record<never, never>>`](project.md#thing) and has all that one h
 | `folders` | [`Things<Folder>`](project.md#things) |  |
 | `materials` | [`Things<Material>`](project.md#things) |  |
 | `subgraphs` | [`Things<Material>`](project.md#things) |  |
+| `shaderSubgraphs` | [`Things<ShaderSubgraph>`](project.md#things) |  |
 | `contents` | [`Thing<object>[]`](project.md#thing) | Everything in it, whatever it is; what is in its folders is theirs. |
 
 ## PictureFileOptions {#picturefileoptions}

@@ -123,5 +123,6 @@ To save the camera's picture as a file, right-click the camera in the Explorer, 
 | --- | --- |
 | By the camera, with the project | Where it stands, its **Mode** (Free or Orbit), its **Renderer** (Raster or Ray Traced) and samples, its render profile, environment, light group, background, picture size, field of view and clip planes. Every view looking through the camera follows them |
 | By the view, with the layout | Its scene, its own camera — where it stands in each scene, its renderer, mode and field of view — and the scene's camera it looks through, locked or not, its gizmos and their settings, and its tool |
-| On this machine, for every 3D View | The shading and debug channel; **Settings → 3D View** (map limit, occlusion culling — see [3D View settings](../../settings/3d-view.md)); **Settings → Display** (HDR output — see [Display](../../settings/display.md)) |
+| By the scene, with the project | How every view showing it draws it: its map limit, streaming and compression of maps, its shadow, cookie and reflection probe atlases, and occlusion culling. Click the scene in the Explorer to set them (see [Scene](../../properties/scene.md)) |
+| On this machine, for every 3D View | The shading and debug channel; **Settings → Display** (HDR output — see [Display](../../settings/display.md)) |
 | While the view is open | A Free camera's flying speed |

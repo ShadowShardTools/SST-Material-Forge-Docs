@@ -1,7 +1,7 @@
 ---
 title: Sharing code
 description: Functions, structs, settings and values kept in one place and used by many custom nodes, render effects and material shaders — shared code, #include and #define.
-sidebar_position: 14
+sidebar_position: 15
 ---
 
 A function you are pleased with is soon wanted in a second source. Instead of pasting it there, keep it as **shared code**: a source of its own that custom nodes, [render effects](./render-effects.md) and [material shaders](./material-shaders.md) include by its name. Change it once, and everything that includes it is compiled again.
@@ -44,7 +44,7 @@ It can hold whatever stands outside an output or a pass in any source: functions
 
 Shared code is checked as you write it, and so is everything that includes it. A mistake in it is told in both places; in a source that includes it, at the `#include`, as `In Waves, line 6: …`. While there is one, whatever includes it goes on drawing with the last version that worked.
 
-Shared code has to make sense alone: a function it calls is its own, a built-in one, or one of the code it includes. It can read `Resolution` and the other built-in values, and `Frame`, `Surface` and `Light`, which are there only in an effect or a material shader: included anywhere else, code that reads them is an error there.
+Shared code has to make sense alone: a function it calls is its own, a built-in one, or one of the code it includes. It can read `Resolution` and the other built-in values, and `Frame`, `Point` and `Lights`, which are there only in an effect or a material shader: included anywhere else, code that reads them is an error there.
 
 ### If its name changes {#renaming}
 

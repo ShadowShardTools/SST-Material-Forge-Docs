@@ -25,14 +25,15 @@ Each is a step of undo. What they cost, and what the editor does when a material
 
 ## Shader {#shader}
 
-How the material takes the lights of the scene. Shown for a material, also in its Output node's Properties; not for a subgraph, nor a material of the Flat Color shading model, which takes no light, nor a variant, which has the shader of the material it is made from.
+What the material sets of the [material shader](../shader-language/material-shaders.md) that draws it. Shown for a material whose [profile](./profile.md#shader) is of a shader, also in its Output node's Properties: a row for each setting the shader's code declares, the same shader set apart on each material. A material of Flat Color, Simple PBR or OpenPBR has no such section.
 
 | Row | What it does | Default and choices |
 | --- | --- | --- |
-| Shader | **Standard** lights the material as its shading model does. The others are the [material shaders](../shader-language/material-shaders.md) in the project's **Material Shaders** folders, then those of your library and of the plugins you run, each copied into the project when chosen. One may also [change the material's maps](../shader-language/material-shaders.md#surface) where it is shown, or have [maps of its own](../shader-language/material-shaders.md#channels), which the Output node then has inputs for. The light of the environment falls on it as on Standard, unless the shader has an [`[Ambient]` function](../shader-language/material-shaders.md#ambient). | Standard |
-| *Its settings* | What the shader's code declares. Shown while one is chosen. | As its code says |
+| *Its settings* | What the shader's code declares. A setting may show others under it. The reset beside one puts back what the code starts it at. | As its code says |
 
-A shader whose code has errors lights the material as it last did. Where its file is no longer in the project, or never compiled, a note says so and the material is lit as Standard. Each change is a step of undo.
+How the surface is drawn, solid or see-through and from which sides, is the shader's to say, so the Output's **Surface Type**, **Alpha Clipping** and **Double Sided** are not there.
+
+A shader whose code has errors goes on drawing as it last did. Where the shader is no longer in the project, or never compiled, a note says so and nothing is drawn by it. Each change is a step of undo.
 
 ## Presets {#presets}
 

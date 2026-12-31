@@ -4,7 +4,7 @@ description: The Asset Library panel — its folder list, favorites and saved se
 sidebar_position: 7
 ---
 
-The Asset Library panel browses your asset library: the packages, the materials, subgraphs, profiles and prefabs in them, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, render effects, material shaders, shared code, themes and plugins you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
+The Asset Library panel browses your asset library: the packages, the materials, subgraphs, profiles and prefabs in them or in files of their own, textures, environment maps, vector images, fonts, models, color LUTs, IES profiles, custom nodes, render effects, shader subgraphs, material shaders, shared code, themes and plugins you keep between projects, and those SST Material Forge comes with. **Window → Asset Library** opens it, under the graph as a tab beside Nodes and the Console, or brings it forward if it is open; there is only ever one. The start screen shows the same library in its **Asset Library** tab.
 
 This page describes every part of the panel. For the tasks — finding an asset and using it, keeping things in the library, organising it — see [The asset library](../../how-to/asset-library.md); for where the library is kept on disk and how to share one, see [Asset libraries on disk and shared](../../how-to/asset-libraries-on-disk.md).
 
@@ -57,7 +57,7 @@ These three are yours alone, kept on this computer with your settings and not in
 | **Up one folder** | Goes up to the folder the shown one is in. Shown only inside a folder |
 | The folder path | The section's name, then each folder down to the one shown: click one to go back to it. At the top of a section it is empty |
 | **Search assets** | Shows the assets that have every word typed in their name, tags or notes, from the folder shown and every folder inside it (see [Search and kind](#search-and-kind)) |
-| **Kind** | **All kinds**, or one: **Packages**, **Materials**, **Subgraphs**, **Profiles**, **Prefabs**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes), **Render Effects**, **Material Shaders**, **Shared Code**, **Visual Render Effects**, **Themes** or **Plugins** |
+| **Kind** | **All kinds**, or one: **Packages**, **Materials**, **Subgraphs**, **Profiles**, **Prefabs**, **Textures** (EXR and HDR files among them), **Vector Images**, **Fonts**, **Models**, **Color LUTs**, **IES Profiles**, **Nodes** (custom nodes), **Render Effects**, **Material Shaders**, **Shared Code**, **Visual Render Effects**, **Shader Subgraphs**, **Themes** or **Plugins** |
 | **View size** | A slider with five stops: **List**, **Small tiles**, **Medium tiles**, **Large tiles**, **Extra large tiles** (see [Views](#views)) |
 | **Save this search** | Keeps what is searched for as a row of the folder list (see [Saved searches](#favorites)). Greyed out while nothing is searched for |
 | **Sort by** | A menu with the order of the assets: **Name**, **Date** (the newest first), **Size** (the largest first) or **Kind**, and **Reversed** for the other way round. Folders stay first, by name, and **Recently used** keeps its own order |
@@ -82,7 +82,7 @@ Typing in **Search assets**, or choosing a kind, turns the folder shown into a s
 
 ## Folders and items {#folders-and-items}
 
-The folder's own folders come first, by name, then its assets, in the order chosen under **Sort by**. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Material**, **Subgraph**, **Profile**, **Prefab**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node**, **Render Effect**, **Material Shader**, **Shared Code**, **Visual Render Effect**, **Theme** or **Plugin**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
+The folder's own folders come first, by name, then its assets, in the order chosen under **Sort by**. Each asset is a picture of itself (see [Thumbnails](#thumbnails)) with its name under it — the file name without its extension — and its kind: **Package**, **Material**, **Subgraph**, **Profile**, **Prefab**, **Texture**, **Environment**, **Vector Image**, **Font**, **Model**, **Color LUT**, **IES Profile**, **Node**, **Render Effect**, **Material Shader**, **Shared Code**, **Visual Render Effect**, **Shader Subgraph**, **Theme** or **Plugin**. A folder is shown in its color. Point at an item for its full file name and kind (a folder: its path).
 
 Click an item to pick it, or step to it with the arrow keys. Double-click a folder, or press <kbd>Enter</kbd> on it, to open it; double-click an asset to use it (see [Kinds of asset](#kinds)). A [package](#packages) of several things opens as a folder does.
 
@@ -156,21 +156,22 @@ What a file is follows from its extension. A file whose extension is not one of 
 | Kind | Files | Double-click, or **Add to project** | Dropped on the graph |
 | --- | --- | --- | --- |
 | **Packages** | `.sstmfpkg` | Double-click: opened, to show what it holds. **Add to project**: added as a package of its own, beside the project's, with everything it holds | Added to the project as a package; no node is made |
-| **Materials** | In a `.sstmfpkg`, or the whole of one | Added to a package of the project, with everything it uses | A node that runs it |
-| **Subgraphs** | As a material | As a material | A node that runs it |
-| **Profiles** | As a material | As a material, with the profiles above it | Added to the project only |
-| **Prefabs** | As a material | As a material. Dropped on the 3D View it is placed there too | Added to the project only |
+| **Materials** | `.sstmfm` for one that uses nothing else, its variants with it; with what it uses, in a `.sstmfpkg` | Added to a package of the project, with everything it uses | A node that runs it |
+| **Subgraphs** | `.sstmfmsg`, or in a `.sstmfpkg` as a material | As a material | A node that runs it |
+| **Profiles** | `.sstmfp`, or in a `.sstmfpkg` as a material | As a material, with the profiles above it | Added to the project only |
+| **Prefabs** | In a `.sstmfpkg`, or the whole of one | As a material. Dropped on the 3D View it is placed there too | Added to the project only |
 | **Textures** | `.png` `.jpg` `.jpeg` `.webp` `.gif` `.bmp` `.tga` `.tif` `.tiff` `.exr` `.hdr` `.jxl` | Copied into **Resources › Textures** | A **Constant** of type **Texture** reading it |
 | **Vector Images** | `.svg` | Copied into **Resources › Vector Images** | An **SVG** node drawing it |
 | **Fonts** | `.ttf` `.otf` `.woff` `.woff2` | Copied into **Resources › Fonts** | A **Text** node set in it |
 | **Models** | `.glb` `.gltf` `.obj` `.fbx` `.stl` | Copied into **Resources › Models** | A **Constant** holding the model — or, dropped on a node that takes a model, that node's model setting |
 | **Color LUTs** | `.cube` | Copied into **Resources › Color LUTs** | Added to the project only |
 | **IES Profiles** | `.ies` | Copied into **Resources › IES Profiles** | Added to the project only |
-| **Nodes** | `.sstmfcn` | Copied into **Custom Nodes** | The custom node itself |
-| **Render Effects** | `.sstmfre` | Copied into **Render Effects** | The render effect itself |
-| **Material Shaders** | `.sstmfsl` | Copied into **Material Shaders** | The material shader itself |
+| **Nodes** | `.sstmfmcn` | Copied into **Custom Nodes** | The custom node itself |
+| **Render Effects** | `.sstmfre`, or in a `.sstmfpkg` | Copied into **Render Effects** | The render effect itself |
+| **Material Shaders** | `.sstmfsl`, or in a `.sstmfpkg` | Copied into **Material Shaders** | The material shader itself |
 | **Shared Code** | `.sstmfsc` | Copied into **Shared Code** | Added to the project only |
-| **Visual Render Effects** | `.sstmfvre` | Copied into **Render Effects** | Added to the project only |
+| **Visual Render Effects** | `.sstmfvre` for one that uses nothing else; with the shader subgraphs and shared code it uses, in a `.sstmfpkg` | Added to **Render Effects**, with the shader subgraphs it uses | Added to the project only |
+| **Shader Subgraphs** | `.sstmfssg` for one that uses nothing else; with the shader subgraphs and shared code it uses, in a `.sstmfpkg` | Added to **Shader Subgraphs**, with those it uses | In a render effect built from nodes or another shader subgraph, a node of it. In a material's graph, added to the project only |
 | **Themes** | `.sstmftheme` | Made the editor's theme; never added to a project | Nothing |
 | **Plugins** | `.zip` | Installed, once you agree to what it may do; never added to a project | Nothing |
 
@@ -184,8 +185,9 @@ An `.exr` or `.hdr` file is a **texture** by its name, as any image is: a height
 
 A package in the library is a `.sstmfpkg` file, the same file **Export package…** writes in the Explorer: materials, subgraphs, profiles, prefabs, custom nodes, render effects, material shaders, shared code and the files they use.
 
-- **A package** is a tile of its own that opens like a folder: double-click it, press <kbd>Enter</kbd> on it, or choose **Open** in its menu, and its materials, subgraphs, profiles and prefabs are shown. Each is an asset: added alone, it brings what it uses and nothing else of the package. **Add to project** on the package itself adds the whole of it, as a package beside the project's.
-- **A material saved on its own that uses nothing else** — worked out by its own nodes alone, with no texture or other file, subgraph, custom node or profile of yours — is a `.sstmfpkg` file as well, but is listed as what it is: its tile says **Material**, and is renamed, moved and deleted like any file. One that does use something is a **Package**, with the material and what it uses in it. The same goes for a subgraph, a profile or a prefab. A material that comes to use a texture later becomes a package when you update it in the library, and the other way round.
+- **A package** is a tile of its own that opens like a folder: double-click it, press <kbd>Enter</kbd> on it, or choose **Open** in its menu, and its materials, subgraphs, profiles, prefabs, render effects, shader subgraphs and material shaders are shown. Each is an asset: added alone, it brings what it uses and nothing else of the package. **Add to project** on the package itself adds the whole of it, as a package beside the project's.
+- **A material saved on its own that uses nothing else** — worked out by its own nodes alone, with no texture or other file, subgraph, custom node or profile of yours — is no package but a file of its own, `.sstmfm`: its tile says **Material**, and is renamed, moved and deleted like any file. One that does use something is a **Package**, with the material and what it uses in it. The same goes for a subgraph (`.sstmfmsg`), a profile (`.sstmfp`), a render effect built from nodes (`.sstmfvre`) and a shader subgraph (`.sstmfssg`). A material that comes to use a texture later becomes a package when you update it in the library, and the other way round: its file changes with it, and the asset keeps its place, tags and notes (see [One thing in a file of its own](../files.md#one-thing)). A prefab is always in a package; one that is all its package holds is listed as a **Prefab**.
+- **A material with [variants](../../how-to/material-settings-and-presets.md#variants)** brings them with it, saved alone or in a package. A button on its tile, at the end of its row in the **List**, says how many: click it to show them after the material, each an asset of its own, and again to hide them. A search finds them by their own names. A variant added to a project brings the material it is of, unless the project has it already.
 - **What is in a package is changed in a project**, not here: it can be used, starred, shown in the details and [pictured](#thumbnails), but not renamed, moved, tagged or deleted apart from its package. Add the package to a project, change it, and choose **Update in Asset Library** in its [Explorer menu](./explorer/menus.md).
 - **Fields that choose one** — **Select material**, **Select subgraph**, a profile's field — list them all under their **Asset Library** tab.
 
@@ -193,7 +195,7 @@ A project can be brought up to date with a package or material that changed in t
 
 ### Custom nodes, render effects and material shaders {#custom-nodes}
 
-A custom node in the library is its source, a `.sstmfcn` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. A [render effect](../shader-language/render-effects.md), a `.sstmfre` file, or a [material shader](../shader-language/material-shaders.md), a `.sstmfsl` file, kept here is offered where one is chosen in Properties, under **My Library**, and copied in the same way. An effect [built from nodes](../shader-language/visual-graphs.md), a `.sstmfvre` file, is not offered there: add it to the project from here first. Whichever of them includes [shared code](../shader-language/sharing-code.md) brings it from the library, a `.sstmfsc` file, into the project's **Shared Code**, where the project has none of the name. Built-in holds none of these. A node whose source does not compile stays in the library but is not offered in the menu. See [Writing your own nodes](../shader-language.md).
+A custom node in the library is its source, a `.sstmfmcn` file. Every one, in whatever folder, is offered in the node menu under **Custom** in every project (a search there says **Custom › My Library**); adding one from there copies it into the project's **Custom Nodes**, as a double-click here does. A [render effect](../shader-language/render-effects.md), a `.sstmfre` file, or a [material shader](../shader-language/material-shaders.md), a `.sstmfsl` file, kept here is offered where one is chosen in Properties, on the **Asset Library** tab of the window that opens, and copied in the same way. So is an effect [built from nodes](../shader-language/visual-graphs.md), a `.sstmfvre` file, and what of them is in a package. Any of them can also be dragged from here onto the field it goes in: a render effect onto **Render effects** of a render profile, a material shader onto the **Shader** field of a material profile. Whichever of them includes [shared code](../shader-language/sharing-code.md) brings it from the library, a `.sstmfsc` file, into the project's **Shared Code**, where the project has none of the name. Built-in holds none of these. A node whose source does not compile stays in the library but is not offered in the menu. See [Writing your own nodes](../shader-language.md).
 
 ### Models {#models}
 
@@ -214,8 +216,8 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | Kind | Pictured by |
 | --- | --- |
 | Material | The material on a sphere, once a picture was [made](../../how-to/asset-library.md#pictures) of it, or the 3D View's picture where it was saved while the view's scene wore it alone; otherwise its icon |
-| Package | The 3D View's picture, when it was saved while the view showed one of its materials; otherwise its icon |
-| Subgraph, profile, prefab | Its icon, always |
+| Package | Its icon, always: it holds things of several kinds, and each of them has a picture of its own once you open it |
+| Subgraph, shader subgraph, profile, prefab | Its icon, always |
 | Texture | The image, its middle square; a high dynamic range image brought down to the screen's range |
 | Vector image | The whole drawing |
 | Font | "Aa" set in it |
@@ -223,9 +225,11 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | Color LUT | Every hue across and light to dark down, through the table: what it does to color |
 | IES profile | The light the fixture throws on a wall behind it, from near the top, aimed down |
 | Theme | The editor drawn small in its colors |
-| Custom node, render effect, material shader, shared code, visual render effect, plugin | Its icon, always |
+| Render effect, visual render effect | What it makes of a small scene of its own, a ball on a checkered floor, with its settings as they start. One that stands in for the occlusion or the bloom is shown by that alone. One written in WGSL, or with errors, is its icon |
+| Material shader | A sphere it draws, its maps as they start, once a picture was [made](../../how-to/asset-library.md#pictures) of it; otherwise its icon |
+| Custom node, shared code, plugin | Its icon, always |
 
-- **Pictures of materials are made when you ask.** Materials are never worked out in the background: **Make picture** makes one, and keeps it beside the package in the library, so everyone who shares the library sees it.
+- **Pictures of materials and material shaders are made when you ask.** They are never worked out in the background: **Make picture** makes one, and keeps it beside the file in the library, so everyone who shares the library sees it.
 - **Drawn once, kept.** Pictures are drawn one at a time, in the background, for the items you are looking at: scroll on, and those scrolled past wait until you come back to them. A folder of large EXRs takes a moment the first time and none after. They are kept between runs, outside the library's folder, by the file's path, size and time: a file changed on disk is pictured again, and one renamed or moved in the panel keeps its picture. Pictures not shown for two months are cleared away, and drawn again if they are needed. The environment maps that ship with the application come with their pictures.
 - **Images are decoded away from the editor**, so a large image never holds it still while it is pictured.
 - **Models are drawn with care.** A model is read and drawn in software, away from the editor, one at a time, given a minute at most. A model too large to read for a picture is never read for one — roughly an FBX above 96 MB, an OBJ above 128 MB, a glTF above 256 MB, a GLB or STL above 300 MB — and is shown by its icon. So is one that could not be drawn, ran out of time, or was being drawn when the editor last stopped: such a model is not tried again until its file changes, so a model that brings the editor down does so only once.
@@ -241,7 +245,7 @@ Each asset is shown by a picture of itself, drawn the first time it is shown and
 | A built-in asset | **Add to project** (or its EXR and HDR pair, or **Use theme**), **Copy to My Library**, **Add to favorites**, **Show details** |
 | An asset of a read-only library | As a built-in one, with **Show in folder** and **Copy path** |
 | A package of several things | **Open**, and the rest as any asset |
-| A material, or a package with materials | As any asset, with **Make picture** — **Make pictures** where there are several — in a library that can be changed |
+| A material, a material shader, or a package with either | As any asset, with **Make picture** — **Make pictures** where there are several — in a library that can be changed |
 | What is in a package | **Add to project**, **Add to favorites**, **Show details**, **Make picture**, and its package's **Show in folder** and **Copy path** (desktop) |
 | Several items | **Add to project**, **Copy to My Library** (where none of them is in it), **Add to favorites**, **Show details**, **Duplicate**, **Move to folder…**, **Copy path** (desktop) and **Delete**: those that can be done with every one of them |
 | A folder of yours | **Open**, **New folder inside**, **Rename**, **Duplicate**, **Move to folder…**, **Folder color…**, **Show in folder** and **Copy path** (desktop), **Delete** |
@@ -264,7 +268,7 @@ On the start screen there is no project, so the **Add to project** entries are l
 | **Add to favorites**, **Remove from favorites** | Stars the asset for you, or no longer (see [Favorites](#favorites)) |
 | **Show details** | Opens the [details](#details) beside the items |
 | **Open** | Shows the folder, or what the package holds |
-| **Make picture**, **Make pictures** | Works out each material, one after another, and pictures it on a sphere, for its tile and the windows that choose a material. The status bar shows how far it is, and can stop it. Nothing is added to the project. In the editor only |
+| **Make picture**, **Make pictures** | Works out each material, and what each material shader draws, one after another, and pictures it on a sphere, for its tile and the windows that choose one. The status bar shows how far it is, and can stop it. Nothing is added to the project. In the editor only |
 | **New folder**, **New folder inside** | Makes a folder in the folder shown, or in the one right-clicked, with its name ready to type |
 | **Import files…** | Asks for files and keeps them in the folder shown |
 | **Import folder…** | Asks for a folder and keeps it whole in the folder shown, with the folders inside it. Files of a kind the library does not hold are left out |

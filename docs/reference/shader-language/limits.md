@@ -63,7 +63,8 @@ Rounds are not all alike, so the compiler counts work too, in units:
 
 | Doing | Costs |
 | --- | --- |
-| An image read: `.Sample`, `.SampleLevel`, `.SamplePoint`, `.Load` | 32 |
+| An image read: `.Sample`, `.SamplePoint`, `.Load`, `.Gather` and the like | 32 |
+| A ray, sent by `traceRay` in a material shader | 384 |
 | A call to a built-in function, or a constructor such as `float3(…)` | 2 |
 | An operator, compound assignment, `++` or `--` | 1 |
 | A loop round, on top of what it does | 2 |
@@ -138,10 +139,12 @@ A node whose loops ran out while you edit says so with a warning, on the node an
 | A pass reads at once at most as many images as the graphics card binds in one pass: **16** on every card, more on most (32 on many). A node that must work on every card reads no more than 16 in any one pass. | Warned of as it is written, past 16; said as the node runs on a card that binds fewer: `This reads ‹n› images in one pass, and this graphics card takes ‹m› at most` |
 | An array holds at most **65535** elements, and a value kept in a function — a variable, a parameter, what is returned — at most **32768** bytes: 8192 `float`s, 4096 `float2`, 2048 `float3` or `float4`. A `static const` array may be larger while it is read only by indexes written out. | `An array holds at most 65535 elements` / `‹name› would take ‹n› bytes, …` / `This array takes ‹n› bytes, …` |
 | Whole numbers are **32 bits**: `int` from −2147483648 to 2147483647, `uint` up to 4294967295. Floats are 32-bit, up to about 3.4 × 10³⁸. | Numbers written past them are errors; arithmetic known before the node runs past the largest float is an error; whole-number arithmetic wraps round. |
+| A gradient setting is read by at most **12** stops, and a curve by **16** points. | See [Gradients and curves](syntax.md#drawn). |
 | Arrays of arrays go at most **6** deep. | `Arrays go at most 6 deep, one inside another` |
 | An array has a fixed size of 1 or more, known when the node compiles. | `An array’s size is a whole number written out, or a static const one` |
 | A custom node's keywords can be set in **64** ways together. | `A custom node’s keywords can be set in 64 ways together at most, …` |
-| An image read is one of four methods, of a `Texture2D` of one to four floats. | See [Reading images](functions.md#reading-images). |
+| An image is a `Texture2D` of one to four floats, read by its methods. | See [Reading images](functions.md#reading-images). |
+| The buffers of a [material shader](material-shaders.md#buffers), or of a [render effect](render-effects.md#buffers), take **16 MB** together, and a `[Compute]` function is run for **1,048,576** places. | `The buffers of this ‹shader or effect› take ‹n› MB together, …` / `‹name› is run for ‹n› places, …` |
 | A file too large or too deeply built to read is refused as a whole. | `This node is too large or too deeply built to read` |
 
 ## Performance {#performance}

@@ -223,6 +223,8 @@ Each data type's color, on its ports and on the wires that carry it (see [Ports 
 | Structure | Ports and wires carrying several images as named fields. | `--port-structure` |
 | Material | Ports and wires carrying a whole material. | `--port-material` |
 | Subgraph | Ports and wires carrying a whole subgraph. | `--port-subgraph` |
+| Buffer | Ports and wires carrying numbers a render effect keeps from frame to frame. | `--port-buffer` |
+| Write | Ports and wires carrying something done to a buffer. | `--port-write` |
 
 ## Node categories {#node-categories}
 
@@ -231,6 +233,7 @@ Each node category's color, as the node menu lists them: on its nodes in the gra
 | Color | Variable |
 | --- | --- |
 | Frame | `--cat-frame`: what a visual render effect reads of the frame, and its output |
+| Passes | `--cat-passes`: the passes of a visual render effect |
 | 2D Noise | `--cat-2d-noise` |
 | Patterns | `--cat-patterns` |
 | 2D Splines | `--cat-2d-splines` |

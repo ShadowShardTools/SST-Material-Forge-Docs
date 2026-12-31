@@ -12,6 +12,8 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | --- | --- | --- |
 | A texture | The graph | A Constant of type Texture reading it, where you let go |
 | A material or subgraph | The graph | A node that runs that graph inside this one. A graph cannot be used inside itself, directly or through another: that drop is refused, saying so |
+| A shader subgraph | The graph of a render effect built from nodes, or of another shader subgraph | A node of it (see [Shader subgraphs](../../../how-to/subgraphs-and-structures.md#shader-subgraphs)). A material's graph refuses it, and a render effect's refuses a material or its subgraph: *A node was not added* |
+| A render effect built from nodes | A graph | Refused, saying it is no node: a render effect is added to a render profile |
 | A custom node | The graph | That node |
 | An imported model | The graph | Sets the model setting of the node you drop it on — on a Model Bake, the first still empty: its Low Poly, then its High Poly — or, dropped on empty graph, a Model Constant node holding it |
 | An imported model | A 3D View | Adds it to the scene the view shows — with the cameras and lights its file brings, where its import settings say so — picks it and frames it |
@@ -30,7 +32,7 @@ Most rows can be dragged. Within the Explorer a drag moves or files a row (see [
 | An environment | A camera's **Environment** field | The camera is lit by it |
 | A light group | A camera's **Light Group** field, there while its **Lights** is **Light Group** | The camera is lit by its lights alone |
 | A light group | A light's **Light Group** field | Moves the light into that group |
-| A material, subgraph, profile, prefab, custom node or imported file | A folder in the [Asset Library](../asset-library.md#drag-and-drop), or its empty space | Saved there, as **Save to Asset Library** in its [menu](./menus.md) saves it at the top |
+| A material, subgraph, shader subgraph, profile, prefab, custom node, render effect built from nodes or imported file | A folder in the [Asset Library](../asset-library.md#drag-and-drop), or its empty space | Saved there, as **Save to Asset Library** in its [menu](./menus.md) saves it at the top |
 | A model (under a scene) | An orbit point's **From Model** field, or a light's anchor model field | Sets the field |
 
 Several rows picked are dragged together only within the Explorer: dropped anywhere else, only the row you pressed is used.
@@ -47,8 +49,8 @@ A row dragged onto another lands above it, below it or inside it, by where over 
 
 | Dragged from | Dropped on | What happens |
 | --- | --- | --- |
-| An asset in the [Asset Library](../asset-library.md#drag-and-drop) | A row in Packages | It is copied into the project: a file into the folder you drop it on, where that is a folder of its kind, or else into its kind's folder of that package's Resources; a custom node into that package's Custom Nodes, a render effect into its Render Effects, a material shader into its Material Shaders, shared code into its Shared Code; a material, subgraph, profile or prefab into that package, or the folder of its kind you drop it on, with all it uses; a package as a package of its own. What the project has already is not copied again, and a notice says so |
-| Files from your system | A row in Packages | Each is imported as what its name says it is — an image as a texture, a `.glb` as a model, a `.ttf` as a font — into the folder you drop it on where that is a folder of its kind, or else into its kind's folder of the package you drop it in. In the desktop app it is linked to its file on disk when **Link imported files** is on in Settings › Editor |
+| An asset in the [Asset Library](../asset-library.md#drag-and-drop) | A row in Packages | It is copied into the project: a file into the folder you drop it on, where that is a folder of its kind, or else into its kind's folder of that package's Resources; a custom node into that package's Custom Nodes, a render effect into its Render Effects, a material shader into its Material Shaders, shared code into its Shared Code; a material, subgraph, shader subgraph, profile or prefab into that package, or the folder of its kind you drop it on, with all it uses; a package as a package of its own. What the project has already is not copied again, and a notice says so |
+| Files from your system | A row in Packages | Each is imported as what its name says it is — an image as a texture, a `.glb` as a model, a `.ttf` as a font — into the folder you drop it on where that is a folder of its kind, or else into its kind's folder of the package you drop it in. It is kept in the project; in the desktop app, right-click it and choose **Link to file** to link it to its file on disk instead |
 
 A frame around the row shows where it goes. Files of a kind the editor does not import — a package, a theme, anything else — are left out, and a notice names them: open a package with **Import package…** instead. Files and assets cannot be dropped in Scenes; drop a model file on the 3D View to import it and add it to the scene at once.
 

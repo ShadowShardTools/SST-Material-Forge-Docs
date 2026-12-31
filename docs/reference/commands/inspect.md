@@ -13,13 +13,13 @@ sstmf info <project> [options]
 sstmf info <model file> [options]
 ```
 
-What a project holds — its packages, materials, subgraphs, scenes with their cameras, models, textures (environment maps among them), custom nodes, render effects, material shaders and linked files — and its file format. When the project was saved by an earlier version, it lists what opening it in this one would upgrade, and anything it would open without; when a newer version added nodes to it, the nodes it keeps but cannot evaluate. Nothing is evaluated.
+What a project holds — its packages, materials, subgraphs, scenes with their cameras, models, textures (environment maps among them), custom nodes, render effects, shader subgraphs, material shaders and linked files — and its file format. When the project was saved by an earlier version, it lists what opening it in this one would upgrade, and anything it would open without; when a newer version added nodes to it, the nodes it keeps but cannot evaluate. Nothing is evaluated.
 
 | Argument | |
 | --- | --- |
 | `<project>` | The project file (`.sstmfproj`), or a model file (`.glb`, `.gltf`, `.obj`, `.fbx`, `.stl`) to describe alone. |
 
-**Output.** The first line names the file and its format, with the format this version writes where they differ. Then, each under its heading: what opening it upgrades, packages with their counts of materials and subgraphs, each material by its path in the Explorer with its count of inputs and presets, subgraphs, each scene with its models, lights and environments and each camera's size and renderer, the counts of models, textures, environment maps and custom nodes, and every linked file, marked `(missing)` where it is not on disk.
+**Output.** The first line names the file and its format, with the format this version writes where they differ. Then, each under its heading: what opening it upgrades, packages with their counts of materials and subgraphs, each material by its path in the Explorer with its count of inputs and presets, subgraphs, each scene with its models, lights and environments and each camera's size and renderer, the counts of models, textures, environment maps, custom nodes, render effects, shader subgraphs and material shaders, and every linked file, marked `(missing)` where it is not on disk.
 
 With `--json`, `data` also holds each material's id, inputs (as [`inputs`](#inputs) describes them) and resolution, each camera's id, and each model's file format and whether it is linked.
 

@@ -4,7 +4,7 @@ description: Every setting as one file — exporting and importing it to keep a 
 sidebar_position: 9
 ---
 
-Every setting as one file: the editor's own, the 3D View's, the display's, the shortcuts and your themes. It holds no project and no material — those are saved with the project. Importing one applies the settings it carries and leaves the rest as they are.
+Every setting as one file: the editor's own, the display's, the import defaults, the shortcuts and your themes. It holds no project, no material and no scene's settings — those are saved with the project. Importing one applies the settings it carries and leaves the rest as they are.
 
 ![The Settings window on its Backup page: Export all settings… and Import all settings… under Settings file, and Reset all shortcuts under Start again](/img/guide/settings/backup.png)
 
@@ -42,4 +42,4 @@ A file of everything also counts as a file of shortcuts or of a theme: **Import 
 | --- | --- |
 | **Reset all shortcuts** | Puts every command back to its default key, at once and without asking — the same as **Reset all to defaults** on the [Shortcuts](shortcuts.md) page. |
 
-To put the other settings back, use **Reset page…** on the Editor, 3D View and Display pages, and choose the **Dark** or **Light** theme on the Appearance page (see [Putting settings back](index.md#reset)).
+To put the other settings back, use **Reset page…** on the Editor, Display and Import pages, and choose the **Dark** or **Light** theme on the Appearance page (see [Putting settings back](index.md#reset)).

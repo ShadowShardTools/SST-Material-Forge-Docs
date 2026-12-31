@@ -39,4 +39,4 @@ A scene is how a material is looked at: its models, each with its own place and 
 
 ## Projects {#projects}
 
-A project file holds the whole workspace: every package with its materials, subgraphs and imported files, and its scenes. A package can also be saved on its own to hand to someone else, and the asset library keeps what you use again and again outside any project. See [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [The asset library](../how-to/asset-library.md).
+A project file holds the whole workspace: every package with its materials, subgraphs and imported files, and its scenes. A package can also be saved on its own to hand to someone else, and so can one material, subgraph or profile. The asset library keeps what you use again and again outside any project. See [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [The asset library](../how-to/asset-library.md).

@@ -149,7 +149,7 @@ The fix: `uint seed = 3000000000u;`.
 
 **A texture read with a sampler.** A node's images carry their own edges and filtering, chosen on the node (see [Edges](how-a-node-runs.md#edges)).
 
-```hlsl part error=".Sample takes 1 argument"
+```hlsl part error=".Sample takes 1 argument: .Sample(uv)"
 [Input("Source")] Texture2D<float4> Source;
 
 [Output("Out")] float4 Copy(float2 uv)
@@ -185,7 +185,7 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | Message | What it means and what to do |
 | --- | --- |
 | `This comment is never closed with */` | A `/*` comment runs to the end of the file. Close it. |
-| `There is no #‹word›; did you mean #‹word›?` / `There is no #‹word›: a line that starts with # is one of ‹words›` | A `#` line other than `#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, `#define`, `#undef` and `#include`. In an effect written in WGSL there are only the first six, and the message says so. |
+| `There is no #‹word›; did you mean #‹word›?` / `There is no #‹word›: a line that starts with # is one of ‹words›` | A `#` line other than `#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, `#define`, `#undef`, `#include`, `#error` and `#warning`. In an effect written in WGSL there are only the first six, and the message says so. |
 | `This #if is never closed with #endif` | Close it, on a line of its own. |
 | `There is no #if above for this ‹#elif or #else›` / `There is no #if above for this #endif to close` | An `#if` was taken away, or closed too early. |
 | `This follows the #else of its #if, which is the last of its branches` | Put `#elif` before `#else`; there is one `#else` at most. |
@@ -193,7 +193,7 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | `This asks of one name: #ifdef RimLight` | `#ifdef` takes a name alone; write a longer condition with `#if`. |
 | `‹name› is no keyword or #define above this line; did you mean ‹name›?` | A `#if` asks of [keywords](keywords.md) and of names [defined](sharing-code.md#define) above it. A setting or a constant is not known until later. |
 | `‹name› has no choice called "‹text›": it has ‹names›` | A choice is asked for by the name it was declared with. |
-| `A choice's name stands beside its keyword: Quality == "High"` | Text in a condition is only ever a keyword's choice. |
+| `A choice's name stands beside what it is a choice of: Quality == "High"` | Text in a condition is only ever the name of a choice. |
 | `A #if takes keywords, numbers, defined(Name), and ! && \|\| == != < > <= >= + - *` / `A #if has no ‹name›(); …` | Everything else, function calls included, is for the code itself. |
 | `Expected the end of the line here, not '‹text›'` | Something follows the condition that is no part of it. |
 | `An #include names shared code in quotes: #include "Noise"` | One name in quotes, and nothing after it on the line. |
@@ -207,6 +207,7 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | `‹name› takes ‹n› values, and is given ‹n›` | A name defined with values is given as many each time. |
 | `This comes to more than ‹n› words once the names defined are written out` | Names that stand for others which stand for others grow fast. Make one of them a function. |
 | `This takes one name: #undef SAMPLES` | `#undef` takes a name alone. |
+| Any words after an `#error` or a `#warning` | Whoever wrote the code says them. |
 | `This text is never closed with "` | Text in quotes must close on its line. |
 | `Unexpected character '‹c›'` | A character the language has no use for, such as `@` or `$`. |
 | `'‹text›' is not a number` | Letters run on after a number, as in `12abc` or `1.5x`. Put a space or an operator between, or fix the suffix (`f`, `h`, `u`, `l`). |
@@ -220,7 +221,7 @@ float3 mixed = lerp3(float3(1, 0, 0), float3(0, 0, 1), uv.x);
 | `Expected a value here, not '‹token›'` / `The file ends in the middle of an expression` | An expression is unfinished, as in `x = 1 + ;`. Also a list in braces given to a variable already declared: `a = { 1, 2 };`. |
 | `Expected 'while' after the do loop's body` | A `do { … }` needs its `while (…);`. |
 | `Expected 'case' or 'default' here` | Code inside a `switch` before its first `case`. |
-| `discard has no meaning here: every pixel of a node is written; return the value it should have` | Return a value instead — `0` for nothing. |
+| `discard has no meaning here: every pixel of a node is written; return the value it should have` | Return a value instead — `0` for nothing. Only a [material shader](material-shaders.md#holes) can cut its surface away. |
 | `++ changes a variable, so it goes on a line of its own (x++;) rather than inside an expression` | Also `--`. Write `x++;` on its own, then use `x`. A `++` after a name inside an expression gives `Expected ';' here, not '++'`. |
 | `This is nested more than 256 levels deep` | Brackets, blocks or operators nested past 256 levels: split the expression or the function. |
 | `This is nested deeper than the GPU builds: 127 levels of blocks, ifs, loops and cases, an if or a loop counting as two. Move what is inside into a function of its own` | Blocks, `if`s, loops or `switch`es inside one another past what the GPU builds: about 40 `if`s or loops with braces, 60 `if`s without. Said at the statement that goes too deep. See [Other limits](limits.md#other-limits). |
@@ -246,19 +247,39 @@ The fix: `float weights[3] = { 0.25, 0.5, 0.25 };`.
 
 | Message | What it means and what to do |
 | --- | --- |
-| `‹name› is a global without a role: mark it [Input], [Param], [Color], [Toggle], [Option] or [Keyword], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
-| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`, in an effect `Frame`, and in a material shader `Surface` and `Light`). |
+| `‹name› is a global without a role: mark it [Input], [Param], [Color], [Gradient], [Curve], [Toggle], [Option] or [Keyword], or make it static const` | Globals are inputs, settings or constants only. Move the variable into a function, or make it one of those. `static` or `uniform` alone does not make a constant. |
+| `‹name› is declared twice` | Two globals — inputs, settings, constants — share a name, or one has the name of a built-in value (`Resolution`, `TexelSize`, `ImageSize`, `TexelStep`, `Iteration`, in an effect `Frame`, and in a material shader `Point`, `Object`, `Camera`, `Lights`, `Vertex` and `Time`). |
 | `An [Input] is a Texture2D of float, float2, float3 or float4: Texture2D<float4> Source;` | `[Input]` goes on a texture (or a structure). |
 | `A Texture2D holds float, float2, float3 or float4` | `Texture2D<int>` and the like: images hold floats. |
+| `‹name› does not go on what is in the namespace ‹name›: a namespace holds functions, structs and constants for the rest of the source to use` | Declare settings, inputs, outputs and passes outside the braces of the `namespace`. |
+| `There is no namespace called ‹name›` | `using namespace` of one that nothing is declared in. |
+| `‹name› is a constant of two enums: write ‹name› or ‹name›` | Two enums have a constant of one name: say which, or write `enum class`. |
+| `‹name› names no number: enum ‹name› { First, Second };` | An `enum` with nothing in its braces. |
+| `The choices of a setting are counted from 0, and ‹name› is given a number of its own: …` | An `[Option]` of an `enum` shows its constants in their order, so none can be given another number. |
+| `‹name› is a template: write ‹name›<T>, with a type for T` | Say what a template's `struct` is made for, wherever it is named. |
+| `‹name› is a whole number written out, or a static const one` / `‹name› is a number, a vector, a matrix or a struct, not ‹type›` | What a template is made for is of another sort than it asks. |
+| `A template is made for types and whole numbers: template<typename T, int Count>, not '‹word›'` | Write `typename` before a type's name, `int` or `uint` before a number's. |
+| `[‹attribute›] does not go on a template: the function a pass calls is of one type` | Mark a function that calls the template. |
 | `There is no type called ‹name›` | A misspelt type, a type the language does not have (`SamplerState`, `Texture3D`), or a `struct` used above its declaration — at the top of the file or inside a function. The variable is still declared, so its uses say nothing more. |
 | `Matrices hold floats only, so there is no ‹type›; use a ‹type›, or an array of its rows, ‹type› m[‹n›]` | `int3x3`, `uint2x2`, `bool4x4`: write a `float3x3` and convert what you read from it, or keep the rows as an array, `int3 m[3]`. |
 | `[‹attribute›] goes on ‹what›, and ‹name› is a ‹type›` | A setting attribute on the wrong type: `[Toggle]` on a `bool`, `[Option]` on an `int`, `[Color]` on a `float3` or `float4`, `[Param]` on a `float`, `int`, `uint` or a float vector. |
-| `There is no attribute called ‹name›; did you mean ‹name›?` | A misspelt attribute, such as `[Ouput("Out")]`. Without a near one, the message lists the attributes there are: `[numthreads]` and the like have no meaning in a node. |
+| `‹name› is a Gradient: mark it [Gradient("Label")], to be drawn in Properties` | A `Gradient` or a `Curve` is always a setting (see [Gradients and curves](syntax.md#drawn)). |
+| `What a Gradient starts as is said in its attribute: …` | Write its stops, or a curve's points, after the label, and nothing after the name. |
+| `A [Gradient] is given a place and a color for each of its stops, at most 12: …` / `Where a stop of the gradient is is a number written out, from 0 to 1, …` | A stop's place comes before its color: `0.5, float3(1, 0, 0)`. |
+| `A [Curve] is given 2 to 16 points, each further right than the last, from 0 to 1: …` | The first point is at 0 and the last at 1. |
+| `‹name› is a Gradient: read what it is somewhere along it, ‹name›.At(0.5)` / `A Gradient is read by where along it: ‹name›.At(0.5)` | It is no value by itself, and `At` is all it can be asked. |
+| `A function reads a Gradient by its own name; leave out ‹name›` / `A struct cannot hold a Gradient; …` | Use the setting's name in the function: every function of the source can. |
+| `There is no attribute called ‹name›; did you mean ‹name›?` | A misspelt attribute, such as `[Ouput("Out")]`. Without a near one, the message lists the attributes there are: `[numthreads]` is said as [`[Compute(Count = …)]`](material-shaders.md#compute). |
 | `[‹attribute›] has no ‹name› =; did you mean ‹name› =?` / `[‹attribute›] has no ‹name› =: it takes ‹names›` / `[‹attribute›] has no ‹name› =: it takes no named arguments` | A named argument the attribute does not take, such as `Stpe =` for `Step =` (see [Attributes](syntax.md#attributes)). |
+| `‹name› is no setting of this source; did you mean ‹name›?` | `When =` asks of a `[Toggle]`, an `[Option]` or a `[Keyword]` of the same source (see [Settings that show others](syntax.md#when)). |
+| `‹name› is a number or a color, and When takes a [Toggle], …` / `This asks of no setting: When takes a [Toggle], …` / `When has no ‹function›(); …` | Ask of a switch or a choice, by its name and a comparison. |
+| `When asks of one setting, and this asks of ‹name› and ‹name›: …` | Let the second be shown for the first, and this setting for the second: what hides one hides those under it. |
+| `‹name› cannot say when it is shown itself` / `‹name› is shown by a setting that is shown by it, so neither might ever show` | Take `When =` off one of them. |
+| `‹name› is Global, set by the render profile and not beside ‹name›: …` | Put the setting between `#if` and `#endif` instead. |
+| `This never holds, whatever ‹name› is set to: …` / `This holds whatever ‹name› is set to: …` | Correct the condition, or leave `When =` out. |
 | `[Option("Label", "First", "Second", …)] needs at least two choices` | Add choices after the label. |
 | `What a keyword starts as is written out: true, false, or the number of a choice` | A keyword is known before anything else is, constants included. |
 | `‹name› is Global, which a render profile sets; a custom node is drawn for no render profile, so its keywords are its own` | Take `Global = true` away. |
-| `‹name› is there for some render profiles only, as ‹name› is Global; a channel is an output of the material’s, which is the same for all of them` | Move the `[Channel]` out of the `#if`, or make the keyword the material's own. |
 | `A custom node’s keywords can be set in 64 ways together at most, and these can in ‹n›: use a [Toggle] or an [Option] for what leaves nothing out` | See [What they cost](keywords.md#cost). |
 | `‹name› is of one kind with some keywords and of another with others; give each a name of its own` | An input, an output or a setting declared in two branches of an `#if` is the same one, so it is of one type in both. |
 | `The range ‹min›…‹max› is empty: the maximum must be above the minimum` | Swap or fix the `[Param]` range. A vector setting has one range for all its components, held to the same rule. |
@@ -270,6 +291,7 @@ The fix: `float weights[3] = { 0.25, 0.5, 0.25 };`.
 | `‹name› is const, so it needs a value where it is declared` | Give the constant a value with `=`. |
 | `A static const is worked out before the node runs, so it cannot read an input or a parameter` | Compute the value inside the function that needs it instead. |
 | `A static const can only use numbers, other static consts and built-in functions` | A constant cannot call a function of yours. |
+| `‹name› is worked out as the node runs, so a static const cannot use it: call it in a function` | The editor's own functions, such as `luminance` and `noise`, and `f32tof16`; `inverse` and `f16tof32` of what is not known. |
 | `An array’s size is a whole number written out, or a static const one` | Also said of a size of 0 or less, or a fraction. |
 
 A setting, input or constant the compiler refused is still declared, as the type it was given, so the message is said where it is declared and not again at each use.
@@ -321,9 +343,10 @@ A setting, input or constant the compiler refused is still declared, as the type
 | `‹name› takes ‹n› arguments, not ‹n›` | A built-in function given the wrong number of arguments. |
 | `‹name› works on numbers and vectors, not a ‹type›` | A built-in function given a matrix, texture or `struct`. |
 | `‹name› works on vectors, and this is a single number; …` / `‹name› works on vectors, and these are single numbers; …` | `normalize`, `dot`, `reflect` or `refract` with no vector among its arguments (for `refract`, neither the direction nor the normal is one). The message says what to write for single numbers. |
-| `‹name› works on whole numbers (int, uint), not a ‹type›; …` | `countbits` or `reversebits` of a `float` or a `bool`. Read a float's bits with `asuint(x)`, or convert a `bool`. |
+| `‹name› works on whole numbers (int, uint), not a ‹type›; …` | `countbits`, `reversebits`, `firstbithigh`, `firstbitlow` or `f16tof32` of a `float` or a `bool`. Read a float's bits with `asuint(x)`, or convert a `bool`. |
 | `‹name› reads the 32 bits of an int, uint or float, and a ‹type› has none; convert it with (‹type›)x` | `asfloat`, `asint` or `asuint` of a `bool`. |
 | `sign works on ints and floats, not a ‹type›: a uint is never below 0, so its sign is (x != 0)` | |
+| `inverse of a matrix whose determinant is 0 has no answer: it flattens space, and nothing undoes that` | A matrix known before the node runs with a row that is made of the others, or of zeros. |
 | `clamp’s low bound, ‹n›, is above its high bound, ‹n›; swap them` | Bounds known before the node runs the wrong way round, in any component of a vector. A `uint` clamp counts a negative bound as a uint, the largest there is. A bound a function the GPU rounds its own way gave is shown as `about ‹n›`. |
 | `smoothstep’s edges are both ‹n›, so it divides by zero; for a hard step at ‹n›, write step(‹n›, x)` | Edges known before the node runs as one number, in any component, whatever `x` is. Edges only known as the node runs are not checked. |
 | `‹name› of ‹n› has no answer: …` / `‹name› of about ‹n› has no answer: …` | `sqrt`, `rsqrt`, `log`, `log2`, `log10`, `asin`, `acos` or `rcp` of a number known before the node runs that it has no answer for — in any component of a vector, and read out of a constant array, matrix or `struct` too (`sqrt(W[0])` for a `static const float W[2] = { -1, 1 }`). `about` marks a number a function the GPU rounds its own way gave (`sqrt(sin(4.0))`, `acos(dot(a, b))`, `sqrt(determinant(M))`), as the compiler works it out and hands it to the GPU. One past the edge of `sqrt`, `asin` or `acos` only by the GPU's rounding — `acos` of a dot product of unit vectors that works out a hair above 1 — is taken as on the edge, and is no error; one past the edge of `log`, `rsqrt` or `rcp`, which have no answer at the edge itself, is. |
@@ -331,6 +354,13 @@ A setting, input or constant the compiler refused is still declared, as the type
 | `normalize of ‹type›(0, 0, 0) has no answer: a vector of length 0 has no direction; give it one that is not all zeros` | `normalize` of a vector known before the node runs to be all zeros. |
 | `asfloat of ‹bits› is infinity, which the GPU’s compiler refuses in a value known before the shader runs; …` / `… is not a number, …` | `asfloat` of bits known before the node runs that are infinity (`0x7f800000`, `0xff800000`) or not a number (`0x7fc00000`): the GPU cannot hold either as a constant. Use the largest float, 3.4028235e38, for "infinite", and `isnan(x)` to test for not a number. |
 | `No ‹name› takes (‹types›)` | No function of yours by that name takes arguments like these. Convert them, or add an overload. A `Texture2D` parameter takes images of its own element type only: a `Texture2D<float>` parameter does not take a `Texture2D<float4>` input. |
+| `No ‹name› takes (‹types›): T is ‹type› by one and ‹type› by another` | Two things given to a template say its type is two types that do not meet. Convert one, or say it: `‹name›<float3>(…)`. |
+| `Nothing ‹name› is given says what ‹T› is: write it, ‹name›<T>(…)` | No parameter is of that type: write it in the call. |
+| `‹name› would be made for more than 256 types: …` | A template that calls itself, each time for another type. |
+| `‹name›, before it, may be left out of a call, so ‹name› must have a value too: ‹name› = …` | Parameters with a value come last. |
+| `What a parameter is when it is left out is of numbers and settings: it cannot call ‹name›` | Give it in the call instead. |
+| `‹name› is what the function sets, so a call gives it a variable: it has no value of its own to start with` | An `out` or `inout` parameter has no `=`. |
+| `‹name› is what a texture is read by; call the function something else` | A function in a `struct` named `Sample`, `Load` or another of a texture's. |
 | `More than one ‹name› fits these arguments equally well; convert them to say which` | Two overloads fit as well as each other: `(int)x` or `(uint)x` decides. |
 | `‹name› is already declared with these parameters` | Two functions with one name and the same parameter types. |
 | `Two parameters are called ‹name›` | Rename one. |
@@ -342,8 +372,11 @@ A setting, input or constant the compiler refused is still declared, as the type
 | `mul of a ‹type› by a ‹type›: the first's columns must match the second's rows` | Matrices of shapes that cannot be multiplied, in that order. |
 | `transpose takes a matrix` / `determinant takes a square matrix` | |
 | `A ‹type› has no methods; .‹method›(…) is for a Texture2D` | A method called on something that is not an image. |
-| `A Texture2D has .Sample(uv), .SamplePoint(uv) and .Load(texel), not .‹method›` | `.SampleLevel(uv, level)` is accepted too; there is no other method. |
-| `.‹method› takes ‹n› argument(s)` | `.Sample`, `.SamplePoint` and `.Load` take the position only — no sampler; `.SampleLevel` takes two. |
+| `A ‹texture› has no .‹method›: it has .Sample, …` | Use one of those named. A `TextureCube` is read by direction, so it has no `.Load`; `.Gather` and `.SampleCmp` are a `Texture2D`'s. |
+| `.‹method› takes ‹n› argument(s): .‹method›(uv, …)` | Give it what stands in the brackets. No method takes a sampler. |
+| `.GetDimensions of a ‹texture› takes (width, height) or (level, width, height, levels)` | Give it a variable for each, and the level first where you ask for one. Of a texture of slices, how many comes after the height. |
+| `A Texture2D<‹type›> has no channel ‹n› to gather` | `.GatherGreen` needs a `float2` or more, `.GatherBlue` a `float3`, `.GatherAlpha` a `float4`. |
+| `A Texture3D is a picture of a material shader’s own, [Texture]; the images of a node or an effect are each a Texture2D` | The same is said of a `Texture2DArray` and a `TextureCube`. |
 | `ddx needs neighbouring pixels drawn at the same time, which a node does not have; sample the input one texel away instead` | Also `ddy`. Read `T.Sample(uv + float2(TexelSize, 0))` and take the difference. |
 | `fwidth needs neighbouring pixels drawn at the same time, which a node does not have; sample the input one texel away instead` | The same for `fwidth`: sample the neighbours and add the differences' sizes. |
 | `clip has no meaning here: every pixel of a node is written` | Return the value the pixel should have. |
@@ -395,6 +428,8 @@ static const int TWO = 2;
 | `Repeat is a whole number of rounds, 1 or more` | |
 | `Repeat is a number, or an int parameter of the node; ‹name› is neither` | `Repeat =` a number, a constant, or a setting's name: here it names an input, a pass or something else. Arithmetic on a setting says `what it is given is neither`; a name declared nowhere says `Nothing called ‹name› is declared here`. |
 | `Repeat is a number, or an int parameter of the node; ‹name› is a ‹type›` | A setting that is not a whole number: make it an `int`. |
+| `Size is for the passes of a render effect: those of a custom node are as large as the image it is asked for` | Remove `Size`. |
+| `Repeat is for a pass that draws an image, and a material shader’s draws the mesh` / `Blend is for a material shader’s pass, which draws the mesh; here a pass draws an image` | The setting belongs to the other kind of pass. The same is said of `From` and `Size`, and of everything [a shader's pass](material-shaders.md#passes) can say. |
 | `Expected the output’s name in quotes here` | `[Output(…)]` takes a label in quotes, or a structure's field such as `Wear.Edges`. |
 | `‹name› reads ‹n› images in one pass: every graphics card binds 16, most bind more, and on one that binds fewer than ‹n› the node says so instead of drawing` (warning) | A pass reading more than 16 images at once — its inputs, the passes it reads, and those the functions it calls read. It runs on most cards; on a card that binds fewer, the node shows the message under [While the node runs](#while-the-node-runs). For a node that must work on every card, split the pass in two. |
 
@@ -469,37 +504,119 @@ Said only of a source headed `[Effect]` (see [Writing your own render effects](r
 | `An effect has one [Output], and ‹name› is it; make ‹name› a [Pass]` | A frame is one image: the steps before it are passes. |
 | `An effect gives one image, a float3 or a float4, not a structure` / `An effect’s output is a color, float3 or float4; ‹name› returns ‹type›` | Return a color. |
 | `Over is "Light", before the camera’s exposure and the look, or "Picture", as it is shown` | `Over =` takes one of these two words, in quotes. |
-| `This effect could do the work of ‹n› image reads for one pixel, and an effect may do 512, …` | An effect is drawn every frame. Shorten its loops, split a wide one into two passes, or lower the top of the setting it ends on. |
+| `This effect could do the work of ‹n› image reads for one pixel, and an effect may do 512, …` | An effect is drawn every frame. Shorten its loops, split a wide one into two passes, lower the top of the setting it ends on, or draw a pass [at half size](render-effects.md#pass-size). |
+| `Size is how large the pass is drawn, beside the picture: "Full", "Half", "Quarter"` | `Size =` takes one of these three words, in quotes. |
+| `‹name› is what the effect leaves, which is as large as the picture: make what is to be smaller a [Pass] of its own` | Take `Size` off the `[Output]`, and move its work into a pass that the output reads. |
 
 ## Material shaders {#material-shaders}
 
-Said only of a source headed `[Shader]` (see [Writing your own material shaders](material-shaders.md)), but for the last.
+Said only of a source headed `[Shader]` (see [Writing your own material shaders](material-shaders.md)), but for the last two.
 
 | Message | What it means and what to do |
 | --- | --- |
-| `A source is a [Shader] or a [Node], not both` / `A source is a [Shader] or an [Effect], not both` | Keep the one it is: a shader is chosen in a material's Properties. |
-| `A shader takes no images: it reads the material’s, as Surface.BaseColor and the rest, and [Channel("Name")] float Name; for one of its own` | Remove the `[Input]`. Read `Surface`, or declare a [channel](material-shaders.md#channels) for the material's nodes to fill. |
-| `[Channel] goes on a float, float2, float3 or float4, and ‹name› is ‹type›` | Declare it as one of those. A whole number or a yes or no can be read from a `float`. |
-| `A shader has at most 4 channels of its own; several values can share one, as the parts of a float4` | Put several in one `float4`, or make those that are the same all over a surface settings, with `[Param]`. |
-| `Two channels are called “‹name›”: each is an output of the material’s, by its name` | Give one another name. |
-| `A channel is filled by the material’s graph; what it is where nothing is wired is said as [Channel("…", Default = …)]` | Move the value after the `=` into `Default`. |
-| `A shader draws no images; its [Light] function gives what a light adds` | Remove `[Pass]` and `[Output]`: plain functions the `[Light]` one calls take their place. |
-| `A shader needs a [Light] function, giving what a light adds to the surface, or a [Surface] function, changing the maps` | Mark the function that gives the result `[Light]`, or the one that assigns to the maps `[Surface]`. |
-| `A shader has one [Light], and ‹name› is it` | Take `[Light]` off the others and call them from it. The same is said of `[Ambient]` and `[Surface]`. |
-| `A [Light] function takes nothing: it reads Surface and Light. Write ‹name›()` | Remove its parameters. |
-| `A [Light] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
-| `An [Ambient] function takes nothing: it reads Surface. Write ‹name›()` | Remove its parameters. |
-| `An [Ambient] function gives a color, float3; ‹name› returns ‹type›` | Return a `float3`. |
-| `An [Ambient] function has no light to read: ‹name› reads ‹value›. It gives the share of the light from all round that the surface sends on, 0 to 1` | It reads `Light`, itself or in a function it calls. The light from all round has no direction: return how much of it is sent on. |
-| `An [Ambient] function goes with a [Light] one: without it the material’s own profile lights the surface` | Add a `[Light]` function, or remove `[Ambient]`. |
-| `A [Surface] function takes nothing: it reads Surface. Write ‹name›()` | Remove its parameters. |
-| `A [Surface] function gives nothing: it assigns to the maps, as in Surface.Roughness = 0.2. Write void ‹name›()` | Make it `void`, and assign to the maps in place of the `return`. |
-| `A [Surface] function has no light to read: ‹name› reads ‹value›. It changes the maps, before any light reaches the surface` | It reads `Light`, itself or in a function it calls. What depends on a light belongs in `[Light]`. |
-| `Only a shader’s [Surface] function changes ‹map›` | A map is assigned to in another function. Move the line into the `[Surface]` one; a function it calls can return the value. |
-| `‹value› is as the scene has it: a shader reads it, and cannot change it` | Only the five maps can be assigned to (see [Changing the maps](material-shaders.md#surface)). |
-| `‹name› is asked once, before the point is lit: no function calls it` | Put what both need in a function of its own, and call that. |
-| `‹name› could do the work of ‹n› image reads for one light at one point, and may do 64, …` | A shader is asked about every point, and every light there, in every frame. Shorten its loops, or lower the top of the setting they end on. |
-| `[Light] is a material shader’s; head the source [Shader("Name")]` | Said of a node or an effect with a `[Light]`, `[Ambient]` or `[Surface]` function, or a `[Channel]`. |
+| `A shader needs a [Fragment] function, which gives the color of each point: …` / `The pass “‹name›” has no [Fragment] function, which gives its color: …` | Write the function that draws a point: `[Fragment] float4 Draw() { … }`. |
+| `The pass “‹name›” has one [Fragment], and ‹name› is it` | Take `[Fragment]` off the others and call them from it. The same is said of `[Vertex]`. |
+| `A [Fragment] function takes nothing but the struct its [Vertex] gives: it reads Point, Object, Camera, Behind and Lights. Write ‹name›()` / `A [Vertex] function takes nothing: it reads Vertex, Triangle, Object and Camera. Write ‹name›()` | Remove its parameters. |
+| `A [Fragment] function takes a struct its [Vertex] function gives, and reads the rest: Point, Object, Camera, Behind and Lights. ‹name› is ‹type›` | Remove the parameter, or put it in the `struct` the `[Vertex]` [hands on](material-shaders.md#handing-on). |
+| `‹name› takes ‹struct›, which the [Vertex] function of its pass gives: …` | The pass has no `[Vertex]` function, or one that returns nothing or another `struct`. Have it return this one. |
+| `‹name› is handed to ‹function›, which gives nothing back by it: leave out ‹out or inout›` | Remove the word. |
+| `‹struct› is handed from the [Vertex] to the [Fragment], a vertex at a time, so it holds numbers and vectors: ‹field› is ‹type›` | Hand on the rows of a matrix or the items of an array as fields of their own. |
+| `‹field› is ‹type›, and a triangle has nothing between two whole numbers: write nointerpolation before it, for each triangle to have that of its first corner` | Write it, or make the field a `float`. |
+| `‹struct› is more than a [Vertex] hands on, which is 16 numbers, kept four together: …` | Hand on fewer, or make the fields of one kind: a lone `nointerpolation` field takes four. |
+| `A [Fragment] function gives a color, float3, a color and an opacity, float4, or what the surface is made of, Layer; ‹name› returns ‹type›` | Return one of the three. |
+| `‹name› gives a Layer, which each view lights: it reads no light itself. Give float4 to say what light leaves the surface` | It reads `Lights`, or calls `ambientLight`, `reflectedLight` or `simplePbrLight`. Say the surface in [layers](layers.md), or its light in a color, but not both in one pass. |
+| `“‹name›” gives a Layer, which is a surface, there or not: only a color, float4, can be added to what is behind it or multiply it` | Take that `Blend` off the pass, or return a color. `"Alpha"` goes with layers. |
+| `“‹name›” is of glass, which bends what is behind it, in every color: take Writes off it` | A pass whose layers have `glass` or `pane` in them is drawn into every color. |
+| `‹name› may make ‹n› layers at a point, and a surface is made of 12 at most, each a gloss, a matte and so on: make fewer` / `‹name› may make ‹n› coats at a point, and a surface has 2 at most` | Make fewer. Two sides of an `if` count as the longer of them, and `#if` leaves out what is switched off. |
+| `‹name› makes a layer, which a loop cannot: how many a surface is made of is known before it runs. …` | Mix the colors and roughnesses in the loop, and make one layer of them after it. |
+| `film goes straight round the gloss, shine, metal or coat it is for: film(gloss(0.3), …)` | It changes how that one mirrors: write it round the call that makes it, before anything else is done with it. The same is said of `stretch`, and of `cloud` and `disperse`, which go round a `glass`. |
+| `+ of a Layer takes none of what is here: …` / `* of a Layer takes one number, so much of it; color its light with tint(layer, color)` | See [Putting layers together](layers.md#together). |
+| `A static const holds numbers, not a Layer: make ‹name› in a function` / `A struct cannot hold a Layer; keep ‹name› in a variable of its own` | A layer is kept in the variables of a function, one in each. |
+| `A [Vertex] function gives nothing, or a struct for the [Fragment] to take: it assigns to the place of the vertex, as in Vertex.Position += Vertex.Normal * 0.1. Write void ‹name›()` | Make it `void`, and assign to `Vertex.Position` in place of the `return`. |
+| `A [Vertex] function says how far it moves the mesh at most, in meters, for shadows and what is out of sight to be worked out by: [Vertex(Reach = 0.2)]` | Add `Reach`. The mesh is held to it, so make it as much as the settings can ask for. |
+| `Reach is how far the mesh is moved at most, in meters: a number above 0, not ‹n›` | Write how far it can go. |
+| `A [Vertex] function has no point to read: it moves the mesh, before anything of its surface is known. ‹name› does` | It reads `Point`, itself or in a function it calls. A vertex has `Vertex.UV`, `Vertex.Normal` and `Vertex.Position`, and both have `Object` and `Camera`. |
+| `A [Vertex] function has nothing behind it to read: it moves the mesh, before anything is drawn. ‹name› does` | It reads `Behind`, itself or in a function it calls. Read it in the `[Fragment]`. |
+| `A [Vertex] function has no scene to send a ray through: it moves the mesh a ray would meet, and traceRay is for a [Fragment] function. ‹name› does` / `A [Compute] function has no scene to send a ray through: traceRay is for a [Fragment] function. ‹name› does` | Send the [ray](material-shaders.md#rays) from the `[Fragment]`. |
+| `A [Vertex] function has no light to read: it moves the mesh, before anything lights it. ‹name› does` | It reads `Lights`, or calls `ambientLight` or `reflectedLight`. What depends on light belongs in the `[Fragment]` function. |
+| `A [Vertex] function moves the surface, and leaves all of it: cut it away, with discard or clip, in a [Fragment] function` | Move the `discard` or `clip` there. |
+| `A [Vertex] function reads at most 8 maps, and ‹name› reads ‹n›` | Move the mesh by fewer, or put several numbers in one `float4`. |
+| `“‹name›” is a map of directions, which says how the surface lies and not where it is: a [Vertex] function reads maps of colors and numbers` | Move the mesh by a map that holds a height. |
+| `A [Fragment] function has no vertex to read: that is for a [Vertex] function to move. ‹name› does` | Read `Point` there. |
+| `A [Fragment] function has no triangle to read: that is for a [Vertex] function to take elsewhere. ‹name› does` | It reads `Triangle`, itself or in a function it calls. Read it in the `[Vertex]`, and [hand it on](material-shaders.md#handing-on). |
+| `ddx, ddy and fwidth compare a pixel with those beside it, and a [Vertex] function draws none: they are for a [Fragment] function` | Work it out in the `[Fragment]` function. |
+| `ddx is of the pixel being drawn, and a static const is the same for all of them: call it in a function` | Move the call into a function. The same is said of `ddy` and `fwidth`. |
+| `Only a [Vertex] function moves Vertex.Position` / `Only a [Vertex] function turns Vertex.Normal` / `Only a [Fragment] function moves Point.Position` | Move the line into that function; one it calls can return the place or the way. |
+| `“‹name›” moves Point.Position, for its surface to hide what is past it from there: that is for a pass that is solid, and this one is seen through` | Take `Blend`, `Writes` or `Depth` off the pass, or leave [its place](material-shaders.md#own-depth) as it is. |
+| `‹name› is a function the view calls: no other function does. Put what both need in a function of its own` | Do so, and call that from both. |
+| `‹value› is as the scene has it: a shader reads it, and cannot change it` / `The lights are as the scene has them: a shader reads them, and cannot change them` | Copy it into a variable, and change that. |
+| `A pass of a shader is a block with its functions inside: [Pass("Name")] { [Fragment] float4 Draw() { … } }` | A `[Pass]` stands before braces here, not before a function. See [Passes](material-shaders.md#passes). |
+| `A pass has a name: [Pass("Outline")] { … }` / `Two passes are called “‹name›”` | Give each pass a name of its own. |
+| `A shader has at most 8 passes: each draws the whole mesh again` | Remove one, or leave it out by a [keyword](keywords.md) while another is drawn. |
+| `‹name› is of no pass: put it in the { } of the [Pass] it is of` | A shader with a `[Pass]` has each `[Fragment]` in one. A `[Vertex]` may stand outside, for the passes with none of their own. |
+| `The passes have one between them, and ‹name› is it` | Two `[Vertex]` functions stand outside the passes. Put one in the pass it is of. |
+| `“‹name›” would lie on the first pass, as both are the same mesh, in the same place: give it a function of its own that moves it off, …` | Add a `[Vertex]` function to the pass, or a `Depth` by which it is [seen past what hides it](material-shaders.md#depth). |
+| `The first pass is the mesh itself, seen from its front or from both sides; one seen from its back goes after it` | Put the pass with `Sides = "Back"` after another. |
+| `Blend is said by each [Pass] of a shader that has some, not by its [Shader]` | Move it into the pass's heading. The same is said of `Writes`, `Sides`, `Shadow`, `Depth`, `Hides`, `Marks`, `Where`, `Except`, `Subdivide`, `Smooth` and `Copies`. |
+| `“‹name›” has each triangle ‹n› times in one place: give it a function that takes each elsewhere, …` | A pass with `Copies` needs a `[Vertex]` function that assigns to `Vertex.Position`, by [`Vertex.Copy`](material-shaders.md#triangles). |
+| `Copies is how many times each triangle is there: a whole number from 1 to 64, not ‹n›` / `Subdivide is how many times the pass’s triangles are split in four: a whole number from 0 to 6, not ‹n›` | Write one in that range: a number, a `static const`, or a sum of them. |
+| `Smooth is whether what is subdivided is rounded, and the pass subdivides nothing: say how often with Subdivide = 2` | Add `Subdivide`, or leave `Smooth` out. |
+| `Writes is the colors the pass is drawn into, the letters of those of red, green and blue: "RGB", "RG", "B", or "None"` | Write the letters in that order, or `"None"` for a pass that is only in its shadow. |
+| `“‹name›” is solid, and drawn before what would be behind it is known: Behind is for a pass that is seen through, by its Blend or its layers, that asks for lightBehind, or that is laid over the picture by its Depth` | The pass reads [`Behind`](material-shaders.md#behind). Give it a `Blend` such as `"Alpha"`. |
+| `“‹name›” asks for the light from behind it, to stand in its place: lightBehind is for a pass that is solid, and what is behind this one shows already` | Take `Blend`, `Writes` or `Depth` off the pass; or take `lightBehind` out of it. |
+| `“‹name›” is laid by Screen, which lets past what its color leaves, so its color is the same whatever lights it: read no light in it, or use Blend = "Add"` | Take what reads `Lights`, `ambientLight` or `reflectedLight` out of the pass, or lay it by `"Add"`. |
+| `Blend is how the pass goes with what is behind it: "Opaque", "Dither", "Alpha", "Premultiplied", "Add", "Screen", "Multiply"` / `Sides is which sides the pass is seen from: "Both", "Front", "Back"` / `Depth is where the pass is seen: "Nearest", "Hidden", "Always"` / `Shadow is whether the pass casts one: true, false, or "Only" for a pass that is there for the shadow alone` / `Hides is whether of the see-through passes that say so the nearest alone is seen: true or false` | Write one of these after `Blend =`, `Sides =`, `Depth =` or `Shadow =` (see [How a pass is drawn](material-shaders.md#heading)). |
+| `The first pass is the mesh itself, seen where nothing stands before it; one seen behind what does goes after it` | Put the pass with `Depth = "Hidden"` or `"Always"` after another. |
+| `The first pass casts the shadow, and those after it are for the eye alone: Shadow = "Only" makes one the shadow in its place` | Take `Shadow` off, or put it on the first pass. |
+| `The first pass is the mesh itself, and is seen; one that is there for the shadow alone goes after it` | Write the pass that is seen first, and the one with `Shadow = "Only"` after it. |
+| `“‹name›” casts no shadow of its own, as another pass is there for that alone: take Shadow off it` | The first pass says nothing of its shadow where another pass is `Shadow = "Only"`. |
+| `A pass that is for the shadow alone is in no picture: it has a Shadow, and may have Sides and Blend` | Take `Writes`, `Depth`, `Hides`, `Marks`, `Where` or `Except` off the pass with `Shadow = "Only"`. |
+| `A pass that makes a mark is not drawn by others: all marks are made before anything is drawn by them. Give each a pass of its own` | Leave `Marks` on one pass, and put `Where` or `Except` on another. |
+| `Marks is the mark the pass makes wherever it is seen, by its name in quotes: "Window"` | Write a name after `Marks =`. The same is said of `Where` and `Except`. |
+| `[Map] goes on a float, float2, float3 or float4, and ‹name› is ‹type›` | Declare it as one of those. A whole number or a yes or no can be read from a `float`. |
+| `A shader has at most 32 maps of one number; several can share one of more, as the parts of a float4` | Put several in one `float4`, or make those that are the same all over a surface settings, with `[Param]`. The same is said past 12 maps of a color and 8 of any other kind. |
+| `Two maps are called “‹name›”: each is an output of the material’s, by its name` | Give one another name. |
+| `Holds is what the numbers of the map are: "Color", "Normal", "Tangent", "Data"` | Write one of these after `Holds =`. |
+| `As is which channel of OpenPBR’s or Simple PBR’s the map is, by its name on their Output, as in As = "Roughness"; none is called “‹name›”` | Write the name as it stands on the Output of one of those profiles. |
+| `‹name› is one number, a float` / `‹name› is three numbers, a float3` | A map that stands for a [standard map](material-shaders.md#standard-channels) is as large as it is: declare it so, or leave `As` out. |
+| `“‹name›” is the ‹name› already` | One map alone can be the material's Roughness, or any other of the standard maps. |
+| `A map that holds a normal is a float3: float3 ‹name›;` (the same is said of a tangent) / `A map that holds a color is a float3, or a float4 with its opacity: float3 ‹name›;` | Declare it so, or leave `Holds` out. |
+| `‹name› is there only as ‹name› is set; a map is an output of every material of the shader’s, however each sets its keywords: declare it outside the #if, and read it inside` | Move the `[Map]` out of the `#if`. |
+| `[Texture] goes on a Texture2D of float, float2, float3 or float4, and ‹name› is ‹type›: Texture2D<float4> ‹name›;` | Declare it so. A single number is a setting, `[Param]`. |
+| `A shader has at most 4 textures of its own; several gray ones can share one, as its red, green and blue` | Put several gray pictures in one, or let the material's nodes fill a [map](material-shaders.md#maps). |
+| `A texture is chosen where the shader is used; what it is with none chosen is said as [Texture("…", Default = …)]` | Move the value after the `=` into `Default`. |
+| `Holds is what the numbers of the texture are: "Color", "Data"` / `Edges is what is past the edges of the texture: "Repeat", "Hold"` / `Filter is how the texels of the texture are read: "Smooth", "Point"` | Write one of these after `Holds =`, `Edges =` or `Filter =`. |
+| `The picture of a Texture3D holds its slices side by side: say how many, [Texture("…", Columns = 4, Rows = 4)]` | Count the slices across and down the picture, and say both. |
+| `Columns and Rows are of a picture that holds slices, a Texture2DArray or a Texture3D, and ‹name› is a ‹texture›` | Leave them out, or declare it as one of those. |
+| `Columns is how many slices the picture holds along it, a whole number from 1 to 64` | The same is said of `Rows`. |
+| `A TextureCube is a picture of everything round a point, and has no edges to say anything of` | Leave `Edges` out. |
+| `A shader takes no images as a node does: …` | Remove the `[Input]`. Declare a [map](material-shaders.md#maps) for the material's nodes to fill, or a [texture](material-shaders.md#textures) to choose a picture for. |
+| `A shader draws no images: what a material of it gives is its [Map("Name")]s` | Remove the `[Output]`. |
+| `‹name› says how many it holds: [Buffer(Count = 64)] RWStructuredBuffer<float> ‹name›;` / `Count is how many ‹name› holds: a whole number from 1, not ‹n›` | Write the count, a number or a `static const`. |
+| `[Buffer] goes on a RWStructuredBuffer, and ‹name› is ‹type›: …` / `‹name› is a list already: say how many it holds, [Buffer(Count = 64)]` | Declare a [buffer](material-shaders.md#buffers) as the message has it. |
+| `A buffer holds numbers, vectors, matrices and structs of those, and ‹type› is not kept: use an int, 1 for true` | Keep whole numbers in place of `bool`s. |
+| `The buffers of this ‹shader or effect› take ‹n› MB together, and may take 16 MB: make one shorter` | Keep fewer places, or fewer numbers in each. |
+| `A buffer is a material shader’s or a render effect’s, which keeps it from picture to picture; a node is worked out once` / `[Compute] works out what a material shader or a render effect keeps from picture to picture; a node is worked out once` | In a node, a [pass](../shader-language.md#passes) holds what is worked out before. |
+| `A buffer is written by [Compute] functions, and read by the others. ‹name› writes to one` | Move what writes into a [`[Compute]` function](material-shaders.md#compute). |
+| `Nothing writes to the buffers of this ‹shader or effect›: give it a function that does, …` / `‹name› has nothing to write to: declare a buffer, …` | A buffer and a `[Compute]` function go together. |
+| `Which of ‹name› it is is one whole number, not an int2: of rows of 64, ‹name›[at.y * 64 + at.x]` | Work out one number from the column and the row. |
+| `Count is how many places the function is run for: …` / `‹name› is run for ‹n› places, and may be for 1,048,576` | Write `Count =` as one whole number, or as an `int2` or `int3` of them, that come to no more than that. |
+| `Size runs a function for every pixel of the picture a render effect is drawn over: a shader’s says how many places it is run for, Count = 64` | Write `Count =` in its place. |
+| `‹name› is run for every pixel of a picture, by its Size, or for as many places as it counts, not both` | Leave one of them out. |
+| `‹name› reads ‹pass›, which is drawn after it is run: each has its place as it is written, so put ‹name› below ‹pass›` | Do so: a [`[Compute]` function of an effect](render-effects.md#compute) reads the passes above it. |
+| `‹name› is written after ‹pass›, the [Output], with which the effect is done: put it above` | Move the function up. |
+| `A [Compute] function takes the place it is run for, and ‹name› is an int2: void ‹name›(int index)` / `A [Compute] function gives nothing, and writes to a buffer: …` | It takes an `int` for one count, and an `int2` or an `int3` for two or three. It is `void`. |
+| `‹name› is run for the whole shader, not for a pass: put it outside every [Pass]` | Move the function out of the braces. |
+| `A [Compute] function is run for the whole shader, and has no surface to read: it reads its settings, its textures, Camera, Time and Step. ‹name› does` | It reads `Point`, `Vertex`, `Object`, a map or a light, itself or in a function it calls. |
+| `A [Fragment] function is run for a picture, not for a step: Step is for a [Compute] function. ‹name› does` (the same is said of a `[Vertex]` function) | Elsewhere there is `Time`. |
+| `Steps is how many steps are run before the first picture: a whole number from 0 to 600, not ‹n›` / `Steps is how often the [Compute] functions run at each step are run before the first picture, and there are none` | Write one in that range, for a shader with a `[Compute]` function run at each step. |
+| `InterlockedAdd changes a place of a buffer, as in InterlockedAdd(Hits[i], 1)` / `‹name› is added to in one go, by an Interlocked function, which is for an int or a uint: it holds ‹type›` | Hand it a place of a buffer of `int` or `uint`. A `float` can be kept as a whole number of thousandths. |
+| `Another point may change this at the same time, as Interlocked functions are used on it: write InterlockedAdd in place of +=` | Do so. A plain `=` is allowed. |
+| `Wave functions ask of the places a [Compute] function is run for side by side: they are for one of those` / `‹name› is for a [Compute] function, of a material shader or a render effect` | Move the call into one. A node has none. |
+| `A source is a [Shader] or a [Node], not both` / `A source is a [Shader] or an [Effect], not both` | Keep the one it is. |
+| `‹name› could do the work of ‹n› image reads at one point, and may do 256, …` | A shader is asked about every point in every frame. Shorten its loops, or lower the top of the setting they end on. |
+| `[Fragment] is a material shader’s; head the source [Shader("Name")]` / `[Texture] is a material shader’s; a node or an effect takes an image as [Input("Name")] Texture2D<float4> Name;` | Said of a node or an effect with a `[Map]`, a `[Fragment]`, a `[Vertex]` or a `[Texture]`. |
+| `A pass with a { } of its own is a material shader’s; here a pass is a function: …` | In a node or an effect, put `[Pass]` before the function. |
 
 ## While the node runs {#while-the-node-runs}
 

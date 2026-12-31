@@ -86,9 +86,10 @@ A plugin has a copy of the project, kept up to date as the project changes. So r
 | --- | --- |
 | `project.openMaterial` | The material or subgraph that is open, or `null` |
 | `project.materials`, `project.subgraphs` | All there are, whatever folder they are in |
+| `project.shaderSubgraphs` | The [shader subgraphs](./subgraphs-and-structures.md#shader-subgraphs). They are built in the editor's graph: a plugin can list, name and remove them |
 | `project.textures`, `project.vectorImages`, `project.fonts`, `project.modelFiles`, `project.luts`, `project.iesProfiles` | The imported files. Their `settings` are their import settings |
-| `project.customNodes`, `project.renderEffects`, `project.materialShaders`, `project.sharedCode`, `project.profiles` | A custom node, a render effect, a material shader and shared code each have their `source`; a profile its `target`, the `inputs` and `outputs` it adds, and in its `settings` the `parent` it is under |
-| `project.packages` | The packages, each with its `folders`; a folder has `folders`, `materials` and `subgraphs`, and `contents`, which is everything in it |
+| `project.customNodes`, `project.renderEffects`, `project.materialShaders`, `project.sharedCode`, `project.profiles` | A custom node, a render effect, a material shader and shared code each have their `source`; a profile its `target`, the `inputs` and `outputs` it adds, and in its `settings` the `parent` it is under, `'shader'` for a profile of a material shader, which is then its `shader` |
+| `project.packages` | The packages, each with its `folders`; a folder has `folders`, `materials`, `subgraphs` and `shaderSubgraphs`, and `contents`, which is everything in it |
 | `project.openScene`, `project.scenes` | A scene has `cameras`, `environments`, `models`, `lightGroups`, `lights`, `probeVolumes`, `reflectionProbes` and `groups`. A model, camera, light, probe volume, reflection probe or group is put in a group by its setting `inGroup`: the group's `id`, or `null` for none |
 | `project.renderProfiles` | The render profiles |
 | `project.picked` | What is picked in the Explorer or a 3D View |
@@ -208,7 +209,7 @@ And what a plugin made is added to the project so. Each is a step of undo, or pa
 | --- | --- |
 | `await project.importFile('Bark.png', bytes)` | Imports a file, as if it was dropped on the Explorer. Its ending says what it is |
 | `await project.addTexture('Dots', { width, height, data })` | Adds pixels as a texture. A `Uint8Array`, 0 to 255, is kept as a PNG; a `Float32Array` as an OpenEXR file, whose numbers are light. What a 2D canvas gives by `getImageData` can be given as it is |
-| `await project.addModelFile('Rock', { positions, triangles })` | Adds a model of vertices and triangles, as `geometry()` gives them. Normals left out are calculated |
+| `await project.addModelFile('Rock', { positions, triangles })` | Adds a model of vertices and triangles, as `geometry()` gives them, or as [shapes](#shapes) do. Normals left out are calculated |
 
 Each takes a folder last, to put it in: `project.importFile('Bark.png', bytes, folder)`.
 
@@ -232,6 +233,66 @@ command('Dots', async () => {
 ```
 
 A model file is seen once a scene shows it: `edit('Show it', () => project.openScene.models.add('Rock', { model: file.id }))`.
+
+## Shapes made in code {#shapes}
+
+`shapes` makes models without working out each vertex. A shape is made in meters, Y up, about the origin, and `model()` gives the arrays `addModelFile` and `setGeometry` take:
+
+```text
+import { command, project, shapes } from '@sstmf/plugin';
+
+command('Table', async () => {
+  const top = shapes.box(1.6, 0.05, 0.9).bevelled(0.01, { steps: 3 }).moved(0, 0.725, 0).inSlot('Wood');
+  const leg = shapes.cylinder(0.03, 0.7, { topRadius: 0.04 }).inSlot('Steel');
+  const legs = [-0.7, 0.7].flatMap((x) => [-0.35, 0.35].map((z) => leg.moved(x, 0.35, z)));
+  await project.addModelFile('Table', top.joined(...legs).model());
+});
+```
+
+| Call | What it makes |
+| --- | --- |
+| `shapes.box(width, height, depth)` | A box |
+| `shapes.plane(width, depth, { parts })` | A flat sheet that faces up, in as many faces as `parts` says |
+| `shapes.cylinder(radius, height, { sides, topRadius, open })` | A cylinder that stands up; a cone where `topRadius` is 0 |
+| `shapes.sphere(radius, { sides, rings })` | A sphere |
+| `shapes.tube(points, radius, { sides, pieces, closed })` | A tube along a smooth curve through points |
+| `shapes.extruded(outline, depth, { holes })` | A flat outline, a list of `[x, y]`, given a depth |
+| `shapes.from(await modelFile.geometry())` | The shape of a model in the project |
+
+And what is done with one. Nothing changes a shape: each call gives a new one, so one can be used many times.
+
+| Call | What it gives |
+| --- | --- |
+| `moved(x, y, z)`, `turned(x, y, z)`, `scaled(x, y, z)` | The shape elsewhere, turned in degrees, or larger |
+| `joined(…)` | Several shapes as one, each as it is |
+| `united(other)`, `cutBy(other)`, `sharedWith(other)` | All that two shapes take up, the first without the second, or what both take up, as one closed surface |
+| `bevelled(width, { steps, sharpAbove })` | Its sharp edges cut off, or rounded with more `steps` |
+| `welded(distance)`, `smoothed(degrees)` | Points near each other made one; faces that meet at `degrees` or less lit as round |
+| `uvFromSides(size)` | UVs laid out anew from the side each face looks to, an image `size` meters wide |
+| `inSlot(name)`, `inMesh(name)` | Its faces in a material slot, or in a mesh |
+
+Two shapes to be united, cut or shared have to be closed, with no edge open. All but `shapes.plane` and an `open` cylinder are. A hole through a box, for example, is `shapes.box(1).cutBy(shapes.cylinder(0.3, 2))`: the faces the cut makes keep the material slot of what cut them. The page [Shapes](../reference/plugins/shapes.md) has every setting.
+
+## Models with settings {#makers}
+
+A command makes a model once. `modelMaker` adds a kind of model with settings of its own, which stay with it:
+
+```text
+import { modelMaker, shapes } from '@sstmf/plugin';
+
+modelMaker('Staircase', {
+  steps: { value: 12, min: 2, max: 60, whole: true },
+  width: { value: 1, min: 0.5, max: 4 },
+  rise: { value: 0.17, min: 0.1, max: 0.25 },
+}, ({ steps, width, rise }) => {
+  const step = (at: number) => shapes.box(width, rise * (at + 1), 0.28).moved(0, (rise * (at + 1)) / 2, at * -0.28);
+  return shapes.joined(step(0), ...Array.from({ length: steps - 1 }, (_, at) => step(at + 1)));
+}, { about: 'A straight flight of steps' });
+```
+
+The user finds **Staircase** in the **New** menu of a package and of its Models folder, and in **New model** of a scene. Its settings are in [Properties](../reference/properties/model-import.md#making), and the function is run for each change, with a drag as one step of undo. While it works on one value, the values the user drags past are left out. The settings are written as those of a [command](#command-settings) are.
+
+It needs no permission: it is given numbers and gives a shape. A plugin that `waits` can add makers. The project keeps the shape beside the settings, so it opens without the plugin, and nothing is made again until the user changes a setting. A command can add one too, with the permission to change the project: `const stairs = modelMaker(…); await stairs.add({ steps: 20 })`.
 
 ## What the editor makes {#jobs}
 
@@ -516,7 +577,7 @@ A plugin can bring files for the editor to offer while it runs. They need no cod
 
 | Folder | What it holds |
 | --- | --- |
-| `code` | What is written in the editor's own language, a file for each: custom nodes in `.sstmfcn` files, [render effects](../reference/shader-language/render-effects.md) in `.sstmfre` files and [material shaders](../reference/shader-language/material-shaders.md) in `.sstmfsl` files, and the [code they share](../reference/shader-language/sharing-code.md) in `.sstmfsc` files. Nodes are in the node menu under **Custom**, in a group with the plugin's name; effects and shaders are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, with the shared code it includes, so the project opens without the plugin. A render effect [written in WGSL](../reference/shader-language/render-effects.md#wgsl) can be a `.wgsl` file here, and needs the permission `wgsl` |
+| `code` | What is written in the editor's own language, a file for each: custom nodes in `.sstmfmcn` files, [render effects](../reference/shader-language/render-effects.md) in `.sstmfre` files and [material shaders](../reference/shader-language/material-shaders.md) in `.sstmfsl` files, and the [code they share](../reference/shader-language/sharing-code.md) in `.sstmfsc` files. Nodes are in the node menu under **Custom**, in a group with the plugin's name; effects and shaders are offered where one is chosen in Properties, under the plugin's name. Using any of them puts a copy in the project, with the shared code it includes, so the project opens without the plugin. A render effect [written in WGSL](../reference/shader-language/render-effects.md#wgsl) can be a `.wgsl` file here, and needs the permission `wgsl` |
 | `export-presets` | Presets for the **Engine** list of the Bake dialog, in `.json` files as a studio writes them (see [Preset files](../reference/studio-pipeline.md#preset-files)) |
 
 Your code can add such a node by its name, as any other: `material.nodes.add('Glow')`. A render effect and a material shader go by the names of their files:
@@ -524,7 +585,8 @@ Your code can add such a node by its name, as any other: `material.nodes.add('Gl
 ```ts
 command('Foggy steps', () =>
   edit('Foggy steps', () => {
-    project.openMaterial?.set({ shader: { id: 'Steps', settings: {} } });
+    const stepped = project.addProfile('Stepped', { parent: 'shader', shader: 'Steps' });
+    for (const output of project.openMaterial?.nodes.ofType('material-output') ?? []) output.settings.profile = stepped.id;
     project.renderProfiles.add('Foggy', { effects: [{ shader: 'Haze', enabled: true, settings: { Amount: 0.3 } }] });
   }),
 );

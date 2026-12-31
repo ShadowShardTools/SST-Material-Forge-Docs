@@ -28,7 +28,7 @@ Every way of using an asset copies it into the project first. What the project h
 
 | To | Do this |
 | --- | --- |
-| Add it to the project | Double-click it, press <kbd>Enter</kbd> on it, or right-click it and choose **Add to project**. It goes into its folder of the package of what is picked in the Explorer — a texture into **Resources › Textures**, a custom node into **Custom Nodes**, a render effect into **Render Effects**, a material shader into **Material Shaders**, shared code into **Shared Code**, a package beside the project's own |
+| Add it to the project | Double-click it, press <kbd>Enter</kbd> on it, or right-click it and choose **Add to project**. It goes into its folder of the package of what is picked in the Explorer — a texture into **Resources › Textures**, a custom node into **Custom Nodes**, a render effect into **Render Effects**, a shader subgraph into **Shader Subgraphs**, a material shader into **Material Shaders**, shared code into **Shared Code**, a package beside the project's own |
 | Take one material out of a package | Double-click the package to open it, then use the material in it as any asset: it comes with the subgraphs, custom nodes, textures and profile it uses, into a package you have, and nothing else of its own package does. Subgraphs, profiles and prefabs are taken the same way |
 | Add it and use it in the graph | Drag it onto the graph: see [Kinds of asset](../reference/panels/asset-library.md#kinds) for what each kind becomes. A model dropped on a node that takes a model — a Model Bake, a UV node — sets that node's model instead |
 | Put it in a particular folder or package | Drag it onto that folder, or that package, in the Explorer |
@@ -47,7 +47,7 @@ Every way of using an asset copies it into the project first. What the project h
 
 ## Update what came from the library {#newer}
 
-A project remembers which of its packages, materials, subgraphs, profiles and prefabs came from the library, or were saved there. When the library has a newer version of one:
+A project remembers which of its packages, materials, subgraphs, profiles, prefabs, render effects built from nodes and shader subgraphs came from the library, or were saved there. When the library has a newer version of one:
 
 - **You are told as the project opens**, or as the library changes: a notice names what is newer, with **Update**, or **Update all**. Closed, it does not come back for that version.
 - **The Explorer says so** for as long as it is true: *newer in library* beside the row, and **Update from Asset Library** in its menu.
@@ -66,12 +66,13 @@ Whatever comes in goes into the folder shown or the one you drop it on, or — w
 | A whole folder on your computer | Drop it on the panel, or right-click a folder's empty space → **Import folder…** | A folder of the same name, with the folders inside it and every file the library holds |
 | The library's own folder (desktop) | Copy files into it with your file manager. The panel shows them a moment later | The files themselves |
 | Anything in the Explorer | Drag its row onto the folder of the library it should go in | As the rows below say; those say how to keep it at the top of your Library |
-| A package, material, subgraph or profile in the Explorer | Right-click it → **Save to Asset Library** | A package file, `.sstmfpkg`, named after it, with everything it uses: the subgraphs and custom nodes its nodes are, and the textures, drawings and fonts they read. One that uses nothing else is listed as itself, a material, subgraph or profile; one that does is a package, which opens to show it (see [Packages](../reference/panels/asset-library.md#packages)). Added back, in this project or another, it works as it did |
-| Something that is in the library already | Right-click it in the Explorer → **Update in Asset Library** | In place of the asset it came from, which keeps its folder, tags and notes. **Save to Asset Library as new** makes a second one instead |
+| A package in the Explorer | Right-click it → **Save to Asset Library** | A package file, `.sstmfpkg`, named after it, with everything it holds |
+| A material, subgraph or profile in the Explorer | Right-click it → **Save to Asset Library** | While it uses nothing else of the project, a file of its own kind, named after it: `.sstmfm` for a material with its variants, `.sstmfmsg` for a subgraph, `.sstmfp` for a profile. One that uses anything else is a package file, `.sstmfpkg`, with everything it uses: the subgraphs and custom nodes its nodes are, and the textures, drawings and fonts they read. The package opens to show it (see [Packages](../reference/panels/asset-library.md#packages) and [One thing in a file of its own](../reference/files.md#one-thing)). Added back, in this project or another, it works as it did |
+| Something that is in the library already | Right-click it in the Explorer → **Update in Asset Library** | In place of the asset it came from, which keeps its folder, tags and notes. A material that has come to use a texture since is written as a package in place of its own file, and one that uses nothing any more as a file of its own again; on the desktop the file it was goes to the system's trash. **Save to Asset Library as new** makes a second one instead |
 | A folder of yours in the Explorer | Right-click it → **Save to Asset Library** | A package file holding the folder and everything in it uses |
 | An imported file in the Explorer — an image, vector image, font, model, LUT or IES profile | Right-click it → **Save to Asset Library** | Its file, and beside it its import settings — its **Texture Type**, color space, a model's units and the rest — in a small `.sstmfimport` file of the same name (`Bricks.png.sstmfimport`). Added back, in this project or another, it is read as it was. A LUT has no import settings and is kept alone |
-| A custom node, a render effect, a material shader or shared code | Right-click it in the Explorer → **Save to Asset Library**, or the library button at the top of its Code panel | Its source — `.sstmfcn`, `.sstmfre`, `.sstmfsl` or `.sstmfsc`, with the [shared code it includes](../reference/shader-language/sharing-code.md#files) — at the top of your Library, or over the one of the same kind and name, wherever you have filed it: the menu then says **Update in Asset Library**, beside **Remove from Asset Library** |
-| A render effect [built from nodes](../reference/shader-language/visual-graphs.md) | Right-click it in the Explorer → **Save to Asset Library** | Its graph, a `.sstmfvre` file |
+| A custom node, a render effect, a material shader or shared code | Right-click it in the Explorer → **Save to Asset Library**, or the library button at the top of its Code panel | Its source — `.sstmfmcn`, `.sstmfre`, `.sstmfsl` or `.sstmfsc`, with the [shared code it includes](../reference/shader-language/sharing-code.md#files) — at the top of your Library, or over the one of the same kind and name, wherever you have filed it: the menu then says **Update in Asset Library**, beside **Remove from Asset Library** |
+| A render effect [built from nodes](../reference/shader-language/visual-graphs.md), or a [shader subgraph](./subgraphs-and-structures.md#shader-subgraphs) | Right-click it in the Explorer → **Save to Asset Library** | Its graph, a `.sstmfvre` or `.sstmfssg` file. One that uses shader subgraphs, or shared code in a Code node, is a package file with them in it |
 | One node's output | The Node View's **Save as**, with **Save to** set to **Asset Library** and a folder of yours (see [Save as](../reference/dialogs/save-as.md)) | The rendered image, in the format chosen |
 | A theme | **Save to library** on **Settings → Appearance** | A `.sstmftheme` file in a **Themes** folder of your Library, made the first time (see [Theme the app](./theme-the-app.md)) |
 | A plugin (desktop) | **Save to asset library** under it on **Settings → Plugins** | A `.zip` file in a **Plugins** folder of your Library, in place of the same plugin saved there before. In a [shared library](./asset-libraries-on-disk.md) everyone who uses it can install it from there |
@@ -89,10 +90,12 @@ Saving a package to the library is shown in the status bar as it goes, and a not
 A material is shown by a picture of it on a sphere — in the library, and in the windows that choose a material. Making one means working the material out, so it is done only when you ask:
 
 - **In the project**, right-click a material → **Make picture**. It is saved with the project, and goes with the material to the library.
-- **In the library**, right-click a material, a package or several of them → **Make picture**. It works for what is in your Library, or in another that is not read-only; nothing is added to the project.
-- **Without asking**, a material saved to the library while the 3D View's scene wears it alone, or a package saved while the view shows one of its materials, takes the view's picture.
+- **In the library**, right-click a material, a package or several of them → **Make picture**. A package's materials are each pictured, and so are a material's [variants](./material-settings-and-presets.md#variants); the package itself keeps its icon. It works for what is in your Library, or in another that is not read-only; nothing is added to the project.
+- **Without asking**, a material saved to the library while the 3D View's scene wears it alone takes the view's picture.
 
 A picture is not made again when the material changes: choose **Make picture** again.
+
+A **material shader** in the library is pictured in the same way, when you ask, on a sphere it draws. A **render effect** needs no asking: its tile shows what it makes of a small scene.
 
 ## Organise the library {#organise}
 
@@ -146,8 +149,9 @@ The search looks only inside the folder shown, and only at names, tags and notes
 ### A thumbnail is an icon {#a-thumbnail-is-an-icon}
 
 - **A custom node** is always pictured by its icon.
-- **A material**, or a package of materials, has a picture once one was made: right-click it → **Make picture** (see [Pictures of materials](#pictures)). In Built-in or a read-only library none can be kept.
-- **A subgraph or profile** is always pictured by its icon.
+- **A package** is always pictured by its icon: open it to see the pictures of what it holds.
+- **A material** has a picture once one was made: right-click it → **Make picture** (see [Pictures of materials](#pictures)). In Built-in or a read-only library none can be kept.
+- **A subgraph, shader subgraph or profile** is always pictured by its icon.
 - **A model** too large to read for a picture, or one that could not be drawn within a minute, is shown by its icon, and is not tried again until its file changes — so a model that once stopped the editor is not tried again. See [Thumbnails](../reference/panels/asset-library.md#thumbnails) for the sizes.
 - **A damaged file**, or one the editor cannot read, has no picture. Double-click it: if it cannot be added either, the notice says why.
 

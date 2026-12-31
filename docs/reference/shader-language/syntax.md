@@ -27,7 +27,7 @@ Spaces, tabs and line breaks separate words and are otherwise ignored. Comments 
 
 ### Lines that start with `#` {#directives}
 
-`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else` and `#endif`, each on a line of its own, leave out code by how the source's [keywords](keywords.md) are set. A `\` at the end of a line carries it on to the next. Any other `#` line is an error: use a `static const` for a value and a function for a piece of code.
+`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else` and `#endif`, each on a line of its own, leave out code by how the source's [keywords](keywords.md) are set. A `\` at the end of a line carries it on to the next. `#define`, `#undef` and `#include` are in [Sharing code](sharing-code.md). `#error` and `#warning` say the rest of their line as an error or a warning of the source where they are let in: `#error Pick a quality`. Any other `#` line is an error.
 
 ### Names {#names}
 
@@ -76,19 +76,23 @@ Attributes come first, before `static`, `const` or the type. An attribute the la
 | --- | --- | --- |
 | `Node` | any declaration, or on its own | Name; `Category =`, `Description =` |
 | `Effect` | nothing — it heads the source of a [render effect](render-effects.md) | Name; `Over =` or `InPlaceOf =`, `Description =` |
-| `Shader` | nothing — it heads the source of a [material shader](material-shaders.md) | Name; `Description =` |
-| `Channel` | a `float`–`float4` global of a material shader: a [map of its own](material-shaders.md#channels) | Label; `Default =` |
-| `Light` | the function of a material shader that gives what a [light adds](material-shaders.md#reading) | — |
-| `Ambient` | the function of a material shader that answers the [light from all round](material-shaders.md#ambient); it can be left out | — |
-| `Surface` | the function of a material shader that [changes the maps](material-shaders.md#surface) before they are lit | — |
+| `Shader` | nothing — it heads the source of a [material shader](material-shaders.md) | Name; `Description =`, and for one with no `Pass` [`Blend =`, `Writes =`, `Sides =`, `Shadow =`, `Hides =`, `Marks =`, `Where =`, `Except =`](material-shaders.md#heading) |
+| `Map` | a `float`–`float4` global of a material shader: a [map](material-shaders.md#maps) the material's nodes make | Label; `Holds =`, `As =`, `When =` |
+| `Texture` | a `Texture2D` global of a material shader, or one of [another shape](material-shaders.md#texture-shapes): a [picture of the project](material-shaders.md#textures) | Label; `Default =`, `Edges =`, `Filter =`, `Holds =`, `Columns =`, `Rows =`, `Group =`, `When =` |
+| `Fragment` | the function of a material shader that [gives the color of a point](material-shaders.md#reading) | — |
+| `Vertex` | the function of a material shader that [moves the mesh](material-shaders.md#vertex) and [hands numbers on](material-shaders.md#handing-on) | `Reach =`, which one that moves it must give |
+| `Buffer` | a `RWStructuredBuffer` global of a [material shader](material-shaders.md#keeping) or a [render effect](render-effects.md#keeping): a list it keeps from picture to picture | `Count =` |
+| `Compute` | the function that writes to the buffers of a [material shader](material-shaders.md#compute) or a [render effect](render-effects.md#compute) | `Count =`, `Size =` (an effect's), `At =` |
 | `Category`, `Description` | any declaration, or on its own | The text |
 | `Input` | a `Texture2D` global, or a structure global | Label; `Default =` |
-| `Param` | a `float`, `int`, `uint` or `float2`–`float4` global | Label, minimum, maximum; `Min =`, `Max =`, `Step =`, `Group =`, `Hidden =` |
-| `Color` | a `float3` or `float4` global | Label; `Group =`, `Hidden =` |
-| `Toggle` | a `bool` global | Label; `Group =`, `Hidden =` |
-| `Option` | an `int` global | Label, then two or more choices; `Group =`, `Hidden =` |
+| `Param` | a `float`, `int`, `uint` or `float2`–`float4` global | Label, minimum, maximum; `Min =`, `Max =`, `Step =`, `Group =`, `Hidden =`, `When =` |
+| `Color` | a `float3` or `float4` global | Label; `Group =`, `Hidden =`, `When =` |
+| `Toggle` | a `bool` global | Label; `Group =`, `Hidden =`, `When =` |
+| `Option` | an `int` global | Label, then two or more choices; `Group =`, `Hidden =`, `When =` |
 | `Output` | a function taking `float2 uv`, or a structure global | Label, or a structure's field: `Output(Wear.Edges)` |
 | `Pass` | a function taking `float2 uv` | `Repeat =`, `From =` |
+| `Pass` | in a material shader, braces with a [pass's functions](material-shaders.md#passes) in them | Name; `Blend =`, `Writes =`, `Sides =`, `Shadow =`, `Depth =`, `Hides =`, `Marks =`, `Where =`, `Except =` |
+| `Memory` | a list the passes of a [render effect written in WGSL](render-effects.md#wgsl) share | How many it holds |
 | `Field` | a field of a structure | The name it is shown by |
 
 `[Node("Name", Category = "…", Description = "…")]` names the node, the heading it is listed under inside **Custom** in the node menu, and the text shown when you point at it. Each part is optional, and `[Category("…")]` and `[Description("…")]` set one part alone. Without a name, the node is called by its entry in the Explorer. Put these attributes before any declaration — an input, a setting, a function, a `struct` — or alone on a line.
@@ -107,7 +111,7 @@ An input is a `Texture2D` global: `Texture2D<float>` gives a grayscale port, `<f
 
 ### Settings {#settings}
 
-A global marked `[Param]`, `[Color]`, `[Toggle]`, `[Option]` or `[Keyword]` is a setting: a control in the node's Properties, read by the code as a value it cannot change. The value after `=` is the starting value; it must be a number written out, a `static const` declared above, or arithmetic on those — or, for a vector or color, a constructor of such numbers (`float3(1, 0.5, 0)`) or one number for every component.
+A global marked `[Param]`, `[Color]`, `[Gradient]`, `[Curve]`, `[Toggle]`, `[Option]` or `[Keyword]` is a setting: a control in the node's Properties, read by the code as a value it cannot change. The value after `=` is the starting value; it must be a number written out, a `static const` declared above, or arithmetic on those — or, for a vector or color, a constructor of such numbers (`float3(1, 0.5, 0)`) or one number for every component.
 
 | Attribute | Type | Control | Left out |
 | --- | --- | --- | --- |
@@ -115,6 +119,8 @@ A global marked `[Param]`, `[Color]`, `[Toggle]`, `[Option]` or `[Keyword]` is a
 | `[Param("Label", min, max)]` | `int`, `uint` | A whole-number slider. | Value 0; range from the smaller of 0 and the value to the larger of 10 and the value. |
 | `[Param("Label", min, max)]` | `float2`, `float3`, `float4` | A slider per component, labelled *Label X*, *Label Y*…, grouped under the label. | Value 0 in each; range from the smaller of 0 and the smallest component to the larger of 1 and the largest. |
 | `[Color("Label")]` | `float3`, `float4` | A color picker; a `float4` adds a *Label Alpha* slider from 0 to 1. | White, alpha 1. |
+| `[Gradient("Label", place, color, …)]` | `Gradient` | A gradient, edited stop by stop (see [Gradients and curves](#drawn)). | Black to white. |
+| `[Curve("Label", point, point, …)]` | `Curve` | A curve, drawn through its points. | A straight line from 0 up to 1. |
 | `[Toggle("Label")]` | `bool` | A checkbox. | Off. |
 | `[Option("Label", "First", "Second", …)]` | `int` | A dropdown. The code reads the chosen one's place, from 0. | The first choice. |
 | `[Keyword("Label")]` | `bool` | A checkbox the source is compiled again for, so that `#if` can leave code out (see [Keywords](keywords.md)). | Off. |
@@ -123,10 +129,61 @@ A global marked `[Param]`, `[Color]`, `[Toggle]`, `[Option]` or `[Keyword]` is a
 - `Min =` and `Max =` can stand in for the second and third arguments of `[Param]`. A range whose maximum is not above its minimum is an error.
 - `Group = "Heading"` lists the setting under that heading in Properties; a vector's sliders go there too.
 - `Hidden = true` keeps the setting out of Properties: the code reads its value, and changing that in the code builds nothing for the graphics card again.
+- `When =` shows the setting only while another is set a certain way (see [Settings that show others](#when)).
 - An `[Option]` needs at least two choices; a starting value past them is held to the last.
 - A setting is held to its range whatever sets it: dragging, typing, or an input wired to it (any setting can be exposed and set by a material's input — see [Material settings and presets](../../how-to/material-settings-and-presets.md)). Loops counted against a setting's maximum rely on that (see [The loop budget](limits.md#loop-budget)).
 
 Settings and ports are known by their names in the code; the labels are only what the node shows.
+
+### Gradients and curves {#drawn}
+
+A `Gradient` turns a number from 0 to 1 into a color, and a `Curve` turns one into another number. Both are drawn in Properties and read with `At`:
+
+```hlsl
+[Node("Heat", Category = "Color", Description = "Colors an image by its brightness.")]
+
+[Input("Source")] Texture2D<float> Source;
+[Gradient("Colors", 0, float3(0.05, 0, 0.1), 0.5, float3(0.8, 0.1, 0), 1, float3(1, 0.9, 0.4), Blend = "Smooth")] Gradient Colors;
+[Curve("Contrast", float2(0, 0), float2(0.4, 0.2), float2(1, 1))] Curve Contrast;
+
+[Output("Out")] float4 Main(float2 uv) {
+    float brightness = Contrast.At(Source.Sample(uv));
+    return Colors.At(brightness);
+}
+```
+
+- `Colors.At(t)` is a `float4`: the color as the picker shows it, and its alpha. `Contrast.At(x)` is a `float`. Outside 0 to 1, a gradient stays the color of its end, and a curve goes on as steeply as it ends: write `saturate(x)` to hold it.
+- What one starts as is said in its attribute and not after an `=`. A gradient takes a place from 0 to 1 and a color, a `float3` or a `float4`, for each stop. A curve takes a `float2` for each point, each further right than the last, the first at 0 and the last at 1.
+- `Blend =` says how a gradient goes from one stop to the next, which the person can change: `"Linear"`, `"Smooth"`, `"Constant"` or `"Spline"`.
+- The code reads up to **12** stops and **16** points. A gradient given more stops in Properties is read at 12 places spread along it.
+- Any function of the source reads one by its own name, as `Colors` is read above. It cannot be a parameter, a variable or a field of a struct.
+- Either can take `Group =`, `Hidden =` and `When =`. A material's input cannot set them, and a render effect written in the graphics card's own language cannot have them.
+
+A `[Texture]` or an `[Input]` read across does the same with a picture, and is the way to use a ramp painted elsewhere.
+
+### Settings that show others {#when}
+
+`When =` names what a setting needs in order to matter. Until that is so, its row is not in Properties; once it is, the row stands set in under the setting it belongs to:
+
+```hlsl shader
+[Shader("Trim", Description = "A colored rim, plain or in bands.")]
+
+[Toggle("Rim")] bool Rim = true;
+[Color("Rim Color", When = Rim)] float3 RimColor = float3(1, 0.4, 0.1);
+[Option("Rim Shape", "Smooth", "Bands", When = Rim)] int RimShape = 0;
+[Param("Bands", 2, 8, When = RimShape == "Bands")] int Bands = 3;
+
+[Fragment] float3 Trim() {
+    float away = 1 - saturate(dot(Point.Normal, Point.ToCamera));
+    if (RimShape == 1) away = floor(away * Bands) / Bands;
+    return simplePbrLight(lerp(0.5, RimColor, Rim ? away : 0), 0.6, 0, Point.Normal);
+}
+```
+
+- The condition is written as [an `#if`'s](keywords.md#if) is, and asks of one `[Toggle]`, `[Option]` or `[Keyword]`, anywhere in the source: `Rim`, `!Rim`, `RimShape == "Bands"`, `Mode == 0 || Mode == 2`.
+- What hides a setting hides those under it: with **Rim** off, **Bands** is hidden too, whatever **Rim Shape** is set to.
+- It hides a row and nothing more. The code still reads the setting as it is set, and the value is there when the row is back. To leave the code out as well, use a [keyword](keywords.md) and `#if`.
+- A keyword that is `Global` is set in the render profile and not beside the others, so `When` cannot ask of one; put the setting between `#if` and `#endif`.
 
 ### Constants {#constants}
 
@@ -141,6 +198,29 @@ A `static const` (or a plain `const`) global is worked out before the node runs.
 
 Every other global is an error: a variable shared by all pixels has no meaning on a GPU, where every pixel runs at once. `static` and `uniform` alone do not make a global a constant.
 
+### Enums {#enums}
+
+```hlsl
+enum Shape { Round, Square, Diamond };
+
+[Option("Shape")] Shape Kind = Round;
+
+[Output("Out")] float Main(float2 uv)
+{
+    float2 p = abs(uv - 0.5);
+    switch (Kind)
+    {
+        case Round: return step(length(p), 0.4);
+        case Square: return step(max(p.x, p.y), 0.4);
+        default: return step(p.x + p.y, 0.4);
+    }
+}
+```
+
+An `enum` gives names to whole numbers: 0, 1, 2 and on, or from the number one is given (`Square = 4`). Each is a constant, read as `Round` or as `Shape::Round`, and the enum's own name is a type, an `int`. After `enum class`, the constants are read by the longer name only, so two enums can have some alike. `enum Shape : uint` makes them `uint`s.
+
+A setting of an enum, marked `[Option]`, offers its constants as the choices, in words: `RoundCorners` is shown as **Round Corners**. They must then count from 0.
+
 ### Structs {#structs}
 
 ```hlsl part
@@ -151,7 +231,31 @@ struct Gradient
 };
 ```
 
-A `struct` groups values under one name. Fields can be numbers, vectors, matrices, arrays and other structs — not textures; several fields of one type can share a line. The `;` after the closing brace is optional. Declare a struct above the code that uses it. A struct is used like any type: in variables, as a parameter or result of a function, and in other structs (see [Structs](types.md#structs)).
+A `struct` groups values under one name. Fields can be numbers, vectors, matrices, arrays and other structs — not textures; several fields of one type can share a line. `linear`, `nointerpolation` and `noperspective` before a field matter for a `struct` a material shader's `[Vertex]` [hands on](material-shaders.md#handing-on), and nowhere else; an HLSL semantic after one is ignored. The `;` after the closing brace is optional. Declare a struct above the code that uses it. A struct is used like any type: in variables, as a parameter or result of a function, and in other structs (see [Structs](types.md#structs)).
+
+#### Functions in a struct {#methods}
+
+```hlsl part
+struct Ring
+{
+    float2 middle;
+    float radius;
+
+    float Distance(float2 p) { return abs(length(p - middle) - radius); }
+    void Grow(float by) { radius += by; }
+    static Ring Unit() { Ring made = { float2(0.5, 0.5), 0.25 }; return made; }
+};
+
+float rings(float2 uv)
+{
+    Ring ring = Ring::Unit();
+    float near = ring.Distance(uv);
+    ring.Grow(0.1);
+    return min(near, ring.Distance(uv));
+}
+```
+
+A function written in a `struct` is called on a value of it: `ring.Distance(uv)`. In it the fields and the other functions go by their own names, and `this` is the value itself. One that changes a field changes the variable it is called on, which must then be something that can be assigned to. One headed `static` is of the type and not of a value: `Ring::Unit()`. A name a texture is read by, such as `Sample` or `Load`, is refused.
 
 A `struct` whose fields are all `Texture2D` is a different thing, a structure: several images on one wire, for a node's inputs and outputs only. See [Structures](#structures), below.
 
@@ -171,6 +275,17 @@ A function is a return type, a name, parameters in parentheses and a body in bra
 - **Overloads**: several functions can share a name if their parameters differ. A call picks the one its arguments fit best (see [Calls](#calls)).
 - **No recursion**: a function that calls itself, directly or through others, is an error.
 - **Names**: a function cannot have the name of a type, `half` among them, as calling it would make a value of the type. One with the name of a built-in function is used in its place.
+
+#### Parameters a call may leave out {#left-out-parameters}
+
+```hlsl part
+[Param("Softness", 0, 0.5)] float Softness = 0.02;
+
+float disc(float2 p, float radius = 0.4, float edge = Softness) { return smoothstep(radius + edge, radius, length(p - 0.5)); }
+float two(float2 uv) { return disc(uv) - disc(uv, 0.2); }
+```
+
+`float radius = 0.4` is what the parameter is where a call leaves it out: a sum of numbers, constants and settings, that calls no function of yours. Only the last parameters can have one, and none that is `out` or `inout`.
 
 #### Parameters that are set {#out}
 
@@ -193,9 +308,61 @@ float spiral(float2 uv)
 - What is given for one is something that can be assigned to: a variable, a `struct`'s field, an array's element, a component or a swizzle (`c.rg`). Another kind of number is converted on the way in and on the way out.
 - One variable cannot be given to two such parameters of one call.
 - In the condition of an `if` or a loop, only a whole variable of exactly the parameter's type can be given. For anything else, make the call in a statement before.
-- The built-in `sincos` and `modf` set what they are given the same way.
+- The built-in `sincos`, `modf` and `frexp` set what they are given the same way.
 - **What a function reads**: the node's inputs, settings, constants, the passes above the pass that calls it, and the built-in values — by name, like a pass does.
 - A function of yours with the name of a built-in function is used in its place; one with a type's name (`float3`) is not, as that is a constructor.
+
+### Templates {#templates}
+
+```hlsl part
+template<typename T> T blend3(T a, T b, T c, float at)
+{
+    return at < 0.5 ? lerp(a, b, at * 2) : lerp(b, c, at * 2 - 1);
+}
+
+template<typename T, int Count> T average(T values[Count])
+{
+    T sum = (T)0;
+    for (int i = 0; i < Count; i++) sum += values[i];
+    return sum / Count;
+}
+
+template<typename T> struct Range
+{
+    T low, high;
+    T At(float t) { return lerp(low, high, t); }
+};
+
+float3 warm(float t)
+{
+    Range<float3> reds = { float3(0.2, 0, 0), float3(1, 0.4, 0.1) };
+    return blend3(reds.low, reds.At(0.7), float3(1, 1, 0.8), t);
+}
+```
+
+A template is a function or a `struct` written once for many types. `typename T` stands for a type, a number, a vector, a matrix or a `struct`, and `int Count` for a whole number. A function is made for each type it is called with: what the call gives says which, or the call does, `blend3<float3>(a, b, c, t)`. Numbers of two kinds meet as they do on either side of a `+`: a `float3` and a `2` make `T` a `float3`. A `struct` always says what it is made for: `Range<float3>`.
+
+- A mistake in a template is told where it is written, once it is called: before that nothing of it is checked.
+- A function of yours for the very types given goes before one made of a template.
+- A template takes no attribute: an output, a pass or a stage is of one type.
+
+### Namespaces and other names {#namespaces}
+
+```hlsl part
+namespace Shapes
+{
+    static const float EDGE = 0.01;
+    float Disc(float2 p, float radius) { return smoothstep(radius + EDGE, radius, length(p)); }
+}
+
+typedef float2 Place;
+
+float moon(Place uv) { return saturate(Shapes::Disc(uv - 0.5, 0.4) - Shapes::Disc(uv - float2(0.65, 0.4), 0.35)); }
+```
+
+A `namespace` keeps names apart: what is declared in it is read by the longer name outside it, `Shapes::Disc`, and by its own inside. It holds functions, `struct`s, `enum`s, constants and namespaces; inputs, settings, outputs and passes stand outside. `using namespace Shapes;` lets the rest of the source read it all by the shorter names. It is a good heading for [shared code](sharing-code.md), whose names then never meet a source's own.
+
+`typedef float2 Place;`, or `using Place = float2;`, gives a type another name.
 
 ### Passes and outputs {#passes-and-outputs}
 
@@ -213,6 +380,7 @@ A function marked `[Pass]` or `[Output]` is drawn once for every pixel of the no
 - A pass or output reads the inputs and the passes **above** it. Reading one below, or itself, is an error — except a repeating pass reading itself.
 - `[Pass(Repeat = 8)]` draws the pass 8 times, each round reading the last one by its own name. `Repeat` is a whole number, a constant, or the name of an `int` (or `uint`) setting — so the count is a slider; a setting of another kind, such as a `float`, is an error. Its value is rounded and held to 1–256 rounds. `From = Seeds` names a pass above that the first round reads; without it, the first round reads black, alpha 0. `Iteration` is the round being drawn, from 0 (it is 0 in a pass that does not repeat).
 - `[Pass(Repeat = …)]` and `[Output("Label")]` together make a repeating output.
+- `[Pass(Size = "Half")]`, in a render effect only, draws a pass at half the picture's size, or at `"Quarter"` (see [Smaller passes](render-effects.md#pass-size)).
 - A pass's name cannot be shared with another function, an input or a setting.
 
 What is drawn: every pass something reads, every output something downstream reads, and always the first output. Passes that are not outputs are kept as 32-bit floats whatever the graph's precision, so they can carry positions and values far outside 0–1; outputs are kept at the node's precision (see [Resolution and GPU memory](../../concepts/resolution-and-gpu-memory.md)).
@@ -334,7 +502,7 @@ Every pixel's loops share a budget of 4096 rounds, and the compiler refuses a no
 
 ### Return, break and continue {#jumps}
 
-`return value;` ends the function; `return;` ends a `void` one. `break;` leaves the innermost loop or `switch`; `continue;` goes on to the loop's next round. `discard` is an error: every pixel of a node is written, so return the value it should have.
+`return value;` ends the function; `return;` ends a `void` one. `break;` leaves the innermost loop or `switch`; `continue;` goes on to the loop's next round. `discard` is an error: every pixel of a node is written, so return the value it should have. In a [material shader](material-shaders.md#holes) it cuts the surface away.
 
 ## Expressions {#expressions}
 
@@ -381,7 +549,7 @@ Arithmetic on whole numbers written out (`1 << 31`, `0xFF * 3`) is worked out wh
 
 ### Calls {#calls}
 
-A call names a type (a constructor: `float3(uv, 1)`), a function of yours, a built-in function, or a `struct` (its constructor), looked up in that order. Arguments are converted as an assignment would convert them. Among overloads of your own, the call takes the one its arguments fit with the fewest conversions — an exact match first, then one of another kind of number, then a scalar spread over a vector, then a vector cut short. Two that fit equally well are an error: convert an argument to say which.
+A call names a type (a constructor: `float3(uv, 1)`), a function of yours or one made of a [template](#templates) of yours, a built-in function, or a `struct` (its constructor), looked up in that order. Arguments are converted as an assignment would convert them. Among overloads of your own, the call takes the one its arguments fit with the fewest conversions — an exact match first, then one of another kind of number, then a scalar spread over a vector, then a vector cut short. Two that fit equally well are an error: convert an argument to say which.
 
 ```hlsl part error="More than one pick fits these arguments equally well; convert them to say which"
 float pick(int x) { return 1; }
@@ -396,12 +564,12 @@ A `float` fits an `int` and a `uint` equally well: `pick((int)uv.x)` says which.
 
 Each of these is an error (see [Errors and warnings](errors.md)); [Coming from HLSL](coming-from-hlsl.md) says what to write instead of each.
 
-- Every line that starts with `#` but `#if` and its kin, `#define`, `#undef` and `#include`; and `#` and `##` in a `#define`.
-- `discard` and `clip()`: every pixel of a node is written.
-- `ddx`, `ddy` and `fwidth`: read the image one pixel away instead.
+- Every line that starts with `#` but `#if` and its kin, `#define`, `#undef`, `#include`, `#error` and `#warning`; and `#` and `##` in a `#define`.
+- `discard` and `clip()`, but in a [material shader](material-shaders.md#holes): every pixel of a node is written.
+- `ddx`, `ddy` and `fwidth`, but in a [material shader](material-shaders.md#slopes): read the image one pixel away instead.
 - `tex2D` and sampler objects: read a `Texture2D` with `.Sample(uv)`, which takes only the position.
-- Global variables other than inputs, settings and constants.
+- Global variables other than inputs, settings and constants, and the buffers of a [material shader](material-shaders.md#buffers) or a [render effect](render-effects.md#buffers).
 - Recursion.
 - Arrays as a function's result, and arrays with no size. Hand the function an `out` array instead, or return a `struct` that holds one; a missing size has a message saying what to write (see [Reading the code](errors.md#reading-the-code)).
 - Matrices of whole numbers or `bool`s, such as `int3x3`: matrices hold floats.
-- Texture types other than `Texture2D`, and image methods other than the four in [Reading images](functions.md#reading-images).
+- Texture types other than `Texture2D`, but in a [material shader](material-shaders.md#texture-shapes), and image methods other than those in [Reading images](functions.md#reading-images).

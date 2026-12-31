@@ -34,13 +34,17 @@ The view shows light through the camera's render profile — exposure, grading, 
 
 ### The maps look blurry {#blurry}
 
-The view shows a material's maps at most at the **Map limit** of **Settings → 3D View**, and steps them down while the graphics card is short of memory. Raise the limit if the card has room (see [3D View settings](../../settings/3d-view.md)). The material, its exports and its bakes keep their own resolution.
+The view shows a material's maps at most at the **Map limit** of the scene it shows, and steps them down while the graphics card is short of memory. Click the scene in the Explorer and raise its limit in Properties if the card has room (see [Scene](../../properties/scene.md#map-limit)). The material, its exports and its bakes keep their own resolution.
 
 ### A model appears a moment late from behind another {#late-from-behind}
 
-That is **Occlusion culling** guessing from the frames just drawn, as the camera moves fast. Turn it off under **Settings → 3D View** if it bothers you.
+That is **Occlusion culling** guessing from the frames just drawn, as the camera moves fast. Click the scene in the Explorer and turn it off in Properties if it bothers you (see [Scene](../../properties/scene.md#occlusion-culling)).
 
 ## Ray Traced {#ray-traced}
+
+### Black dots or squares that do not go away {#broken-pixels}
+
+A pixel that holds no number shows black, and bloom or anti-aliasing can spread it into a square. Choose **Debug**, then **Broken pixels**, to mark every such pixel and see which pass they come from (see [Finding broken pixels](./shading.md#finding-broken-pixels)). The notice **The Ray Traced picture drops broken samples** is about the same fault, seen by Ray Traced.
 
 ### The picture is noisy {#noisy}
 

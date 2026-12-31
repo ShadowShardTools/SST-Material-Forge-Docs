@@ -73,7 +73,7 @@ Ray Traced only: how far light is followed, and how bright a bounce may come bac
 | Glossy | How many may be glossy: the gloss, the coat, a metal. 0 to 31. Shown when Light Paths is Custom. | 4 |
 | Glass | How many times a path may pass into or through glass. 0 to 256. Shown when Light Paths is Custom. | 12 |
 | Subsurface Depth | How long light wanders under the skin, in wax or marble, before it is let go: Low, Medium or High. Shown when Light Paths is Custom. | Medium |
-| Firefly Clamp | How bright one bounce of light may come back. **Low** clears bright speckles soonest but dulls caustics and highlights a bounce away; **High** is truest, and slowest to settle. | Medium |
+| Firefly Clamp | How bright one bounce of light may come back. **Low** clears bright speckles soonest but dulls caustics and highlights a bounce away; **High** is truer, and slower to settle; **Off** holds nothing back: the picture is as bright as the light is, and a speckle from a small bright light may take thousands of samples to even out. | Medium |
 
 ## Anti-aliasing {#anti-aliasing}
 
@@ -189,7 +189,7 @@ Both renderers blur through the same lens; the raster view gathers the blur at t
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Add | Adds an effect after those the look has: one of the project's, or one of your library's or a plugin's, listed under its name and copied into the project. The same effect can be added twice, each with settings of its own. | — |
+| Add | Adds an effect after those the look has. Drop one on it from the Explorer or the [Asset Library](../panels/asset-library.md), or press its button to choose one: the project's are on the first tab of the window, and your library's and your plugins' on the second, each copied into the project as it is chosen. The same effect can be added twice, each with settings of its own. | — |
 | *An effect's name* | Whether it is drawn. The arrows move it earlier and later, and the bin removes it. | On |
 | WGSL | For an effect [written in WGSL](../shader-language/render-effects.md#allow-wgsl) that you have not allowed: **Allow** has it drawn, in every project on this computer. | Left out |
 | *Its settings* | What the effect's code declares. Shown while it is on. | As its code says |

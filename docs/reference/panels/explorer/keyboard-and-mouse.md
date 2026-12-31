@@ -10,7 +10,7 @@ The Explorer can be used wholly from the keyboard. <kbd>Tab</kbd> into either se
 
 | Gesture | In Scenes | In Packages |
 | --- | --- | --- |
-| Click | Picks the row: its settings in Properties. A scene, its Cameras, Environments, Models or Lights heading, or a folder picks the scene; the 3D Views go on showing what they show. The **Render Profiles** heading shows every look and the cameras shown through each | Picks the row. A material or subgraph also opens in the graph panel you are working in |
+| Click | Picks the row: its settings in Properties. A scene, its Cameras, Environments, Models or Lights heading, or a folder picks the scene; the 3D Views go on showing what they show. The **Render Profiles** heading shows every look and the cameras shown through each | Picks the row. A material, a subgraph, a render effect built from nodes or a shader subgraph also opens in the graph panel you are working in |
 | Click the arrow | Opens or folds the row | The same |
 | Double-click | Opens a scene in the 3D View last worked in; renames anything else that has a name | Renames the row (a package's own folders keep their names) |
 | <kbd>Ctrl</kbd>-click | Adds the row to the rows picked, or takes it out | The same |

@@ -33,6 +33,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 - **Render Image** to any format a map can be written in, as shown or raw (see [Cameras](../concepts/scenes/cameras.md)).
 - **Shading modes** — Wireframe, Solid wireframe, Solid, Rendered and Debug — and gizmos to move, turn and scale what is picked (see [Shading and gizmos](../concepts/scenes/shading-and-gizmos.md)).
 - **HDR output** on HDR displays (see [Display](./settings/display.md)).
+- **Render effects built from nodes**, with shader subgraphs for the parts several effects share (see [Building effects from nodes](./shader-language/visual-graphs.md) and [Shader subgraphs](../how-to/subgraphs-and-structures.md#shader-subgraphs)).
 
 ### Baking {#baking}
 
@@ -46,6 +47,7 @@ The first release of SST Material Forge 2027. A version is written as the year, 
 - **The Console**: what the editor says as you work, and an input line that runs the same commands on the open project (see [Console](./console.md)).
 - **Studio pipeline**: render nodes, studio licences, shared config, runs driven from data, a studio's own export presets, quality checks, reviews, a server that stays warm, and a Python client (see [Studio pipeline](./studio-pipeline.md)).
 - **Projects and packages** that carry their files inside them, or link them on disk, and open at once with their materials and models as last saved (see [Saving, opening and exporting](../how-to/saving-and-exporting.md) and [Files](./files.md)).
+- **One thing in a file of its own**: a material, a subgraph, a profile, a render effect built from nodes or a shader subgraph that uses nothing else is saved and exported as a single file, and as a package once it does. Double-clicked, such a file opens in a new project (see [Files](./files.md#one-thing)).
 - **Recovery** of unsaved work after a crash, and discarded work kept for a week (see [Recovering work](../how-to/recover-work.md)).
 
 ### Customization {#customization}

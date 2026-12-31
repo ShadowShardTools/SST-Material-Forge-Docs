@@ -57,6 +57,10 @@ Depth is shown black near the camera and white far from it. Light is kept before
 
 A texture is lent from pass to pass once nothing needs what it held, so the memory of the lines does not add up to what the view uses.
 
+## Finding what breaks the picture {#finding-what-breaks}
+
+A pass can give out pixels that hold no number, which every pass after it then spreads. The 3D View's Debug channel **Broken pixels** names the first pass that does, by the names used here (see [Finding broken pixels](./3d-view/shading.md#finding-broken-pixels)); click that pass's textures here to look at them.
+
 ## Finding what is slow {#finding-what-is-slow}
 
 1. Turn the view to what is slow, and keep it moving, so frames are drawn at full rate.

@@ -4,7 +4,7 @@ description: The Graph panel at a glance — its header buttons, canvas, Inputs 
 sidebar_position: 1
 ---
 
-The Graph panel is where a material or a subgraph is built — and a [render effect made of nodes](../../shader-language/visual-graphs.md): nodes, the wires between them, and the groups and comments that keep a large graph readable. Each Graph panel shows one graph, its tab titled **Material — *name*** or **Subgraph — *name***. Working in a panel makes its graph the one being edited, so the menus, keys and undo act on it.
+The Graph panel is where a material or a subgraph is built — and a [render effect made of nodes](../../shader-language/visual-graphs.md), or a [shader subgraph](../../../how-to/subgraphs-and-structures.md#shader-subgraphs) for such effects: nodes, the wires between them, and the groups and comments that keep a large graph readable. Each Graph panel shows one graph, its tab titled by what it is: **Material — *name***, **Subgraph — *name***, **Visual render effect — *name*** or **Shader subgraph — *name***. Working in a panel makes its graph the one being edited, so the menus, keys and undo act on it.
 
 ![A Graph panel showing a brick material: the Inputs list down the left, nodes with thumbnails wired into the Output node, the mini map in the bottom right corner and the footer along the foot](/img/guide/graph/graph-panel.png)
 

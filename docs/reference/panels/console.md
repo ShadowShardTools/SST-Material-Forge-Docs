@@ -50,6 +50,7 @@ Every line has one of four levels. The level buttons show and hide them; a line'
 | **Activity** | Work begun — `Saving project: started`, **Verbose** — and finished, with how long it took: `Saving project: finished in 1.3 s`, **Info** |
 | **Custom node** | A custom node's compile messages, as `‹node›, line ‹line›:‹column›: ‹message›`, once its code has not changed for a second; `‹node›: compiles without problems` when a node that had messages has none |
 | **Render effect** | A render effect's compile messages, said as a custom node's are |
+| **Shader subgraph** | What is wrong with a shader subgraph, a piece of render effects built from nodes, said as a render effect's is |
 | **Material shader** | A material shader's compile messages, said as a custom node's are |
 | **Shared code** | The messages of code that others include, said as a custom node's are |
 | **Command** | A line run from the input line — `> export --out maps` — then everything it says, its result last (see [Console commands](../console-commands.md)) |

@@ -38,6 +38,8 @@ The menu offers what the graph being edited can take, and the Nodes panel offers
 - the project's subgraphs under **Subgraphs** and its materials under **Material**: a graph used as a node runs inside this one (see [Subgraphs](../../../how-to/subgraphs-and-structures.md#subgraphs));
 - custom nodes kept in your asset library. Picking one copies it into the project first; one the project already has a copy of is listed once, as the project's.
 
+A render effect built from nodes, or a shader subgraph, is offered [nodes of its own](../../shader-language/visual-nodes.md) instead, and the project's shader subgraphs under **Subgraphs** (see [Shader subgraphs](../../../how-to/subgraphs-and-structures.md#shader-subgraphs)).
+
 It leaves out what would not work here: a node only a subgraph can hold, while a material is open; and the graph being edited itself, or any graph that uses it, since no graph can run inside itself.
 
 ## From a wire {#from-a-wire}
@@ -61,6 +63,7 @@ This is the quickest way to build a chain: drag from the last node's output, typ
 | --- | --- |
 | A texture from the Explorer | A **Constant** of type **Texture** reading it |
 | A material or subgraph from the Explorer | A node that runs it inside this graph. A graph that would run inside itself, directly or through another, is refused: *That graph cannot go here* |
+| A shader subgraph from the Explorer | In a render effect built from nodes, or another shader subgraph: a node of it. In a material or its subgraph it is refused: *A node was not added* |
 | A custom node from the Explorer | That node |
 | A model from the Explorer | Dropped on a node that has a model setting, sets that setting — the first still empty, where it has several; elsewhere, a **Constant** set to that model, which sets every model setting wired to it |
 | An input from the Inputs list | An **Input** node that reads it — as many as you like, for the same input |

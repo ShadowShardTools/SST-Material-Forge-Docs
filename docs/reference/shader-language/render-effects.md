@@ -27,7 +27,7 @@ A render effect is code that reworks the picture the 3D View draws: an outline a
 
 The settings the code declares appear under the effect's name in the render profile, so one effect can be set differently in two looks. Effects are drawn from the top of the list down, each over what the one before it left. See [Render effects](../properties/render-profile.md#effects) for the rows.
 
-**Add** also lists the effects of [your asset library](../panels/asset-library.md) and those the plugins you run bring. Choosing one copies it into the package's **Render Effects** folder, so the project looks the same on any machine.
+The window **Add** opens also has the effects of [your asset library](../panels/asset-library.md) and those the plugins you run bring, on its **Asset Library** tab. One can be dropped on **Add** from the library or the Explorer as well. Using one of the library's copies it into the package's **Render Effects** folder, so the project looks the same on any machine.
 
 A camera render and the command line draw the same effects as the 3D View. While the view shades plain — **Wireframe**, **Solid** or **Debug** — none are drawn.
 
@@ -41,9 +41,10 @@ A render effect's source starts with `[Effect]`, where a node's starts with `[No
 | `Over = "Light"` | It works over the light as rendered, before the camera's exposure, bloom and the look. Values have no upper limit: a lamp can be hundreds of times brighter than a wall. This is where it is when `Over` is left out. |
 | `Over = "Picture"` | It works over the picture as shown, after tone mapping and grading, before anti-aliasing. Values run from 0 to 1, and past 1 on an HDR display. |
 | `InPlaceOf = "Bloom"` | In place of `Over`: it is drawn instead of something of the frame's own. See [In place of a pass of the view's](#in-place-of). |
-| `[Param]`, `[Color]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
+| `[Param]`, `[Color]`, `[Gradient]`, `[Curve]`, `[Toggle]`, `[Option]` | Its settings, as [a node's are](syntax.md#attributes). |
 | `[Keyword]` | A setting it is compiled again for, so that `#if` can leave out what is switched off (see [Keywords](keywords.md)). |
 | `[Pass]` | A step drawn for later functions to read, repeated or not, as [a node's passes are](../shader-language.md#passes). |
+| `[Buffer]`, `[Compute]` | A list of numbers kept from frame to frame, and the functions that write to it: see [Keeping numbers from frame to frame](#keeping). |
 | `[Output]` | The one function that gives what the effect leaves: a `float3` or a `float4`. |
 
 An effect takes no `[Input]`: what it reads is the frame.
@@ -114,6 +115,7 @@ float jump(float2 a, float2 b) {
 | `Camera.Slope` | How far right and up of the middle the picture's edges are for each meter ahead: a `float2`. |
 | `Time` | Seconds since the view was opened: a `float`. |
 | `FrameIndex` | Frames drawn since then: an `int`. |
+| `Step` | Seconds since the frame before, a tenth at most: a `float`. What moves by it goes as fast on every computer. |
 
 With the depth, they give the place in the world a pixel shows. This mist lies low over the ground, whichever way the camera looks:
 
@@ -136,7 +138,7 @@ float3 placeOf(float2 uv, float depth) {
 }
 ```
 
-A 3D View with nothing changing in it draws only a few frames a second. While it shows an effect that reads `Time`, `FrameIndex` or `Frame.Previous` it draws at full rate, so such an effect keeps the graphics card busy. In a camera render `Time` and `FrameIndex` are 0, so a render comes out the same each time.
+A 3D View with nothing changing in it draws only a few frames a second. While it shows an effect that reads `Time`, `FrameIndex`, `Step` or `Frame.Previous`, or that works something out in every frame, it draws at full rate, so such an effect keeps the graphics card busy. In a camera render `Time`, `FrameIndex` and `Step` are 0, so a render comes out the same each time.
 
 ## In place of a pass of the view's {#in-place-of}
 
@@ -214,11 +216,115 @@ float weight(int i) { return exp(-4.0 * i * i / float(Radius * Radius)); }
 
 The light an effect over the light reads is already near the camera's exposure, so a threshold of 1 is about where a surface starts to look white.
 
+### Smaller passes {#pass-size}
+
+A pass whose result is soft anyway can be drawn smaller than the picture. `[Pass(Size = "Half")]` draws a quarter of the pixels and `[Pass(Size = "Quarter")]` a sixteenth, and each reads for as many fewer. The glow above looks the same with its three passes at half size, for a quarter of the work. This one lays a blurred picture over the sharp one:
+
+```hlsl effect
+[Effect("Soft Focus", Over = "Picture")]
+
+[Param("Amount", 0, 1)] float Amount = 0.4;
+
+[Pass(Size = "Half")] float3 Soft(float2 uv) {
+    float3 sum = 0;
+    for (int y = -3; y <= 3; y++)
+        for (int x = -3; x <= 3; x++)
+            sum += Frame.Color.Sample(uv + TexelStep * float2(x, y)).rgb;
+    return sum / 49;
+}
+
+[Output] float3 Main(float2 uv) {
+    return lerp(Frame.Color.Sample(uv).rgb, Soft.Sample(uv), Amount);
+}
+```
+
+- What reads a smaller pass needs no change: `Bright.Sample(uv)` is smooth between its pixels.
+- In a pass, `ImageSize` and `TexelStep` are those of the image it draws. A step of `TexelStep` at half size is two pixels of the picture, so halve a radius counted in steps.
+- The `[Output]` is always as large as the picture, and so are a node's passes.
+
+## Keeping numbers from frame to frame {#keeping}
+
+A pass gives one color for each pixel. What is not a picture — how bright the whole frame is, how many pixels there are of each shade, where a thousand sparks are — goes in a **buffer**: a list of numbers that is still there in the next frame. `[Compute]` functions write to it, and every pass can read it. This effect counts the pixels of each brightness, finds the darkest and the brightest of them, and stretches the picture between the two:
+
+```hlsl effect
+[Effect("Auto Levels", Over = "Picture", Description = "Stretches the picture from its darkest to its brightest, easing over as they change.")]
+
+[Param("Amount", 0, 1)] float Amount = 1;
+[Param("Speed", 0.5, 10)] float Speed = 3;
+
+// How many pixels there are of each brightness, the darkest first.
+[Buffer(Count = 64)] RWStructuredBuffer<uint> Bins;
+// The darkest and the brightest, as the picture is stretched now.
+[Buffer(Count = 1)] RWStructuredBuffer<float2> Ends;
+
+[Compute(Count = 64)] void Clear(int i) {
+    Bins[i] = 0;
+}
+
+[Pass(Size = "Quarter")] float Bright(float2 uv) {
+    return dot(Frame.Color.Sample(uv).rgb, float3(0.2126, 0.7152, 0.0722));
+}
+
+[Compute(Size = "Quarter")] void Tally(int2 at) {
+    InterlockedAdd(Bins[(int)(saturate(Bright.Load(int3(at, 0))) * 63)], 1);
+}
+
+[Compute(Count = 1)] void Ease(int i) {
+    float all = 0;
+    for (int bin = 0; bin < 64; bin++) all += Bins[bin];
+    // One pixel in a hundred may be darker, and one brighter.
+    float2 ends = 0;
+    float passed = 0;
+    for (int bin = 0; bin < 64; bin++) {
+        if (passed <= all * 0.01) ends.x = bin / 63.0;
+        if (passed <= all * 0.99) ends.y = (bin + 1) / 63.0;
+        passed += Bins[bin];
+    }
+    // Nothing is kept yet in the first frame: there is nothing to ease from.
+    bool isFirst = Ends[0].y == 0;
+    Ends[0] = isFirst ? ends : lerp(Ends[0], ends, 1 - exp(-Speed * Step));
+}
+
+[Output] float3 Main(float2 uv) {
+    float3 c = Frame.Color.Sample(uv).rgb;
+    float2 ends = Ends[0];
+    return lerp(c, saturate((c - ends.x) / max(ends.y - ends.x, 0.05)), Amount);
+}
+```
+
+Such an effect needs no one's leave to be drawn, as one [written in WGSL](#wgsl) does: what it does is counted, and what it writes stays in its buffers.
+
+### Buffers {#buffers}
+
+`[Buffer(Count = n)]` stands before a `RWStructuredBuffer` and says how many it holds: numbers, vectors, matrices or a [struct](syntax.md#structs) of those. They are those of [material shaders](material-shaders.md#buffers), under the same rules: all 0 to begin with, 0 past their ends, and 16 MB together at most. `Bins[i]` is one of them, counted from 0.
+
+Each 3D View has buffers of its own, and so has each place in the list of a render profile: the same effect listed twice counts twice. They are not saved. They begin anew as the project is opened, as the effect is switched on or moved in the list, and as its `[Compute]` functions are written anew. A setting that is changed changes only what is worked out from then on.
+
+In a camera render they begin anew in every frame it is made of, so that it comes out the same each time: it shows what one frame makes of them.
+
+### Compute functions {#compute}
+
+A `[Compute]` function draws nothing. It is run many times over, handed a number of its own each time, and writes to buffers. How many times, its heading says:
+
+| In the heading | How often it is run in a frame |
+| --- | --- |
+| `Count = 64` | 64 times, for an `int` from 0 to 63. `Count = int2(w, h)` counts across and down, for an `int2`, and `int3` three ways. 1,048,576 times at most. |
+| `Size = "Full"`, `"Half"` or `"Quarter"` | Once for every pixel of a picture of that size, as [a pass](#pass-size) draws one, for an `int2`: the pixel, as `Load` takes it. |
+| `At = "Start"` | Beside either: in the first frame alone, to set out what is there at first. |
+
+- It has its place among the passes, as it is written. It reads the passes above it, and the passes below read what it wrote. A pass above it reads what is left from the frame before.
+- So it is with other `[Compute]` functions: each finds what those above it wrote. The `[Output]` is the last of all, so write none below it.
+- All the places of one function are worked out side by side, in no order. Where several may write to one place, as when pixels are counted, add with [`InterlockedAdd`](material-shaders.md#interlocked). [Wave functions](material-shaders.md#waves) work here too.
+- It reads `Frame`, the settings, `Camera`, `Time` and `Step`. `ImageSize` and `TexelStep` are of the picture whose pixels it is run for, or else of the whole frame. The middle of the pixel `at` is `(at + 0.5) * TexelStep`.
+- It returns nothing, and `return` ends it for its place.
+
+`Step` is how long the last frame took. In a material shader it is always a sixtieth of a second, as a shader's buffers are brought on 60 times a second and an effect's once a frame.
+
 ## Limits {#limits}
 
-An effect is drawn with every frame, so it may do less work than a node: together, its passes may do the work of 512 image reads for one pixel, a repeating pass counted as many times as it can repeat. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses an effect that could go past the limit:
+An effect is drawn with every frame, so it may do less work than a node: together, its passes may do the work of 512 image reads for one pixel, a repeating pass counted as many times as it can repeat and a [smaller pass](#pass-size) by its share of the pixels. A [`[Compute]` function](#compute) with a `Size` counts as such a pass does, and one with a `Count` by how many places that is beside the pixels of a picture of 1920 × 1080. The compiler counts each loop at the most its bounds allow, a setting at the top of its range, and refuses an effect that could go past the limit:
 
-```hlsl effect error="This effect could do the work of 2,438 image reads for one pixel, and an effect may do 512, as it is drawn every frame: shorten its loops, end them on a number or a setting, or lower what a setting they end on goes up to"
+```hlsl effect error='This effect could do the work of 2,438 image reads for one pixel, and an effect may do 512, as it is drawn every frame: shorten its loops, end them on a number or a setting, lower what a setting they end on goes up to, or draw a pass smaller with Size = "Half"'
 [Effect("Too Wide")]
 
 [Output] float3 Main(float2 uv) {
@@ -228,11 +334,11 @@ An effect is drawn with every frame, so it may do less work than a node: togethe
 }
 ```
 
-A loop that ends on what an image holds has no bound the compiler can count, so it counts as all 4096 rounds a pixel may take. Make effects narrow, and prefer two passes to one wide loop; [Limits and performance](limits.md) says what each kind of work costs.
+A loop that ends on what an image holds has no bound the compiler can count, so it counts as all 4096 rounds a pixel may take. Make effects narrow, prefer two passes to one wide loop, and draw what is soft at half size; [Limits and performance](limits.md) says what each kind of work costs.
 
 ## Effects written in WGSL {#wgsl}
 
-WGSL is the graphics card's own language. An effect can be written in it where this language does not reach: work done in a compute shader, a count or a list that all the pixels add to, a picture written out of order. Most effects need none of that and are shorter, checked and safe as above.
+WGSL is the graphics card's own language. An effect can be written in it where this language does not reach: a picture written out of order, workgroups with memory of their own, up to 64 MB to work in. Most effects need none of that and are shorter, checked and safe as above; counts and lists that all the pixels add to are [buffers](#keeping).
 
 The source is a WGSL module, in a `.sstmfre` file as any other effect, whose first comment is the effect's head. The head is written as the declarations above are: `[Effect]`, then the settings, then any `[Memory]`. Each `@compute` and `@fragment` function after it is one pass, drawn in the order they are written, and the last one gives what the effect leaves. This one stretches the picture from its darkest to its brightest pixel:
 
@@ -271,7 +377,7 @@ These names are declared for you; declare none of them, and no `@group` or `@bin
 | --- | --- |
 | `settings` | The settings of the head by their names: `settings.Amount`. A toggle is a `u32`, 0 or 1; an option an `i32`, its place in the list. A [keyword](keywords.md) is not here but a `const` of its own name, a `bool` or an `i32`. |
 | `frameColor`, `frameDepth`, `frameNormal`, `frameRoughness`, `frameOcclusion`, `framePrevious` | What `Frame` holds, as `texture_2d<f32>`. Read `frameDepth` with `textureLoad`: it cannot be sampled. |
-| `frameView` | The camera and the time: `frameView.cameraPosition`, `cameraForward`, `cameraRight`, `cameraUp`, `cameraSlope`, `time` and `frameIndex`. |
+| `frameView` | The camera and the time: `frameView.cameraPosition`, `cameraForward`, `cameraRight`, `cameraUp`, `cameraSlope`, `time`, `frameIndex` and `step`. |
 | `frameSampler` | A sampler that blends neighboring pixels, for `textureSampleLevel`. |
 | `written` | What a compute pass writes: `textureStore(written, id.xy, color)`. |
 | *a pass's name* `Texture` | What an earlier pass drew or wrote: `measureTexture` for the pass `measure`. |

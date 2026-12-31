@@ -96,6 +96,10 @@ A texture cannot be kept in a variable, built, or used in arithmetic. Reading on
 
 A `struct` whose fields are all textures is a structure: several images on one wire, for the node's Structure inputs and outputs. It is not a value — never a variable, a parameter or a result — and only its fields are read. See [Structures](syntax.md#structures).
 
+## Layers {#layers}
+
+`Layer` is what a surface is made of: matte, gloss, metal, a coat, glass. Only a material shader has it. It is made by functions of its own and put together by others, kept in a variable, and given to a function or returned by one, but not kept in an array or a struct. See [Saying what a surface is made of](layers.md).
+
 ## Numbers written out {#literals}
 
 A number written in the code takes the type it is needed as, exactly, where it is used: `float x = 1;` is `1.0`, `uv * 2` multiplies floats, `uint u = -1;` is 4294967295. On its own, a whole number is an `int`, `u` makes it a `uint`, and a point, an exponent or `f` make it a `float` (see [Numbers](syntax.md#numbers)).
@@ -184,6 +188,8 @@ Port colors are explained in [Ports and values](../../concepts/ports-and-values.
 | `[Param] float2`–`float4` | A slider per component | A `float2`–`float4` |
 | `[Color] float3` | A color picker | A `float3`: the values the picker shows, as a graph holds colors (see [Color](../../concepts/color.md#colors-in-a-graph)) |
 | `[Color] float4` | A color picker and an alpha slider | A `float4` |
+| `[Gradient] Gradient` | A gradient | `Name.At(t)`, a `float4` (see [Gradients and curves](syntax.md#drawn)) |
+| `[Curve] Curve` | A curve | `Name.At(x)`, a `float` |
 | `[Toggle] bool` | A checkbox | A `bool` |
 | `[Option] int` | A dropdown | The chosen one's place, an `int` from 0 |
 

@@ -21,6 +21,8 @@ The whole language at a glance. Each part links to its full entry.
 [Param("Steps", 1, 16)] int Steps = 4;                       // a whole-number slider
 [Param("Offset", -1, 1)] float2 Offset = float2(0, 0);       // a slider for each component
 [Color("Tint")] float3 Tint = float3(1, 0.9, 0.8);            // a color picker
+[Gradient("Ramp", 0, float3(0, 0, 0), 1, float3(1, 1, 1))] Gradient Ramp;  // a gradient, read as Ramp.At(t)
+[Curve("Falloff", float2(0, 0), float2(1, 1))] Curve Falloff; // a curve, read as Falloff.At(x)
 [Toggle("Invert")] bool Invert = false;                      // a checkbox
 [Option("Mode", "Multiply", "Add")] int Mode = 0;             // a dropdown
 
@@ -53,9 +55,12 @@ See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [P
 | `[Input("Label")] MyStructure Name;` | A Structure input, read by field: `Name.Field.Sample(uv)` |
 | `[Param("Label", min, max)] float Name = v;` | A slider; `int`/`uint` for whole numbers, `float2`–`float4` for one per component; `Step = s` |
 | `[Color("Label")] float3 Name = float3(…);` | A color; `float4` with alpha |
+| `[Gradient("Label", 0, float3(…), 1, float3(…))] Gradient Name;` | A [gradient](syntax.md#drawn), read as `Name.At(t)`; `Blend = "Smooth"` |
+| `[Curve("Label", float2(0, 0), float2(1, 1))] Curve Name;` | A [curve](syntax.md#drawn), read as `Name.At(x)` |
 | `[Toggle("Label")] bool Name = false;` | A checkbox |
 | `[Option("Label", "A", "B", …)] int Name = 0;` | A dropdown; the value is the choice's place from 0 |
 | `[Keyword("Label")] bool Name = false;` | A checkbox the source is [compiled again for](keywords.md); `[Keyword("Label", "A", "B")] int` for a dropdown; `Global = true` to set it in the render profile |
+| `When = Name`, `When = Name == "A"` | In any of the settings above: [shown](syntax.md#when) only while that toggle, option or keyword is so |
 | `#if Name` … `#elif Name == "B"` … `#else` … `#endif` | Leaves code, settings and passes out by keyword |
 | `#include "Name"` | Puts [shared code](sharing-code.md) of the project there |
 | `#define NAME value`, `#define NAME(x) …`, `#undef NAME` | A name that stands for something |
@@ -65,6 +70,7 @@ See [Syntax](syntax.md#attributes) for every attribute and what it takes, and [P
 | `type name(type a, out type b, inout type c) { … }` | A function; what it sets `b` and `c` to is [set for its caller](syntax.md#out) |
 | `[Pass] floatN Name(float2 uv)` | A pass, read as `Name.Sample(uv)` by what comes below it |
 | `[Pass(Repeat = n, From = Earlier)] floatN Name(float2 uv)` | A pass drawn `n` times, reading its own last round |
+| `[Pass(Size = "Half")] floatN Name(float2 uv)` | In a render effect: a pass at half, or a quarter, of the picture's size |
 
 ## Types {#types}
 
@@ -99,7 +105,10 @@ See [How a node runs](how-a-node-runs.md).
 | `T.Sample(uv)` | The image at `uv`, blended (or the nearest pixel, with **Filtering** at Nearest) |
 | `T.SamplePoint(uv)` | The pixel `uv` falls in, unblended |
 | `T.Load(int2(x, y))` | The pixel in column `x`, row `y`, from 0 |
-| `T.SampleLevel(uv, level)` | `Sample`, the level ignored |
+| `T.Gather(uv)`, `T.GatherGreen(uv)`… | One channel of the four nearest pixels, as a `float4` |
+| `T.SampleCmp(uv, value)` | How much of the four nearest pixels is `value` or more |
+| `T.GetDimensions(w, h)` | Sets `w` and `h` to its size in pixels |
+| `T.SampleLevel(uv, level)` | `Sample`, the level ignored — but for a [material shader's texture](material-shaders.md#textures), which has smaller copies |
 
 Reads past the edge follow the node's **Sampling**: Repeat, Mirror, Black, White or Transparent (past the top and bottom, **Sampling Down** where it is not Same). See [Reading images](functions.md#reading-images).
 

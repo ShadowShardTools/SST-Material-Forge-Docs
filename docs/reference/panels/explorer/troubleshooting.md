@@ -54,7 +54,11 @@ Linking files on disk, and showing the Asset Library's folder, need the desktop 
 
 ## A file dropped on the Explorer was not imported {#not-imported}
 
-It is not a kind of file the editor imports — a notice names it. A package file is opened with **Import package…** (in the Packages heading's menu, or **File → Import package…**), not by dropping. A file that is of a kind the editor reads but is damaged is refused with the reason.
+It is not a kind of file the editor imports — a notice names it. A package file is opened with **Import package…** (in the Packages heading's menu, or **File → Import package…**), not by dropping. A file that is of a kind the editor reads but is damaged is refused with the reason. So is a file of one material, subgraph, profile, effect or shader subgraph that holds another kind of thing than its extension says, or that this editor did not save.
+
+## Export material wrote a package {#exported-as-package}
+
+The material uses something else of the project: a texture, a subgraph, a custom node or a profile of your own. A file of its own cannot hold those, so **Export material…** writes a package (`.sstmfpkg`) with all of them, and a notice says so. The same goes for a subgraph, a profile, a render effect built from nodes and a shader subgraph (see [One thing in a file of its own](../../files.md#one-thing)).
 
 ## A dropped file is not in the folder I dropped it on {#dropped-elsewhere}
 
